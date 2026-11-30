@@ -1,0 +1,15 @@
+rh-compact
+Derivative source-compacted Lean 4 formalization of the Riemann Hypothesis
+and Generalized Riemann Hypothesis for Dirichlet L-functions.
+
+This repository is strictly derived from:
+- lsernau/grh-lean (grh-compact/, commit 72fead102f663d5c7a407964a13dc0cf9d977207)
+  Licensed under the Apache License, Version 2.0
+  Copyright 2026 Anthropic, PBC
+
+Mathematical proof architecture:
+- Levent Alpöge, "Remark on the Generalized Riemann Hypothesis" (https://alpo.ge/remark.pdf)
+
+All original theorem statements in `src/Statements.lean`, top-level exports in
+`src/Main.lean`, `Challenge.lean`, `comparator.json`, `lean-toolchain`, and
+`lake-manifest.json` are preserved byte-for-byte unchanged from upstream.

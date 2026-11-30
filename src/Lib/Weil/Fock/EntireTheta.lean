@@ -1,0 +1,28 @@
+import Lib.Weil.Construction.Projections
+import Lib.Weil.Construction.DataProduct
+section
+variable {E n s} [Field E] [CMType E] [WeilData E] [Fintype n] (V:Space E n s) (v w f f')
+namespace Space
+lemma dataInner_integrated:V.dataInner (V.integrated v f) (V.integrated w f')=realInner v w*V.dataInner (V.projReal f) (V.projReal f'):=by
+ simpa [mul_comm] using Heisenberg.IsVacuum.integral_form_eq_mul_modelInner (ν := .dirac ()) (fun _↦.bilinearComp _
+ (.flip _ f) (.flip _ f')) (by simp) (by simp [integrated_realHeisOp]) ..
+lemma theta_integrated:V.θ (V.integrated v f)=∫ y,v y*f (realVec y) ∂realMeasure _:=by simp [integrated,Heisenberg.Rep.map_integrated_eq_integral]
+end Space
+end
+open Complex ComplexConjugate Matrix Prod
+variable {E} [Field E] [CMType E] [WeilData E] {n} [Fintype n] {s} {V:Space E n s} {f : 𝒮 V}
+omit [Fintype n] in
+@[fun_prop] lemma Space.continuous_realVec:Continuous (realVec:_→ n→ 𝔸 E):=by continuity
+noncomputable def Space.entireTheta (f : 𝒮 V) y:=f (realVec y) / realVac y
+lemma Space.eq_zero_of_realVec (h:∀ y,f (realVec y)=0):f=0:=V.data_ext ((MulAction.surjective V.x⁻¹).forall.2 ((DenseRange.piMap fun _↦
+ denseRange_id.prodMap denseRange_algebraMap_finAdele).eq (by
+  erw [← V.apply_vecAtPoint_add f <| -snd∘·,← mulVec_add,← realVec_realCoord_add (_ *ᵥ _)]
+  simp_all [mulVec_eq_sum,Pi.add_def,realVec,snd_sum])))
+lemma Space.entireTheta_eq_integral (hs:s=1) (h:V.projReal f=f) y:entireTheta f y=∫ w,
+ (∑ p,y p*conj (w p)).exp*(realVac w*f (realVec w)) ∂realMeasure _:=by
+ rw [entireTheta,← θ_ϱ,← h,← integrated_realHeisOp,theta_integrated,← MeasureTheory.integral_div]
+ simp_all [beta_mul_realVac,holCoord_eq,dotProduct];grind [realVac,exp_ne_zero]
+@[fun_prop] lemma Space.differentiable_entireTheta (hs:s=1) (h:V.projReal f=f):Differentiable ℂ (entireTheta f):=funext (entireTheta_eq_integral hs h) ▸ fun _↦(eventually_differentiableAt_integral ((integrable_exp_mul_realVac _).mul_const _)
+  (by fun_prop [realVac]) ((tendsto_norm.eventually_lt_const (lt_add_one _)).mono (⟨by fun_prop,by
+    grw [norm_mul,norm_exp_le_exp_norm,norm_sum_le,Finset.sum_mul]
+    simp [mul_assoc];grw [norm_apply_le,norm_le_pi_norm ·,·,norm_le_pi_norm ·]⟩))).self_of_nhds

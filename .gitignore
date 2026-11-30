@@ -1,0 +1,4 @@
+.lake/
+stages/
+*.tsv
+*.tar.*
