@@ -13,6 +13,18 @@ A standalone, kernel-verified Lean `v4.35.0` / Mathlib formalization of the **Ri
 
 *Note: A 4-line-smaller `rh-stage3-semantic` variant (`50,431` lines) differs only by reformatting `src/Statements.lean`; this repository ships the **Readable Edition** (`50,435` lines) so `src/Statements.lean` matches upstream byte-for-byte (`sha256: 79ef7ca7...`). Stage 3.5 confirmed `~50,431` lines / `401` files is the empirical no-rewrite floor (`0 / 401` further proofs closed by an automated 7-tactic closer ladder across 24 cores).*
 
+### What Was Actually Removed vs. In-Lined
+
+To be transparent about line counts versus real code deletion:
+
+- **Of the `-25,731` pure-code line drop (`76,166 → 50,435`, `-33.78%`):**
+  - **~65%–70% (`~16k–18k` lines)** was **syntactic line-folding / in-lining** (`ultra_compress.py` + `minify_lean.py`): folding multi-line signatures and wrapped tactics onto denser lines, collapsing `:= by\n <tac>` → `:= by <tac>`, `;`-chaining (`990` `; `-joins), and tightening token spacing (`src/` averages **`107.9` chars/line**, with **`10,527` lines > 120 chars**).
+  - **~30%–35% (`~7.5k–10k` lines)** was **genuinely deleted code and module boilerplate**: in Stage 3 alone, `lean_cone_extractor.lean` proved **`90` entire `.lean` modules** (`5,419` lines / `371,752` bytes, `-6.39%` of bytes) unreachable from `Main` and removed them, alongside `143` redundant local `import`s and earlier dead-declaration/header pruning across `796 → 490` modules.
+- **Of the full `-62,419` total-line drop (`112,854 → 50,435`, `-55.31%`):**
+  - **`58.8%` (`36,688` lines)** — comments, docstrings, and blank lines stripped (`112,854 → 76,166`).
+  - **`~26%–29%` (`~16k–18k` lines)** — syntactic line-folding / in-lining.
+  - **`~12%–16%` (`~7.5k–10k` lines)** — genuinely deleted dead modules, unused declarations, and redundant headers.
+
 ## Quick Verification
 
 Requires Lean `v4.35.0` (`lean-toolchain`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` (`lake-manifest.json`):
