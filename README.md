@@ -47,7 +47,7 @@ Expected result from `VerifyMain.lean`:
 - **Human-Readable Proof Maps:**
   - [`STATEMENTS.md`](STATEMENTS.md) — Extracted catalog of theorem and lemma statements (`195 KB`).
   - [`blueprint/src/content.tex`](blueprint/src/content.tex) — LeanBlueprint LaTeX dependency outline (`154 KB`).
-  - [`docs/PROOF_ATLAS.html`](docs/PROOF_ATLAS.html) — Interactive proof dependency atlas (`371 KB`).
+  - [`docs/PROOF_ATLAS.html`](docs/PROOF_ATLAS.html) — Interactive proof dependency atlas (`371 KB`, **[live on GitHub Pages](https://devinwatson.github.io/rh-compact/)**).
 - **Compaction & Reachability Tooling:**
   - `scripts/` — Stage 1–2 source compaction, module consolidation, parse checking, and reachability audit scripts (`rhmin.py`, `ultra_compress.py`, `consolidate_modules.py`, `minify_lean.py`, `analyze_compression.py`, `reachability_audit.lean`, `reachability_main.lean`, `check_parse.lean`).
   - `scripts/stage3/` — Stage 3 & Stage 3.5 dependency-cone extraction, parallel dead-module/declaration pruning, 7-tactic closer ladder, and atlas generation (`lean_cone_extractor.lean`, `lean_batch_worker.lean`, `lean_parallel_compress.py`, `lean_parallel_compress_v3.py`, `build_proof_atlas.py`, `run_stage3_dual.sh`).
