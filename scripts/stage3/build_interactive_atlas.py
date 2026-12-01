@@ -3527,19 +3527,19 @@ const ZETA_FRAG_GLSL = `
     float meridian = exp(-symDist * 46.0) * (0.85 + 0.5 * uAudio);
 
     vec3 baseCol = vec3(0.012, 0.022, 0.048);
-    vec3 cyanFil = vec3(0.22, 0.78, 0.96) * pLine * (0.28 + 0.45 * uMode);
-    vec3 ivoryFil = vec3(0.75, 0.84, 0.95) * mLine * 0.20;
-    vec3 goldMer = vec3(1.0, 0.84, 0.32) * meridian * 1.35;
+    vec3 cyanFil = vec3(0.22, 0.78, 0.96) * pLine * (0.32 + 0.38 * uMode);
+    vec3 ivoryFil = vec3(0.75, 0.84, 0.95) * mLine * 0.22;
+    vec3 goldMer = vec3(0.98, 0.82, 0.28) * meridian * 0.72;
 
     // Crimson anomaly luminescence when off-center rogue singularity is active
     float rDist = abs(vSt.x - (0.5 + uRogueDelta));
-    float rogueGlow = (abs(uRogueDelta) > 0.008) ? exp(-rDist * 14.0) * min(1.4, abs(rogueW) * 0.35 + abs(uRogueDelta) * 2.2) : 0.0;
-    vec3 crimCol = vec3(0.98, 0.16, 0.34) * rogueGlow;
+    float rogueGlow = (abs(uRogueDelta) > 0.008) ? exp(-rDist * 16.0) * min(0.85, abs(rogueW) * 0.25 + abs(uRogueDelta) * 1.4) : 0.0;
+    vec3 crimCol = vec3(0.95, 0.18, 0.35) * rogueGlow;
 
     // Edge vignette along corridor walls
     float zFade = smoothstep(0.0, 0.12, vSt.y) * smoothstep(1.0, 0.88, vSt.y);
     vec3 col = (baseCol + cyanFil + ivoryFil + goldMer + crimCol) * zFade;
-    gl_FragColor = vec4(col, 0.88 * zFade);
+    gl_FragColor = vec4(col, 0.90 * zFade);
   }
 `;
 
@@ -3550,7 +3550,7 @@ const PHOTON_VERT_GLSL = `
   void main() {
     vColor = aColor;
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
-    gl_PointSize = clamp(aSize * (250.0 / max(1.0, -mv.z)), 1.2, 34.0);
+    gl_PointSize = clamp(aSize * (150.0 / max(1.0, -mv.z)), 1.0, 14.0);
     gl_Position = projectionMatrix * mv;
   }
 `;
@@ -3561,10 +3561,10 @@ const PHOTON_FRAG_GLSL = `
     vec2 uv = gl_PointCoord - vec2(0.5);
     float d = length(uv) * 2.0;
     if (d > 1.0) discard;
-    float core = exp(-d * d * 8.5);
-    float halo = exp(-d * d * 2.2) * 0.38;
-    float alpha = clamp(core + halo, 0.0, 1.0);
-    gl_FragColor = vec4(vColor * (core * 2.1 + halo), alpha);
+    float core = exp(-d * d * 13.5);
+    float halo = exp(-d * d * 3.2) * 0.12;
+    float alpha = clamp(core * 0.85 + halo, 0.0, 0.78);
+    gl_FragColor = vec4(vColor * (core * 0.92 + halo), alpha);
   }
 `;
 
@@ -3609,13 +3609,14 @@ function initSensory3D() {
   senRenderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   senRenderer.setSize(w, h);
   senRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-  senRenderer.toneMappingExposure = 1.12;
+  senRenderer.toneMappingExposure = 0.95;
   sensoryMount.appendChild(senRenderer.domElement);
 
   try {
     senComposer = new EffectComposer(senRenderer);
     senComposer.addPass(new RenderPass(senScene, senCam));
-    senBloom = new UnrealBloomPass(new THREE.Vector2(w, h), 0.88, 0.45, 0.16);
+    // Crisp high-threshold micro-bloom (0.18 strength, 0.80 threshold) so geometry & lines stay razor-sharp
+    senBloom = new UnrealBloomPass(new THREE.Vector2(w, h), 0.18, 0.18, 0.80);
     senComposer.addPass(senBloom);
     senComposer.addPass(new OutputPass());
   } catch (_) {
@@ -3647,11 +3648,11 @@ function initSensory3D() {
   // 2. Bilateral Mirror Curtains & Incandescent Golden Symmetry Meridian
   const wallGeo = new THREE.PlaneGeometry(92, 32);
   wallGeo.rotateY(Math.PI / 2);
-  senMirrorL = new THREE.Mesh(wallGeo, new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.035, side: THREE.DoubleSide, depthWrite: false }));
+  senMirrorL = new THREE.Mesh(wallGeo, new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.025, side: THREE.DoubleSide, depthWrite: false }));
   senMirrorL.position.set(-23, 3, 0);
   senMirrorR = senMirrorL.clone();
   senMirrorR.position.set(23, 3, 0);
-  senMedianBeam = new THREE.Mesh(wallGeo, new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.07, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+  senMedianBeam = new THREE.Mesh(wallGeo, new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.04, side: THREE.DoubleSide, depthWrite: false }));
   senMedianBeam.position.set(0, 3, 0);
   senScene.add(senMirrorL, senMirrorR, senMedianBeam);
 
@@ -3680,14 +3681,14 @@ function initSensory3D() {
   // 5. Behrend Convex Spherical Wireframe Shell (Mov V) + Symplectic Theta Torus (Mov VI)
   senSphereShell = new THREE.Mesh(
     new THREE.IcosahedronGeometry(15.5, 3),
-    new THREE.MeshBasicMaterial({ color: 0xfde047, wireframe: true, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false })
+    new THREE.MeshBasicMaterial({ color: 0xfde047, wireframe: true, transparent: true, opacity: 0.0, depthWrite: false })
   );
   senSphereShell.position.set(0, 8, 0);
   senScene.add(senSphereShell);
 
   senThetaTorus = new THREE.Mesh(
     new THREE.TorusKnotGeometry(5.2, 1.15, 140, 20, 2, 3),
-    new THREE.MeshBasicMaterial({ color: 0xfef08a, wireframe: true, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false })
+    new THREE.MeshBasicMaterial({ color: 0xfef08a, wireframe: true, transparent: true, opacity: 0.0, depthWrite: false })
   );
   senThetaTorus.position.set(0, 6, 0);
   senScene.add(senThetaTorus);
@@ -3701,13 +3702,13 @@ function initSensory3D() {
   }
   const gridGeo = new THREE.BufferGeometry();
   gridGeo.setAttribute("position", new THREE.Float32BufferAttribute(gridVerts, 3));
-  senSeesawGrid = new THREE.LineSegments(gridGeo, new THREE.LineBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false }));
+  senSeesawGrid = new THREE.LineSegments(gridGeo, new THREE.LineBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.0, depthWrite: false }));
   senScene.add(senSeesawGrid);
 
   const irisGeo = new THREE.RingGeometry(1.9, 2.25, 8);
   for (let k = 0; k < 8; k++) {
     const ang = (k / 8) * Math.PI * 2;
-    const im = new THREE.Mesh(irisGeo, new THREE.MeshBasicMaterial({ color: 0xfde047, side: THREE.DoubleSide, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+    const im = new THREE.Mesh(irisGeo, new THREE.MeshBasicMaterial({ color: 0xfde047, side: THREE.DoubleSide, transparent: true, opacity: 0, depthWrite: false }));
     im.position.set(Math.cos(ang) * 18.5, 6, Math.sin(ang) * 18.5);
     im.lookAt(0, 6, 0);
     senScene.add(im);
@@ -3715,7 +3716,7 @@ function initSensory3D() {
   }
 
   // 7. Ice-Emerald 8/51 Containment Laser Walls & HDR Supernova Shock Sphere (Mov VIII)
-  const bMat = new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false });
+  const bMat = new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false });
   senBarrierPos = new THREE.Mesh(wallGeo, bMat);
   senBarrierNeg = new THREE.Mesh(wallGeo, bMat.clone());
   senScene.add(senBarrierPos, senBarrierNeg);
@@ -3768,7 +3769,7 @@ function initSensory3D() {
   }
   const catGeo = new THREE.BufferGeometry();
   catGeo.setAttribute("position", new THREE.Float32BufferAttribute(catSegs, 3));
-  senCathedralEdges = new THREE.LineSegments(catGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false }));
+  senCathedralEdges = new THREE.LineSegments(catGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.0, depthWrite: false }));
   senScene.add(senCathedralEdges);
 
   const spPts = ATLAS_DATA.critical_spine.map(id => modConePos[id]);
@@ -3933,7 +3934,7 @@ function initSensory3D() {
     vertexShader: PHOTON_VERT_GLSL,
     fragmentShader: PHOTON_FRAG_GLSL,
     transparent: true,
-    blending: THREE.AdditiveBlending,
+    blending: THREE.NormalBlending,
     depthWrite: false
   });
   senPhotonSys = new THREE.Points(senPhotonGeo, photonMat);
@@ -4369,7 +4370,7 @@ function renderSensoryFrame(ts) {
   senZetaMat.uniforms.uAudio.value = audioEnergy;
 
   if (senBloom) {
-    senBloom.strength = 0.82 + audioEnergy * 0.85 + shockVal * 1.15;
+    senBloom.strength = 0.16 + audioEnergy * 0.08 + shockVal * 0.22;
   }
 
   // Update Hero Geometric Structures
@@ -4411,14 +4412,14 @@ function renderSensoryFrame(ts) {
   const barX = Math.max(1.4, (8 / 51) * Math.max(0.12, absD) * 46);
   senBarrierPos.position.set(barX, 3, 0);
   senBarrierNeg.position.set(-barX, 3, 0);
-  senBarrierPos.material.opacity += ((showVault ? 0.22 : 0.0) - senBarrierPos.material.opacity) * 0.1;
+  senBarrierPos.material.opacity += ((showVault ? 0.12 : 0.0) - senBarrierPos.material.opacity) * 0.1;
   senBarrierNeg.material.opacity = senBarrierPos.material.opacity;
 
   if (shockVal > 0.01) {
     senShockSphere.visible = true;
     senShockSphere.position.set(0, -1, 4);
     senShockSphere.scale.setScalar(1 + (1 - shockVal) * 22);
-    senShockSphere.material.opacity = shockVal * 0.85;
+    senShockSphere.material.opacity = shockVal * 0.42;
     senShockSphere.rotation.y = tSec * 2;
   } else {
     senShockSphere.visible = false;
