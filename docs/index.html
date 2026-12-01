@@ -38,9 +38,10 @@
 }
 * { box-sizing: border-box; }
 html, body {
-  margin: 0; padding: 0; height: 100%; width: 100%;
+  margin: 0; padding: 0; height: 100vh; width: 100%; overflow: hidden;
+  display: flex; flex-direction: column;
   background: var(--paper); color: var(--ink);
-  font-family: var(--sans); font-size: 13.5px; line-height: 1.5;
+  font-family: var(--sans); font-size: 13.5px; line-height: 1.45;
   -webkit-font-smoothing: antialiased;
 }
 a { color: var(--accent); text-decoration: none; }
@@ -48,28 +49,29 @@ a:hover { text-decoration: underline; }
 code, pre, .mono { font-family: var(--mono); }
 .num { font-variant-numeric: tabular-nums; text-align: right; }
 
-/* Masthead */
+/* Ultra-Compact Masthead (~56px total height instead of ~145px) */
 .masthead {
   background: var(--surface); border-bottom: 1px solid var(--rule);
-  padding: 11px 22px 0; position: sticky; top: 0; z-index: 45;
+  padding: 4px 14px 0; flex-shrink: 0; z-index: 45;
 }
 .mast-top {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-  padding-bottom: 9px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: nowrap;
+  padding-bottom: 3px; min-height: 28px;
 }
-.mast-title { font-family: var(--serif); font-size: 19.5px; font-weight: 700; color: var(--ink); margin: 0; }
-.mast-sub { font-family: var(--serif); font-size: 13.8px; font-style: italic; color: var(--ink-sec); margin-left: 8px; }
-.mast-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
-.search-box { position: relative; width: 320px; max-width: 55vw; }
+.mast-brand { display: flex; align-items: baseline; gap: 8px; min-width: 0; overflow: hidden; white-space: nowrap; }
+.mast-title { font-family: var(--serif); font-size: 15.5px; font-weight: 700; color: var(--ink); margin: 0; flex-shrink: 0; }
+.mast-sub { font-family: var(--serif); font-size: 12.2px; font-style: italic; color: var(--ink-sec); overflow: hidden; text-overflow: ellipsis; }
+.mast-right { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-shrink: 0; }
+.search-box { position: relative; width: 240px; max-width: 38vw; }
 .search-box input {
-  width: 100%; padding: 5px 28px 5px 10px; font-size: 12.5px;
+  width: 100%; padding: 3px 24px 3px 8px; font-size: 11.8px;
   border: 1px solid var(--rule); border-radius: 3px; background: var(--paper); color: var(--ink);
 }
 .search-box input:focus { outline: none; border-color: var(--accent); background: #fff; }
 .search-kbd {
-  position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
-  font-family: var(--mono); font-size: 10px; color: var(--ink-muted);
-  border: 1px solid var(--rule); padding: 0 4px; border-radius: 2px; pointer-events: none;
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  font-family: var(--mono); font-size: 9.5px; color: var(--ink-muted);
+  border: 1px solid var(--rule); padding: 0 3px; border-radius: 2px; pointer-events: none;
 }
 .search-drop {
   position: absolute; top: 100%; right: 0; width: 520px; max-width: 92vw; margin-top: 4px;
@@ -82,33 +84,33 @@ code, pre, .mono { font-family: var(--mono); }
 .s-row-sig { font-family: var(--mono); font-size: 11.5px; color: var(--ink-sec); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .ext-link {
-  font-size: 12px; font-weight: 500; color: var(--ink-sec);
-  border: 1px solid var(--rule); padding: 5px 9px; border-radius: 3px; background: var(--surface);
+  font-size: 11.5px; font-weight: 600; color: var(--ink-sec);
+  border: 1px solid var(--rule); padding: 3px 8px; border-radius: 2px; background: var(--surface); white-space: nowrap;
 }
 .ext-link:hover { border-color: var(--ink); color: var(--ink); text-decoration: none; }
 
-.nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.tabs { display: flex; gap: 2px; overflow-x: auto; }
+.nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap; overflow-x: auto; }
+.tabs { display: flex; gap: 1px; flex-shrink: 0; }
 .tab {
   border: none; background: transparent; color: var(--ink-sec);
-  font-family: var(--sans); font-size: 12.5px; font-weight: 600;
-  padding: 8px 13px; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap;
+  font-family: var(--sans); font-size: 12px; font-weight: 600;
+  padding: 4px 10px 5px; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap;
 }
 .tab:hover { color: var(--ink); background: var(--surface-alt); }
 .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
-.telemetry-strip { font-family: var(--mono); font-size: 11.5px; color: var(--ink-muted); padding: 6px 0; white-space: nowrap; }
+.telemetry-strip { font-family: var(--mono); font-size: 11px; color: var(--ink-muted); padding: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .telemetry-strip strong { color: var(--ink); font-weight: 600; }
 
-/* Shell & Dossier */
-.shell { display: flex; min-height: calc(100vh - 88px); position: relative; }
-.main-pane { flex: 1; min-width: 0; padding: 24px 28px 64px; }
-.main-pane.fullbleed { padding: 0; height: calc(100vh - 88px); overflow: hidden; display: flex; flex-direction: column; }
+/* Flexible Viewport Shell & Dossier (Zero hardcoded header offsets) */
+.shell { display: flex; flex: 1; min-height: 0; overflow: hidden; position: relative; }
+.main-pane { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; padding: 16px 24px 52px; }
+.main-pane.fullbleed { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
 .container { max-width: 1360px; margin: 0 auto; }
 
 .dossier {
-  width: 450px; min-width: 360px; max-width: 46vw;
+  width: 410px; min-width: 330px; max-width: 44vw;
   background: var(--surface); border-left: 1px solid var(--rule);
-  position: sticky; top: 88px; height: calc(100vh - 88px);
+  height: 100%;
   display: flex; flex-direction: column; overflow: hidden; flex-shrink: 0;
 }
 .dossier.closed { display: none; }
@@ -213,13 +215,56 @@ table.dsm-table th.col-hdr {
 table.dsm-table td.dsm-cell { cursor: pointer; }
 table.dsm-table td.dsm-cell:hover { outline: 2px solid var(--accent); z-index: 3; position: relative; }
 
-/* VISUAL LAB (3D WebGL + 60fps Motion Canvas) */
+/* VISUAL LAB (3D WebGL + 60fps Motion Canvas + Fullscreen) */
 .lab-bar {
-  padding: 8px 14px; background: var(--surface); border-bottom: 1px solid var(--rule);
-  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  padding: 4px 10px; background: var(--surface); border-bottom: 1px solid var(--rule);
+  display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; overflow-x: auto; flex-shrink: 0;
 }
-.lab-modes { display: flex; gap: 4px; flex-wrap: wrap; }
-.lab-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--ink-sec); }
+.lab-bar .btn-plain { padding: 3px 8px; font-size: 11.5px; white-space: nowrap; }
+.lab-modes { display: flex; gap: 3px; flex-shrink: 0; }
+.lab-controls { display: flex; gap: 5px; align-items: center; flex-wrap: nowrap; font-size: 11.5px; color: var(--ink-sec); margin-left: 4px; flex-shrink: 0; }
+.lab-fs-btn {
+  margin-left: auto; flex-shrink: 0;
+  padding: 3px 9px; font-size: 11.5px; font-weight: 700;
+  border: 1px solid var(--accent); border-radius: 2px; background: var(--accent-bg); color: var(--accent); cursor: pointer; white-space: nowrap;
+}
+.lab-fs-btn:hover { background: var(--accent); color: #ffffff; }
+
+.lab-stage-fs-float {
+  position: absolute; top: 8px; right: 10px; z-index: 30;
+  background: rgba(15, 20, 32, 0.85); color: #f8fafc; border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 3px; padding: 4px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.lab-stage-fs-float:hover { background: rgba(30, 58, 138, 0.92); border-color: #60a5fa; }
+.lab-stage.light-stage .lab-stage-fs-float {
+  background: rgba(255, 255, 255, 0.92); color: var(--ink); border-color: var(--rule);
+}
+
+/* Native OS Fullscreen & Zen Fullscreen Fallback */
+.view-lab-wrap:fullscreen, .view-lab-wrap:-webkit-full-screen, .view-lab-wrap.zen-fullscreen,
+.dsm-fs-box:fullscreen, .dsm-fs-box:-webkit-full-screen, .dsm-fs-box.zen-fullscreen {
+  position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important;
+  z-index: 9999 !important; display: flex !important; flex-direction: column;
+}
+.view-lab-wrap:fullscreen, .view-lab-wrap:-webkit-full-screen, .view-lab-wrap.zen-fullscreen { background: #0a0e17; }
+.dsm-fs-box:fullscreen, .dsm-fs-box:-webkit-full-screen, .dsm-fs-box.zen-fullscreen { background: var(--paper); padding: 12px 18px; overflow: auto; }
+.dsm-fs-box:fullscreen .dsm-scroll-wrap, .dsm-fs-box:-webkit-full-screen .dsm-scroll-wrap, .dsm-fs-box.zen-fullscreen .dsm-scroll-wrap {
+  max-height: none !important; flex: 1;
+}
+.view-lab-wrap:fullscreen .lab-bar, .view-lab-wrap:-webkit-full-screen .lab-bar, .view-lab-wrap.zen-fullscreen .lab-bar {
+  background: #0f1420; border-bottom-color: rgba(255,255,255,0.14); color: #e2e8f0;
+}
+.view-lab-wrap:fullscreen .lab-bar .btn-plain, .view-lab-wrap:-webkit-full-screen .lab-bar .btn-plain, .view-lab-wrap.zen-fullscreen .lab-bar .btn-plain {
+  background: rgba(255,255,255,0.06); color: #cbd5e1; border-color: rgba(255,255,255,0.16);
+}
+.view-lab-wrap:fullscreen .lab-bar .btn-plain.active, .view-lab-wrap:-webkit-full-screen .lab-bar .btn-plain.active, .view-lab-wrap.zen-fullscreen .lab-bar .btn-plain.active {
+  background: #1e3a8a; color: #ffffff; border-color: #60a5fa;
+}
+.view-lab-wrap:fullscreen .lab-controls, .view-lab-wrap:-webkit-full-screen .lab-controls, .view-lab-wrap.zen-fullscreen .lab-controls {
+  color: #cbd5e1;
+}
+
 .lab-stage {
   flex: 1; position: relative; overflow: hidden; width: 100%; height: 100%;
   background: #0a0e17;
@@ -230,39 +275,39 @@ table.dsm-table td.dsm-cell:hover { outline: 2px solid var(--accent); z-index: 3
 .lab-canvas { width: 100%; height: 100%; display: block; }
 
 .lab-hud-card {
-  position: absolute; top: 12px; left: 12px; max-width: 420px;
-  background: rgba(15, 20, 32, 0.88); backdrop-filter: blur(8px);
-  color: #f3f4f6; border: 1px solid rgba(255,255,255,0.15); border-radius: 4px;
-  padding: 10px 13px; font-size: 12px; pointer-events: none; z-index: 20;
+  position: absolute; top: 8px; left: 10px; max-width: 350px;
+  background: rgba(15, 20, 32, 0.84); backdrop-filter: blur(8px);
+  color: #f3f4f6; border: 1px solid rgba(255,255,255,0.14); border-radius: 4px;
+  padding: 7px 10px; font-size: 11.3px; pointer-events: none; z-index: 20;
 }
 .lab-stage.light-stage .lab-hud-card {
   background: rgba(255, 255, 255, 0.94); color: var(--ink); border-color: var(--rule);
 }
-.lab-hud-title { font-family: var(--serif); font-size: 15px; font-weight: 700; margin: 0 0 3px; }
-.lab-hud-sub { font-size: 12px; opacity: 0.85; line-height: 1.45; }
+.lab-hud-title { font-family: var(--serif); font-size: 13.8px; font-weight: 700; margin: 0 0 2px; }
+.lab-hud-sub { font-size: 11.2px; opacity: 0.85; line-height: 1.38; }
 
 .lab-tooltip {
-  position: fixed; display: none; pointer-events: none; z-index: 100;
+  position: fixed; display: none; pointer-events: none; z-index: 10005;
   background: rgba(12, 16, 26, 0.95); color: #f9fafb; border: 1px solid rgba(255,255,255,0.22);
   padding: 8px 11px; border-radius: 3px; font-size: 11.5px; max-width: 340px;
   box-shadow: 0 6px 20px rgba(0,0,0,0.35);
 }
 .lab-legend {
-  position: absolute; bottom: 12px; left: 12px; z-index: 20;
-  background: rgba(15, 20, 32, 0.86); color: #e5e7eb; border: 1px solid rgba(255,255,255,0.15);
-  padding: 6px 11px; border-radius: 3px; font-size: 11.5px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+  position: absolute; bottom: 8px; left: 10px; z-index: 20;
+  background: rgba(15, 20, 32, 0.84); color: #e5e7eb; border: 1px solid rgba(255,255,255,0.14);
+  padding: 4px 9px; border-radius: 3px; font-size: 11px; display: flex; gap: 11px; flex-wrap: wrap; align-items: center;
 }
 .lab-stage.light-stage .lab-legend {
   background: rgba(255,255,255,0.94); color: var(--ink-sec); border-color: var(--rule);
 }
-.ldot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+.ldot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
 
-/* Zeta Barrier Readout Panel */
+/* Zeta Barrier Readout Panel (docked below floating fullscreen button) */
 .zeta-panel {
-  position: absolute; top: 12px; right: 12px; width: 340px; max-width: 90vw; z-index: 22;
+  position: absolute; top: 40px; right: 10px; width: 325px; max-width: 90vw; z-index: 22;
   background: rgba(15, 20, 32, 0.92); backdrop-filter: blur(8px);
-  color: #f3f4f6; border: 1px solid rgba(255,255,255,0.18); border-radius: 4px; padding: 12px 14px;
-  font-size: 12px;
+  color: #f3f4f6; border: 1px solid rgba(255,255,255,0.18); border-radius: 4px; padding: 10px 12px;
+  font-size: 11.5px;
 }
 .zeta-panel label { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11.5px; margin-bottom: 4px; }
 .zeta-panel input[type=range] { width: 100%; margin-bottom: 8px; }
@@ -277,27 +322,27 @@ table.dsm-table td.dsm-cell:hover { outline: 2px solid var(--accent); z-index: 3
 
 <header class="masthead">
   <div class="mast-top">
-    <div>
-      <span class="mast-title"><code>rh-compact</code> &middot; Structural Atlas &amp; Formal Statement Reference</span>
-      <span class="mast-sub">Lean 4.35.0 / Mathlib Formalization of RH &amp; GRH (after L. Alp&ouml;ge)</span>
+    <div class="mast-brand">
+      <span class="mast-title"><code>rh-compact</code> &middot; Proof Atlas</span>
+      <span class="mast-sub">Lean 4.35.0 Formalization of RH &amp; GRH (after L. Alp&ouml;ge)</span>
     </div>
     <div class="mast-right">
       <div class="search-box">
-        <input id="globalSearch" placeholder="Search 401 modules or 11,305 formal statements..." autocomplete="off">
+        <input id="globalSearch" placeholder="Search 401 modules / 11,305 statements..." autocomplete="off">
         <span class="search-kbd">/</span>
         <div class="search-drop" id="searchDrop"></div>
       </div>
-      <button class="btn-plain" id="btnToggleDossier">Module Dossier</button>
+      <button class="btn-plain" style="padding:3px 8px;font-size:11.5px" id="btnToggleDossier">Dossier</button>
       <a class="ext-link" href="https://github.com/DevinWatson/rh-compact" target="_blank" rel="noopener">GitHub &nearr;</a>
     </div>
   </div>
   <div class="nav-bar">
     <nav class="tabs">
-      <button class="tab active" data-tab="lab">I. 3D &amp; Motion Visual Lab</button>
-      <button class="tab" data-tab="arch">II. Proof Architecture &amp; Spine</button>
-      <button class="tab" data-tab="catalog" id="tabCatalogBtn">III. Module &amp; Statement Catalog</button>
-      <button class="tab" data-tab="dsm" id="tabDsmBtn">IV. 37&times;37 Pillar Matrix</button>
-      <button class="tab" data-tab="telemetry">V. Corpus Telemetry &amp; Mathlib Census</button>
+      <button class="tab active" data-tab="lab">I. Visual Lab</button>
+      <button class="tab" data-tab="arch">II. Architecture &amp; Spine</button>
+      <button class="tab" data-tab="catalog" id="tabCatalogBtn">III. Catalog</button>
+      <button class="tab" data-tab="dsm" id="tabDsmBtn">IV. Pillar Matrix</button>
+      <button class="tab" data-tab="telemetry">V. Telemetry &amp; Census</button>
     </nav>
     <div class="telemetry-strip" id="hdrStrip"></div>
   </div>
@@ -310,37 +355,39 @@ table.dsm-table td.dsm-cell:hover { outline: 2px solid var(--accent); z-index: 3
     <section class="view view-lab-wrap active" id="view-lab">
       <div class="lab-bar">
         <div class="lab-modes">
-          <button class="btn-plain active" data-viz="cone3d">1. 3D Proof Cone (Three.js)</button>
-          <button class="btn-plain" data-viz="bundle2d">2. Radial Edge Bundling (Motion)</button>
-          <button class="btn-plain" data-viz="sankey2d">3. Alluvial Constant-Flow (Sankey)</button>
-          <button class="btn-plain" data-viz="zeta3d">4. 3D &zeta;(s) Strip &amp; Alp&ouml;ge Barrier (Three.js)</button>
+          <button class="btn-plain active" data-viz="cone3d">1. 3D Proof Cone</button>
+          <button class="btn-plain" data-viz="bundle2d">2. Radial Bundling</button>
+          <button class="btn-plain" data-viz="sankey2d">3. Alluvial Flow</button>
+          <button class="btn-plain" data-viz="zeta3d">4. 3D &zeta;(s) &amp; Barrier</button>
         </div>
         <div class="lab-controls" id="labControlsCone">
-          <button class="btn-plain" id="btnConeTour">&#9654; Fly Critical Spine (d=0&rarr;41)</button>
+          <button class="btn-plain" id="btnConeTour">&#9654; Fly Spine</button>
           <button class="btn-plain active" id="btnConeSpin">Auto-Orbit</button>
-          <button class="btn-plain" id="btnConeTop">Polar Top</button>
-          <button class="btn-plain" id="btnConeSide">Side Elevation</button>
-          <button class="btn-plain" id="btnConeReset">Reset View</button>
+          <button class="btn-plain" id="btnConeTop">Top</button>
+          <button class="btn-plain" id="btnConeSide">Side</button>
+          <button class="btn-plain" id="btnConeReset">Reset</button>
           <button class="btn-plain" id="btnConeTheme">Theme: Obsidian</button>
         </div>
         <div class="lab-controls" id="labControlsBundle" style="display:none">
-          <label>Bundling Tension &beta;: <strong id="lblTension">0.88</strong></label>
-          <input type="range" id="rngTension" min="0.25" max="0.98" step="0.01" value="0.88" style="width:110px">
-          <button class="btn-plain active" id="btnBundleMotion">Flow Pulses</button>
-          <button class="btn-plain" id="btnBundleClear">Show Full Chordogram</button>
+          <label>Tension &beta;: <strong id="lblTension">0.88</strong></label>
+          <input type="range" id="rngTension" min="0.25" max="0.98" step="0.01" value="0.88" style="width:92px">
+          <button class="btn-plain active" id="btnBundleMotion">Pulses</button>
+          <button class="btn-plain" id="btnBundleClear">Reset</button>
         </div>
         <div class="lab-controls" id="labControlsSankey" style="display:none">
-          <button class="btn-plain active" id="btnSankeyMotion">Constant-Flow Particles</button>
-          <button class="btn-plain" id="btnSankeyClear">Show All Flows</button>
-          <span class="mono" style="font-size:11px">Width &prop; log(1 + cross-pillar constant refs) &middot; Zero backward loops</span>
+          <button class="btn-plain active" id="btnSankeyMotion">Flow Particles</button>
+          <button class="btn-plain" id="btnSankeyClear">Reset</button>
+          <span class="mono" style="font-size:10.5px">Width &prop; log(1 + const refs)</span>
         </div>
         <div class="lab-controls" id="labControlsZeta" style="display:none">
-          <button class="btn-plain active" id="btnZetaSpin">Slow Orbit</button>
+          <button class="btn-plain active" id="btnZetaSpin">Auto-Orbit</button>
           <button class="btn-plain" id="btnZetaReset">Reset Camera</button>
         </div>
+        <button class="lab-fs-btn" id="btnLabFullscreen" title="Fullscreen active visualization (F)">&#x26F6; Fullscreen</button>
       </div>
 
       <div class="lab-stage" id="labStage">
+        <button class="lab-stage-fs-float" id="btnStageFsFloat" title="Toggle Fullscreen (F)">&#x26F6; Fullscreen</button>
         <!-- Subview 1: Three.js 3D Proof Cone -->
         <div class="lab-subview active" id="subview-cone3d">
           <div class="lab-hud-card" id="coneHudCard">
@@ -586,21 +633,24 @@ table.dsm-table td.dsm-cell:hover { outline: 2px solid var(--accent); z-index: 3
         topologically from foundational <code>Lib.*</code> leaves to <code>Main</code>. Entry <code>(row, col)</code> records
         dependencies from consumer pillar <strong>row</strong> into provider pillar <strong>col</strong>.
       </p>
-      <div class="filter-bar">
-        <button class="btn-plain active" id="btnDsmConsts">Cell Metric: Cross-Pillar Constant References</button>
-        <button class="btn-plain" id="btnDsmImports">Cell Metric: Direct Module Import Edges</button>
-        <span class="mono" id="dsmSelectionInfo" style="margin-left:auto;font-size:12px;color:var(--accent)">Click any non-empty cell to list exact module interfaces.</span>
-      </div>
-      <div class="table-wrap" style="max-height:68vh;overflow:auto">
-        <table class="dsm-table" id="dsmTable"></table>
-      </div>
-      <div id="dsmDetailBox" style="display:none">
-        <h3 class="sub-title" id="dsmDetailTitle"></h3>
-        <div class="table-wrap">
-          <table class="sch-table">
-            <thead><tr><th>Consumer Module</th><th>Provider Module</th><th class="num">Constant References</th><th class="num">Direct Import?</th></tr></thead>
-            <tbody id="dsmDetailTbody"></tbody>
-          </table>
+      <div class="dsm-fs-box" id="dsmFsBox">
+        <div class="filter-bar">
+          <button class="btn-plain active" id="btnDsmConsts">Cell Metric: Cross-Pillar Constant References</button>
+          <button class="btn-plain" id="btnDsmImports">Cell Metric: Direct Module Import Edges</button>
+          <span class="mono" id="dsmSelectionInfo" style="margin-left:auto;font-size:12px;color:var(--accent)">Click any non-empty cell to list exact module interfaces.</span>
+          <button class="lab-fs-btn" id="btnDsmFullscreen" style="margin-left:8px" title="Toggle Fullscreen Matrix">&#x26F6; Fullscreen</button>
+        </div>
+        <div class="table-wrap dsm-scroll-wrap" style="max-height:72vh;overflow:auto">
+          <table class="dsm-table" id="dsmTable"></table>
+        </div>
+        <div id="dsmDetailBox" style="display:none">
+          <h3 class="sub-title" id="dsmDetailTitle"></h3>
+          <div class="table-wrap">
+            <table class="sch-table">
+              <thead><tr><th>Consumer Module</th><th>Provider Module</th><th class="num">Constant References</th><th class="num">Direct Import?</th></tr></thead>
+              <tbody id="dsmDetailTbody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -758,7 +808,7 @@ document.getElementById("hdrStrip").innerHTML =
   `<strong>${ATLAS_DATA.total_src_decls.toLocaleString()}</strong> stmts &middot; ` +
   `<strong>${ATLAS_DATA.live_decls.toLocaleString()}</strong> consts &middot; ` +
   `depth <strong>0..${ATLAS_DATA.max_depth}</strong> &middot; <strong>0</strong> sorry`;
-document.getElementById("tabCatalogBtn").textContent = `III. Module & Statement Catalog (${ATLAS_DATA.live_modules})`;
+document.getElementById("tabCatalogBtn").textContent = `III. Catalog (${ATLAS_DATA.live_modules})`;
 document.getElementById("tabDsmBtn").textContent = `IV. Pillar Matrix (${ATLAS_DATA.pillars.length}\u00d7${ATLAS_DATA.pillars.length})`;
 document.getElementById("archLibCount").textContent = String(nLibMods);
 document.getElementById("archNewCount").textContent = String(nNewMods);
@@ -1878,9 +1928,71 @@ gSearch.addEventListener("input", () => {
   sDrop.style.display = "block";
 });
 document.addEventListener("click", (e) => { if (!e.target.closest(".search-box")) sDrop.style.display = "none"; });
+
+// Fullscreen Visualization Controller (supports all 4 Visual Lab modes + 37x37 DSM Matrix via Native Fullscreen API + Zen fallback + 'F' key)
+const viewLabEl = document.getElementById("view-lab");
+const dsmFsBox = document.getElementById("dsmFsBox");
+const btnLabFs = document.getElementById("btnLabFullscreen");
+const btnStageFs = document.getElementById("btnStageFsFloat");
+const btnDsmFs = document.getElementById("btnDsmFullscreen");
+
+function isElFullscreen(el) {
+  return Boolean(document.fullscreenElement === el || document.webkitFullscreenElement === el || el.classList.contains("zen-fullscreen"));
+}
+
+function syncFullscreenButtons() {
+  const labOn = isElFullscreen(viewLabEl);
+  const dsmOn = isElFullscreen(dsmFsBox);
+  const labLbl = labOn ? "\u2715 Exit Fullscreen" : "\u26F6 Fullscreen";
+  btnLabFs.textContent = labLbl;
+  btnStageFs.textContent = labLbl;
+  btnDsmFs.textContent = dsmOn ? "\u2715 Exit Fullscreen" : "\u26F6 Fullscreen";
+  setTimeout(() => window.dispatchEvent(new Event("resize")), 25);
+  setTimeout(() => window.dispatchEvent(new Event("resize")), 140);
+}
+
+function toggleTargetFullscreen(targetEl) {
+  if (isElFullscreen(targetEl)) {
+    targetEl.classList.remove("zen-fullscreen");
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+    syncFullscreenButtons();
+    return;
+  }
+  const req = targetEl.requestFullscreen
+    ? targetEl.requestFullscreen()
+    : (targetEl.webkitRequestFullscreen ? Promise.resolve(targetEl.webkitRequestFullscreen()) : null);
+  if (req && typeof req.then === "function") {
+    req.then(syncFullscreenButtons).catch(() => {
+      targetEl.classList.add("zen-fullscreen");
+      syncFullscreenButtons();
+    });
+  } else {
+    targetEl.classList.add("zen-fullscreen");
+    syncFullscreenButtons();
+  }
+}
+
+btnLabFs.addEventListener("click", () => { if (activeTab !== "lab") switchTab("lab"); toggleTargetFullscreen(viewLabEl); });
+btnStageFs.addEventListener("click", () => { if (activeTab !== "lab") switchTab("lab"); toggleTargetFullscreen(viewLabEl); });
+btnDsmFs.addEventListener("click", () => toggleTargetFullscreen(dsmFsBox));
+document.addEventListener("fullscreenchange", syncFullscreenButtons);
+document.addEventListener("webkitfullscreenchange", syncFullscreenButtons);
+
 document.addEventListener("keydown", (e) => {
-  if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) { e.preventDefault(); gSearch.focus(); }
-  else if (e.key === "Escape") { sDrop.style.display = "none"; gSearch.blur(); }
+  const inInput = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName);
+  if (e.key === "/" && !inInput) { e.preventDefault(); gSearch.focus(); }
+  else if ((e.key === "f" || e.key === "F") && !inInput && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    if (activeTab === "lab") { e.preventDefault(); toggleTargetFullscreen(viewLabEl); }
+    else if (activeTab === "dsm") { e.preventDefault(); toggleTargetFullscreen(dsmFsBox); }
+  } else if (e.key === "Escape") {
+    sDrop.style.display = "none"; gSearch.blur();
+    if (viewLabEl.classList.contains("zen-fullscreen") || dsmFsBox.classList.contains("zen-fullscreen")) {
+      viewLabEl.classList.remove("zen-fullscreen");
+      dsmFsBox.classList.remove("zen-fullscreen");
+      syncFullscreenButtons();
+    }
+  }
 });
 
 // Start with Dossier on New.Main (without setting selectedModId filter so initial 3D cone glows cleanly)
@@ -1931,8 +2043,8 @@ function initCone3D() {
   coneScene.background = new THREE.Color(0x0a0e17);
   coneScene.fog = new THREE.FogExp2(0x0a0e17, 0.0022);
 
-  coneCam = new THREE.PerspectiveCamera(46, w / h, 0.5, 900);
-  coneCam.position.set(118, 42, 132);
+  coneCam = new THREE.PerspectiveCamera(45, w / h, 0.5, 900);
+  coneCam.position.set(92, 18, 104);
 
   try {
     coneRenderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
@@ -1950,7 +2062,7 @@ function initCone3D() {
   coneControls.dampingFactor = 0.06;
   coneControls.autoRotate = true;
   coneControls.autoRotateSpeed = 0.55;
-  coneControls.target.set(0, 4, 0);
+  coneControls.target.set(0, 2, 0);
 
   coneScene.add(new THREE.AmbientLight(0xffffff, 0.78));
   const dir1 = new THREE.DirectionalLight(0xffffff, 1.15);
@@ -2213,7 +2325,7 @@ document.getElementById("btnConeTop").addEventListener("click", () => {
 document.getElementById("btnConeSide").addEventListener("click", () => {
   if (!coneCam) return;
   spineFlight = null;
-  coneControls.target.set(0, 4, 0);
+  coneControls.target.set(0, 2, 0);
   coneCam.position.set(165, 4, 0);
 });
 document.getElementById("btnConeReset").addEventListener("click", () => {
@@ -2221,8 +2333,8 @@ document.getElementById("btnConeReset").addEventListener("click", () => {
   spineFlight = null;
   updateConeSelectionHighlight(null);
   document.getElementById("coneHudTitle").textContent = "Deductive Light-Cone in (2+1)D (d = 0 \u2192 41)";
-  coneControls.target.set(0, 4, 0);
-  coneCam.position.set(118, 42, 132);
+  coneControls.target.set(0, 2, 0);
+  coneCam.position.set(92, 18, 104);
 });
 document.getElementById("btnConeTour").addEventListener("click", () => {
   if (!coneCam) return;
