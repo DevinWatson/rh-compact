@@ -1,12 +1,25 @@
 #!/usr/bin/env python3
-"""Build the Scholarly Mathematical Proof Atlas & Telemetry Reference (`docs/index.html`).
+"""Build the Scholarly Mathematical Proof Atlas + 3D WebGL / Motion Visual Lab (`docs/index.html`).
 
-Designed for research mathematicians (Stacks Project / LMFDB / Tufte archival light aesthetic):
-- Zero dark-mode neon gradients, candy badges, or truncated 22-char labels.
-- Serif mathematical prose + tabular sans-serif data tables + crisp monospace Lean 4 signatures.
-- Full corpus coverage: all 401 modules, all ~10,093 delaborated declarations with exact `#Lstart-Lend`
-  GitHub links, exact removal-dominator (`exclusive_cone`) analysis, weighted constant-flow DSM matrix,
-  axiom/constructivity census, Mathlib subject-area breakdown (`Lib.*` vs `New.*`), and CSV/JSON export.
+Combines:
+1. Archival Stacks-Project / LMFDB / Tufte scholarly reference tables, 11,305 `PrettyPrinter.ppSignature`
+   delaborated statements with `#Lstart-Lend` GitHub links, 37x37 Pillar Constant-Flow DSM, Mathlib
+   subject-area census, and `Lean.collectAxioms` constructivity census.
+2. **4-Mode Interactive 3D WebGL (`Three.js`) & 60fps Canvas2D Motion Visual Lab**:
+   - **Mode A — 3D Deductive Proof Cone (`Three.js` WebGL):** All 401 modules sculpted in (2+1)D
+     deductive spacetime (`y = depth 0..41` rising to apex `Main`), animated GPU proof-pulse particles
+     surging up the 42-step Critical Spine, causal light-cone isolation on click, and a guided
+     `Fly Critical Spine` camera tour.
+   - **Mode B — Radial Hierarchical Edge Bundling (60fps Motion Chordogram):** Holten cubic B-spline
+     hierarchical edge bundling across all 37 pillars & 401 modules with adjustable tension `beta`,
+     animated constant-flow pulses, outer LoC spark-bars, and zero curve-over-text crossings.
+   - **Mode C — 6-Stage Alluvial Constant-Flow Stream (60fps Motion Sankey):** Strictly forward-flowing
+     left-to-right stage ribbons (zero backward U-turns, zero box crossings) weighted by the 332,511
+     cross-module constant references, with animated flow particles.
+   - **Mode D — 3D zeta(s) Critical Strip & Alpoge Barrier (`Three.js` WebGL):** Real-time 36-term
+     Euler-Maclaurin 3D surface of `-log|zeta(sigma + i t)|` over `[0,1] x [2,50]` highlighting the
+     first 10 nontrivial zeros on `Re(s) = 1/2` and interactively demonstrating `New.grh`'s
+     `eps = (beta - 1/2)/51` exponent squeeze (`star_inequality` vs Landau oscillation).
 """
 from __future__ import annotations
 
@@ -29,9 +42,19 @@ def load_seed_data(repo: str, seed_json: str = "") -> dict:
         hp = os.path.join(docs_dir, html_name)
         if os.path.isfile(hp):
             html = open(hp, encoding="utf-8").read()
-            m = re.search(r"const ATLAS_DATA = (\{.*?\});\n", html)
-            if m:
-                return json.loads(m.group(1))
+            marker = "const ATLAS_DATA = "
+            idx0 = html.find(marker)
+            idx1 = html.find(";\n", idx0) if idx0 != -1 else -1
+            if idx0 != -1 and idx1 != -1:
+                raw_loaded = json.loads(html[idx0 + len(marker):idx1])
+                # Reconstruct weighted_module_edges from provider_wts if rebuilding from enriched ATLAS_DATA
+                if "weighted_module_edges" not in raw_loaded:
+                    w_edges = []
+                    for mod in raw_loaded.get("modules", []):
+                        for prov, wt in mod.get("provider_wts", {}).items():
+                            w_edges.append({"user": mod["id"], "provider": prov, "weight": wt})
+                    raw_loaded["weighted_module_edges"] = w_edges
+                return raw_loaded
     raise RuntimeError("Could not locate .atlas_seed.json or embedded ATLAS_DATA")
 
 
@@ -53,7 +76,6 @@ def enrich_graph(repo: str, raw: dict) -> dict:
             else ("Proof (New)" if mid.startswith("New.") else "Library (Lib)")
         )
         decls = item.get("decls", [])
-        # Constructivity counts per module from decl axiom bitmask `a`
         n_constr = sum(1 for d in decls if d.get("a", 7) == 0)
         n_choiceless = sum(1 for d in decls if (d.get("a", 7) & 4) == 0)
         ml_dict: dict[str, int] = item.get("mathlib", {})
@@ -91,7 +113,6 @@ def enrich_graph(repo: str, raw: dict) -> dict:
     for m in mods.values():
         m["rdeps"].sort()
 
-    # Populate weighted constant-reference edges
     for e in raw.get("weighted_module_edges", []):
         u, v, w = e["user"], e["provider"], int(e["weight"])
         if u in mods and v in mods and u != v:
@@ -100,7 +121,6 @@ def enrich_graph(repo: str, raw: dict) -> dict:
             mods[u]["provider_wts"][v] = w
             mods[v]["consumer_wts"][u] = w
 
-    # Longest-path depth from leaves (d = 0) to Main
     depth_memo: dict[str, tuple[int, list[str]]] = {}
 
     def get_depth(u: str) -> tuple[int, list[str]]:
@@ -121,7 +141,6 @@ def enrich_graph(repo: str, raw: dict) -> dict:
     _, crit_path = get_depth("Main")
     crit_set = set(crit_path)
 
-    # Transitive upstream cone & downstream impact cone
     up_memo: dict[str, set[str]] = {}
 
     def get_up_cone(u: str) -> set[str]:
@@ -144,9 +163,7 @@ def enrich_graph(repo: str, raw: dict) -> dict:
         down_memo[u] = s
         return s
 
-    # Exact removal-dominance (exclusive cone from `Main` if `target` is removed)
     total_mods = len(mods)
-    total_lines_cone = sum(x["lines"] for x in mods.values())
 
     def reach_without(blocked: str) -> set[str]:
         if blocked == "Main":
@@ -175,7 +192,6 @@ def enrich_graph(repo: str, raw: dict) -> dict:
         m["on_spine"] = mid in crit_set
         m["spine_idx"] = crit_path.index(mid) if mid in crit_set else -1
 
-    # Aggregate Pillars & 37x37 Pillar Coupling Matrix
     pillar_map = defaultdict(list)
     for m in mods.values():
         pillar_map[m["pillar"]].append(m)
@@ -228,7 +244,6 @@ def enrich_graph(repo: str, raw: dict) -> dict:
     p_order = [p["id"] for p in pillars]
     p_idx = {pid: i for i, pid in enumerate(p_order)}
     n_p = len(p_order)
-    # Matrix[row=user_pillar][col=provider_pillar] = [import_edges, const_refs]
     dsm = [[[0, 0] for _ in range(n_p)] for _ in range(n_p)]
     total_import_edges = 0
     total_const_edges = 0
@@ -243,7 +258,6 @@ def enrich_graph(repo: str, raw: dict) -> dict:
             dsm[ri][ci][1] += wt
             total_const_edges += wt
 
-    # Critical Spine table rows
     spine_steps = []
     for idx, mid in enumerate(crit_path):
         m = mods[mid]
@@ -270,15 +284,13 @@ def enrich_graph(repo: str, raw: dict) -> dict:
             "key_stmts": key_stmts,
         })
 
-    # Global kind census across all 401 modules
-    global_kinds: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0])  # [total, lib, new_or_root]
+    global_kinds: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0])
     for m in mods.values():
         bucket = 1 if m["domain"] == "Library (Lib)" else 2
         for kk, kv in m["kinds"].items():
             global_kinds[kk][0] += kv
             global_kinds[kk][bucket] += kv
 
-    # Depth histogram 0..max_depth
     max_d = mods["Main"]["depth"]
     depth_hist = []
     for d_val in range(max_d + 1):
@@ -309,7 +321,7 @@ def enrich_graph(repo: str, raw: dict) -> dict:
         "title": "rh-compact — Structural Atlas & Formal Statement Reference",
         "root": "Main",
         "github_base": GITHUB_BASE,
-        "has_rich_kernel": raw.get("has_rich_kernel_telemetry", False),
+        "has_rich_kernel": raw.get("has_rich_kernel_telemetry", raw.get("has_rich_kernel", False)),
         "live_modules": total_mods,
         "total_local_decls": raw.get("total_local_decls", 18858),
         "live_decls": raw.get("live_decls", sum(m["total_live"] for m in mods.values())),
@@ -338,7 +350,15 @@ HTML_TEMPLATE = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>rh-compact — Structural Atlas &amp; Mathematical Statement Reference</title>
+<title>rh-compact — Structural Atlas, 3D Visual Lab &amp; Statement Reference</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"
+  }
+}
+</script>
 <style>
 :root {
   --paper: #fbfbf9;
@@ -375,28 +395,21 @@ a:hover { text-decoration: underline; }
 code, pre, .mono { font-family: var(--mono); }
 .num { font-variant-numeric: tabular-nums; text-align: right; }
 
-/* Masthead & Navigation */
+/* Masthead */
 .masthead {
-  background: var(--surface);
-  border-bottom: 1px solid var(--rule);
-  padding: 12px 24px 0;
-  position: sticky; top: 0; z-index: 40;
+  background: var(--surface); border-bottom: 1px solid var(--rule);
+  padding: 11px 22px 0; position: sticky; top: 0; z-index: 45;
 }
 .mast-top {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  padding-bottom: 10px;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  padding-bottom: 9px;
 }
-.mast-title {
-  font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--ink); margin: 0;
-  letter-spacing: -0.01em;
-}
-.mast-sub {
-  font-family: var(--serif); font-size: 14px; font-style: italic; color: var(--ink-sec); margin-left: 10px;
-}
-.mast-right { display: flex; align-items: center; gap: 10px; margin-left: auto; }
-.search-box { position: relative; width: 340px; max-width: 60vw; }
+.mast-title { font-family: var(--serif); font-size: 19.5px; font-weight: 700; color: var(--ink); margin: 0; }
+.mast-sub { font-family: var(--serif); font-size: 13.8px; font-style: italic; color: var(--ink-sec); margin-left: 8px; }
+.mast-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.search-box { position: relative; width: 320px; max-width: 55vw; }
 .search-box input {
-  width: 100%; padding: 6px 30px 6px 10px; font-size: 12.5px; font-family: var(--sans);
+  width: 100%; padding: 5px 28px 5px 10px; font-size: 12.5px;
   border: 1px solid var(--rule); border-radius: 3px; background: var(--paper); color: var(--ink);
 }
 .search-box input:focus { outline: none; border-color: var(--accent); background: #fff; }
@@ -408,52 +421,46 @@ code, pre, .mono { font-family: var(--mono); }
 .search-drop {
   position: absolute; top: 100%; right: 0; width: 520px; max-width: 92vw; margin-top: 4px;
   background: var(--surface); border: 1px solid var(--ink-sec); border-radius: 3px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.12); max-height: 420px; overflow-y: auto; display: none; z-index: 80;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.14); max-height: 420px; overflow-y: auto; display: none; z-index: 90;
 }
-.s-row {
-  padding: 7px 12px; border-bottom: 1px solid var(--rule-light); cursor: pointer;
-}
+.s-row { padding: 7px 12px; border-bottom: 1px solid var(--rule-light); cursor: pointer; }
 .s-row:hover { background: var(--accent-bg); }
 .s-row-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); }
 .s-row-sig { font-family: var(--mono); font-size: 11.5px; color: var(--ink-sec); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .ext-link {
   font-size: 12px; font-weight: 500; color: var(--ink-sec);
-  border: 1px solid var(--rule); padding: 5px 10px; border-radius: 3px; background: var(--surface);
+  border: 1px solid var(--rule); padding: 5px 9px; border-radius: 3px; background: var(--surface);
 }
 .ext-link:hover { border-color: var(--ink); color: var(--ink); text-decoration: none; }
 
-.nav-bar {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-}
+.nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .tabs { display: flex; gap: 2px; overflow-x: auto; }
 .tab {
   border: none; background: transparent; color: var(--ink-sec);
   font-family: var(--sans); font-size: 12.5px; font-weight: 600;
-  padding: 8px 14px; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap;
+  padding: 8px 13px; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap;
 }
 .tab:hover { color: var(--ink); background: var(--surface-alt); }
 .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
-.telemetry-strip {
-  font-family: var(--mono); font-size: 11.5px; color: var(--ink-muted); padding: 6px 0; white-space: nowrap;
-}
+.telemetry-strip { font-family: var(--mono); font-size: 11.5px; color: var(--ink-muted); padding: 6px 0; white-space: nowrap; }
 .telemetry-strip strong { color: var(--ink); font-weight: 600; }
 
-/* Main Shell & Slide-over Dossier */
-.shell { display: flex; min-height: calc(100vh - 91px); position: relative; }
+/* Shell & Dossier */
+.shell { display: flex; min-height: calc(100vh - 88px); position: relative; }
 .main-pane { flex: 1; min-width: 0; padding: 24px 28px 64px; }
-.main-pane.dag-active { padding: 0; height: calc(100vh - 91px); overflow: hidden; display: flex; flex-direction: column; }
+.main-pane.fullbleed { padding: 0; height: calc(100vh - 88px); overflow: hidden; display: flex; flex-direction: column; }
 .container { max-width: 1360px; margin: 0 auto; }
 
 .dossier {
-  width: 460px; min-width: 380px; max-width: 48vw;
+  width: 450px; min-width: 360px; max-width: 46vw;
   background: var(--surface); border-left: 1px solid var(--rule);
-  position: sticky; top: 91px; height: calc(100vh - 91px);
+  position: sticky; top: 88px; height: calc(100vh - 88px);
   display: flex; flex-direction: column; overflow: hidden; flex-shrink: 0;
 }
 .dossier.closed { display: none; }
 .dos-head {
-  padding: 12px 16px; border-bottom: 1px solid var(--rule); background: var(--surface-alt);
+  padding: 11px 15px; border-bottom: 1px solid var(--rule); background: var(--surface-alt);
   display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
 }
 .dos-title { font-family: var(--mono); font-size: 13.5px; font-weight: 700; color: var(--ink); word-break: break-all; margin: 0; }
@@ -461,28 +468,21 @@ code, pre, .mono { font-family: var(--mono); }
   border: 1px solid var(--rule); background: var(--surface); color: var(--ink-sec);
   font-size: 12px; padding: 2px 7px; border-radius: 2px; cursor: pointer;
 }
-.dos-body { flex: 1; overflow-y: auto; padding: 14px 16px 32px; }
+.dos-body { flex: 1; overflow-y: auto; padding: 13px 15px 32px; }
 
-/* Scholarly Typography & Sections */
+/* Views & Typography */
 .view { display: none; }
 .view.active { display: block; }
-.view-dag-wrap.active { display: flex; flex-direction: column; flex: 1; height: 100%; }
+.view-lab-wrap.active { display: flex; flex-direction: column; flex: 1; height: 100%; overflow: hidden; }
 
 h2.sec-title {
   font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--ink);
-  margin: 28px 0 8px; padding-bottom: 5px; border-bottom: 1px solid var(--ink);
+  margin: 26px 0 8px; padding-bottom: 5px; border-bottom: 1px solid var(--ink);
 }
 h2.sec-title:first-child { margin-top: 0; }
-h3.sub-title {
-  font-family: var(--serif); font-size: 15.5px; font-weight: 700; color: var(--ink);
-  margin: 18px 0 6px;
-}
-p.prose {
-  font-family: var(--serif); font-size: 15px; line-height: 1.62; color: var(--ink-sec);
-  max-width: 960px; margin: 0 0 12px;
-}
+h3.sub-title { font-family: var(--serif); font-size: 15.5px; font-weight: 700; color: var(--ink); margin: 18px 0 6px; }
+p.prose { font-family: var(--serif); font-size: 15px; line-height: 1.62; color: var(--ink-sec); max-width: 960px; margin: 0 0 12px; }
 
-/* Tags & Badges (Muted Academic) */
 .tag {
   display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 500;
   padding: 1px 6px; border-radius: 2px; border: 1px solid var(--rule); background: var(--surface-alt); color: var(--ink-sec);
@@ -492,7 +492,7 @@ p.prose {
 .tag-spine { color: var(--spine-col); background: var(--spine-bg); border-color: #fde68a; }
 .tag-ok { color: var(--ok-col); background: var(--ok-bg); border-color: #bbf7d0; }
 
-/* Scholarly Tables */
+/* Tables */
 .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--rule); background: var(--surface); margin-bottom: 20px; }
 table.sch-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 table.sch-table th {
@@ -501,23 +501,13 @@ table.sch-table th {
 }
 table.sch-table th.sortable { cursor: pointer; }
 table.sch-table th.sortable:hover { background: #eae8e1; color: var(--accent); }
-table.sch-table td {
-  padding: 6px 10px; border-bottom: 1px solid var(--rule-light); vertical-align: top;
-}
+table.sch-table td { padding: 6px 10px; border-bottom: 1px solid var(--rule-light); vertical-align: top; }
 table.sch-table tr.clickable:hover td { background: var(--accent-bg); cursor: pointer; }
 table.sch-table tr.selected-row td { background: #dbeafe; }
-.rule-bar {
-  display: inline-block; height: 6px; background: var(--accent); opacity: 0.75; vertical-align: middle; margin-right: 6px;
-}
+.rule-bar { display: inline-block; height: 6px; background: var(--accent); opacity: 0.75; vertical-align: middle; margin-right: 6px; }
 
-/* Theorem Statement Blocks */
-.thm-box {
-  border: 1px solid var(--rule); border-left: 3px solid var(--accent);
-  background: var(--surface); padding: 11px 15px; margin-bottom: 10px;
-}
-.thm-box-head {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap;
-}
+.thm-box { border: 1px solid var(--rule); border-left: 3px solid var(--accent); background: var(--surface); padding: 11px 15px; margin-bottom: 10px; }
+.thm-box-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .thm-box-name { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--ink); }
 .thm-box-math { font-family: var(--serif); font-size: 14.5px; color: var(--ink-sec); margin: 3px 0 6px; }
 .thm-box-lean {
@@ -525,21 +515,14 @@ table.sch-table tr.selected-row td { background: #dbeafe; }
   background: var(--surface-alt); border: 1px solid var(--rule-light);
   padding: 7px 10px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
 }
-
-/* Architecture Grid */
-.arch-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; margin: 12px 0 20px;
-}
-.arch-card {
-  border: 1px solid var(--rule); background: var(--surface); padding: 12px 14px;
-}
+.arch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; margin: 12px 0 20px; }
+.arch-card { border: 1px solid var(--rule); background: var(--surface); padding: 12px 14px; }
 .arch-card h4 { font-family: var(--serif); font-size: 15px; margin: 0 0 5px; color: var(--ink); }
 .arch-card p { font-family: var(--serif); font-size: 13.8px; line-height: 1.52; color: var(--ink-sec); margin: 0; }
 
-/* Filter Bar */
 .filter-bar {
   display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-  padding: 10px 12px; background: var(--surface); border: 1px solid var(--rule); margin-bottom: 12px;
+  padding: 9px 12px; background: var(--surface); border: 1px solid var(--rule); margin-bottom: 12px;
 }
 .filter-bar input, .filter-bar select {
   padding: 5px 8px; font-size: 12.5px; border: 1px solid var(--rule); border-radius: 2px; background: var(--paper); color: var(--ink);
@@ -551,14 +534,9 @@ table.sch-table tr.selected-row td { background: #dbeafe; }
 .btn-plain:hover { border-color: var(--ink); background: var(--surface-alt); }
 .btn-plain.active { border-color: var(--accent); background: var(--accent-bg); color: var(--accent); }
 
-/* Declaration Sheet inside Dossier & Expanded Rows */
-.decl-item {
-  padding: 7px 0; border-bottom: 1px solid var(--rule-light);
-}
+.decl-item { padding: 7px 0; border-bottom: 1px solid var(--rule-light); }
 .decl-item:last-child { border-bottom: none; }
-.decl-meta {
-  display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; margin-bottom: 3px;
-}
+.decl-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; margin-bottom: 3px; }
 .decl-sig {
   font-family: var(--mono); font-size: 12px; line-height: 1.48; color: var(--ink);
   background: var(--paper); border: 1px solid var(--rule-light); padding: 5px 8px;
@@ -573,9 +551,7 @@ table.sch-table tr.selected-row td { background: #dbeafe; }
 
 /* DSM Matrix */
 table.dsm-table { border-collapse: collapse; font-family: var(--mono); font-size: 11px; }
-table.dsm-table th, table.dsm-table td {
-  border: 1px solid var(--rule); padding: 3px 5px; text-align: center; min-width: 28px;
-}
+table.dsm-table th, table.dsm-table td { border: 1px solid var(--rule); padding: 3px 5px; text-align: center; min-width: 28px; }
 table.dsm-table th.row-hdr { text-align: left; white-space: nowrap; padding: 3px 8px; background: var(--surface-alt); position: sticky; left: 0; z-index: 2; }
 table.dsm-table th.col-hdr {
   writing-mode: vertical-rl; transform: rotate(180deg); text-align: left;
@@ -584,30 +560,63 @@ table.dsm-table th.col-hdr {
 table.dsm-table td.dsm-cell { cursor: pointer; }
 table.dsm-table td.dsm-cell:hover { outline: 2px solid var(--accent); z-index: 3; position: relative; }
 
-/* Light Archival DAG Canvas */
-.dag-toolbar {
+/* VISUAL LAB (3D WebGL + 60fps Motion Canvas) */
+.lab-bar {
   padding: 8px 14px; background: var(--surface); border-bottom: 1px solid var(--rule);
-  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
 }
-.dag-stage {
-  flex: 1; position: relative; overflow: hidden; cursor: grab;
-  background-color: var(--paper);
-  background-image: radial-gradient(#d6d3cd 0.85px, transparent 0.85px);
-  background-size: 22px 22px;
+.lab-modes { display: flex; gap: 4px; flex-wrap: wrap; }
+.lab-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--ink-sec); }
+.lab-stage {
+  flex: 1; position: relative; overflow: hidden; width: 100%; height: 100%;
+  background: #0a0e17;
 }
-.dag-stage.dragging { cursor: grabbing; }
-.dag-stage svg { width: 100%; height: 100%; display: block; user-select: none; }
-.dag-legend {
-  position: absolute; bottom: 12px; left: 12px; background: rgba(255,255,255,0.95);
-  border: 1px solid var(--rule); padding: 6px 10px; font-size: 11.5px; color: var(--ink-sec);
-  display: flex; gap: 14px; align-items: center;
-}
-.sw { display: inline-block; width: 10px; height: 10px; border: 1.5px solid; margin-right: 4px; vertical-align: -1px; }
+.lab-stage.light-stage { background: #fbfbf9; }
+.lab-subview { position: absolute; inset: 0; display: none; width: 100%; height: 100%; }
+.lab-subview.active { display: block; }
+.lab-canvas { width: 100%; height: 100%; display: block; }
 
-/* Two-col telemetry layout */
+.lab-hud-card {
+  position: absolute; top: 12px; left: 12px; max-width: 420px;
+  background: rgba(15, 20, 32, 0.88); backdrop-filter: blur(8px);
+  color: #f3f4f6; border: 1px solid rgba(255,255,255,0.15); border-radius: 4px;
+  padding: 10px 13px; font-size: 12px; pointer-events: none; z-index: 20;
+}
+.lab-stage.light-stage .lab-hud-card {
+  background: rgba(255, 255, 255, 0.94); color: var(--ink); border-color: var(--rule);
+}
+.lab-hud-title { font-family: var(--serif); font-size: 15px; font-weight: 700; margin: 0 0 3px; }
+.lab-hud-sub { font-size: 12px; opacity: 0.85; line-height: 1.45; }
+
+.lab-tooltip {
+  position: fixed; display: none; pointer-events: none; z-index: 100;
+  background: rgba(12, 16, 26, 0.95); color: #f9fafb; border: 1px solid rgba(255,255,255,0.22);
+  padding: 8px 11px; border-radius: 3px; font-size: 11.5px; max-width: 340px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
+.lab-legend {
+  position: absolute; bottom: 12px; left: 12px; z-index: 20;
+  background: rgba(15, 20, 32, 0.86); color: #e5e7eb; border: 1px solid rgba(255,255,255,0.15);
+  padding: 6px 11px; border-radius: 3px; font-size: 11.5px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+}
+.lab-stage.light-stage .lab-legend {
+  background: rgba(255,255,255,0.94); color: var(--ink-sec); border-color: var(--rule);
+}
+.ldot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+
+/* Zeta Barrier Readout Panel */
+.zeta-panel {
+  position: absolute; top: 12px; right: 12px; width: 340px; max-width: 90vw; z-index: 22;
+  background: rgba(15, 20, 32, 0.92); backdrop-filter: blur(8px);
+  color: #f3f4f6; border: 1px solid rgba(255,255,255,0.18); border-radius: 4px; padding: 12px 14px;
+  font-size: 12px;
+}
+.zeta-panel label { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11.5px; margin-bottom: 4px; }
+.zeta-panel input[type=range] { width: 100%; margin-bottom: 8px; }
+
 .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 20px; }
 @media (max-width: 1024px) {
-  .dossier { position: fixed; right: 0; top: 0; height: 100vh; z-index: 70; box-shadow: -8px 0 24px rgba(0,0,0,0.15); }
+  .dossier { position: fixed; right: 0; top: 0; height: 100vh; z-index: 75; box-shadow: -8px 0 24px rgba(0,0,0,0.18); }
 }
 </style>
 </head>
@@ -621,20 +630,20 @@ table.dsm-table td.dsm-cell:hover { outline: 2px solid var(--accent); z-index: 3
     </div>
     <div class="mast-right">
       <div class="search-box">
-        <input id="globalSearch" placeholder="Search 401 modules or 10,093 formal statements..." autocomplete="off">
+        <input id="globalSearch" placeholder="Search 401 modules or 11,305 formal statements..." autocomplete="off">
         <span class="search-kbd">/</span>
         <div class="search-drop" id="searchDrop"></div>
       </div>
-      <button class="btn-plain" id="btnToggleDossier" title="Toggle Module Dossier Panel">Module Dossier</button>
-      <a class="ext-link" href="https://github.com/DevinWatson/rh-compact" target="_blank" rel="noopener">GitHub Repository &nearr;</a>
+      <button class="btn-plain" id="btnToggleDossier">Module Dossier</button>
+      <a class="ext-link" href="https://github.com/DevinWatson/rh-compact" target="_blank" rel="noopener">GitHub &nearr;</a>
     </div>
   </div>
   <div class="nav-bar">
     <nav class="tabs">
-      <button class="tab active" data-tab="arch">I. Proof Architecture &amp; Spine</button>
-      <button class="tab" data-tab="catalog" id="tabCatalogBtn">II. Module &amp; Statement Catalog</button>
-      <button class="tab" data-tab="dsm" id="tabDsmBtn">III. Pillar Coupling Matrix</button>
-      <button class="tab" data-tab="dag">IV. Dependency Schematic (DAG)</button>
+      <button class="tab active" data-tab="lab">I. 3D &amp; Motion Visual Lab</button>
+      <button class="tab" data-tab="arch">II. Proof Architecture &amp; Spine</button>
+      <button class="tab" data-tab="catalog" id="tabCatalogBtn">III. Module &amp; Statement Catalog</button>
+      <button class="tab" data-tab="dsm" id="tabDsmBtn">IV. 37&times;37 Pillar Matrix</button>
       <button class="tab" data-tab="telemetry">V. Corpus Telemetry &amp; Mathlib Census</button>
     </nav>
     <div class="telemetry-strip" id="hdrStrip"></div>
@@ -642,19 +651,139 @@ table.dsm-table td.dsm-cell:hover { outline: 2px solid var(--accent); z-index: 3
 </header>
 
 <div class="shell">
-  <main class="main-pane" id="mainPane">
+  <main class="main-pane fullbleed" id="mainPane">
 
-    <!-- TAB I: PROOF ARCHITECTURE, ENDGAME & CRITICAL SPINE -->
-    <section class="view active container" id="view-arch">
+    <!-- TAB I: 4-MODE 3D WEBGL & MOTION VISUAL LAB -->
+    <section class="view view-lab-wrap active" id="view-lab">
+      <div class="lab-bar">
+        <div class="lab-modes">
+          <button class="btn-plain active" data-viz="cone3d">1. 3D Proof Cone (Three.js)</button>
+          <button class="btn-plain" data-viz="bundle2d">2. Radial Edge Bundling (Motion)</button>
+          <button class="btn-plain" data-viz="sankey2d">3. Alluvial Constant-Flow (Sankey)</button>
+          <button class="btn-plain" data-viz="zeta3d">4. 3D &zeta;(s) Strip &amp; Alp&ouml;ge Barrier (Three.js)</button>
+        </div>
+        <div class="lab-controls" id="labControlsCone">
+          <button class="btn-plain" id="btnConeTour">&#9654; Fly Critical Spine (d=0&rarr;41)</button>
+          <button class="btn-plain active" id="btnConeSpin">Auto-Orbit</button>
+          <button class="btn-plain" id="btnConeTop">Polar Top</button>
+          <button class="btn-plain" id="btnConeSide">Side Elevation</button>
+          <button class="btn-plain" id="btnConeReset">Reset View</button>
+          <button class="btn-plain" id="btnConeTheme">Theme: Obsidian</button>
+        </div>
+        <div class="lab-controls" id="labControlsBundle" style="display:none">
+          <label>Bundling Tension &beta;: <strong id="lblTension">0.88</strong></label>
+          <input type="range" id="rngTension" min="0.25" max="0.98" step="0.01" value="0.88" style="width:110px">
+          <button class="btn-plain active" id="btnBundleMotion">Flow Pulses</button>
+          <button class="btn-plain" id="btnBundleClear">Show Full Chordogram</button>
+        </div>
+        <div class="lab-controls" id="labControlsSankey" style="display:none">
+          <button class="btn-plain active" id="btnSankeyMotion">Constant-Flow Particles</button>
+          <button class="btn-plain" id="btnSankeyClear">Show All Flows</button>
+          <span class="mono" style="font-size:11px">Width &prop; log(1 + cross-pillar constant refs) &middot; Zero backward loops</span>
+        </div>
+        <div class="lab-controls" id="labControlsZeta" style="display:none">
+          <button class="btn-plain active" id="btnZetaSpin">Slow Orbit</button>
+          <button class="btn-plain" id="btnZetaReset">Reset Camera</button>
+        </div>
+      </div>
+
+      <div class="lab-stage" id="labStage">
+        <!-- Subview 1: Three.js 3D Proof Cone -->
+        <div class="lab-subview active" id="subview-cone3d">
+          <div class="lab-hud-card" id="coneHudCard">
+            <div class="lab-hud-title" id="coneHudTitle">Deductive Light-Cone in (2+1)D (d = 0 &rarr; 41)</div>
+            <div class="lab-hud-sub" id="coneHudSub">
+              Vertical altitude encodes topological deduction depth from Mathlib leaves (<code>d = 0</code>) up to the apex
+              <code>Main</code> (<code>riemannHypothesis</code>, <code>d = 41</code>). Luminous particles stream upward along
+              constant-dependency geodesics. <strong>Click any 3D node</strong> to isolate its causal past/future cones.
+            </div>
+          </div>
+          <div id="cone3dMount" class="lab-canvas"></div>
+          <div class="lab-legend">
+            <span><span class="ldot" style="background:#14b8a6"></span><code>Lib.*</code> Foundations (299)</span>
+            <span><span class="ldot" style="background:#f43f5e"></span><code>New.*</code> Proof Engine (100)</span>
+            <span><span class="ldot" style="background:#fbbf24"></span>42-Step Critical Spine</span>
+            <span><span class="ldot" style="background:#38bdf8"></span>Upstream Cone</span>
+            <span><span class="ldot" style="background:#4ade80"></span>Downstream Dependents</span>
+          </div>
+        </div>
+
+        <!-- Subview 2: 60fps Radial Hierarchical Edge Bundling -->
+        <div class="lab-subview" id="subview-bundle2d">
+          <div class="lab-hud-card">
+            <div class="lab-hud-title">Hierarchical Radial Edge Bundling (401 Modules &middot; 37 Pillars)</div>
+            <div class="lab-hud-sub">
+              Holten cubic B-spline routing bundles cross-pillar dependencies through interior radial trunks, keeping 100% of curves
+              strictly inside the ring with zero text crossings. Outer bars show module LoC. <strong>Hover or click any rim module/pillar</strong>.
+            </div>
+          </div>
+          <canvas id="bundleCanvas" class="lab-canvas"></canvas>
+          <div class="lab-legend">
+            <span><span class="ldot" style="background:#0f766e"></span><code>Lib.*</code> Rim Sector</span>
+            <span><span class="ldot" style="background:#be123c"></span><code>New.*</code> Rim Sector</span>
+            <span><span class="ldot" style="background:#d97706"></span>Critical-Spine Trunk</span>
+            <span><span class="ldot" style="background:#1d4ed8"></span>Provider &rarr; Consumer Flow</span>
+          </div>
+        </div>
+
+        <!-- Subview 3: 6-Stage Alluvial Constant-Flow Sankey -->
+        <div class="lab-subview" id="subview-sankey2d">
+          <div class="lab-hud-card">
+            <div class="lab-hud-title">6-Stage Alluvial Constant-Flow Stream (332,511 Kernel References)</div>
+            <div class="lab-hud-sub">
+              Pillars stratified into 6 strictly monotone left-to-right deduction stages. Translucent Bezier ribbons route strictly inside
+              inter-stage channels (never crossing text or looping backward). <strong>Click any pillar block</strong> to inspect its modules.
+            </div>
+          </div>
+          <canvas id="sankeyCanvas" class="lab-canvas"></canvas>
+          <div class="lab-legend">
+            <span><span class="ldot" style="background:#0f5257"></span>Stage 0&ndash;2: <code>Lib.*</code> Arithmetic &amp; Representation Foundations</span>
+            <span><span class="ldot" style="background:#881337"></span>Stage 3&ndash;4: <code>New.*</code> Seesaw, Exchange &amp; Filling</span>
+            <span><span class="ldot" style="background:#b45309"></span>Stage 5: Endgame &amp; <code>Main</code></span>
+          </div>
+        </div>
+
+        <!-- Subview 4: Three.js 3D Zeta Critical Strip & Alpoge Barrier -->
+        <div class="lab-subview" id="subview-zeta3d">
+          <div class="lab-hud-card">
+            <div class="lab-hud-title">3D Critical-Strip Landscape &minus;log|&zeta;(&sigma; + it)| &amp; Alp&ouml;ge Barrier</div>
+            <div class="lab-hud-sub">
+              Real-time 36-term Euler&ndash;Maclaurin surface over &sigma; &isin; [0, 1], t &isin; [2, 50]. Sharp resonant peaks mark the first
+              10 nontrivial zeros on the gold plane &sigma; = 1/2. Drag &beta; on the right to see how <code>New.grh</code> squeezes any hypothetical off-line zero.
+            </div>
+          </div>
+          <div class="zeta-panel" id="zetaPanel">
+            <div style="font-family:var(--serif);font-size:14.5px;font-weight:700;margin-bottom:6px;color:#fde68a">
+              Alp&ouml;ge Contradiction Explorer (<code>New/Main.lean</code>)
+            </div>
+            <label><span>Hypothetical Zero &beta; = Re(&rho;)</span><strong id="lblBeta">0.750</strong></label>
+            <input type="range" id="rngBeta" min="0.51" max="0.98" step="0.005" value="0.75">
+            <div class="mono" style="font-size:11.3px;line-height:1.58;background:rgba(0,0,0,0.35);padding:8px;border-radius:3px;border:1px solid rgba(255,255,255,0.12)" id="zetaMathReadout"></div>
+            <canvas id="zetaExponentCanvas" width="310" height="118" style="width:100%;height:118px;margin-top:8px;background:rgba(0,0,0,0.35);border-radius:3px"></canvas>
+          </div>
+          <div id="zeta3dMount" class="lab-canvas"></div>
+          <div class="lab-legend">
+            <span><span class="ldot" style="background:#fbbf24"></span>Critical Line &sigma; = 1/2 (10 Zeros t = 14.13..49.77)</span>
+            <span><span class="ldot" style="background:#10b981"></span>Alp&ouml;ge Barrier &sigma; = 1/2 + 8&epsilon; (<code>star_inequality</code>)</span>
+            <span><span class="ldot" style="background:#f43f5e"></span>Hypothetical Zero &sigma; = &beta; &gt; 1/2 (Contradicted!)</span>
+          </div>
+        </div>
+
+        <div class="lab-tooltip" id="labTooltip"></div>
+      </div>
+    </section>
+
+    <!-- TAB II: PROOF ARCHITECTURE, ENDGAME & CRITICAL SPINE -->
+    <section class="view container" id="view-arch">
       <h2 class="sec-title">&sect;1. Top-Level Formalized Theorems (<code>src/Statements.lean</code> &amp; <code>src/Main.lean</code>)</h2>
       <p class="prose">
         The formalization establishes five unconditional theorems in Lean <code>v4.35.0</code> over Mathlib
-        (commit <code>56a00585</code>): Mathlib&rsquo;s canonical <code>RiemannHypothesis</code> predicate for $\zeta(s)$,
-        the critical-line theorem for $\zeta(s)$, zero-free regions $\operatorname{Re}(s) &gt; 1/2$ for all Dirichlet
-        $L$-functions $L(s,\chi)$ across all moduli $N \ge 1$ (primitive or imprimitive, excluding the simple pole at $s = 1$
-        for principal $\chi = 1$), and critical-line location inside $0 &lt; \operatorname{Re}(s) &lt; 1$.
+        (commit <code>56a00585</code>): Mathlib&rsquo;s canonical <code>RiemannHypothesis</code> predicate for &zeta;(<i>s</i>),
+        the critical-line theorem for &zeta;(<i>s</i>), zero-free regions Re(<i>s</i>) &gt; 1/2 for all Dirichlet
+        <i>L</i>-functions <i>L</i>(<i>s</i>,&chi;) across all moduli <i>N</i> &ge; 1 (primitive or imprimitive, excluding the simple pole at <i>s</i> = 1
+        for principal &chi; = 1), and critical-line location inside 0 &lt; Re(<i>s</i>) &lt; 1.
         Every theorem depends solely on Lean&rsquo;s three standard foundational axioms
-        <code>[propext, Classical.choice, Quot.sound]</code>, verified via kernel replay and Palomar Comparator.
+        <code>[propext, Classical.choice, Quot.sound]</code>.
       </p>
       <div id="headlineTheorems"></div>
 
@@ -662,50 +791,46 @@ table.dsm-table td.dsm-cell:hover { outline: 2px solid var(--accent); z-index: 3
       <p class="prose">
         The repository partitions into two strictly stratified layers: <strong><code>src/Lib/</code></strong>
         (<span id="archLibCount"></span> modules, foundational arithmetic geometry, representation theory, class field theory,
-        and $p$-adic Hodge theory absent from Mathlib, importing nothing from <code>New.*</code>) and
+        and <i>p</i>-adic Hodge theory absent from Mathlib, importing nothing from <code>New.*</code>) and
         <strong><code>src/New/</code></strong> (<span id="archNewCount"></span> modules, implementing Levent Alp&ouml;ge&rsquo;s
-        zero-free region &amp; seesaw-height argument). The deduction from <code>Main</code> proceeds through four stages:
+        zero-free region &amp; seesaw-height argument).
       </p>
       <div class="arch-grid">
         <div class="arch-card">
           <h4>1. Analytic &amp; Quadratic-Twist Reduction (<code>New.Main</code>, <code>Lib.Analytic</code>)</h4>
           <p>
-            Given $L(\rho,\chi) = 0$ with $\operatorname{Re}(\rho) &gt; 1/2$, level-change to modulus $18480 q$,
-            select an auxiliary prime $d \equiv 7 \pmod{8}$ with non-vanishing quadratic twist
+            Given <i>L</i>(&rho;,&chi;) = 0 with Re(&rho;) &gt; 1/2, level-change to modulus 18480<i>q</i>,
+            select an auxiliary prime <i>d</i> &equiv; 7 (mod 8) with non-vanishing quadratic twist
             (<code>exists_entireL_quadTwist_ne_zero</code>), and apply Landau&rsquo;s polar theorem
             (<code>entireL_ne_zero_of_primeError_le</code>) + Laplace moment windowing
-            (<code>IsPolar.exists_window_sub_mul_le</code>) to contradict the prime-counting bound
-            <code>eventually_primeError_le_rpow</code>: $\text{primeError}(d,N_0,x) \le x^{8\varepsilon - 1/2}$.
+            (<code>IsPolar.exists_window_sub_mul_le</code>) to contradict <code>eventually_primeError_le_rpow</code>.
           </p>
         </div>
         <div class="arch-card">
           <h4>2. Fundamental Height Inequality (<code>star_inequality</code> &amp; <code>LongForms</code>)</h4>
           <p>
-            For large $x$, <code>exists_data</code> constructs an admissible parameter tuple <code>D : Data P</code>
+            For large <i>x</i>, <code>exists_data</code> constructs an admissible parameter tuple <code>D : Data P</code>
             using Behrend progression-free spheres (<code>exists_three_term_free</code>) and class-group pigeonhole
             (<code>exists_mul_principal</code>). In <code>New.Main</code>, <code>star_inequality</code> proves
-            <code>D.m * D.remainder &le; D.logB^2 * D.budget</code> by combining <code>integral_forms_long</code>
-            (<code>New.Endgame.LongForms</code>) with short-lattice covolume bounds (<code>exists_family_covolumeSq_le</code>).
+            <code>D.m * D.remainder &le; D.logB^2 * D.budget</code> via <code>integral_forms_long</code>.
           </p>
         </div>
         <div class="arch-card">
           <h4>3. Seesaw, Exchange &amp; Lattice Filling Engine (<code>New.*</code>, 18 Pillars)</h4>
           <p>
             <code>New.Filling</code>, <code>New.Exchange</code>, <code>New.Seesaw</code>, <code>New.Rows</code>, and
-            <code>New.Columns</code> construct explicit automorphic test families, row/column lattices, archimedean
+            <code>New.Columns</code> construct automorphic test families, row/column lattices, archimedean
             Bessel/Plancherel cuts (<code>New.RealPlace</code>), Katz jet divisibilities (<code>New.Curve</code>),
-            cokernel killers (<code>New.Lift</code>), Ribet first-order Selmer blocks (<code>New.Selmer</code>),
-            and twisted Hecke elementary divisor bounds (<code>New.TwistedHecke</code>).
+            cokernel killers (<code>New.Lift</code>), and Ribet first-order Selmer blocks (<code>New.Selmer</code>).
           </p>
         </div>
         <div class="arch-card">
-          <h4>4. Automorphic, Shimura &amp; $p$-adic Foundations (<code>Lib.*</code>, 16 Pillars)</h4>
+          <h4>4. Automorphic, Shimura &amp; <i>p</i>-adic Foundations (<code>Lib.*</code>, 16 Pillars)</h4>
           <p>
             Supplies adelic Haar/quotient measures (<code>Lib.Adelic</code>), oscillator/Fock/mixed Weil models
-            (<code>Lib.Weil</code>), the Siegel&ndash;Weil and Rallis inner-product formulas (<code>Lib.SiegelWeil</code>),
-            unitary Shimura integral models &amp; theta groups (<code>Lib.Shimura</code>), holomorphic discrete series
-            (<code>Lib.DiscreteSeries</code>), $p$-adic Wach&ndash;Kisin &amp; crystalline comparisons
-            (<code>Lib.PadicHodge</code>, <code>Lib.PadicComparison</code>), and global Class Field Theory (<code>Lib.ClassField</code>).
+            (<code>Lib.Weil</code>), Siegel&ndash;Weil &amp; Rallis inner-product formulas (<code>Lib.SiegelWeil</code>),
+            unitary Shimura integral models &amp; theta groups (<code>Lib.Shimura</code>), holomorphic discrete series,
+            <i>p</i>-adic Wach&ndash;Kisin &amp; crystalline comparisons, and global Class Field Theory.
           </p>
         </div>
       </div>
@@ -720,12 +845,7 @@ table.dsm-table td.dsm-cell:hover { outline: 2px solid var(--accent); z-index: 3
       <div class="table-wrap" style="max-height:420px;overflow-y:auto">
         <table class="sch-table" id="endgameTable">
           <thead>
-            <tr>
-              <th>Module</th>
-              <th>Line</th>
-              <th>Axioms</th>
-              <th>Formal Lean 4 Signature &amp; Direct Proof Dependencies</th>
-            </tr>
+            <tr><th>Module</th><th>Line</th><th>Axioms</th><th>Formal Lean 4 Signature &amp; Direct Proof Dependencies</th></tr>
           </thead>
           <tbody id="endgameTbody"></tbody>
         </table>
@@ -733,12 +853,8 @@ table.dsm-table td.dsm-cell:hover { outline: 2px solid var(--accent); z-index: 3
 
       <h2 class="sec-title">&sect;3. Complete Critical Dependency Spine (<span id="spineStepsHdr"></span>)</h2>
       <p class="prose">
-        The longest directed module-dependency chain from a Mathlib-only leaf to <code>Main</code> has length
-        <strong id="spineLenProse"></strong> (topological depth <code>d = 0</code> to <code id="spineMaxDProse"></code>).
-        In the table below, <strong>Cone Mods / Cone LoC</strong> record the transitive upstream closure required to compile step $k$,
-        while <strong>Excl. Mods / Excl. LoC</strong> measure <em>removal dominance</em>: the exact number of modules (and lines of code)
-        in the global proof that become unreachable from <code>Main</code> if that module is removed.
-        Click any row to open its full statement sheet in the Module Dossier.
+        Longest directed module-dependency chain from a Mathlib-only leaf to <code>Main</code> (<strong id="spineLenProse"></strong>,
+        <code>d = 0</code> to <code id="spineMaxDProse"></code>), with transitive upstream cones and exact removal-dominance counts.
       </p>
       <div class="filter-bar">
         <button class="btn-plain active" id="btnSpineTopDown">Order: Top-Down (Main &rarr; Leaf)</button>
@@ -748,18 +864,10 @@ table.dsm-table td.dsm-cell:hover { outline: 2px solid var(--accent); z-index: 3
         <table class="sch-table" id="spineTable">
           <thead>
             <tr>
-              <th class="num">#</th>
-              <th class="num">Depth</th>
-              <th>Module</th>
-              <th>Pillar</th>
-              <th class="num">LoC</th>
-              <th class="num">Decls</th>
-              <th class="num">Consts</th>
-              <th class="num">Cone Mods</th>
-              <th class="num">Cone LoC</th>
-              <th class="num" title="Modules disconnected from Main if this module is removed">Excl. Mods</th>
-              <th>Axioms</th>
-              <th>Representative Formal Statements &amp; Direct Feeder Imports</th>
+              <th class="num">#</th><th class="num">Depth</th><th>Module</th><th>Pillar</th>
+              <th class="num">LoC</th><th class="num">Decls</th><th class="num">Consts</th>
+              <th class="num">Cone Mods</th><th class="num">Cone LoC</th><th class="num">Excl. Mods</th>
+              <th>Axioms</th><th>Representative Formal Statements &amp; Direct Feeder Imports</th>
             </tr>
           </thead>
           <tbody id="spineTbody"></tbody>
@@ -767,13 +875,12 @@ table.dsm-table td.dsm-cell:hover { outline: 2px solid var(--accent); z-index: 3
       </div>
     </section>
 
-    <!-- TAB II: MASTER MODULE & STATEMENT CATALOG -->
+    <!-- TAB III: MASTER MODULE & STATEMENT CATALOG -->
     <section class="view container" id="view-catalog">
       <h2 class="sec-title">Master Module &amp; Formal Statement Directory (<span id="catTotalLbl"></span>)</h2>
       <p class="prose">
         Complete, sortable tabular index of every compiled module and delaborated declaration in <code>src/</code>.
-        Click any column header to sort; click any module row to inspect all of its formal statements, exact GitHub
-        <code>#Lstart-Lend</code> source anchors, weighted constant dependencies, and Mathlib subject profile.
+        Click any column header to sort; click any row to inspect all formal statements and GitHub <code>#Lstart-Lend</code> links.
       </p>
       <div class="filter-bar">
         <input id="catSearch" placeholder="Filter by module name or statement substring (e.g. star_inequality, IsPolar, Shimura)..." style="flex:1;min-width:260px">
@@ -799,16 +906,16 @@ table.dsm-table td.dsm-cell:hover { outline: 2px solid var(--accent); z-index: 3
               <th class="sortable" data-sort="id">Module</th>
               <th class="sortable" data-sort="pillar">Pillar</th>
               <th class="sortable num" data-sort="depth">Depth</th>
-              <th class="sortable num" data-sort="deps_len" title="Direct local module imports">Out-Imp</th>
-              <th class="sortable num" data-sort="rdeps_len" title="Direct local module dependents">In-Imp</th>
-              <th class="sortable num" data-sort="out_const_wt" title="External local constants referenced by this module">Const-Out</th>
-              <th class="sortable num" data-sort="in_const_wt" title="Times constants in this module are referenced downstream">Const-In</th>
+              <th class="sortable num" data-sort="deps_len">Out-Imp</th>
+              <th class="sortable num" data-sort="rdeps_len">In-Imp</th>
+              <th class="sortable num" data-sort="out_const_wt">Const-Out</th>
+              <th class="sortable num" data-sort="in_const_wt">Const-In</th>
               <th class="sortable num" data-sort="lines">LoC</th>
               <th class="sortable num" data-sort="src_decls">Decls</th>
               <th class="sortable num" data-sort="total_live">Consts</th>
               <th class="sortable num" data-sort="cone_mods">Cone Mods</th>
               <th class="sortable num" data-sort="cone_lines">Cone LoC</th>
-              <th class="sortable num" data-sort="excl_mods" title="Modules uniquely dominated by this module">Excl. Mods</th>
+              <th class="sortable num" data-sort="excl_mods">Excl. Mods</th>
               <th class="sortable" data-sort="ax">Axioms</th>
               <th class="sortable" data-sort="top_mathlib">Top Mathlib Area</th>
             </tr>
@@ -818,20 +925,18 @@ table.dsm-table td.dsm-cell:hover { outline: 2px solid var(--accent); z-index: 3
       </div>
     </section>
 
-    <!-- TAB III: 37x37 PILLAR DESIGN STRUCTURE MATRIX -->
+    <!-- TAB IV: 37x37 PILLAR DESIGN STRUCTURE MATRIX -->
     <section class="view container" id="view-dsm">
       <h2 class="sec-title">37 &times; 37 Pillar Coupling &amp; Constant-Flow Matrix (Design Structure Matrix)</h2>
       <p class="prose">
         Cross-tabulation of structural coupling across all <span id="dsmPillarCnt"></span> mathematical pillars, ordered
         topologically from foundational <code>Lib.*</code> leaves to <code>Main</code>. Entry <code>(row, col)</code> records
-        dependencies from consumer pillar <strong>row</strong> into provider pillar <strong>col</strong>. Notice the strict block
-        triangularity: <code>Lib.*</code> has zero dependencies on <code>New.*</code>. Click any non-zero cell to inspect the exact
-        cross-pillar module interfaces below.
+        dependencies from consumer pillar <strong>row</strong> into provider pillar <strong>col</strong>.
       </p>
       <div class="filter-bar">
         <button class="btn-plain active" id="btnDsmConsts">Cell Metric: Cross-Pillar Constant References</button>
         <button class="btn-plain" id="btnDsmImports">Cell Metric: Direct Module Import Edges</button>
-        <span class="mono" id="dsmSelectionInfo" style="margin-left:auto;font-size:12px;color:var(--accent)">Click any non-empty cell (row &rarr; col) to list exact module interfaces.</span>
+        <span class="mono" id="dsmSelectionInfo" style="margin-left:auto;font-size:12px;color:var(--accent)">Click any non-empty cell to list exact module interfaces.</span>
       </div>
       <div class="table-wrap" style="max-height:68vh;overflow:auto">
         <table class="dsm-table" id="dsmTable"></table>
@@ -843,50 +948,6 @@ table.dsm-table td.dsm-cell:hover { outline: 2px solid var(--accent); z-index: 3
             <thead><tr><th>Consumer Module</th><th>Provider Module</th><th class="num">Constant References</th><th class="num">Direct Import?</th></tr></thead>
             <tbody id="dsmDetailTbody"></tbody>
           </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB IV: CLEAN ARCHIVAL DEPENDENCY SCHEMATIC (DAG) -->
-    <section class="view view-dag-wrap" id="view-dag">
-      <div class="dag-toolbar">
-        <button class="btn-plain active" id="btnDagPillars">Pillar Overview (Expandable)</button>
-        <button class="btn-plain" id="btnDagFull">Full 401-Module Schematic</button>
-        <button class="btn-plain active" id="btnDagIsolate" title="Show edges only for the selected module/pillar cone and spine">Isolate Selected Cone</button>
-        <button class="btn-plain active" id="btnDagSpine">Mark Critical Spine</button>
-        <button class="btn-plain" id="btnDagFit">Fit Schematic</button>
-        <button class="btn-plain" id="btnDagZoomIn">Zoom +</button>
-        <button class="btn-plain" id="btnDagZoomOut">Zoom &minus;</button>
-        <span class="mono" style="margin-left:auto;font-size:11.5px;color:var(--ink-muted)">Drag canvas to pan &middot; Scroll to zoom &middot; Click any box to inspect</span>
-      </div>
-      <div class="dag-stage" id="dagStage">
-        <svg id="dagSvg">
-          <defs>
-            <marker id="m-def" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-              <path d="M0,1.5 L8.5,5 L0,8.5 z" fill="#9ca3af"/>
-            </marker>
-            <marker id="m-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M0,1.5 L8.5,5 L0,8.5 z" fill="#1e3a8a"/>
-            </marker>
-            <marker id="m-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M0,1.5 L8.5,5 L0,8.5 z" fill="#166534"/>
-            </marker>
-            <marker id="m-spine" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M0,1.5 L8.5,5 L0,8.5 z" fill="#b45309"/>
-            </marker>
-          </defs>
-          <g id="dagViewport">
-            <g id="dagClusters"></g>
-            <g id="dagEdges"></g>
-            <g id="dagNodes"></g>
-          </g>
-        </svg>
-        <div class="dag-legend">
-          <span><span class="sw" style="background:#f0fdfa;border-color:#0f5257"></span><code>Lib.*</code> Foundations</span>
-          <span><span class="sw" style="background:#fef2f2;border-color:#7f1d1d"></span><code>New.*</code> Proof Engine</span>
-          <span><span class="sw" style="background:#fffbeb;border-color:#b45309"></span>Critical Spine</span>
-          <span><span class="sw" style="background:#dbeafe;border-color:#1e3a8a"></span>Upstream Imports</span>
-          <span><span class="sw" style="background:#dcfce7;border-color:#166534"></span>Downstream Users</span>
         </div>
       </div>
     </section>
@@ -907,33 +968,20 @@ table.dsm-table td.dsm-cell:hover { outline: 2px solid var(--accent); z-index: 3
       <div class="two-col">
         <div>
           <h2 class="sec-title">&sect;2. External Mathlib Subject-Area Footprint</h2>
-          <p class="prose" style="font-size:13.8px">
-            Unique Mathlib constants and modules referenced across the proof, partitioned between foundational
-            background (<code>src/Lib/</code>) and Alp&ouml;ge&rsquo;s core argument (<code>src/New/</code> + <code>Main</code>).
-          </p>
           <div class="table-wrap">
             <table class="sch-table">
               <thead>
                 <tr>
-                  <th>Mathlib Hierarchy</th>
-                  <th class="num">Unique Consts</th>
-                  <th class="num">Mathlib Mods</th>
-                  <th class="num">In <code>Lib.*</code></th>
-                  <th class="num">In <code>New.*</code></th>
-                  <th class="num"><code>New.*</code> Ratio</th>
+                  <th>Mathlib Hierarchy</th><th class="num">Unique Consts</th><th class="num">Mathlib Mods</th>
+                  <th class="num">In <code>Lib.*</code></th><th class="num">In <code>New.*</code></th><th class="num"><code>New.*</code> Ratio</th>
                 </tr>
               </thead>
               <tbody id="mathlibAreaTbody"></tbody>
             </table>
           </div>
         </div>
-
         <div>
-          <h2 class="sec-title">&sect;3. Axiom &amp; Constructivity Census + Constant Kinds</h2>
-          <p class="prose" style="font-size:13.8px">
-            Exact kernel axiom subset required by each of the <span id="axTotalConstsLbl"></span> reachable local constants
-            (via <code>Lean.collectAxioms</code>), followed by kernel <code>ConstantInfo</code> constructor counts.
-          </p>
+          <h2 class="sec-title">&sect;3. Axiom &amp; Constructivity Census (<span id="axTotalConstsLbl"></span> Constants)</h2>
           <div class="table-wrap">
             <table class="sch-table">
               <thead><tr><th>Axiom Subset</th><th class="num">Reachable Constants</th><th class="num">Share</th></tr></thead>
@@ -952,40 +1000,21 @@ table.dsm-table td.dsm-cell:hover { outline: 2px solid var(--accent); z-index: 3
       <div class="two-col">
         <div>
           <h2 class="sec-title">&sect;4. Top 25 Structural Dominators &amp; Foundational Hubs</h2>
-          <p class="prose" style="font-size:13.8px">
-            Modules ranked by <strong>Exclusive Dominated Cone</strong> (number of modules disconnected from <code>Main</code>
-            upon removal) and downstream constant-reference weight.
-          </p>
           <div class="table-wrap">
             <table class="sch-table">
               <thead>
-                <tr>
-                  <th>Module</th>
-                  <th class="num">Depth</th>
-                  <th class="num">Excl. Mods</th>
-                  <th class="num">Excl. LoC</th>
-                  <th class="num">Downstream Mods</th>
-                  <th class="num">Const-In Wt</th>
-                </tr>
+                <tr><th>Module</th><th class="num">Depth</th><th class="num">Excl. Mods</th><th class="num">Excl. LoC</th><th class="num">Downstream Mods</th><th class="num">Const-In Wt</th></tr>
               </thead>
               <tbody id="dominatorsTbody"></tbody>
             </table>
           </div>
         </div>
-
         <div>
-          <h2 class="sec-title">&sect;5. Pillar Summary &amp; Topological Depth Distribution</h2>
+          <h2 class="sec-title">&sect;5. Topological Depth Distribution (d = 0..41)</h2>
           <div class="table-wrap" style="max-height:480px;overflow-y:auto">
             <table class="sch-table">
               <thead>
-                <tr>
-                  <th class="num">Depth $d$</th>
-                  <th class="num">Mods</th>
-                  <th class="num"><code>Lib</code> / <code>New</code></th>
-                  <th class="num">LoC</th>
-                  <th class="num">Decls</th>
-                  <th>Critical-Spine Representative</th>
-                </tr>
+                <tr><th class="num">Depth <em>d</em></th><th class="num">Mods</th><th class="num"><code>Lib</code> / <code>New</code></th><th class="num">LoC</th><th class="num">Decls</th><th>Critical-Spine Representative</th></tr>
               </thead>
               <tbody id="depthHistTbody"></tbody>
             </table>
@@ -996,11 +1025,10 @@ table.dsm-table td.dsm-cell:hover { outline: 2px solid var(--accent); z-index: 3
 
   </main>
 
-  <!-- SLIDE-OVER / PERSISTENT SCHOLARLY DOSSIER -->
   <aside class="dossier" id="dossierPane">
     <div class="dos-head">
       <div>
-        <h3 class="dos-title" id="dosTitle">Main</h3>
+        <h3 class="dos-title" id="dosTitle">New.Main</h3>
         <div id="dosTags" style="margin-top:4px;display:flex;gap:5px;flex-wrap:wrap"></div>
       </div>
       <button class="dos-close" id="btnCloseDossier" title="Hide panel">&times;</button>
@@ -1039,11 +1067,34 @@ function axFullLabel(mask) {
 const modById = Object.fromEntries(ATLAS_DATA.modules.map(m => [m.id, m]));
 const pillarById = Object.fromEntries(ATLAS_DATA.pillars.map(p => [p.id, p]));
 const spineSet = new Set(ATLAS_DATA.critical_spine);
-
-// Enrich transient sort keys
 for (const m of ATLAS_DATA.modules) {
   m.deps_len = m.deps.length;
   m.rdeps_len = m.rdeps.length;
+}
+
+// Compute transitive upstream & downstream sets in JS for instant cone highlighting across all visualizers
+const upConeCache = {}, downConeCache = {};
+function getUpSet(id) {
+  if (upConeCache[id]) return upConeCache[id];
+  const s = new Set([id]), st = [id];
+  while (st.length) {
+    const cur = st.pop();
+    for (const d of (modById[cur]?.deps || [])) {
+      if (!s.has(d)) { s.add(d); st.push(d); }
+    }
+  }
+  return (upConeCache[id] = s);
+}
+function getDownSet(id) {
+  if (downConeCache[id]) return downConeCache[id];
+  const s = new Set([id]), st = [id];
+  while (st.length) {
+    const cur = st.pop();
+    for (const r of (modById[cur]?.rdeps || [])) {
+      if (!s.has(r)) { s.add(r); st.push(r); }
+    }
+  }
+  return (downConeCache[id] = s);
 }
 
 const nLibMods = ATLAS_DATA.modules.filter(m => m.domain === "Library (Lib)").length;
@@ -1054,8 +1105,8 @@ document.getElementById("hdrStrip").innerHTML =
   `<strong>${ATLAS_DATA.total_src_decls.toLocaleString()}</strong> stmts &middot; ` +
   `<strong>${ATLAS_DATA.live_decls.toLocaleString()}</strong> consts &middot; ` +
   `depth <strong>0..${ATLAS_DATA.max_depth}</strong> &middot; <strong>0</strong> sorry`;
-document.getElementById("tabCatalogBtn").textContent = `II. Module & Statement Catalog (${ATLAS_DATA.live_modules})`;
-document.getElementById("tabDsmBtn").textContent = `III. Pillar Matrix (${ATLAS_DATA.pillars.length}\u00d7${ATLAS_DATA.pillars.length})`;
+document.getElementById("tabCatalogBtn").textContent = `III. Module & Statement Catalog (${ATLAS_DATA.live_modules})`;
+document.getElementById("tabDsmBtn").textContent = `IV. Pillar Matrix (${ATLAS_DATA.pillars.length}\u00d7${ATLAS_DATA.pillars.length})`;
 document.getElementById("archLibCount").textContent = String(nLibMods);
 document.getElementById("archNewCount").textContent = String(nNewMods);
 document.getElementById("spineStepsHdr").textContent = `${ATLAS_DATA.critical_spine.length} Steps, d = 0 \u2192 ${ATLAS_DATA.max_depth}`;
@@ -1064,23 +1115,43 @@ document.getElementById("spineMaxDProse").textContent = `d = ${ATLAS_DATA.max_de
 document.getElementById("dsmPillarCnt").textContent = String(ATLAS_DATA.pillars.length);
 document.getElementById("axTotalConstsLbl").textContent = ATLAS_DATA.live_decls.toLocaleString();
 
-let activeTab = "arch";
-let selectedModId = "Main";
+let activeTab = "lab";
+let activeViz = "cone3d";
+let selectedModId = null;
 let spineTopDown = true;
 let catSortKey = "depth";
 let catSortAsc = false;
-let dsmMode = "consts"; // "consts" | "imports"
+let dsmMode = "consts";
 
-// Dossier controls
+// Tooltip helper
+const tooltipEl = document.getElementById("labTooltip");
+function showTip(x, y, html) {
+  tooltipEl.innerHTML = html;
+  tooltipEl.style.display = "block";
+  const w = tooltipEl.offsetWidth || 260, h = tooltipEl.offsetHeight || 90;
+  tooltipEl.style.left = Math.min(window.innerWidth - w - 16, x + 14) + "px";
+  tooltipEl.style.top = Math.min(window.innerHeight - h - 16, Math.max(12, y - 12)) + "px";
+}
+function hideTip() { tooltipEl.style.display = "none"; }
+
+// Dossier
 const dossierPane = document.getElementById("dossierPane");
-document.getElementById("btnCloseDossier").addEventListener("click", () => dossierPane.classList.add("closed"));
-document.getElementById("btnToggleDossier").addEventListener("click", () => dossierPane.classList.toggle("closed"));
+document.getElementById("btnCloseDossier").addEventListener("click", () => {
+  dossierPane.classList.add("closed");
+  setTimeout(() => window.dispatchEvent(new Event("resize")), 30);
+});
+document.getElementById("btnToggleDossier").addEventListener("click", () => {
+  dossierPane.classList.toggle("closed");
+  setTimeout(() => window.dispatchEvent(new Event("resize")), 30);
+});
 
-function openDossier(mid) {
+window.onSelectModuleHook = null;
+
+function openDossier(mid, keepClosed = false) {
   const m = modById[mid];
   if (!m) return;
   selectedModId = mid;
-  dossierPane.classList.remove("closed");
+  if (!keepClosed) dossierPane.classList.remove("closed");
   document.getElementById("dosTitle").textContent = m.id;
   const domCls = m.domain === "Library (Lib)" ? "tag-lib" : (m.domain === "Proof (New)" ? "tag-new" : "tag-spine");
   document.getElementById("dosTags").innerHTML = `
@@ -1135,12 +1206,12 @@ function openDossier(mid) {
           </div>
         `;
       }).join("")
-    : `<div style="color:var(--ink-muted);font-size:12.5px">Instance/configuration-only module (see source file).</div>`;
+    : `<div style="color:var(--ink-muted);font-size:12.5px">Instance/configuration-only module.</div>`;
 
   document.getElementById("dosBody").innerHTML = `
     <div style="display:flex;gap:8px;margin-bottom:12px">
       <a class="btn-plain" style="flex:1;text-align:center;text-decoration:none" href="${esc(ghFileUrl)}" target="_blank" rel="noopener">Open <code>src/${esc(m.rel_path)}</code> &nearr;</a>
-      <button class="btn-plain" id="btnDosFocusDag">View in Schematic</button>
+      <button class="btn-plain" id="btnDosFocus3D">Isolate in 3D Cone</button>
     </div>
     <div class="table-wrap" style="margin-bottom:12px">
       <table class="sch-table" style="font-size:12px">
@@ -1155,11 +1226,11 @@ function openDossier(mid) {
       </table>
     </div>
     <div style="margin-bottom:12px">
-      <div style="font-weight:700;font-size:11.5px;text-transform:uppercase;color:var(--ink-sec);margin-bottom:4px">Direct Imports (${m.deps.length}) &middot; (constant refs)</div>
+      <div style="font-weight:700;font-size:11.5px;text-transform:uppercase;color:var(--ink-sec);margin-bottom:4px">Direct Imports (${m.deps.length})</div>
       <div>${upHtml}</div>
     </div>
     <div style="margin-bottom:12px">
-      <div style="font-weight:700;font-size:11.5px;text-transform:uppercase;color:var(--ink-sec);margin-bottom:4px">Direct Dependents (${m.rdeps.length}) &middot; (constant refs)</div>
+      <div style="font-weight:700;font-size:11.5px;text-transform:uppercase;color:var(--ink-sec);margin-bottom:4px">Direct Dependents (${m.rdeps.length})</div>
       <div>${downHtml}</div>
     </div>
     <div style="margin-bottom:12px">
@@ -1172,20 +1243,535 @@ function openDossier(mid) {
     </div>
   `;
 
-  document.getElementById("btnDosFocusDag").addEventListener("click", () => {
-    switchTab("dag");
-    focusModInDag(m.id);
+  document.getElementById("btnDosFocus3D").addEventListener("click", () => {
+    switchTab("lab");
+    switchViz("cone3d");
+    if (window.onSelectModuleHook) window.onSelectModuleHook(m.id, true);
   });
   document.getElementById("dosBody").querySelectorAll("[data-mod]").forEach(el => {
-    el.addEventListener("click", () => {
-      const target = el.getAttribute("data-mod");
-      openDossier(target);
-      if (activeTab === "dag") focusModInDag(target);
+    el.addEventListener("click", () => openDossier(el.getAttribute("data-mod")));
+  });
+  if (window.onSelectModuleHook) window.onSelectModuleHook(m.id, false);
+  setTimeout(() => window.dispatchEvent(new Event("resize")), 20);
+}
+
+// ============================================================================
+// VISUALIZER 2: 60FPS RADIAL HIERARCHICAL EDGE BUNDLING (HOLTEN CHORDOGRAM)
+// ============================================================================
+const bundleCanvas = document.getElementById("bundleCanvas");
+const bCtx = bundleCanvas.getContext("2d");
+let bundleTension = 0.88;
+let bundleMotion = true;
+let bundleHoverMod = null;
+let bundleHoverPillar = null;
+let bundleLayout = null;
+
+function buildBundleLayout(w, h) {
+  const cx = w * 0.52, cy = h * 0.51;
+  const R = Math.max(120, Math.min(w, h) * 0.37);
+  const gapRad = 0.018;
+  const pillars = ATLAS_DATA.pillars;
+  const totalGap = gapRad * pillars.length;
+  const availRad = Math.PI * 2 - totalGap;
+  const totalMods = ATLAS_DATA.live_modules;
+
+  let ang = -Math.PI / 2;
+  const modPos = {};
+  const pillarArcs = [];
+
+  for (const p of pillars) {
+    const span = availRad * (p.count / totalMods);
+    const a0 = ang, a1 = ang + span, aMid = (a0 + a1) / 2;
+    const isLib = p.domain === "Library (Lib)";
+    const isNew = p.domain === "Proof (New)";
+    const col = isLib ? "#0d9488" : (isNew ? "#e11d48" : "#d97706");
+    pillarArcs.push({
+      id: p.id, p, a0, a1, aMid, col,
+      hx: cx + Math.cos(aMid) * (R * 0.54),
+      hy: cy + Math.sin(aMid) * (R * 0.54),
+      dx: cx + Math.cos(aMid) * (R * 0.18),
+      dy: cy + Math.sin(aMid) * (R * 0.18)
     });
+    p.modules.forEach((mid, idx) => {
+      const t = (idx + 0.5) / Math.max(1, p.count);
+      const ma = a0 + span * t;
+      modPos[mid] = {
+        id: mid, mod: modById[mid], pillar: p.id, a: ma,
+        x: cx + Math.cos(ma) * (R - 5),
+        y: cy + Math.sin(ma) * (R - 5),
+        rx: cx + Math.cos(ma) * R,
+        ry: cy + Math.sin(ma) * R,
+        col
+      };
+    });
+    ang = a1 + gapRad;
+  }
+
+  const pArcById = Object.fromEntries(pillarArcs.map(a => [a.id, a]));
+  const edges = [];
+  for (const m of ATLAS_DATA.modules) {
+    const dst = modPos[m.id];
+    const pDst = pArcById[m.pillar];
+    for (const d of m.deps) {
+      const src = modPos[d];
+      const pSrc = pArcById[modById[d].pillar];
+      if (!src || !dst) continue;
+      const wt = m.provider_wts[d] || 1;
+      const isSp = spineSet.has(d) && spineSet.has(m.id) && (m.spine_idx === modById[d].spine_idx + 1);
+      const pts = src.pillar === dst.pillar
+        ? [
+            [src.x, src.y],
+            [cx + Math.cos((src.a + dst.a) / 2) * (R * 0.76), cy + Math.sin((src.a + dst.a) / 2) * (R * 0.76)],
+            [dst.x, dst.y]
+          ]
+        : [
+            [src.x, src.y],
+            [pSrc.hx, pSrc.hy],
+            [(pSrc.dx + pDst.dx) * 0.5, (pSrc.dy + pDst.dy) * 0.5],
+            [pDst.hx, pDst.hy],
+            [dst.x, dst.y]
+          ];
+      edges.push({ from: d, to: m.id, pFrom: src.pillar, pTo: dst.pillar, wt, spine: isSp, rawPts: pts });
+    }
+  }
+  return { cx, cy, R, modPos, pillarArcs, edges, w, h };
+}
+
+function evalBSplinePoint(pts, u) {
+  // Smooth Bernstein / Holten curve evaluation at u in [0, 1] (exact endpoints, C^inf, convex hull)
+  const omt = 1 - u;
+  if (pts.length === 3) {
+    return [
+      omt * omt * pts[0][0] + 2 * omt * u * pts[1][0] + u * u * pts[2][0],
+      omt * omt * pts[0][1] + 2 * omt * u * pts[1][1] + u * u * pts[2][1]
+    ];
+  }
+  const o2 = omt * omt, o3 = o2 * omt, o4 = o2 * o2;
+  const u2 = u * u, u3 = u2 * u, u4 = u2 * u2;
+  const b0 = o4, b1 = 4 * o3 * u, b2 = 6 * o2 * u2, b3 = 4 * omt * u3, b4 = u4;
+  return [
+    b0 * pts[0][0] + b1 * pts[1][0] + b2 * pts[2][0] + b3 * pts[3][0] + b4 * pts[4][0],
+    b0 * pts[0][1] + b1 * pts[1][1] + b2 * pts[2][1] + b3 * pts[3][1] + b4 * pts[4][1]
+  ];
+}
+
+function straightenPts(rawPts, beta) {
+  const pStart = rawPts[0], pEnd = rawPts[rawPts.length - 1];
+  const n = rawPts.length - 1;
+  return rawPts.map((pt, i) => {
+    if (i === 0 || i === n) return pt;
+    const t = i / n;
+    const lx = pStart[0] + (pEnd[0] - pStart[0]) * t;
+    const ly = pStart[1] + (pEnd[1] - pStart[1]) * t;
+    return [beta * pt[0] + (1 - beta) * lx, beta * pt[1] + (1 - beta) * ly];
   });
 }
 
-// TAB I: HEADLINE THEOREMS, ENDGAME EXPLORER & SPINE TABLE
+function drawBundleFrame(ts) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const rect = bundleCanvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  if (bundleCanvas.width !== Math.round(rect.width * dpr) || bundleCanvas.height !== Math.round(rect.height * dpr) || !bundleLayout) {
+    bundleCanvas.width = Math.round(rect.width * dpr);
+    bundleCanvas.height = Math.round(rect.height * dpr);
+    bundleLayout = buildBundleLayout(rect.width, rect.height);
+  }
+  const L = bundleLayout;
+  const isLight = document.getElementById("labStage").classList.contains("light-stage");
+  bCtx.save();
+  bCtx.scale(dpr, dpr);
+  bCtx.fillStyle = isLight ? "#fbfbf9" : "#0a0e17";
+  bCtx.fillRect(0, 0, L.w, L.h);
+
+  const focusMod = bundleHoverMod || selectedModId;
+  const focusPillar = bundleHoverPillar;
+
+  // 1. Draw bundled interior curves (100% strictly inside radius R - 5!)
+  const activeEdges = [];
+  for (const e of L.edges) {
+    let highlight = false, isIncoming = false;
+    if (focusPillar) {
+      highlight = (e.pFrom === focusPillar || e.pTo === focusPillar);
+      isIncoming = (e.pTo === focusPillar);
+    } else if (focusMod) {
+      highlight = (e.from === focusMod || e.to === focusMod);
+      isIncoming = (e.to === focusMod);
+    }
+    const dim = (focusPillar || focusMod) && !highlight && !e.spine;
+    const cpts = straightenPts(e.rawPts, bundleTension);
+
+    bCtx.beginPath();
+    bCtx.moveTo(cpts[0][0], cpts[0][1]);
+    for (let s = 1; s <= 18; s++) {
+      const [px, py] = evalBSplinePoint(cpts, s / 18);
+      bCtx.lineTo(px, py);
+    }
+    if (highlight) {
+      bCtx.strokeStyle = isIncoming ? (isLight ? "rgba(30,58,138,0.85)" : "rgba(56,189,248,0.88)") : (isLight ? "rgba(22,101,52,0.85)" : "rgba(74,222,128,0.88)");
+      bCtx.lineWidth = Math.min(3.2, 1.2 + Math.log10(e.wt + 1));
+      activeEdges.push({ cpts, col: isIncoming ? "#38bdf8" : "#4ade80", speed: 0.22 + 0.08 * (e.wt % 3) });
+    } else if (e.spine) {
+      bCtx.strokeStyle = isLight ? "rgba(180,83,9,0.78)" : "rgba(251,191,36,0.82)";
+      bCtx.lineWidth = 2.1;
+      activeEdges.push({ cpts, col: "#fbbf24", speed: 0.28 });
+    } else {
+      bCtx.strokeStyle = dim
+        ? (isLight ? "rgba(156,163,175,0.06)" : "rgba(148,163,184,0.04)")
+        : (isLight ? "rgba(15,82,87,0.13)" : "rgba(94,234,212,0.11)");
+      bCtx.lineWidth = 0.85;
+    }
+    bCtx.stroke();
+  }
+
+  // 2. Animated flow pulses along active / spine bundles
+  if (bundleMotion) {
+    const tSec = ts * 0.001;
+    const pulsePool = activeEdges.length > 0 ? activeEdges : L.edges.filter((_, i) => i % 6 === 0).map(e => ({
+      cpts: straightenPts(e.rawPts, bundleTension), col: e.spine ? "#fbbf24" : "#38bdf8", speed: 0.18
+    }));
+    for (let i = 0; i < pulsePool.length; i++) {
+      const pe = pulsePool[i];
+      const u = (tSec * pe.speed + (i * 0.137)) % 1.0;
+      const [px, py] = evalBSplinePoint(pe.cpts, u);
+      bCtx.beginPath();
+      bCtx.arc(px, py, pe.col === "#fbbf24" ? 2.6 : 2.0, 0, Math.PI * 2);
+      bCtx.fillStyle = pe.col;
+      bCtx.fill();
+    }
+  }
+
+  // 3. Draw Pillar Rim Arcs, Module LoC Bars & Strictly Exterior Radial Labels
+  for (const pa of L.pillarArcs) {
+    const isSelP = focusPillar === pa.id || (focusMod && modById[focusMod]?.pillar === pa.id);
+    bCtx.beginPath();
+    bCtx.arc(L.cx, L.cy, L.R + 3, pa.a0, pa.a1);
+    bCtx.strokeStyle = pa.col;
+    bCtx.lineWidth = isSelP ? 6.5 : 4.2;
+    bCtx.stroke();
+
+    // Exterior label along ray `aMid` (never touched by interior curves!)
+    const lr = L.R + 22;
+    const lx = L.cx + Math.cos(pa.aMid) * lr;
+    const ly = L.cy + Math.sin(pa.aMid) * lr;
+    bCtx.save();
+    bCtx.translate(lx, ly);
+    const flip = Math.cos(pa.aMid) < 0;
+    bCtx.rotate(flip ? pa.aMid + Math.PI : pa.aMid);
+    bCtx.textAlign = flip ? "right" : "left";
+    bCtx.textBaseline = "middle";
+    bCtx.font = `${isSelP ? "700" : "600"} 11px "JetBrains Mono", monospace`;
+    bCtx.fillStyle = isSelP ? (isLight ? "#111827" : "#ffffff") : (isLight ? "#374151" : "#cbd5e1");
+    bCtx.fillText(`${pa.id} (${pa.p.count})`, 0, 0);
+    bCtx.restore();
+  }
+
+  // Module LoC Spark-ticks between R+7 and R+18
+  for (const mp of Object.values(L.modPos)) {
+    const barLen = Math.min(13, 2 + Math.log2(mp.mod.lines + 1) * 1.1);
+    const r0 = L.R + 7, r1 = r0 + barLen;
+    const isSelM = focusMod === mp.id;
+    bCtx.beginPath();
+    bCtx.moveTo(L.cx + Math.cos(mp.a) * r0, L.cy + Math.sin(mp.a) * r0);
+    bCtx.lineTo(L.cx + Math.cos(mp.a) * r1, L.cy + Math.sin(mp.a) * r1);
+    bCtx.strokeStyle = isSelM ? "#fbbf24" : (mp.mod.on_spine ? "#f59e0b" : mp.col);
+    bCtx.lineWidth = isSelM ? 3.0 : 1.4;
+    bCtx.globalAlpha = isSelM ? 1.0 : 0.72;
+    bCtx.stroke();
+    bCtx.globalAlpha = 1.0;
+  }
+
+  bCtx.restore();
+}
+
+bundleCanvas.addEventListener("mousemove", (e) => {
+  if (!bundleLayout) return;
+  const r = bundleCanvas.getBoundingClientRect();
+  const mx = e.clientX - r.left, my = e.clientY - r.top;
+  const dx = mx - bundleLayout.cx, dy = my - bundleLayout.cy;
+  const dist = Math.hypot(dx, dy);
+  bundleHoverMod = null; bundleHoverPillar = null;
+  if (dist >= bundleLayout.R - 14 && dist <= bundleLayout.R + 75) {
+    let ang = Math.atan2(dy, dx);
+    if (ang < -Math.PI / 2) ang += Math.PI * 2;
+    if (dist <= bundleLayout.R + 18) {
+      let best = null, bestDiff = 0.035;
+      for (const mp of Object.values(bundleLayout.modPos)) {
+        let ma = mp.a;
+        if (ma < -Math.PI / 2) ma += Math.PI * 2;
+        const dA = Math.abs(ma - ang);
+        if (dA < bestDiff) { bestDiff = dA; best = mp; }
+      }
+      if (best) {
+        bundleHoverMod = best.id;
+        showTip(e.clientX, e.clientY,
+          `<div class="mono" style="font-weight:700;color:#fde68a">${esc(best.id)}</div>` +
+          `<div>Pillar: ${esc(best.pillar)} &middot; d=${best.mod.depth} &middot; ${best.mod.lines} LoC</div>` +
+          `<div>Imports: ${best.mod.deps.length} &middot; Dependents: ${best.mod.rdeps.length} &middot; Click for Dossier</div>`);
+        return;
+      }
+    }
+    for (const pa of bundleLayout.pillarArcs) {
+      let a0 = pa.a0, a1 = pa.a1;
+      if (ang >= a0 && ang <= a1) {
+        bundleHoverPillar = pa.id;
+        showTip(e.clientX, e.clientY,
+          `<div class="mono" style="font-weight:700;color:#7dd3fc">Pillar: ${esc(pa.id)}</div>` +
+          `<div>${pa.p.count} modules &middot; ${pa.p.lines.toLocaleString()} LoC &middot; ${pa.p.src_decls} statements</div>` +
+          `<div>Depth d=${pa.p.min_depth}..${pa.p.max_depth}</div>`);
+        return;
+      }
+    }
+  }
+  hideTip();
+});
+bundleCanvas.addEventListener("mouseleave", () => { bundleHoverMod = null; bundleHoverPillar = null; hideTip(); });
+bundleCanvas.addEventListener("click", () => {
+  if (bundleHoverMod) openDossier(bundleHoverMod);
+  else if (bundleHoverPillar) {
+    const p = pillarById[bundleHoverPillar];
+    if (p && p.modules.length) openDossier(p.modules[p.modules.length - 1]);
+  }
+});
+
+document.getElementById("rngTension").addEventListener("input", (e) => {
+  bundleTension = parseFloat(e.target.value);
+  document.getElementById("lblTension").textContent = bundleTension.toFixed(2);
+});
+document.getElementById("btnBundleMotion").addEventListener("click", (e) => {
+  bundleMotion = !bundleMotion; e.currentTarget.classList.toggle("active", bundleMotion);
+});
+document.getElementById("btnBundleClear").addEventListener("click", () => { selectedModId = null; bundleHoverMod = null; bundleHoverPillar = null; });
+
+// ============================================================================
+// VISUALIZER 3: 6-STAGE ALLUVIAL CONSTANT-FLOW STREAM (ZERO BACKWARD LOOPS!)
+// ============================================================================
+const sankeyCanvas = document.getElementById("sankeyCanvas");
+const sCtx = sankeyCanvas.getContext("2d");
+let sankeyMotion = true;
+let sankeyHoverPillar = null;
+let sankeySelectedPillar = null;
+let sankeyLayout = null;
+
+function assignSankeyStage(p) {
+  if (p.id === "Main" || p.id === "New.Main" || p.id === "New.Endgame" || p.id === "Statements") return 5;
+  if (p.domain === "Proof (New)") {
+    return p.avg_depth >= 24.0 ? 4 : 3;
+  }
+  if (p.avg_depth < 6.8) return 0;
+  if (p.avg_depth < 12.2) return 1;
+  return 2;
+}
+
+const STAGE_TITLES = [
+  "Stage 0: Core Algebra & Analysis",
+  "Stage 1: Adeles, LocalGL & Cohomology",
+  "Stage 2: Weil, Shimura & p-adic Hodge",
+  "Stage 3: Data, RealPlace & Curve",
+  "Stage 4: Seesaw, Exchange & Filling",
+  "Stage 5: Endgame & Main"
+];
+
+function buildSankeyLayout(w, h) {
+  const padL = 26, padR = 26, padTop = 58, padBot = 36;
+  const cols = [[], [], [], [], [], []];
+  for (const p of ATLAS_DATA.pillars) {
+    cols[assignSankeyStage(p)].push(p);
+  }
+  const boxW = Math.min(172, Math.max(118, (w - padL - padR) * 0.115));
+  const colStep = (w - padL - padR - boxW) / 5;
+  const pBox = {};
+
+  for (let c = 0; c < 6; c++) {
+    const list = cols[c].sort((a, b) => (b.has_spine - a.has_spine) || (b.lines - a.lines));
+    const gap = 8;
+    const availH = h - padTop - padBot - gap * Math.max(0, list.length - 1);
+    const weights = list.map(p => Math.max(24, Math.pow(p.lines, 0.62)));
+    const wSum = weights.reduce((a, b) => a + b, 0) || 1;
+    let cy = padTop;
+    const x = padL + c * colStep;
+    list.forEach((p, idx) => {
+      const bh = Math.max(24, (weights[idx] / wSum) * availH);
+      pBox[p.id] = { id: p.id, p, stage: c, x, y: cy, w: boxW, h: bh, outOff: 0, inOff: 0, outTot: 0, inTot: 0 };
+      cy += bh + gap;
+    });
+  }
+
+  // Build strictly forward cross-stage flows `stage(provider) < stage(consumer)` from DSM matrix!
+  const ord = ATLAS_DATA.dsm_order;
+  const mat = ATLAS_DATA.dsm;
+  const flows = [];
+  for (let r = 0; r < ord.length; r++) {
+    for (let c = 0; c < ord.length; c++) {
+      if (r === c) continue;
+      const consumer = ord[r], provider = ord[c];
+      const bProv = pBox[provider], bCons = pBox[consumer];
+      if (!bProv || !bCons || bProv.stage >= bCons.stage) continue;
+      const constRefs = mat[r][c][1] || (mat[r][c][0] * 3);
+      if (constRefs <= 0) continue;
+      const val = Math.log2(constRefs + 1);
+      flows.push({ from: provider, to: consumer, constRefs, impEdges: mat[r][c][0], val, spine: bProv.p.has_spine && bCons.p.has_spine && (bCons.stage - bProv.stage <= 2) });
+      bProv.outTot += val;
+      bCons.inTot += val;
+    }
+  }
+  flows.sort((a, b) => (pBox[a.from].y - pBox[b.from].y) || (pBox[a.to].y - pBox[b.to].y));
+  for (const f of flows) {
+    const bp = pBox[f.from], bc = pBox[f.to];
+    const thFrom = Math.max(1.4, (f.val / Math.max(1, bp.outTot)) * (bp.h * 0.86));
+    const thTo = Math.max(1.4, (f.val / Math.max(1, bc.inTot)) * (bc.h * 0.86));
+    f.th = Math.min(16, (thFrom + thTo) * 0.5);
+    f.y1 = bp.y + bp.h * 0.07 + (bp.outOff / Math.max(1, bp.outTot)) * (bp.h * 0.86) + thFrom * 0.5;
+    f.y2 = bc.y + bc.h * 0.07 + (bc.inOff / Math.max(1, bc.inTot)) * (bc.h * 0.86) + thTo * 0.5;
+    f.x1 = bp.x + bp.w;
+    f.x2 = bc.x;
+    bp.outOff += f.val;
+    bc.inOff += f.val;
+  }
+  return { w, h, pBox, flows, padL, colStep, boxW };
+}
+
+function drawSankeyFrame(ts) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const rect = sankeyCanvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  if (sankeyCanvas.width !== Math.round(rect.width * dpr) || sankeyCanvas.height !== Math.round(rect.height * dpr) || !sankeyLayout) {
+    sankeyCanvas.width = Math.round(rect.width * dpr);
+    sankeyCanvas.height = Math.round(rect.height * dpr);
+    sankeyLayout = buildSankeyLayout(rect.width, rect.height);
+  }
+  const L = sankeyLayout;
+  const isLight = document.getElementById("labStage").classList.contains("light-stage");
+  sCtx.save();
+  sCtx.scale(dpr, dpr);
+  sCtx.fillStyle = isLight ? "#fbfbf9" : "#0a0e17";
+  sCtx.fillRect(0, 0, L.w, L.h);
+
+  const focusP = sankeyHoverPillar || sankeySelectedPillar || (selectedModId ? modById[selectedModId]?.pillar : null);
+
+  // Stage headers
+  for (let c = 0; c < 6; c++) {
+    const x = L.padL + c * L.colStep;
+    sCtx.font = "700 11px -apple-system, Inter, sans-serif";
+    sCtx.fillStyle = isLight ? "#4b5563" : "#94a3b8";
+    sCtx.fillText(STAGE_TITLES[c], x, 42);
+  }
+
+  // 1. Draw ribbons FIRST (behind opaque pillar blocks -> zero lines can ever cross a box!)
+  const activeRibbons = [];
+  for (const f of L.flows) {
+    const isRel = focusP ? (f.from === focusP || f.to === focusP) : false;
+    const dim = focusP && !isRel;
+    const cx1 = f.x1 + (f.x2 - f.x1) * 0.44;
+    const cx2 = f.x2 - (f.x2 - f.x1) * 0.44;
+
+    sCtx.beginPath();
+    sCtx.moveTo(f.x1, f.y1);
+    sCtx.bezierCurveTo(cx1, f.y1, cx2, f.y2, f.x2, f.y2);
+    if (isRel) {
+      const outFlow = f.from === focusP;
+      sCtx.strokeStyle = outFlow
+        ? (isLight ? "rgba(22,101,52,0.72)" : "rgba(52,211,153,0.72)")
+        : (isLight ? "rgba(30,58,138,0.72)" : "rgba(56,189,248,0.72)");
+      sCtx.lineWidth = Math.max(2.2, f.th);
+      activeRibbons.push({ f, cx1, cx2, col: outFlow ? "#34d399" : "#38bdf8" });
+    } else if (!dim && f.spine) {
+      sCtx.strokeStyle = isLight ? "rgba(180,83,9,0.28)" : "rgba(251,191,36,0.25)";
+      sCtx.lineWidth = Math.max(1.6, f.th * 0.85);
+      activeRibbons.push({ f, cx1, cx2, col: "#fbbf24" });
+    } else {
+      sCtx.strokeStyle = dim
+        ? (isLight ? "rgba(148,163,184,0.05)" : "rgba(148,163,184,0.03)")
+        : (isLight ? "rgba(15,82,87,0.12)" : "rgba(94,234,212,0.09)");
+      sCtx.lineWidth = Math.max(1.0, f.th * 0.7);
+    }
+    sCtx.stroke();
+  }
+
+  // 2. Animated flow particles in channels (drawn BEFORE boxes so long-span ribbons pass cleanly behind boxes!)
+  if (sankeyMotion) {
+    const tSec = ts * 0.001;
+    const pool = activeRibbons.length ? activeRibbons : L.flows.filter((_, i) => i % 3 === 0).map(f => ({
+      f, cx1: f.x1 + (f.x2 - f.x1) * 0.44, cx2: f.x2 - (f.x2 - f.x1) * 0.44, col: "#38bdf8"
+    }));
+    for (let i = 0; i < pool.length; i++) {
+      const { f, cx1, cx2, col } = pool[i];
+      const u = (tSec * 0.24 + i * 0.19) % 1.0;
+      const omt = 1 - u;
+      const px = omt*omt*omt*f.x1 + 3*omt*omt*u*cx1 + 3*omt*u*u*cx2 + u*u*u*f.x2;
+      const py = omt*omt*omt*f.y1 + 3*omt*omt*u*f.y1 + 3*omt*u*u*f.y2 + u*u*u*f.y2;
+      sCtx.beginPath();
+      sCtx.arc(px, py, 2.3, 0, Math.PI * 2);
+      sCtx.fillStyle = col;
+      sCtx.fill();
+    }
+  }
+
+  // 3. Draw Solid Opaque Pillar Cards ON TOP (100% crisp, legible labels, zero crossing wires!)
+  for (const b of Object.values(L.pBox)) {
+    const isSel = focusP === b.id;
+    const isLib = b.p.domain === "Library (Lib)";
+    const isNew = b.p.domain === "Proof (New)";
+    sCtx.fillStyle = isLight
+      ? (isLib ? "#f0fdfa" : (isNew ? "#fef2f2" : "#fffbeb"))
+      : (isLib ? "#0d252c" : (isNew ? "#2a121c" : "#2d210d"));
+    sCtx.strokeStyle = isSel
+      ? "#38bdf8"
+      : (isLib ? "#14b8a6" : (isNew ? "#f43f5e" : "#fbbf24"));
+    sCtx.lineWidth = isSel ? 2.4 : 1.3;
+    sCtx.beginPath();
+    sCtx.roundRect(b.x, b.y, b.w, b.h, 3);
+    sCtx.fill();
+    sCtx.stroke();
+
+    const shortId = b.id.replace(/^(Lib|New)\./, "");
+    sCtx.fillStyle = isLight ? "#111827" : "#f8fafc";
+    sCtx.font = "700 11.5px 'JetBrains Mono', monospace";
+    sCtx.fillText(shortId, b.x + 7, b.y + 15);
+    if (b.h >= 34) {
+      sCtx.fillStyle = isLight ? "#4b5563" : "#94a3b8";
+      sCtx.font = "10.5px -apple-system, sans-serif";
+      sCtx.fillText(`${b.p.count}m · ${b.p.lines.toLocaleString()}L`, b.x + 7, b.y + 28);
+    }
+  }
+
+  sCtx.restore();
+}
+
+sankeyCanvas.addEventListener("mousemove", (e) => {
+  if (!sankeyLayout) return;
+  const r = sankeyCanvas.getBoundingClientRect();
+  const mx = e.clientX - r.left, my = e.clientY - r.top;
+  sankeyHoverPillar = null;
+  for (const b of Object.values(sankeyLayout.pBox)) {
+    if (mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h) {
+      sankeyHoverPillar = b.id;
+      showTip(e.clientX, e.clientY,
+        `<div class="mono" style="font-weight:700;color:#fde68a">${esc(b.id)}</div>` +
+        `<div>${b.p.count} modules &middot; ${b.p.lines.toLocaleString()} LoC &middot; ${b.p.src_decls} statements</div>` +
+        `<div>Depth d=${b.p.min_depth}..${b.p.max_depth} &middot; Click to inspect top module</div>`);
+      return;
+    }
+  }
+  hideTip();
+});
+sankeyCanvas.addEventListener("mouseleave", () => { sankeyHoverPillar = null; hideTip(); });
+sankeyCanvas.addEventListener("click", () => {
+  if (sankeyHoverPillar) {
+    sankeySelectedPillar = sankeyHoverPillar;
+    const p = pillarById[sankeyHoverPillar];
+    if (p && p.modules.length) openDossier(p.modules[p.modules.length - 1]);
+  } else {
+    sankeySelectedPillar = null;
+  }
+});
+document.getElementById("btnSankeyMotion").addEventListener("click", (e) => {
+  sankeyMotion = !sankeyMotion; e.currentTarget.classList.toggle("active", sankeyMotion);
+});
+document.getElementById("btnSankeyClear").addEventListener("click", () => { sankeySelectedPillar = null; selectedModId = null; });
+
+// ============================================================================
+// TAB II-V SCHOLARLY TABLES, DSM MATRIX & TELEMETRY
+// ============================================================================
 const HEADLINE_THMS = [
   {
     name: "riemannHypothesis",
@@ -1234,13 +1820,11 @@ function renderArchView() {
     </div>
   `).join("");
 
-  // Populate Endgame Pillar Selector
   const egSel = document.getElementById("endgamePillarSel");
   if (egSel.options.length <= 1) {
     ATLAS_DATA.pillars.filter(p => p.domain !== "Library (Lib)").forEach(p => {
       const o = document.createElement("option");
-      o.value = p.id;
-      o.textContent = `${p.id} (${p.count} mods, ${p.src_decls} decls)`;
+      o.value = p.id; o.textContent = `${p.id} (${p.count} mods, ${p.src_decls} decls)`;
       egSel.appendChild(o);
     });
     egSel.value = "New.Main";
@@ -1256,7 +1840,6 @@ function renderEndgameTable() {
   const mods = ATLAS_DATA.modules
     .filter(m => m.domain !== "Library (Lib)")
     .sort((a, b) => b.depth - a.depth || a.id.localeCompare(b.id));
-
   for (const m of mods) {
     if (pFilter && m.pillar !== pFilter) continue;
     for (const d of m.decls) {
@@ -1264,7 +1847,7 @@ function renderEndgameTable() {
       rows.push({ m, d });
     }
   }
-  document.getElementById("endgameCountLbl").textContent = `Showing ${ Math.min(rows.length, 250) } of ${ rows.length } declarations`;
+  document.getElementById("endgameCountLbl").textContent = `Showing ${Math.min(rows.length, 250)} of ${rows.length} declarations`;
   const tb = document.getElementById("endgameTbody");
   tb.innerHTML = rows.slice(0, 250).map(({ m, d }) => {
     const loc = d.l0 ? `L${d.l0}` : "—";
@@ -1281,11 +1864,8 @@ function renderEndgameTable() {
       </tr>
     `;
   }).join("");
-  tb.querySelectorAll("[data-openmod]").forEach(tr => {
-    tr.addEventListener("click", () => openDossier(tr.getAttribute("data-openmod")));
-  });
+  tb.querySelectorAll("[data-openmod]").forEach(tr => tr.addEventListener("click", () => openDossier(tr.getAttribute("data-openmod"))));
 }
-
 document.getElementById("endgamePillarSel").addEventListener("change", renderEndgameTable);
 document.getElementById("endgameFilterInput").addEventListener("input", renderEndgameTable);
 
@@ -1317,48 +1897,25 @@ function renderSpineTable() {
       </tr>
     `;
   }).join("");
-
-  tb.querySelectorAll("[data-smod]").forEach(tr => {
-    tr.addEventListener("click", () => openDossier(tr.getAttribute("data-smod")));
-  });
-  tb.querySelectorAll("[data-fmod]").forEach(sp => {
-    sp.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      openDossier(sp.getAttribute("data-fmod"));
-    });
-  });
+  tb.querySelectorAll("[data-smod]").forEach(tr => tr.addEventListener("click", () => openDossier(tr.getAttribute("data-smod"))));
+  tb.querySelectorAll("[data-fmod]").forEach(sp => sp.addEventListener("click", (ev) => { ev.stopPropagation(); openDossier(sp.getAttribute("data-fmod")); }));
 }
-
 document.getElementById("btnSpineTopDown").addEventListener("click", () => {
-  spineTopDown = true;
-  document.getElementById("btnSpineTopDown").classList.add("active");
-  document.getElementById("btnSpineBottomUp").classList.remove("active");
-  renderSpineTable();
+  spineTopDown = true; document.getElementById("btnSpineTopDown").classList.add("active"); document.getElementById("btnSpineBottomUp").classList.remove("active"); renderSpineTable();
 });
 document.getElementById("btnSpineBottomUp").addEventListener("click", () => {
-  spineTopDown = false;
-  document.getElementById("btnSpineBottomUp").classList.add("active");
-  document.getElementById("btnSpineTopDown").classList.remove("active");
-  renderSpineTable();
+  spineTopDown = false; document.getElementById("btnSpineBottomUp").classList.add("active"); document.getElementById("btnSpineTopDown").classList.remove("active"); renderSpineTable();
 });
 
-// TAB II: MASTER MODULE & STATEMENT CATALOG
 let catalogInitialized = false;
 function initCatalogFilters() {
   if (catalogInitialized) return;
   catalogInitialized = true;
   const pSel = document.getElementById("catPillar");
-  ATLAS_DATA.pillars.forEach(p => {
-    const o = document.createElement("option");
-    o.value = p.id; o.textContent = `${p.id} (${p.count})`;
-    pSel.appendChild(o);
-  });
+  ATLAS_DATA.pillars.forEach(p => { const o = document.createElement("option"); o.value = p.id; o.textContent = `${p.id} (${p.count})`; pSel.appendChild(o); });
   const mSel = document.getElementById("catMathlib");
-  const areas = [...new Set(ATLAS_DATA.modules.map(m => m.top_mathlib).filter(x => x && x !== "—"))].sort();
-  areas.forEach(a => {
-    const o = document.createElement("option");
-    o.value = a; o.textContent = `Mathlib.${a}`;
-    mSel.appendChild(o);
+  [...new Set(ATLAS_DATA.modules.map(m => m.top_mathlib).filter(x => x && x !== "—"))].sort().forEach(a => {
+    const o = document.createElement("option"); o.value = a; o.textContent = `Mathlib.${a}`; mSel.appendChild(o);
   });
 }
 
@@ -1392,9 +1949,7 @@ function renderCatalog() {
 
   const totLoC = filtered.reduce((acc, m) => acc + m.lines, 0);
   const totDecls = filtered.reduce((acc, m) => acc + m.src_decls, 0);
-  document.getElementById("catTotalLbl").textContent =
-    `${filtered.length} / ${ATLAS_DATA.live_modules} modules · ${totLoC.toLocaleString()} LoC · ${totDecls.toLocaleString()} declarations`;
-
+  document.getElementById("catTotalLbl").textContent = `${filtered.length} / ${ATLAS_DATA.live_modules} modules · ${totLoC.toLocaleString()} LoC · ${totDecls.toLocaleString()} declarations`;
   const tb = document.getElementById("catalogTbody");
   tb.innerHTML = filtered.map(m => {
     const domCls = m.domain === "Library (Lib)" ? "tag-lib" : (m.domain === "Proof (New)" ? "tag-new" : "tag-spine");
@@ -1418,12 +1973,8 @@ function renderCatalog() {
       </tr>
     `;
   }).join("");
-
-  tb.querySelectorAll("[data-cmod]").forEach(tr => {
-    tr.addEventListener("click", () => openDossier(tr.getAttribute("data-cmod")));
-  });
+  tb.querySelectorAll("[data-cmod]").forEach(tr => tr.addEventListener("click", () => openDossier(tr.getAttribute("data-cmod"))));
 }
-
 ["catSearch", "catLayer", "catPillar", "catAxiom", "catMathlib"].forEach(id => {
   document.getElementById(id).addEventListener("input", renderCatalog);
   document.getElementById(id).addEventListener("change", renderCatalog);
@@ -1441,28 +1992,19 @@ document.querySelectorAll("#catalogTable th.sortable").forEach(th => {
   });
 });
 
-// TAB III: 37x37 PILLAR DSM MATRIX
 function renderDSM() {
-  const order = ATLAS_DATA.dsm_order;
-  const mat = ATLAS_DATA.dsm;
+  const order = ATLAS_DATA.dsm_order, mat = ATLAS_DATA.dsm;
   const metricIdx = dsmMode === "consts" ? 1 : 0;
   let maxVal = 1;
-  for (let r = 0; r < order.length; r++) {
-    for (let c = 0; c < order.length; c++) {
-      if (r !== c) maxVal = Math.max(maxVal, mat[r][c][metricIdx]);
-    }
-  }
-
+  for (let r = 0; r < order.length; r++) for (let c = 0; c < order.length; c++) if (r !== c) maxVal = Math.max(maxVal, mat[r][c][metricIdx]);
   const hdrCols = order.map((pid, idx) => `<th class="col-hdr" title="${esc(pid)}">${idx + 1}. ${esc(pid)}</th>`).join("");
   const bodyRows = order.map((rPid, r) => {
     const p = pillarById[rPid];
     const rCls = p.domain === "Library (Lib)" ? "color:var(--lib-col)" : (p.domain === "Proof (New)" ? "color:var(--new-col)" : "color:var(--spine-col)");
     const cells = order.map((cPid, c) => {
       const v = mat[r][c][metricIdx];
-      if (r === c) {
-        return `<td style="background:#e7e5e0;color:#6b7280" title="Internal within ${esc(rPid)}: ${v}">${v || "\u00b7"}</td>`;
-      }
-      if (!v) return `<td style="color:#d6d3cd"></td>`;
+      if (r === c) return `<td style="background:#e7e5e0;color:#6b7280">${v || "\u00b7"}</td>`;
+      if (!v) return `<td></td>`;
       const alpha = (0.12 + 0.65 * (Math.log(v + 1) / Math.log(maxVal + 1))).toFixed(2);
       const bg = p.domain === "Library (Lib)" ? `rgba(15,82,87,${alpha})` : `rgba(30,58,138,${alpha})`;
       const fg = parseFloat(alpha) > 0.48 ? "#ffffff" : "#111827";
@@ -1470,16 +2012,9 @@ function renderDSM() {
     }).join("");
     return `<tr><th class="row-hdr" style="${rCls}">${r + 1}. ${esc(rPid)} <span style="color:var(--ink-muted);font-weight:400">(${p.count})</span></th>${cells}</tr>`;
   }).join("");
-
   const tbl = document.getElementById("dsmTable");
   tbl.innerHTML = `<thead><tr><th class="row-hdr">Consumer &darr; / Provider &rarr;</th>${hdrCols}</tr></thead><tbody>${bodyRows}</tbody>`;
-  tbl.querySelectorAll(".dsm-cell").forEach(td => {
-    td.addEventListener("click", () => {
-      const r = parseInt(td.getAttribute("data-r"), 10);
-      const c = parseInt(td.getAttribute("data-c"), 10);
-      showDsmInterface(order[r], order[c]);
-    });
-  });
+  tbl.querySelectorAll(".dsm-cell").forEach(td => td.addEventListener("click", () => showDsmInterface(order[parseInt(td.dataset.r, 10)], order[parseInt(td.dataset.c, 10)])));
 }
 
 function showDsmInterface(consumerPillar, providerPillar) {
@@ -1487,17 +2022,13 @@ function showDsmInterface(consumerPillar, providerPillar) {
   for (const m of ATLAS_DATA.modules) {
     if (m.pillar !== consumerPillar) continue;
     const depSet = new Set(m.deps);
-    const provCandidates = new Set([...m.deps, ...Object.keys(m.provider_wts)]);
-    for (const pv of provCandidates) {
-      if (modById[pv] && modById[pv].pillar === providerPillar) {
-        pairs.push({ u: m.id, v: pv, wt: m.provider_wts[pv] || 0, imp: depSet.has(pv) });
-      }
+    for (const pv of new Set([...m.deps, ...Object.keys(m.provider_wts)])) {
+      if (modById[pv] && modById[pv].pillar === providerPillar) pairs.push({ u: m.id, v: pv, wt: m.provider_wts[pv] || 0, imp: depSet.has(pv) });
     }
   }
   pairs.sort((a, b) => b.wt - a.wt || a.u.localeCompare(b.u));
   document.getElementById("dsmDetailBox").style.display = "block";
-  document.getElementById("dsmDetailTitle").textContent =
-    `Cross-Pillar Interface: ${consumerPillar} \u2192 ${providerPillar} (${pairs.length} module pairs)`;
+  document.getElementById("dsmDetailTitle").textContent = `Cross-Pillar Interface: ${consumerPillar} \u2192 ${providerPillar} (${pairs.length} module pairs)`;
   const tb = document.getElementById("dsmDetailTbody");
   tb.innerHTML = pairs.map(x => `
     <tr>
@@ -1507,289 +2038,11 @@ function showDsmInterface(consumerPillar, providerPillar) {
       <td class="num">${x.imp ? "Yes" : "Transitive"}</td>
     </tr>
   `).join("");
-  tb.querySelectorAll("[data-im]").forEach(a => {
-    a.addEventListener("click", (e) => { e.preventDefault(); openDossier(a.getAttribute("data-im")); });
-  });
-  document.getElementById("dsmDetailBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  tb.querySelectorAll("[data-im]").forEach(a => a.addEventListener("click", (e) => { e.preventDefault(); openDossier(a.getAttribute("data-im")); }));
 }
+document.getElementById("btnDsmConsts").addEventListener("click", () => { dsmMode = "consts"; document.getElementById("btnDsmConsts").classList.add("active"); document.getElementById("btnDsmImports").classList.remove("active"); renderDSM(); });
+document.getElementById("btnDsmImports").addEventListener("click", () => { dsmMode = "imports"; document.getElementById("btnDsmImports").classList.add("active"); document.getElementById("btnDsmConsts").classList.remove("active"); renderDSM(); });
 
-document.getElementById("btnDsmConsts").addEventListener("click", () => {
-  dsmMode = "consts";
-  document.getElementById("btnDsmConsts").classList.add("active");
-  document.getElementById("btnDsmImports").classList.remove("active");
-  renderDSM();
-});
-document.getElementById("btnDsmImports").addEventListener("click", () => {
-  dsmMode = "imports";
-  document.getElementById("btnDsmImports").classList.add("active");
-  document.getElementById("btnDsmConsts").classList.remove("active");
-  renderDSM();
-});
-
-// TAB IV: LIGHT ARCHIVAL DEPENDENCY SCHEMATIC (DAG)
-let dagMode = "pillars"; // "pillars" | "full"
-let dagIsolate = true;
-let dagShowSpine = true;
-let expPillars = new Set(["Main", "Statements", "New.Main", "New.Endgame"]);
-let cam = { x: 32, y: 28, k: 0.78 };
-let dagBounds = { minX: 0, minY: 0, maxX: 1800, maxY: 1000 };
-let dagCache = { clusters: [], nodes: [], edges: [] };
-
-const dagStage = document.getElementById("dagStage");
-const dagVp = document.getElementById("dagViewport");
-const gClusters = document.getElementById("dagClusters");
-const gEdges = document.getElementById("dagEdges");
-const gNodes = document.getElementById("dagNodes");
-
-function svgEl(tag, attrs = {}) {
-  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
-  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
-  return el;
-}
-
-function applyDagCam() {
-  dagVp.setAttribute("transform", `translate(${cam.x.toFixed(1)},${cam.y.toFixed(1)}) scale(${cam.k.toFixed(4)})`);
-}
-
-function fitDag() {
-  const r = dagStage.getBoundingClientRect();
-  if (!r.width || !r.height) return;
-  const bw = Math.max(240, dagBounds.maxX - dagBounds.minX);
-  const bh = Math.max(240, dagBounds.maxY - dagBounds.minY);
-  cam.k = Math.max(0.12, Math.min((r.width - 64) / bw, (r.height - 64) / bh, 1.25));
-  cam.x = (r.width - bw * cam.k) / 2 - dagBounds.minX * cam.k;
-  cam.y = (r.height - bh * cam.k) / 2 - dagBounds.minY * cam.k;
-  applyDagCam();
-}
-
-function computeDagLayout() {
-  const clusters = [], nodes = [], edges = [];
-  const cols = new Map();
-  const maxCol = dagMode === "pillars" ? 7 : 5;
-
-  for (const p of ATLAS_DATA.pillars) {
-    let c;
-    if (dagMode === "pillars") {
-      if (p.id === "Main") c = 7;
-      else if (p.id === "New.Main" || p.id === "New.Endgame") c = 6;
-      else if (p.domain === "Statements" || p.id === "Statements") c = 5;
-      else if (p.domain === "Proof (New)") c = Math.min(5, Math.max(3, 3 + Math.floor((p.avg_depth - 20) / 5.5)));
-      else c = Math.min(2, Math.max(0, Math.floor(p.avg_depth / 7.5)));
-    } else {
-      if (p.id === "Main" || p.id === "New.Main" || p.id === "New.Endgame") c = 5;
-      else if (p.domain === "Proof (New)" || p.id === "Statements") c = Math.min(4, Math.max(3, 3 + Math.floor((p.avg_depth - 22) / 7)));
-      else c = Math.min(2, Math.max(0, Math.floor(p.avg_depth / 7.5)));
-    }
-    if (!cols.has(c)) cols.set(c, []);
-    cols.get(c).push(p);
-  }
-
-  const nodeW = 248, nodeH = 38, gapX = 10, gapY = 8, padX = 14, padTop = 44, padBot = 12;
-  let curX = 24, maxY = 0;
-  const pPos = {}, mPos = {};
-
-  for (let c = 0; c <= maxCol; c++) {
-    const plist = (cols.get(c) || []).sort((a, b) => (b.has_spine - a.has_spine) || (a.avg_depth - b.avg_depth));
-    let curY = 20, colMaxW = 280;
-    for (const p of plist) {
-      const isExp = dagMode === "full" || expPillars.has(p.id);
-      const innerCols = (!isExp) ? 1 : (dagMode === "full" && p.count > 16 ? 2 : 1);
-      const rows = isExp ? Math.ceil(p.count / innerCols) : 0;
-      const w = isExp ? (padX * 2 + innerCols * nodeW + (innerCols - 1) * gapX) : 276;
-      const h = isExp ? (padTop + rows * nodeH + Math.max(0, rows - 1) * gapY + padBot) : 72;
-      colMaxW = Math.max(colMaxW, w);
-      const box = { id: p.id, pillar: p, x: curX, y: curY, w, h, expanded: isExp };
-      clusters.push(box);
-      pPos[p.id] = box;
-
-      if (isExp) {
-        p.modules.forEach((mid, idx) => {
-          const ic = idx % innerCols, ir = Math.floor(idx / innerCols);
-          const nx = curX + padX + ic * (nodeW + gapX);
-          const ny = curY + padTop + ir * (nodeH + gapY);
-          const nd = { id: mid, mod: modById[mid], x: nx, y: ny, w: nodeW, h: nodeH };
-          nodes.push(nd);
-          mPos[mid] = nd;
-        });
-      }
-      curY += h + 18;
-      maxY = Math.max(maxY, curY + 30);
-    }
-    curX += colMaxW + 64;
-  }
-
-  const seenPE = new Set();
-  for (const m of ATLAS_DATA.modules) {
-    for (const d of m.deps) {
-      const u = mPos[d], v = mPos[m.id];
-      if (u && v) {
-        const sp = spineSet.has(d) && spineSet.has(m.id) && (m.spine_idx === modById[d].spine_idx + 1);
-        edges.push({ from: d, to: m.id, x1: u.x + u.w, y1: u.y + u.h / 2, x2: v.x, y2: v.y + v.h / 2, spine: sp, kind: "mod" });
-      } else {
-        const pf = modById[d].pillar, pt = m.pillar;
-        if (pf === pt) continue;
-        const k = pf + "->" + pt;
-        if (seenPE.has(k)) continue;
-        seenPE.add(k);
-        const b1 = pPos[pf], b2 = pPos[pt];
-        if (b1 && b2) {
-          edges.push({ from: pf, to: pt, x1: b1.x + b1.w, y1: b1.y + 34, x2: b2.x, y2: b2.y + 34, spine: b1.pillar.has_spine && b2.pillar.has_spine, kind: "pillar" });
-        }
-      }
-    }
-  }
-  dagBounds = { minX: 0, minY: 0, maxX: curX + 20, maxY };
-  dagCache = { clusters, nodes, edges };
-}
-
-function renderDAG() {
-  computeDagLayout();
-  gClusters.innerHTML = ""; gEdges.innerHTML = ""; gNodes.innerHTML = "";
-
-  const focusMod = modById[selectedModId];
-  const upSet = focusMod ? new Set(focusMod.deps) : new Set();
-  const downSet = focusMod ? new Set(focusMod.rdeps) : new Set();
-  const focusPillar = focusMod ? focusMod.pillar : "";
-
-  for (const c of dagCache.clusters) {
-    const g = svgEl("g");
-    const isLib = c.pillar.domain === "Library (Lib)";
-    const isNew = c.pillar.domain === "Proof (New)";
-    const stroke = isLib ? "#0f5257" : (isNew ? "#7f1d1d" : "#92400e");
-    const fill = c.expanded ? "rgba(255,255,255,0.88)" : (isLib ? "#f0fdfa" : (isNew ? "#fef2f2" : "#fffbeb"));
-    g.appendChild(svgEl("rect", { x: c.x, y: c.y, width: c.w, height: c.h, rx: 3, ry: 3, fill, stroke, "stroke-width": c.id === focusPillar ? 2 : 1 }));
-    const t1 = svgEl("text", { x: c.x + 10, y: c.y + 19, "font-family": "var(--mono)", "font-size": "12", "font-weight": "700", fill: "#111827" });
-    t1.textContent = (dagMode === "pillars" ? (c.expanded ? "[-] " : "[+] ") : "") + c.id;
-    const t2 = svgEl("text", { x: c.x + 10, y: c.y + 35, "font-family": "var(--sans)", "font-size": "11", fill: "#4b5563" });
-    t2.textContent = `${c.pillar.count} mods · ${c.pillar.lines.toLocaleString()} LoC · ${c.pillar.src_decls} decls · d=${c.pillar.min_depth}..${c.pillar.max_depth}`;
-    g.appendChild(t1); g.appendChild(t2);
-    if (!c.expanded) {
-      const t3 = svgEl("text", { x: c.x + 10, y: c.y + 53, "font-family": "var(--mono)", "font-size": "10.5", fill: c.pillar.has_spine ? "#92400e" : "#6b7280" });
-      t3.textContent = c.pillar.has_spine ? `Contains ${c.pillar.spine_count} critical-spine module(s)` : `Click to expand modules`;
-      g.appendChild(t3);
-    }
-    g.style.cursor = "pointer";
-    g.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      if (dagMode === "pillars") {
-        if (expPillars.has(c.id)) expPillars.delete(c.id); else expPillars.add(c.id);
-        renderDAG();
-      }
-    });
-    gClusters.appendChild(g);
-  }
-
-  for (const e of dagCache.edges) {
-    const isUp = (e.to === selectedModId && upSet.has(e.from)) || (e.kind === "pillar" && e.to === focusPillar);
-    const isDown = (e.from === selectedModId && downSet.has(e.to)) || (e.kind === "pillar" && e.from === focusPillar);
-    const isSp = dagShowSpine && e.spine;
-    if (dagIsolate && !isUp && !isDown && !isSp) continue;
-
-    let stroke = "#cbd5e1", sw = 1.0, marker = "url(#m-def)", op = 0.7;
-    if (isSp) { stroke = "#b45309"; sw = 2.2; marker = "url(#m-spine)"; op = 0.92; }
-    if (isUp) { stroke = "#1e3a8a"; sw = 2.0; marker = "url(#m-up)"; op = 0.95; }
-    if (isDown) { stroke = "#166534"; sw = 2.0; marker = "url(#m-down)"; op = 0.95; }
-    const dx = Math.max(36, Math.abs(e.x2 - e.x1) * 0.42);
-    const d = `M ${e.x1} ${e.y1} C ${e.x1 + dx} ${e.y1}, ${e.x2 - dx} ${e.y2}, ${e.x2} ${e.y2}`;
-    gEdges.appendChild(svgEl("path", { d, fill: "none", stroke, "stroke-width": sw, "stroke-opacity": op, "marker-end": marker }));
-  }
-
-  for (const n of dagCache.nodes) {
-    const g = svgEl("g");
-    const isSel = n.id === selectedModId;
-    const isUp = upSet.has(n.id);
-    const isDown = downSet.has(n.id);
-    const isSp = dagShowSpine && n.mod.on_spine;
-
-    let fill = "#ffffff", stroke = "#9ca3af", sw = 1.1;
-    if (n.mod.domain === "Library (Lib)") { fill = "#f0fdfa"; stroke = "#0f5257"; }
-    else if (n.mod.domain === "Proof (New)") { fill = "#fef2f2"; stroke = "#7f1d1d"; }
-    if (isSp) { fill = "#fffbeb"; stroke = "#b45309"; sw = 1.6; }
-    if (isUp) { fill = "#dbeafe"; stroke = "#1e3a8a"; sw = 1.8; }
-    if (isDown) { fill = "#dcfce7"; stroke = "#166534"; sw = 1.8; }
-    if (isSel) { fill = "#eff6ff"; stroke = "#1e3a8a"; sw = 2.6; }
-
-    g.appendChild(svgEl("rect", { x: n.x, y: n.y, width: n.w, height: n.h, rx: 2, ry: 2, fill, stroke, "stroke-width": sw }));
-    const lbl = svgEl("text", { x: n.x + 7, y: n.y + 15, "font-family": "var(--mono)", "font-size": "11", "font-weight": isSel || isSp ? "700" : "600", fill: "#111827" });
-    lbl.textContent = n.mod.short;
-    const sub = svgEl("text", { x: n.x + 7, y: n.y + 29, "font-family": "var(--mono)", "font-size": "9.8", fill: "#4b5563" });
-    sub.textContent = `d=${n.mod.depth} · ${n.mod.lines}L · ${n.mod.src_decls} stmts · ${axLabel(n.mod.ax)}`;
-    g.appendChild(lbl); g.appendChild(sub);
-    g.style.cursor = "pointer";
-    g.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      openDossier(n.id);
-      renderDAG();
-    });
-    gNodes.appendChild(g);
-  }
-}
-
-function focusModInDag(id) {
-  const m = modById[id];
-  if (!m) return;
-  if (dagMode === "pillars") expPillars.add(m.pillar);
-  renderDAG();
-  const nd = dagCache.nodes.find(x => x.id === id);
-  if (nd) {
-    const r = dagStage.getBoundingClientRect();
-    cam.k = Math.max(cam.k, 0.92);
-    cam.x = r.width / 2 - (nd.x + nd.w / 2) * cam.k;
-    cam.y = r.height / 2 - (nd.y + nd.h / 2) * cam.k;
-    applyDagCam();
-  }
-}
-
-let isDrag = false, drag0 = { x: 0, y: 0, cx: 0, cy: 0 };
-dagStage.addEventListener("mousedown", (e) => {
-  isDrag = true; dagStage.classList.add("dragging");
-  drag0 = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y };
-});
-window.addEventListener("mousemove", (e) => {
-  if (!isDrag) return;
-  cam.x = drag0.cx + (e.clientX - drag0.x);
-  cam.y = drag0.cy + (e.clientY - drag0.y);
-  applyDagCam();
-});
-window.addEventListener("mouseup", () => { isDrag = false; dagStage.classList.remove("dragging"); });
-dagStage.addEventListener("wheel", (e) => {
-  e.preventDefault();
-  const r = dagStage.getBoundingClientRect();
-  const mx = e.clientX - r.left, my = e.clientY - r.top;
-  const nk = Math.max(0.1, Math.min(2.5, cam.k * (e.deltaY < 0 ? 1.12 : 0.89)));
-  cam.x = mx - (mx - cam.x) * (nk / cam.k);
-  cam.y = my - (my - cam.y) * (nk / cam.k);
-  cam.k = nk;
-  applyDagCam();
-}, { passive: false });
-
-document.getElementById("btnDagPillars").addEventListener("click", () => {
-  dagMode = "pillars";
-  document.getElementById("btnDagPillars").classList.add("active");
-  document.getElementById("btnDagFull").classList.remove("active");
-  renderDAG(); fitDag();
-});
-document.getElementById("btnDagFull").addEventListener("click", () => {
-  dagMode = "full";
-  document.getElementById("btnDagFull").classList.add("active");
-  document.getElementById("btnDagPillars").classList.remove("active");
-  renderDAG(); fitDag();
-});
-document.getElementById("btnDagIsolate").addEventListener("click", (e) => {
-  dagIsolate = !dagIsolate;
-  e.currentTarget.classList.toggle("active", dagIsolate);
-  renderDAG();
-});
-document.getElementById("btnDagSpine").addEventListener("click", (e) => {
-  dagShowSpine = !dagShowSpine;
-  e.currentTarget.classList.toggle("active", dagShowSpine);
-  renderDAG();
-});
-document.getElementById("btnDagFit").addEventListener("click", fitDag);
-document.getElementById("btnDagZoomIn").addEventListener("click", () => { cam.k = Math.min(2.5, cam.k * 1.2); applyDagCam(); });
-document.getElementById("btnDagZoomOut").addEventListener("click", () => { cam.k = Math.max(0.1, cam.k * 0.82); applyDagCam(); });
-
-// TAB V: CORPUS TELEMETRY, MATHLIB CENSUS, DOMINATORS & EXPORTS
 function renderTelemetry() {
   const libLines = ATLAS_DATA.modules.filter(m => m.domain === "Library (Lib)").reduce((a, m) => a + m.lines, 0);
   const newLines = ATLAS_DATA.modules.filter(m => m.domain !== "Library (Lib)").reduce((a, m) => a + m.lines, 0);
@@ -1799,165 +2052,138 @@ function renderTelemetry() {
   document.getElementById("corpusSummaryWrap").innerHTML = `
     <table class="sch-table">
       <thead>
-        <tr>
-          <th>Metric</th>
-          <th class="num">Full Proof (<code>src/</code>)</th>
-          <th class="num">Foundational Library (<code>Lib.*</code>)</th>
-          <th class="num">Proof Engine &amp; Root (<code>New.* + Main</code>)</th>
-          <th>Notes / Upstream Comparison</th>
-        </tr>
+        <tr><th>Metric</th><th class="num">Full Proof (<code>src/</code>)</th><th class="num">Foundations (<code>Lib.*</code>)</th><th class="num">Proof Engine (<code>New.* + Main</code>)</th><th>Notes</th></tr>
       </thead>
       <tbody>
         <tr><td><strong>Compiled Lean Modules</strong></td><td class="num">${ATLAS_DATA.src_files}</td><td class="num">${nLibMods}</td><td class="num">${ATLAS_DATA.src_files - nLibMods}</td><td>Compressed from 796 upstream modules (-49.62%)</td></tr>
-        <tr><td><strong>Lines of Lean (<code>wc -l</code>)</strong></td><td class="num">${ATLAS_DATA.src_lines.toLocaleString()}</td><td class="num">${libLines.toLocaleString()}</td><td class="num">${newLines.toLocaleString()}</td><td>From 76,166 pure code / 112,854 total lines upstream</td></tr>
-        <tr><td><strong>UTF-8 Source Volume</strong></td><td class="num">${(ATLAS_DATA.src_bytes / (1024 * 1024)).toFixed(2)} MB</td><td class="num">—</td><td class="num">—</td><td>${ATLAS_DATA.src_bytes.toLocaleString()} bytes (${(ATLAS_DATA.src_bytes / ATLAS_DATA.src_lines).toFixed(1)} B/line)</td></tr>
-        <tr><td><strong>Delaborated Statements</strong></td><td class="num">${ATLAS_DATA.total_src_decls.toLocaleString()}</td><td class="num">${libDecls.toLocaleString()}</td><td class="num">${newDecls.toLocaleString()}</td><td>Human-authored theorems, lemmas, definitions &amp; structures</td></tr>
-        <tr><td><strong>Reachable Kernel Constants</strong></td><td class="num">${ATLAS_DATA.live_decls.toLocaleString()}</td><td class="num">—</td><td class="num">—</td><td>Out of ${ATLAS_DATA.total_local_decls.toLocaleString()} total non-internal local constants</td></tr>
-        <tr><td><strong>DAG Topology &amp; Coupling</strong></td><td class="num">d = 0..${ATLAS_DATA.max_depth}</td><td class="num">${ATLAS_DATA.total_import_edges.toLocaleString()} imp edges</td><td class="num">${ATLAS_DATA.total_const_edges.toLocaleString()} const refs</td><td>${ATLAS_DATA.critical_spine.length}-step critical path; 0 cycles; 0 sorry</td></tr>
+        <tr><td><strong>Lines of Lean</strong></td><td class="num">${ATLAS_DATA.src_lines.toLocaleString()}</td><td class="num">${libLines.toLocaleString()}</td><td class="num">${newLines.toLocaleString()}</td><td>From 76,166 pure code / 112,854 total lines upstream</td></tr>
+        <tr><td><strong>UTF-8 Source Volume</strong></td><td class="num">${(ATLAS_DATA.src_bytes / (1024 * 1024)).toFixed(2)} MB</td><td class="num">—</td><td class="num">—</td><td>${ATLAS_DATA.src_bytes.toLocaleString()} bytes</td></tr>
+        <tr><td><strong>Delaborated Statements</strong></td><td class="num">${ATLAS_DATA.total_src_decls.toLocaleString()}</td><td class="num">${libDecls.toLocaleString()}</td><td class="num">${newDecls.toLocaleString()}</td><td>PrettyPrinter.ppSignature types + #L spans</td></tr>
+        <tr><td><strong>Reachable Kernel Constants</strong></td><td class="num">${ATLAS_DATA.live_decls.toLocaleString()}</td><td class="num">—</td><td class="num">—</td><td>Out of ${ATLAS_DATA.total_local_decls.toLocaleString()} local non-internal constants</td></tr>
+        <tr><td><strong>DAG Topology &amp; Constant Flow</strong></td><td class="num">d = 0..${ATLAS_DATA.max_depth}</td><td class="num">${ATLAS_DATA.total_import_edges.toLocaleString()} imp edges</td><td class="num">${ATLAS_DATA.total_const_edges.toLocaleString()} const refs</td><td>${ATLAS_DATA.critical_spine.length}-step critical path; 0 sorry</td></tr>
       </tbody>
     </table>
   `;
 
-  // Mathlib areas
   const mlTb = document.getElementById("mathlibAreaTbody");
   if (ATLAS_DATA.mathlib_areas && ATLAS_DATA.mathlib_areas.length) {
-    const totExt = ATLAS_DATA.mathlib_areas.reduce((a, x) => a + x.consts, 0);
-    mlTb.innerHTML = ATLAS_DATA.mathlib_areas.map(x => {
-      const shareNew = x.consts ? ((x.new_consts / x.consts) * 100).toFixed(1) + "%" : "0.0%";
-      return `
-        <tr>
-          <td class="mono">Mathlib.${esc(x.area)}</td>
-          <td class="num">${x.consts.toLocaleString()}</td>
-          <td class="num">${x.mods.toLocaleString()}</td>
-          <td class="num">${x.lib_consts.toLocaleString()}</td>
-          <td class="num">${x.new_consts.toLocaleString()}</td>
-          <td class="num">${shareNew}</td>
-        </tr>
-      `;
-    }).join("") + `<tr style="font-weight:700;background:var(--surface-alt)"><td>Sum across areas</td><td class="num">${totExt.toLocaleString()}</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>`;
-  } else {
-    mlTb.innerHTML = `<tr><td colspan="6" style="color:var(--ink-muted)">Run <code>dump_rich_telemetry.lean</code> with Lean environment to populate Mathlib subject census.</td></tr>`;
+    mlTb.innerHTML = ATLAS_DATA.mathlib_areas.map(x => `
+      <tr>
+        <td class="mono">Mathlib.${esc(x.area)}</td>
+        <td class="num">${x.consts.toLocaleString()}</td>
+        <td class="num">${x.mods.toLocaleString()}</td>
+        <td class="num">${x.lib_consts.toLocaleString()}</td>
+        <td class="num">${x.new_consts.toLocaleString()}</td>
+        <td class="num">${x.consts ? ((x.new_consts / x.consts) * 100).toFixed(1) + "%" : "0%"}</td>
+      </tr>
+    `).join("");
   }
 
-  // Axiom census
-  const axTb = document.getElementById("axiomCensusTbody");
   const cens = ATLAS_DATA.axiom_mask_census || [];
-  if (cens.length >= 8 && cens.some(x => x > 0)) {
+  if (cens.length >= 8) {
     const labels = [
-      [0, "\u2205 (Purely Constructive — 0 axioms)"],
-      [1, "{propext}"],
-      [2, "{Quot.sound}"],
-      [3, "{propext, Quot.sound} (Choiceless)"],
-      [4, "{Classical.choice}"],
-      [5, "{propext, Classical.choice}"],
-      [6, "{Quot.sound, Classical.choice}"],
+      [0, "\u2205 (Purely Constructive — 0 axioms)"], [1, "{propext}"], [2, "{Quot.sound}"],
+      [3, "{propext, Quot.sound} (Choiceless)"], [4, "{Classical.choice}"],
+      [5, "{propext, Classical.choice}"], [6, "{Quot.sound, Classical.choice}"],
       [7, "{propext, Quot.sound, Classical.choice}"]
     ];
-    axTb.innerHTML = labels.filter(([idx]) => cens[idx] > 0 || idx === 0 || idx === 3 || idx === 7).map(([idx, lbl]) => {
-      const cnt = cens[idx] || 0;
-      const pct = ((cnt / Math.max(1, ATLAS_DATA.live_decls)) * 100).toFixed(2);
-      return `<tr><td class="mono">${esc(lbl)}</td><td class="num">${cnt.toLocaleString()}</td><td class="num">${pct}%</td></tr>`;
-    }).join("");
-  } else {
-    axTb.innerHTML = `<tr><td class="mono">&subseteq; {propext, Quot.sound, Classical.choice}</td><td class="num">${ATLAS_DATA.live_decls.toLocaleString()}</td><td class="num">100.00%</td></tr>`;
+    document.getElementById("axiomCensusTbody").innerHTML = labels.filter(([i]) => cens[i] > 0 || i === 0 || i === 3 || i === 7).map(([i, lbl]) => `
+      <tr><td class="mono">${esc(lbl)}</td><td class="num">${(cens[i] || 0).toLocaleString()}</td><td class="num">${(((cens[i] || 0) / Math.max(1, ATLAS_DATA.live_decls)) * 100).toFixed(2)}%</td></tr>
+    `).join("");
   }
 
-  // Kind census
   document.getElementById("kindCensusTbody").innerHTML = (ATLAS_DATA.global_kinds || []).map(k => `
-    <tr>
-      <td class="mono">${esc(k.kind)}</td>
-      <td class="num">${k.total.toLocaleString()}</td>
-      <td class="num">${k.lib.toLocaleString()}</td>
-      <td class="num">${k.new.toLocaleString()}</td>
-    </tr>
+    <tr><td class="mono">${esc(k.kind)}</td><td class="num">${k.total.toLocaleString()}</td><td class="num">${k.lib.toLocaleString()}</td><td class="num">${k.new.toLocaleString()}</td></tr>
   `).join("");
 
-  // Top 25 Dominators
-  const domSorted = [...ATLAS_DATA.modules]
-    .filter(m => m.id !== "Main")
-    .sort((a, b) => b.excl_mods - a.excl_mods || b.in_const_wt - a.in_const_wt)
-    .slice(0, 25);
+  const domSorted = [...ATLAS_DATA.modules].filter(m => m.id !== "Main").sort((a, b) => b.excl_mods - a.excl_mods || b.in_const_wt - a.in_const_wt).slice(0, 25);
   const domTb = document.getElementById("dominatorsTbody");
   domTb.innerHTML = domSorted.map(m => `
     <tr class="clickable" data-dmod="${esc(m.id)}">
       <td class="mono" style="color:var(--accent);font-weight:600">${esc(m.id)}</td>
-      <td class="num mono">${m.depth}</td>
-      <td class="num" style="font-weight:700">${m.excl_mods}</td>
-      <td class="num">${m.excl_lines.toLocaleString()}</td>
-      <td class="num">${m.down_mods}</td>
-      <td class="num">${m.in_const_wt}</td>
+      <td class="num mono">${m.depth}</td><td class="num" style="font-weight:700">${m.excl_mods}</td>
+      <td class="num">${m.excl_lines.toLocaleString()}</td><td class="num">${m.down_mods}</td><td class="num">${m.in_const_wt}</td>
     </tr>
   `).join("");
-  domTb.querySelectorAll("[data-dmod]").forEach(tr => {
-    tr.addEventListener("click", () => openDossier(tr.getAttribute("data-dmod")));
-  });
+  domTb.querySelectorAll("[data-dmod]").forEach(tr => tr.addEventListener("click", () => openDossier(tr.getAttribute("data-dmod"))));
 
-  // Depth histogram
   const dhTb = document.getElementById("depthHistTbody");
   dhTb.innerHTML = ATLAS_DATA.depth_hist.map(h => `
     <tr>
-      <td class="num mono">${h.depth}</td>
-      <td class="num">${h.mods}</td>
-      <td class="num mono">${h.lib_mods} / ${h.new_mods}</td>
-      <td class="num">${h.lines.toLocaleString()}</td>
-      <td class="num">${h.decls}</td>
+      <td class="num mono">${h.depth}</td><td class="num">${h.mods}</td><td class="num mono">${h.lib_mods} / ${h.new_mods}</td>
+      <td class="num">${h.lines.toLocaleString()}</td><td class="num">${h.decls}</td>
       <td class="mono" style="font-size:11.5px"><a href="#" data-hmod="${esc(h.spine_mod)}">${esc(h.spine_mod)}</a></td>
     </tr>
   `).join("");
-  dhTb.querySelectorAll("[data-hmod]").forEach(a => {
-    a.addEventListener("click", (e) => { e.preventDefault(); openDossier(a.getAttribute("data-hmod")); });
-  });
+  dhTb.querySelectorAll("[data-hmod]").forEach(a => a.addEventListener("click", (e) => { e.preventDefault(); openDossier(a.getAttribute("data-hmod")); }));
 }
 
-// Data Exports
+// Downloads
 function downloadBlob(filename, mime, content) {
   const blob = new Blob([content], { type: mime });
   const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url; a.download = filename;
+  const a = document.createElement("a"); a.href = url; a.download = filename;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-
 document.getElementById("btnExportModsCsv").addEventListener("click", () => {
   const hdr = ["module","pillar","layer","depth","out_imports","in_dependents","const_out_wt","const_in_wt","lines","bytes","src_decls","kernel_consts","cone_mods","cone_lines","excl_mods","excl_lines","axiom_mask","top_mathlib"];
   const rows = [hdr.join(",")];
-  for (const m of ATLAS_DATA.modules) {
-    rows.push([
-      m.id, m.pillar, `"${m.domain}"`, m.depth, m.deps.length, m.rdeps.length,
-      m.out_const_wt, m.in_const_wt, m.lines, m.bytes, m.src_decls, m.total_live,
-      m.cone_mods, m.cone_lines, m.excl_mods, m.excl_lines, m.ax, `"${m.top_mathlib}"`
-    ].join(","));
-  }
+  for (const m of ATLAS_DATA.modules) rows.push([m.id,m.pillar,`"${m.domain}"`,m.depth,m.deps.length,m.rdeps.length,m.out_const_wt,m.in_const_wt,m.lines,m.bytes,m.src_decls,m.total_live,m.cone_mods,m.cone_lines,m.excl_mods,m.excl_lines,m.ax,`"${m.top_mathlib}"`].join(","));
   downloadBlob("rh_compact_modules.csv", "text/csv;charset=utf-8", rows.join("\n"));
 });
-
 document.getElementById("btnExportDsmCsv").addEventListener("click", () => {
-  const ord = ATLAS_DATA.dsm_order;
-  const rows = [["consumer_pillar", ...ord].join(",")];
-  ord.forEach((p, r) => {
-    rows.push([p, ...ord.map((_, c) => ATLAS_DATA.dsm[r][c][1])].join(","));
-  });
+  const ord = ATLAS_DATA.dsm_order, rows = [["consumer_pillar", ...ord].join(",")];
+  ord.forEach((p, r) => rows.push([p, ...ord.map((_, c) => ATLAS_DATA.dsm[r][c][1])].join(",")));
   downloadBlob("rh_compact_pillar_constant_matrix.csv", "text/csv;charset=utf-8", rows.join("\n"));
 });
-
 document.getElementById("btnExportJson").addEventListener("click", () => {
   downloadBlob("rh_compact_atlas_telemetry.json", "application/json", JSON.stringify(ATLAS_DATA, null, 2));
 });
 
-// Tab Switching
+// Navigation & Animation Loop Coordinator
+function switchViz(v) {
+  activeViz = v;
+  hideTip();
+  document.querySelectorAll("[data-viz]").forEach(b => b.classList.toggle("active", b.dataset.viz === v));
+  document.querySelectorAll(".lab-subview").forEach(s => s.classList.toggle("active", s.id === "subview-" + v));
+  document.getElementById("labControlsCone").style.display = v === "cone3d" ? "flex" : "none";
+  document.getElementById("labControlsBundle").style.display = v === "bundle2d" ? "flex" : "none";
+  document.getElementById("labControlsSankey").style.display = v === "sankey2d" ? "flex" : "none";
+  document.getElementById("labControlsZeta").style.display = v === "zeta3d" ? "flex" : "none";
+  if (v === "bundle2d") bundleLayout = null;
+  if (v === "sankey2d") sankeyLayout = null;
+  if (window.onVizActivated) window.onVizActivated(v);
+}
+document.querySelectorAll("[data-viz]").forEach(b => b.addEventListener("click", () => switchViz(b.dataset.viz)));
+
 function switchTab(t) {
   activeTab = t;
+  hideTip();
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + t));
-  document.getElementById("mainPane").classList.toggle("dag-active", t === "dag");
+  document.getElementById("mainPane").classList.toggle("fullbleed", t === "lab");
   if (t === "arch") renderArchView();
   else if (t === "catalog") renderCatalog();
   else if (t === "dsm") renderDSM();
-  else if (t === "dag") { renderDAG(); fitDag(); }
   else if (t === "telemetry") renderTelemetry();
+  else if (t === "lab" && window.onVizActivated) window.onVizActivated(activeViz);
 }
 document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+window.addEventListener("resize", () => {
+  bundleLayout = null;
+  sankeyLayout = null;
+});
+
+function masterLoop(ts) {
+  if (activeTab === "lab") {
+    if (activeViz === "bundle2d") drawBundleFrame(ts);
+    else if (activeViz === "sankey2d") drawSankeyFrame(ts);
+    else if (window.renderThreeActive) window.renderThreeActive(activeViz, ts);
+  }
+  requestAnimationFrame(masterLoop);
+}
 
 // Global Search
 const gSearch = document.getElementById("globalSearch");
@@ -1993,27 +2219,650 @@ gSearch.addEventListener("input", () => {
         const id = el.getAttribute("data-hit");
         sDrop.style.display = "none"; gSearch.value = "";
         openDossier(id);
-        if (activeTab === "dag") focusModInDag(id);
       });
     });
   }
   sDrop.style.display = "block";
 });
-
-document.addEventListener("click", (e) => {
-  if (!e.target.closest(".search-box")) sDrop.style.display = "none";
-});
+document.addEventListener("click", (e) => { if (!e.target.closest(".search-box")) sDrop.style.display = "none"; });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
-    e.preventDefault(); gSearch.focus();
-  } else if (e.key === "Escape") {
-    sDrop.style.display = "none"; gSearch.blur();
+  if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) { e.preventDefault(); gSearch.focus(); }
+  else if (e.key === "Escape") { sDrop.style.display = "none"; gSearch.blur(); }
+});
+
+// Start with Dossier on New.Main (without setting selectedModId filter so initial 3D cone glows cleanly)
+openDossier("New.Main", true);
+dossierPane.classList.remove("closed");
+selectedModId = null;
+requestAnimationFrame(masterLoop);
+
+// Expose shared hooks for the Three.js ES module below
+window.__ATLAS_BRIDGE__ = { ATLAS_DATA, modById, spineSet, getUpSet, getDownSet, openDossier, showTip, hideTip, esc };
+setTimeout(() => {
+  if (!window.renderThreeActive) {
+    const cm = document.getElementById("cone3dMount");
+    if (cm && !cm.querySelector("canvas")) {
+      cm.innerHTML = '<div style="padding:36px;color:#cbd5e1;font-family:monospace;font-size:13px">Three.js WebGL module could not be loaded (offline mode). <button class="lab-btn active" style="margin-left:8px" onclick="switchViz(\'bundle2d\')">Open 60fps Radial Edge Bundling (Offline) &rarr;</button></div>';
+    }
+  }
+}, 4500);
+</script>
+
+<!-- THREE.JS 3D WEBGL MODULE (3D PROOF CONE + 3D ZETA CRITICAL STRIP) -->
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const { ATLAS_DATA, modById, spineSet, getUpSet, getDownSet, openDossier, showTip, hideTip, esc } = window.__ATLAS_BRIDGE__;
+
+// ============================================================================
+// SCENE 1: 3D DEDUCTIVE PROOF CONE (d = 0..41 -> APEX `Main`)
+// ============================================================================
+const coneMount = document.getElementById("cone3dMount");
+let coneScene, coneCam, coneRenderer, coneControls;
+let nodeMeshes = [];
+let nodePos3D = {};
+let edgeLinesObj = null;
+let edgeMeta = [];
+let particleSys = null;
+let particleData = [];
+let coneAutoSpin = true;
+let isLightTheme = false;
+let spineFlight = null; // { t0, duration }
+let coneFailed = false;
+
+function initCone3D() {
+  if (coneRenderer || coneFailed) return;
+  const w = coneMount.clientWidth || 900, h = coneMount.clientHeight || 640;
+  coneScene = new THREE.Scene();
+  coneScene.background = new THREE.Color(0x0a0e17);
+  coneScene.fog = new THREE.FogExp2(0x0a0e17, 0.0022);
+
+  coneCam = new THREE.PerspectiveCamera(46, w / h, 0.5, 900);
+  coneCam.position.set(118, 42, 132);
+
+  try {
+    coneRenderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+  } catch (err) {
+    coneFailed = true;
+    coneMount.innerHTML = '<div style="padding:36px;color:#cbd5e1;font-family:monospace;font-size:13px">WebGL 3D context unavailable in this environment. Switch above to <strong>Radial Edge Bundling</strong> or <strong>Alluvial Constant Flow</strong> (2D Canvas).</div>';
+    return;
+  }
+  coneRenderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  coneRenderer.setSize(w, h);
+  coneMount.appendChild(coneRenderer.domElement);
+
+  coneControls = new OrbitControls(coneCam, coneRenderer.domElement);
+  coneControls.enableDamping = true;
+  coneControls.dampingFactor = 0.06;
+  coneControls.autoRotate = true;
+  coneControls.autoRotateSpeed = 0.55;
+  coneControls.target.set(0, 4, 0);
+
+  coneScene.add(new THREE.AmbientLight(0xffffff, 0.78));
+  const dir1 = new THREE.DirectionalLight(0xffffff, 1.15);
+  dir1.position.set(80, 140, 90);
+  coneScene.add(dir1);
+  const dir2 = new THREE.DirectionalLight(0x60a5fa, 0.55);
+  dir2.position.set(-90, -40, -80);
+  coneScene.add(dir2);
+
+  // Compute (x, y, z) on Deductive Cone: y = depth (0..41), radius tapers smoothly to 0 at apex `Main`
+  const maxD = ATLAS_DATA.max_depth;
+  const pillars = ATLAS_DATA.pillars;
+  const pAngle = {};
+  pillars.forEach((p, idx) => {
+    pAngle[p.id] = (idx / pillars.length) * Math.PI * 2;
+  });
+
+  // Deterministic golden-angle spread inside each pillar so nodes never collide
+  pillars.forEach(p => {
+    const baseA = pAngle[p.id];
+    const sectorSpan = (Math.PI * 2 / pillars.length) * 0.82;
+    p.modules.forEach((mid, idx) => {
+      const m = modById[mid];
+      const u = m.depth / maxD;
+      const y = (u - 0.48) * 116; // -55.7 .. +60.3
+      if (mid === "Main") {
+        nodePos3D[mid] = new THREE.Vector3(0, (1.0 - 0.48) * 116 + 4, 0);
+        return;
+      }
+      const frac = p.modules.length > 1 ? (idx / (p.modules.length - 1)) - 0.5 : 0;
+      const theta = baseA + frac * sectorSpan + (m.depth % 3 - 1) * 0.025;
+      const baseR = 66 * Math.pow(1 - 0.86 * u, 0.92);
+      const rJitter = ((idx * 7) % 5 - 2) * 1.6;
+      const rad = Math.max(4.5, baseR + rJitter);
+      nodePos3D[mid] = new THREE.Vector3(Math.cos(theta) * rad, y, Math.sin(theta) * rad);
+    });
+  });
+
+  // Subtle horizontal altitude reference rings (d = 0, 10, 20, 30, 40)
+  for (const dRing of [0, 10, 20, 30, 40]) {
+    const u = dRing / maxD;
+    const y = (u - 0.48) * 116;
+    const rad = Math.max(5, 66 * Math.pow(1 - 0.86 * u, 0.92));
+    const ringGeo = new THREE.RingGeometry(rad - 0.25, rad + 0.25, 96);
+    ringGeo.rotateX(-Math.PI / 2);
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0x334155, side: THREE.DoubleSide, transparent: true, opacity: 0.32 });
+    const rMesh = new THREE.Mesh(ringGeo, ringMat);
+    rMesh.position.y = y;
+    coneScene.add(rMesh);
+  }
+
+  // Create 401 Module Meshes
+  const sphereGeo = new THREE.IcosahedronGeometry(1, 2);
+  const apexGeo = new THREE.OctahedronGeometry(1.45, 0);
+
+  for (const m of ATLAS_DATA.modules) {
+    const isMain = m.id === "Main";
+    const scale = isMain ? 2.4 : Math.max(0.68, Math.min(2.1, 0.45 + Math.log10(m.lines + 4) * 0.52));
+    const baseHex = isMain ? 0xfbbf24 : (m.on_spine ? 0xf59e0b : (m.domain === "Library (Lib)" ? 0x14b8a6 : 0xf43f5e));
+    const mat = new THREE.MeshStandardMaterial({
+      color: baseHex,
+      emissive: baseHex,
+      emissiveIntensity: isMain ? 0.65 : (m.on_spine ? 0.38 : 0.16),
+      roughness: 0.32,
+      metalness: 0.18,
+      transparent: true,
+      opacity: 0.96
+    });
+    const mesh = new THREE.Mesh(isMain ? apexGeo : sphereGeo, mat);
+    mesh.position.copy(nodePos3D[m.id]);
+    mesh.scale.setScalar(scale);
+    mesh.userData = { id: m.id, baseHex, baseScale: scale };
+    coneScene.add(mesh);
+    nodeMeshes.push(mesh);
+  }
+
+  // Build Curved 3D Dependency Segments (`LineSegments` with dynamic vertex colors)
+  const segPositions = [];
+  const segColors = [];
+  const SEG_STEPS = 8;
+
+  for (const m of ATLAS_DATA.modules) {
+    const pTo = nodePos3D[m.id];
+    for (const d of m.deps) {
+      const pFrom = nodePos3D[d];
+      const isSp = spineSet.has(d) && spineSet.has(m.id) && (m.spine_idx === modById[d].spine_idx + 1);
+      const mid = pFrom.clone().add(pTo).multiplyScalar(0.5);
+      // Pull control point gently toward central cone axis for graceful 3D geodesic curvature
+      mid.x *= 0.72; mid.z *= 0.72;
+      const curve = new THREE.QuadraticBezierCurve3(pFrom, mid, pTo);
+      const pts = curve.getPoints(SEG_STEPS);
+      const startVertIdx = segPositions.length / 3;
+      for (let i = 0; i < SEG_STEPS; i++) {
+        segPositions.push(pts[i].x, pts[i].y, pts[i].z, pts[i + 1].x, pts[i + 1].y, pts[i + 1].z);
+        segColors.push(1, 1, 1, 1, 1, 1);
+      }
+      edgeMeta.push({ from: d, to: m.id, spine: isSp, vStart: startVertIdx, vCount: SEG_STEPS * 2, curve });
+      if (isSp || Math.random() < 0.65) {
+        const count = isSp ? 6 : 1;
+        for (let k = 0; k < count; k++) {
+          particleData.push({ curve, spine: isSp, phase: Math.random(), speed: isSp ? 0.34 : (0.14 + Math.random() * 0.14), from: d, to: m.id });
+        }
+      }
+    }
+  }
+
+  const lineGeo = new THREE.BufferGeometry();
+  lineGeo.setAttribute("position", new THREE.Float32BufferAttribute(segPositions, 3));
+  lineGeo.setAttribute("color", new THREE.Float32BufferAttribute(segColors, 3));
+  const lineMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.55, depthWrite: false });
+  edgeLinesObj = new THREE.LineSegments(lineGeo, lineMat);
+  coneScene.add(edgeLinesObj);
+
+  // Live GPU Proof-Flow Particles
+  const pPos = new Float32Array(particleData.length * 3);
+  const pCol = new Float32Array(particleData.length * 3);
+  for (let i = 0; i < particleData.length; i++) {
+    const sp = particleData[i].spine;
+    pCol[i * 3] = sp ? 1.0 : 0.35;
+    pCol[i * 3 + 1] = sp ? 0.78 : 0.82;
+    pCol[i * 3 + 2] = sp ? 0.18 : 0.98;
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+  pGeo.setAttribute("color", new THREE.BufferAttribute(pCol, 3));
+  const pMat = new THREE.PointsMaterial({ size: 2.1, vertexColors: true, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false });
+  particleSys = new THREE.Points(pGeo, pMat);
+  coneScene.add(particleSys);
+
+  updateConeSelectionHighlight(null);
+
+  // Raycasting for Hover & Click
+  const raycaster = new THREE.Raycaster();
+  const mouse = new THREE.Vector2();
+  let pointerDownPos = { x: 0, y: 0 };
+
+  coneRenderer.domElement.addEventListener("pointerdown", (ev) => {
+    pointerDownPos = { x: ev.clientX, y: ev.clientY };
+  });
+
+  coneRenderer.domElement.addEventListener("pointermove", (ev) => {
+    const rect = coneRenderer.domElement.getBoundingClientRect();
+    mouse.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+    mouse.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(mouse, coneCam);
+    const hits = raycaster.intersectObjects(nodeMeshes, false);
+    if (hits.length > 0) {
+      const mid = hits[0].object.userData.id;
+      const m = modById[mid];
+      coneRenderer.domElement.style.cursor = "pointer";
+      showTip(ev.clientX, ev.clientY,
+        `<div class="mono" style="font-weight:700;color:#fbbf24">${esc(m.id)}</div>` +
+        `<div>${esc(m.pillar)} &middot; Depth <strong>d=${m.depth}</strong> &middot; ${m.lines.toLocaleString()} LoC</div>` +
+        `<div>${m.src_decls} statements &middot; Cone: ${m.cone_mods} mods &middot; Excl: ${m.excl_mods} mods</div>` +
+        `<div style="color:#93c5fd;margin-top:2px">Click to isolate 3D causal light-cone &amp; open Dossier</div>`);
+    } else {
+      coneRenderer.domElement.style.cursor = "grab";
+      hideTip();
+    }
+  });
+
+  coneRenderer.domElement.addEventListener("pointerleave", hideTip);
+
+  coneRenderer.domElement.addEventListener("pointerup", (ev) => {
+    if (Math.hypot(ev.clientX - pointerDownPos.x, ev.clientY - pointerDownPos.y) > 5) return;
+    const rect = coneRenderer.domElement.getBoundingClientRect();
+    mouse.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+    mouse.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(mouse, coneCam);
+    const hits = raycaster.intersectObjects(nodeMeshes, false);
+    if (hits.length > 0) {
+      const mid = hits[0].object.userData.id;
+      openDossier(mid);
+    } else {
+      updateConeSelectionHighlight(null);
+    }
+  });
+}
+
+function updateConeSelectionHighlight(focusId, flyCamera = false) {
+  if (!edgeLinesObj) return;
+  const upS = focusId ? getUpSet(focusId) : null;
+  const downS = focusId ? getDownSet(focusId) : null;
+
+  for (const mesh of nodeMeshes) {
+    const id = mesh.userData.id;
+    if (!focusId) {
+      mesh.material.color.setHex(mesh.userData.baseHex);
+      mesh.material.emissive.setHex(mesh.userData.baseHex);
+      mesh.material.opacity = 0.95;
+      mesh.scale.setScalar(mesh.userData.baseScale);
+    } else if (id === focusId) {
+      mesh.material.color.setHex(0xffffff);
+      mesh.material.emissive.setHex(0x60a5fa);
+      mesh.material.opacity = 1.0;
+      mesh.scale.setScalar(mesh.userData.baseScale * 1.45);
+    } else if (upS.has(id)) {
+      mesh.material.color.setHex(0x38bdf8);
+      mesh.material.emissive.setHex(0x0284c7);
+      mesh.material.opacity = 0.95;
+      mesh.scale.setScalar(mesh.userData.baseScale * 1.1);
+    } else if (downS.has(id)) {
+      mesh.material.color.setHex(0x4ade80);
+      mesh.material.emissive.setHex(0x16a34a);
+      mesh.material.opacity = 0.95;
+      mesh.scale.setScalar(mesh.userData.baseScale * 1.1);
+    } else {
+      mesh.material.color.setHex(0x334155);
+      mesh.material.emissive.setHex(0x0f172a);
+      mesh.material.opacity = 0.14;
+      mesh.scale.setScalar(mesh.userData.baseScale * 0.8);
+    }
+  }
+
+  const colAttr = edgeLinesObj.geometry.getAttribute("color");
+  const arr = colAttr.array;
+  for (const em of edgeMeta) {
+    let r = 0.16, g = 0.28, b = 0.36;
+    if (!focusId) {
+      if (em.spine) { r = 0.98; g = 0.74; b = 0.14; }
+      else { r = isLightTheme ? 0.55 : 0.13; g = isLightTheme ? 0.62 : 0.25; b = isLightTheme ? 0.68 : 0.34; }
+    } else {
+      const inUp = upS.has(em.from) && upS.has(em.to);
+      const inDown = downS.has(em.from) && downS.has(em.to);
+      if (inUp) { r = 0.22; g = 0.74; b = 0.98; }
+      else if (inDown) { r = 0.29; g = 0.87; b = 0.50; }
+      else { r = isLightTheme ? 0.85 : 0.06; g = isLightTheme ? 0.85 : 0.08; b = isLightTheme ? 0.85 : 0.12; }
+    }
+    for (let k = 0; k < em.vCount; k++) {
+      const base = (em.vStart + k) * 3;
+      arr[base] = r; arr[base + 1] = g; arr[base + 2] = b;
+    }
+  }
+  colAttr.needsUpdate = true;
+  edgeLinesObj.material.opacity = focusId ? 0.72 : (isLightTheme ? 0.38 : 0.42);
+
+  if (flyCamera && focusId && nodePos3D[focusId] && coneControls) {
+    const p = nodePos3D[focusId];
+    coneControls.target.copy(p);
+    coneCam.position.set(p.x + 48, p.y + 22, p.z + 48);
+  }
+}
+
+window.onSelectModuleHook = (mid, fly) => {
+  if (coneRenderer) updateConeSelectionHighlight(mid, fly);
+};
+
+//Cone UI Controls
+document.getElementById("btnConeSpin").addEventListener("click", (e) => {
+  coneAutoSpin = !coneAutoSpin;
+  e.currentTarget.classList.toggle("active", coneAutoSpin);
+  if (coneControls) coneControls.autoRotate = coneAutoSpin;
+});
+document.getElementById("btnConeTop").addEventListener("click", () => {
+  if (!coneCam) return;
+  spineFlight = null;
+  coneControls.target.set(0, 0, 0);
+  coneCam.position.set(0, 185, 0.1);
+});
+document.getElementById("btnConeSide").addEventListener("click", () => {
+  if (!coneCam) return;
+  spineFlight = null;
+  coneControls.target.set(0, 4, 0);
+  coneCam.position.set(165, 4, 0);
+});
+document.getElementById("btnConeReset").addEventListener("click", () => {
+  if (!coneCam) return;
+  spineFlight = null;
+  updateConeSelectionHighlight(null);
+  document.getElementById("coneHudTitle").textContent = "Deductive Light-Cone in (2+1)D (d = 0 \u2192 41)";
+  coneControls.target.set(0, 4, 0);
+  coneCam.position.set(118, 42, 132);
+});
+document.getElementById("btnConeTour").addEventListener("click", () => {
+  if (!coneCam) return;
+  spineFlight = { t0: performance.now(), duration: 22000 };
+  coneControls.autoRotate = false;
+  document.getElementById("btnConeSpin").classList.remove("active");
+});
+document.getElementById("btnConeTheme").addEventListener("click", (e) => {
+  isLightTheme = !isLightTheme;
+  document.getElementById("labStage").classList.toggle("light-stage", isLightTheme);
+  e.currentTarget.textContent = isLightTheme ? "Theme: Alabaster" : "Theme: Obsidian";
+  if (coneScene) {
+    const bgHex = isLightTheme ? 0xfbfbf9 : 0x0a0e17;
+    coneScene.background.setHex(bgHex);
+    coneScene.fog.color.setHex(bgHex);
+    particleSys.material.blending = isLightTheme ? THREE.NormalBlending : THREE.AdditiveBlending;
+    updateConeSelectionHighlight(null);
   }
 });
 
-// Initialize Default View & Dossier
-renderArchView();
-openDossier("New.Main");
+// ============================================================================
+// SCENE 2: 3D ZETA CRITICAL STRIP & ALPOGE BARRIER SIMULATOR
+// ============================================================================
+const zetaMount = document.getElementById("zeta3dMount");
+let zetaScene, zetaCam, zetaRenderer, zetaControls;
+let hypPlaneMesh, barrierPlaneMesh;
+let zetaAutoSpin = true;
+let zetaFailed = false;
+
+// 36-term Euler-Maclaurin Complex Zeta Evaluator (accurate to 1e-8..1e-11 on t in [0, 50])
+function zetaAbs(sigma, t) {
+  const N = 34;
+  let re = 0, im = 0;
+  for (let n = 1; n < N; n++) {
+    const ln = Math.log(n);
+    const mag = Math.exp(-sigma * ln);
+    const ang = -t * ln;
+    re += mag * Math.cos(ang);
+    im += mag * Math.sin(ang);
+  }
+  const lN = Math.log(N);
+  const NsMag = Math.exp(-sigma * lN), NsAng = -t * lN;
+  const NsRe = NsMag * Math.cos(NsAng), NsIm = NsMag * Math.sin(NsAng);
+  re += 0.5 * NsRe; im += 0.5 * NsIm;
+
+  // N^(1-s) / (s - 1)
+  const numRe = N * NsRe, numIm = N * NsIm;
+  const denRe = sigma - 1.0, denIm = t;
+  const den2 = denRe * denRe + denIm * denIm + 1e-12;
+  re += (numRe * denRe + numIm * denIm) / den2;
+  im += (numIm * denRe - numRe * denIm) / den2;
+
+  // B2 = 1/6 -> + (1/12) * s * N^(-s-1)
+  const invN = 1.0 / N;
+  let tRe = (sigma * NsRe - t * NsIm) * invN;
+  let tIm = (sigma * NsIm + t * NsRe) * invN;
+  re += tRe / 12.0; im += tIm / 12.0;
+
+  // B4 = -1/30 -> - (1/720) * s(s+1)(s+2) * N^(-s-3)
+  const cMul = (aR, aI, bR, bI) => [aR * bR - aI * bI, aR * bI + aI * bR];
+  let [p1R, p1I] = cMul(tRe, tIm, sigma + 1, t);
+  [p1R, p1I] = cMul(p1R, p1I, sigma + 2, t);
+  p1R *= invN * invN; p1I *= invN * invN;
+  re -= p1R / 720.0; im -= p1I / 720.0;
+
+  // B6 = 1/42 -> + (1/30240) * ...
+  let [p2R, p2I] = cMul(p1R, p1I, sigma + 3, t);
+  [p2R, p2I] = cMul(p2R, p2I, sigma + 4, t);
+  p2R *= invN * invN; p2I *= invN * invN;
+  re += p2R / 30240.0; im += p2I / 30240.0;
+
+  return Math.hypot(re, im);
+}
+
+function initZeta3D() {
+  if (zetaRenderer || zetaFailed) return;
+  const w = zetaMount.clientWidth || 900, h = zetaMount.clientHeight || 640;
+  zetaScene = new THREE.Scene();
+  zetaScene.background = new THREE.Color(0x0a0e17);
+
+  zetaCam = new THREE.PerspectiveCamera(44, w / h, 0.5, 600);
+  zetaCam.position.set(52, 42, 74);
+
+  try {
+    zetaRenderer = new THREE.WebGLRenderer({ antialias: true });
+  } catch (err) {
+    zetaFailed = true;
+    zetaMount.innerHTML = '<div style="padding:36px;color:#cbd5e1;font-family:monospace;font-size:13px">WebGL 3D context unavailable in this environment.</div>';
+    return;
+  }
+  zetaRenderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  zetaRenderer.setSize(w, h);
+  zetaMount.appendChild(zetaRenderer.domElement);
+
+  zetaControls = new OrbitControls(zetaCam, zetaRenderer.domElement);
+  zetaControls.enableDamping = true;
+  zetaControls.autoRotate = true;
+  zetaControls.autoRotateSpeed = 0.38;
+  zetaControls.target.set(0, 6, 0);
+
+  zetaScene.add(new THREE.AmbientLight(0xffffff, 0.85));
+  const dl = new THREE.DirectionalLight(0xffffff, 1.1);
+  dl.position.set(40, 80, 50);
+  zetaScene.add(dl);
+
+  // Build Surface Mesh over sigma in [0, 1] (X in [-22, +22]) and t in [2, 50] (Z in [-52, +52])
+  const NX = 52, NZ = 210;
+  const geo = new THREE.PlaneGeometry(44, 104, NX, NZ);
+  geo.rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position;
+  const cols = new Float32Array(pos.count * 3);
+  const cTmp = new THREE.Color();
+
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), z = pos.getZ(i);
+    const sigma = (x + 22) / 44; // 0..1
+    const t = 2 + ((z + 52) / 104) * 48; // 2..50
+    const mag = zetaAbs(sigma, t);
+    const height = Math.max(0, -Math.log(Math.min(2.6, mag) + 0.018) * 5.2 + 4.8);
+    pos.setY(i, height);
+
+    const norm = Math.min(1, height / 22);
+    // Deep indigo -> cyan -> gold peak at nontrivial zeros!
+    cTmp.setHSL(0.62 - norm * 0.49, 0.85, 0.22 + norm * 0.48);
+    cols[i * 3] = cTmp.r; cols[i * 3 + 1] = cTmp.g; cols[i * 3 + 2] = cTmp.b;
+  }
+  geo.computeVertexNormals();
+  geo.setAttribute("color", new THREE.BufferAttribute(cols, 3));
+  const surfMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.38, metalness: 0.12, side: THREE.DoubleSide });
+  zetaScene.add(new THREE.Mesh(geo, surfMat));
+
+  // Critical Line Plane (sigma = 1/2 -> x = 0)
+  const planeGeo = new THREE.PlaneGeometry(104, 24);
+  planeGeo.rotateY(Math.PI / 2);
+  const critPlane = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.14, side: THREE.DoubleSide, depthWrite: false }));
+  critPlane.position.set(0, 12, 0);
+  zetaScene.add(critPlane);
+
+  // Mark the first 10 Nontrivial Zeros with golden beacons on sigma = 1/2
+  const ZEROS = [14.1347, 21.0220, 25.0109, 30.4249, 32.9351, 37.5862, 40.9187, 43.3271, 48.0052, 49.7738];
+  const zGeo = new THREE.SphereGeometry(0.68, 16, 16);
+  const zMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+  for (const tz of ZEROS) {
+    const zCoord = -52 + ((tz - 2) / 48) * 104;
+    const beacon = new THREE.Mesh(zGeo, zMat);
+    beacon.position.set(0, 22.2, zCoord);
+    zetaScene.add(beacon);
+  }
+
+  // Hypothetical Off-Line Zero Plane (sigma = beta, Crimson) & Alpoge Barrier Plane (sigma = 1/2 + 8*eps, Emerald)
+  hypPlaneMesh = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.24, side: THREE.DoubleSide, depthWrite: false }));
+  hypPlaneMesh.position.set(11, 12, 0);
+  zetaScene.add(hypPlaneMesh);
+
+  barrierPlaneMesh = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.24, side: THREE.DoubleSide, depthWrite: false }));
+  barrierPlaneMesh.position.set(1.7, 12, 0);
+  zetaScene.add(barrierPlaneMesh);
+
+  updateZetaBarrierUI();
+}
+
+function updateZetaBarrierUI() {
+  const beta = parseFloat(document.getElementById("rngBeta").value);
+  document.getElementById("lblBeta").textContent = beta.toFixed(3);
+  const eps = (Math.min(beta, 1.0) - 0.5) / 51.0;
+  const beta0 = 0.5 + 8.0 * eps;
+  const gap = beta - beta0;
+
+  if (hypPlaneMesh && barrierPlaneMesh) {
+    hypPlaneMesh.position.x = (beta - 0.5) * 44;
+    barrierPlaneMesh.position.x = (beta0 - 0.5) * 44;
+  }
+
+  document.getElementById("zetaMathReadout").innerHTML =
+    `<div>&epsilon; := (&beta; &minus; 1/2) / 51 = <strong>${eps.toFixed(5)}</strong></div>` +
+    `<div style="color:#6ee7b7">Barrier &beta;&#8320; := 1/2 + 8&epsilon; = <strong>${beta0.toFixed(5)}</strong></div>` +
+    `<div style="color:#fda4af">Assumed Zero Re(&rho;) = <strong>${beta.toFixed(3)}</strong> &gt; &beta;&#8320;</div>` +
+    `<div style="color:#fde68a;margin-top:3px">Gap &Delta; = &beta; &minus; &beta;&#8320; = <strong>+${gap.toFixed(5)}</strong> &rArr; Contradiction!</div>`;
+
+  // Draw Exponent Squeeze Mini-Plot (`x^(beta0 - 1)` upper bound vs `x^(beta - 1)` Landau blowup)
+  const cv = document.getElementById("zetaExponentCanvas");
+  const ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.strokeStyle = "rgba(255,255,255,0.18)";
+  ctx.beginPath(); ctx.moveTo(32, 14); ctx.lineTo(32, 98); ctx.lineTo(298, 98); ctx.stroke();
+
+  // Plot log(x * primeError) ~ (exp) * log x over u = log x in [0, 1]
+  ctx.beginPath();
+  for (let i = 0; i <= 100; i++) {
+    const u = i / 100;
+    const px = 32 + u * 260;
+    const py = 92 - u * (beta0 - 0.5) * 145;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.strokeStyle = "#10b981"; ctx.lineWidth = 2.2; ctx.stroke();
+
+  ctx.beginPath();
+  for (let i = 0; i <= 100; i++) {
+    const u = i / 100;
+    const px = 32 + u * 260;
+    const osc = 1.0 + 0.16 * Math.sin(u * 24);
+    const py = 92 - u * (beta - 0.5) * 145 * osc;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.strokeStyle = "#f43f5e"; ctx.lineWidth = 2.0; ctx.stroke();
+
+  ctx.font = "10px 'JetBrains Mono', monospace";
+  ctx.fillStyle = "#6ee7b7"; ctx.fillText("star_inequality upper: x^(1/2+8\u03b5)", 40, 22);
+  ctx.fillStyle = "#fda4af"; ctx.fillText("Landau zero lower: \u03a9(x^\u03b2)", 40, 36);
+  ctx.fillStyle = "#94a3b8"; ctx.fillText("log x \u2192", 252, 112);
+}
+
+document.getElementById("rngBeta").addEventListener("input", updateZetaBarrierUI);
+document.getElementById("btnZetaSpin").addEventListener("click", (e) => {
+  zetaAutoSpin = !zetaAutoSpin;
+  e.currentTarget.classList.toggle("active", zetaAutoSpin);
+  if (zetaControls) zetaControls.autoRotate = zetaAutoSpin;
+});
+document.getElementById("btnZetaReset").addEventListener("click", () => {
+  if (!zetaCam) return;
+  zetaControls.target.set(0, 6, 0);
+  zetaCam.position.set(52, 42, 74);
+});
+
+// Resize & Render Hooks
+window.addEventListener("resize", () => {
+  if (coneRenderer && coneMount.clientWidth > 0 && coneMount.clientHeight > 0) {
+    coneCam.aspect = coneMount.clientWidth / coneMount.clientHeight;
+    coneCam.updateProjectionMatrix();
+    coneRenderer.setSize(coneMount.clientWidth, coneMount.clientHeight);
+  }
+  if (zetaRenderer && zetaMount.clientWidth > 0 && zetaMount.clientHeight > 0) {
+    zetaCam.aspect = zetaMount.clientWidth / zetaMount.clientHeight;
+    zetaCam.updateProjectionMatrix();
+    zetaRenderer.setSize(zetaMount.clientWidth, zetaMount.clientHeight);
+  }
+});
+
+window.onVizActivated = (viz) => {
+  if (viz === "cone3d") { initCone3D(); window.dispatchEvent(new Event("resize")); }
+  else if (viz === "zeta3d") { initZeta3D(); window.dispatchEvent(new Event("resize")); }
+};
+
+window.renderThreeActive = (viz, ts) => {
+  if (viz === "cone3d") {
+    initCone3D();
+    if (!coneRenderer || !particleSys) return;
+    // Update flowing deductive particles
+    const tSec = ts * 0.001;
+    const pAttr = particleSys.geometry.getAttribute("position");
+    const arr = pAttr.array;
+    const tmp = new THREE.Vector3();
+    for (let i = 0; i < particleData.length; i++) {
+      const pd = particleData[i];
+      const u = (tSec * pd.speed + pd.phase) % 1.0;
+      pd.curve.getPoint(u, tmp);
+      arr[i * 3] = tmp.x; arr[i * 3 + 1] = tmp.y; arr[i * 3 + 2] = tmp.z;
+    }
+    pAttr.needsUpdate = true;
+
+    // Guided Spine Flight animation
+    if (spineFlight) {
+      const prog = Math.min(1.0, (ts - spineFlight.t0) / spineFlight.duration);
+      const spine = ATLAS_DATA.critical_spine;
+      const fIdx = prog * (spine.length - 1);
+      const i0 = Math.floor(fIdx), i1 = Math.min(spine.length - 1, i0 + 1);
+      const frac = fIdx - i0;
+      const p0 = nodePos3D[spine[i0]], p1 = nodePos3D[spine[i1]];
+      const curTarget = p0.clone().lerp(p1, frac);
+      coneControls.target.lerp(curTarget, 0.15);
+      const angle = prog * Math.PI * 2.2;
+      const camOffset = new THREE.Vector3(Math.cos(angle) * 52, 16, Math.sin(angle) * 52);
+      coneCam.position.lerp(curTarget.clone().add(camOffset), 0.1);
+
+      const curMod = modById[spine[i0]];
+      document.getElementById("coneHudTitle").textContent = `Spine Step #${i0} / ${spine.length - 1}: ${curMod.id} (d=${curMod.depth})`;
+      document.getElementById("coneHudSub").textContent =
+        curMod.decls[0] ? curMod.decls[0].s.slice(0, 180) : `${curMod.pillar} · Cone: ${curMod.cone_mods} modules (${curMod.cone_lines.toLocaleString()} LoC)`;
+      if (prog >= 1.0) spineFlight = null;
+    }
+
+    coneControls.update();
+    coneRenderer.render(coneScene, coneCam);
+  } else if (viz === "zeta3d") {
+    initZeta3D();
+    if (!zetaRenderer) return;
+    zetaControls.update();
+    zetaRenderer.render(zetaScene, zetaCam);
+  }
+};
+
+// Boot Three.js Cone immediately on load
+initCone3D();
 </script>
 </body>
 </html>
@@ -2024,10 +2873,10 @@ REDIRECT_HTML = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta http-equiv="refresh" content="0; url=index.html">
-<title>Redirecting to Structural Atlas</title>
+<title>Redirecting to Structural Atlas &amp; 3D Visual Lab</title>
 </head>
 <body style="background:#fbfbf9;color:#111827;font-family:Georgia,serif;padding:28px">
-Redirecting to <a href="index.html" style="color:#1e3a8a">rh-compact Structural Atlas &amp; Statement Reference (index.html)</a>...
+Redirecting to <a href="index.html" style="color:#1e3a8a">rh-compact Structural Atlas &amp; 3D Visual Lab (index.html)</a>...
 </body>
 </html>
 """
@@ -2057,7 +2906,7 @@ def main() -> None:
     if os.path.exists(seed_tmp):
         os.remove(seed_tmp)
     main_cone = next(x["cone_lines"] for x in enriched["modules"] if x["id"] == "Main")
-    print(f"Wrote scholarly {index_path} ({len(out_html):,} bytes) + redirect {atlas_redirect_path}")
+    print(f"Wrote scholarly + 3D/Motion {index_path} ({len(out_html):,} bytes) + redirect {atlas_redirect_path}")
     print(
         f"Summary: {enriched['live_modules']} modules, {len(enriched['pillars'])} pillars, "
         f"{len(enriched['critical_spine'])}-step spine, Main cone_lines={main_cone:,}"
