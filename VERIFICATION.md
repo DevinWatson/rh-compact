@@ -14,8 +14,9 @@ lake env lean VerifyMain.lean
 
 **Verbatim `lake build Main` tail:**
 ```text
+    
   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-ℹ [9446/9448] Built New.Main (58s)
+ℹ [9446/9448] Replayed New.Main
 info: src/New/Main.lean:118:48: Try this:
   [apply] ring_nf
   
@@ -24,7 +25,6 @@ info: src/New/Main.lean:118:48: Try this:
   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
 info: src/New/Main.lean:135:2: Try this:
   [apply] field_simp
-✔ [9447/9448] Built Main (3.2s)
 Build completed successfully (9448 jobs).
 ```
 
@@ -63,8 +63,8 @@ VERIFY_MAIN_OK: all 5 RH/GRH theorems strictly use <= [propext, Classical.choice
 
 Executed `lake env lean --run scripts/stage3/lean_cone_extractor.lean Main Main,Statements,New,Lib rh_cone.json`:
 - **Compiled local modules in `Main` import cone:** `401` / `401` (`100%` of shipped `src/` modules mapped in `STATEMENTS.md`, `blueprint/src/content.tex`, and `docs/index.html`).
-- **Term-reachable local modules:** `401`.
-- **Reachable kernel constants from `Main`:** `15,855` / `18,858` non-internal local constants.
+- **Term-reachable local modules:** `347`.
+- **Reachable kernel constants from `Main`:** `11,487` / `18,858` non-internal local constants.
 
 ---
 

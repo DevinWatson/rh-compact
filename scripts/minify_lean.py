@@ -18,7 +18,7 @@ FROZEN_FILES = {"Statements.lean", "Main.lean", "Challenge.lean"}
 COLON_KEYWORDS = {
     "instance", "theorem", "lemma", "def", "abbrev", "structure", "class", "inductive",
     "where", "have", "let", "show", "fun", "match", "in", "by", "do", "example",
-    "noncomputable", "private", "protected", "partial", "unsafe", "opaque", "axiom",
+    "noncomputable", "public", "meta", "private", "protected", "partial", "unsafe", "opaque", "axiom",
     "suffices", "obtain", "rcases", "rintro", "intro", "set", "with", "extends",
     "deriving", "variable", "universe", "open", "export", "import", "attribute",
     "namespace", "section", "end", "if", "then", "else", "for", "return", "from",
@@ -211,6 +211,9 @@ def compact_blocks(lines, level=3):
 
 def strip_redundant_imports(text, mod, local_mods, trans):
     lines = text.splitlines()
+    # Under Lean 4.35 `module` system, non-public `import` is not transitively re-exported; skip naive stripping.
+    if any(l.strip() == "module" for l in lines[:5]):
+        return text, 0
     imp_indices, imps = [], []
     for i, l in enumerate(lines):
         if l.startswith("import "):

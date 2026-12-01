@@ -23,11 +23,17 @@ FROZEN = {"Statements", "Main"}
 def extract_imports_and_body(text):
     lines = text.splitlines()
     imps, body = [], []
+    has_mod_kw = False
     in_header = True
     for l in lines:
-        if in_header and l.startswith("import "):
-            imps.append(l.split()[1])
-        elif in_header and not l.strip():
+        st = l.strip()
+        if in_header and st == "module":
+            has_mod_kw = True
+            continue
+        m_imp = re.match(r"^((?:public\s+|meta\s+)*import)\s+(\S+)", l) if in_header else None
+        if m_imp:
+            imps.append(m_imp.group(2) if not has_mod_kw else f"{m_imp.group(1)} {m_imp.group(2)}")
+        elif in_header and not st:
             continue
         else:
             in_header = False
@@ -42,11 +48,11 @@ def scan_scope_stack(body_lines):
         # Only top-level or col-0 scope commands
         if not l or l[0].isspace():
             continue
-        m = re.match(r"^(?:noncomputable\s+)?namespace\s+(\S+)\s*$", l)
+        m = re.match(r"^(?:public\s+|noncomputable\s+)*namespace\s+(\S+)\s*$", l)
         if m:
             stack.append(("ns", m.group(1)))
             continue
-        m = re.match(r"^(?:noncomputable\s+)?section(?:\s+(\S+))?\s*$", l)
+        m = re.match(r"^(?:public\s+|noncomputable\s+)*section(?:\s+(\S+))?\s*$", l)
         if m:
             stack.append(("sec", m.group(1) or ""))
             continue

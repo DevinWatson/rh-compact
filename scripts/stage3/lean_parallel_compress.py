@@ -14,6 +14,7 @@ Implements all 5 performance & efficiency levers:
 from __future__ import annotations
 import argparse
 import concurrent.futures
+import fnmatch
 import json
 import os
 import re
@@ -24,8 +25,8 @@ import time
 from pathlib import Path
 
 DECL_START_RE = re.compile(
-    r"^(\s*)(?:@\[.*?\]\s*)*(?:(?:private|protected|noncomputable|partial|unsafe|scoped|local)\s+)*"
-    r"(theorem|lemma|def|abbrev|structure|class|inductive|instance|axiom)\s+([A-Za-z0-9_'.]+)"
+    r"^(\s*)(?:@\[.*?\]\s*)*(?:(?:public|meta|private|protected|noncomputable|partial|unsafe|scoped|local)\s+)*"
+    r"(theorem|lemma|def|abbrev|structure|class|inductive|instance|axiom)\s+([A-Za-z0-9_'.«»]+)"
 )
 
 CONT_PREFIXES = ("|", "·", "where", ":=", "deriving", "with", "in", "by")
@@ -271,33 +272,93 @@ def main():
     ap.add_argument("--mode", choices=["readable", "smallest"], required=True)
     ap.add_argument("--workers", type=int, default=64)
     ap.add_argument("--frozen", default="")
+    ap.add_argument("--exclude-globs", default="", help="Comma-separated globs to skip (e.g. 'Certificates/Data/**,*IncludeStr*')")
     ap.add_argument("--golf", action="store_true", help="Enable heartbeat-gated 1-line tactic closer ladder")
     args = ap.parse_args()
 
     repo = Path(args.repo).resolve()
     cone = json.loads(Path(args.cone_json).read_text(encoding="utf-8"))
     frozen = {x.strip() for x in args.frozen.split(",") if x.strip()}
+    exclude_globs = [x.strip() for x in args.exclude_globs.split(",") if x.strip()]
 
     dead_by_mod: dict[str, set[str]] = {}
     for d in cone.get("dead_decls", []):
+        if d.get("aux", False):
+            continue
         mod = d["module"]
         short = d["name"].split(".")[-1]
         dead_by_mod.setdefault(mod, set()).add(short)
 
     dead_mods = set(cone.get("dead_modules", []))
+    mod_deps: dict[str, list[str]] = cone.get("module_deps", {})
     removed_mods = 0
-    src_root = repo / args.src_dir
+    actually_deleted_mods: set[str] = set()
+    src_root = (repo / args.src_dir).resolve()
     for dm in sorted(dead_mods):
-        rel = Path(args.src_dir) / Path(*dm.split(".")).with_suffix(".lean")
-        if str(rel) in frozen:
+        rel = (src_root / Path(*dm.split(".")).with_suffix(".lean")).relative_to(repo)
+        rel_str = str(rel).replace("\\", "/")
+        if rel_str in frozen or any(fnmatch.fnmatch(rel_str, pat) for pat in exclude_globs):
             continue
         fp = repo / rel
         if fp.exists():
             fp.unlink()
+            actually_deleted_mods.add(dm)
             removed_mods += 1
 
+    # Forward imports of deleted dead modules in surviving files (`public import`-aware)
+    if actually_deleted_mods:
+        imp_re = re.compile(r"^((?:public\s+|meta\s+)*import)\s+(\S+)(.*)$")
+        memo_exp: dict[str, list[str]] = {}
+
+        def expand_live(m: str) -> list[str]:
+            if m in memo_exp:
+                return memo_exp[m]
+            if m not in actually_deleted_mods:
+                memo_exp[m] = [m]
+                return [m]
+            memo_exp[m] = []
+            res: list[str] = []
+            for child in mod_deps.get(m, []):
+                for x in expand_live(child):
+                    if x not in res:
+                        res.append(x)
+            memo_exp[m] = res
+            return res
+
+        for fp in sorted(src_root.rglob("*.lean")):
+            if ".lake" in fp.parts or ".git" in fp.parts:
+                continue
+            rel_s = str(fp.relative_to(repo)).replace("\\", "/")
+            if rel_s in frozen:
+                continue
+            txt = fp.read_text(encoding="utf-8")
+            if not any(dm in txt for dm in actually_deleted_mods):
+                continue
+            new_lines: list[str] = []
+            seen_imps: set[tuple[str, str]] = set()
+            changed_imp = False
+            for ln in txt.splitlines():
+                mm = imp_re.match(ln)
+                if mm and mm.group(2) in actually_deleted_mods:
+                    changed_imp = True
+                    kw, tgt, tail = mm.group(1), mm.group(2), mm.group(3)
+                    for repl in expand_live(tgt):
+                        if (kw, repl) not in seen_imps:
+                            seen_imps.add((kw, repl))
+                            new_lines.append(f"{kw} {repl}{tail}")
+                else:
+                    if mm:
+                        seen_imps.add((mm.group(1), mm.group(2)))
+                    new_lines.append(ln)
+            if changed_imp:
+                fp.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
+
     # LPT (Longest-Processing-Time-First) scheduling: largest files first!
-    files = sorted(src_root.rglob("*.lean"), key=lambda p: p.stat().st_size, reverse=True)
+    files = [
+        fp for fp in sorted(src_root.rglob("*.lean"), key=lambda p: p.stat().st_size, reverse=True)
+        if ".lake" not in fp.parts and ".git" not in fp.parts
+        and not any(fnmatch.fnmatch(str(fp.relative_to(repo)).replace("\\", "/"), pat) for pat in exclude_globs)
+    ]
     tasks = []
     for fp in files:
         rel = fp.relative_to(repo)

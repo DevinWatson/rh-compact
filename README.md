@@ -38,12 +38,13 @@ Expected result from `VerifyMain.lean`:
 - **`VerifyMain.lean`**: Standalone kernel axiom & expanded-signature verification gate checking all 5 headline theorems.
 - **`Challenge.lean` & `comparator.json`**: Upstream Palomar Comparator harness (`Challenge.lean` intentionally holds `sorry` theorem stubs as required by Comparator; both files preserved byte-for-byte from upstream, while `lakefile.toml` adds `"-j1"` to `moreLeanArgs` for multi-core build stability).
 - **Proof Maps & Statement Catalogs (100% synchronized across all `401` modules):**
-  - [`docs/index.html`](docs/index.html) — Interactive pan/zoom DAG explorer, RH spine visualizer, and module inspector (`874 KB`, **[live on GitHub Pages](https://devinwatson.github.io/rh-compact/)**; `docs/PROOF_ATLAS.html` redirects to `docs/index.html`).
-  - [`STATEMENTS.md`](STATEMENTS.md) — Extracted catalog of Lean theorem, lemma, definition, and structure signatures across all `401` modules (`405 KB`).
-  - [`blueprint/src/content.tex`](blueprint/src/content.tex) — Auto-generated module-level LaTeX dependency outline with `\lean{}` tags keyed to real kernel constants (`410 KB`).
-- **Compaction & Reachability Tooling:**
+  - [`docs/index.html`](docs/index.html) — Scholarly structural atlas, 37×37 pillar constant-flow matrix, endgame deduction explorer, and 401-module statement directory (`4780 KB`, **[live on GitHub Pages](https://devinwatson.github.io/rh-compact/)**; `docs/PROOF_ATLAS.html` redirects to `docs/index.html`).
+  - [`STATEMENTS.md`](STATEMENTS.md) — Extracted catalog of delaborated Lean theorem, lemma, definition, and structure signatures across all `401` modules (`763 KB`).
+  - [`blueprint/src/content.tex`](blueprint/src/content.tex) — Auto-generated module-level LaTeX dependency outline with `\lean{}` tags keyed to real kernel constants (`609 KB`).
+- **Compaction & Reachability Tooling (Repo-Agnostic, Including `AxiomMath/CFSG`):**
+  - [`docs/COMPRESSION_GUIDE.md`](docs/COMPRESSION_GUIDE.md) — Architecture, performance optimizations, and step-by-step guide for running the compaction & cone-extraction suite on arbitrary Lean `v4.35.0` repositories (including `AxiomMath/CFSG` under `requiresModuleSystem = true`).
   - `scripts/` — Stage 1–2 source compaction, module consolidation, AST parse checking, and reachability audit scripts (`rhmin.py`, `ultra_compress.py`, `consolidate_modules.py`, `minify_lean.py`, `analyze_compression.py`, `reachability_audit.lean`, `reachability_main.lean`, `check_parse.lean`).
-  - `scripts/stage3/` — Dependency-cone extraction, per-declaration fallback delta-debugging, Stage 3.5 pruning/golfing, atlas/statements generation, and automated audit verification (`lean_cone_extractor.lean`, `compress_fallback_files.py`, `lean_parallel_compress.py`, `lean_parallel_compress_v3.py`, `build_proof_atlas.py`, `build_interactive_atlas.py`, `generate_docs_and_audit.py`, `adversarial_self_check.py`, `run_cloud_remediation.sh`).
+  - `scripts/stage3/` — Local `.olean`/`.olean.private` cone extraction, `MetaM` kernel telemetry & signature delaboration, 1-pass `lean --json` speculative tactic golfing, scholarly atlas generation, and automated audit verification (`lean_cone_extractor.lean`, `dump_rich_telemetry.lean`, `compress_fallback_files.py`, `lean_parallel_compress.py`, `lean_parallel_compress_v3.py`, `build_proof_atlas.py`, `build_interactive_atlas.py`, `generate_docs_and_audit.py`, `adversarial_self_check.py`, `run_cloud_remediation.sh`).
 
 ## Attribution & License
 

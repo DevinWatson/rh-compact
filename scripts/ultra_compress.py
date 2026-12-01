@@ -21,16 +21,16 @@ import minify_lean as ml
 FROZEN_FILES = {"Statements.lean", "Main.lean", "Challenge.lean"}
 
 TOP_BLOCK_START = re.compile(
-    r"^(?:@\[.*?\]\s*)*(?:private\s+|protected\s+|noncomputable\s+)?(?:structure|class|inductive)\b"
+    r"^(?:@\[.*?\]\s*)*(?:(?:public|private|protected|noncomputable|meta)\s+)*(?:structure|class|inductive)\b"
 )
 END_BLOCK_KW = re.compile(r"(?:\bby|\bwith|\bwhere|\bcalc|\bdo|\bmatch|\bin|=>|·|\||<;>|\?_|\?)\s*$")
 START_LAYOUT_LINE = re.compile(
-    r"^(?:\||·|where\b|with\b|deriving\b|end\b|section\b|namespace\b|calc\b|match\b|"
+    r"^(?:\||·|where\b|with\b|deriving\b|end\b|(?:public\s+)?section\b|namespace\b|calc\b|match\b|"
     r"if\b|then\b|else\b|induction\b|induction'\b|cases\b|cases'\b|conv\b|wlog\b|suffices\b|"
     r"focus\b|all_goals\b|any_goals\b|have\b|let\b|obtain\b|set\b|show\b)"
 )
 CMD_NO_FOLD = re.compile(
-    r"^(?:import|namespace|section|end|noncomputable\s+section)\b"
+    r"^(?:module\b|(?:public\s+|meta\s+)*import\b|namespace\b|(?:public\s+|noncomputable\s+)*section\b|end\b)"
 )
 CHAIN_SAFE_START = re.compile(
     r"^(?:exact|apply|refine|rw|erw|rwa|simp|simpa|dsimp|simp_all|simp_rw|ring|ring_nf|"

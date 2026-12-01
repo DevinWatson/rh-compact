@@ -73,13 +73,16 @@ fi
 
 lake env lean VerifyMain.lean 2>&1 | tee logs/verify_main.log
 
-echo "=== [5/6] Extracting authoritative 401-module cone & regenerating Atlas, Statements, Blueprint, README, VERIFICATION ==="
+echo "=== [5/6] Extracting authoritative 401-module cone + rich MetaM kernel telemetry & regenerating Scholarly Atlas ==="
 lake env lean --run scripts/stage3/lean_cone_extractor.lean Main Main,Statements,New,Lib rh_cone.json \
   | tee logs/cone_final.log
 
+RICH_TELEMETRY_OUT="$TARGET_REPO/rh_rich_telemetry.json" lake env lean scripts/stage3/dump_rich_telemetry.lean \
+  | tee logs/rich_telemetry.log || echo "WARN: dump_rich_telemetry fallback to source signatures"
+
 python3 -u scripts/stage3/build_proof_atlas.py \
-  --repo "$TARGET_REPO" --cone-json rh_cone.json \
-  --title "rh-compact — Statements-Preserved Compact Lean 4 Formalization"
+  --repo "$TARGET_REPO" --cone-json rh_cone.json --rich-json "$TARGET_REPO/rh_rich_telemetry.json" \
+  --title "rh-compact — Formalization of the Generalized Riemann Hypothesis"
 
 python3 -u scripts/stage3/build_interactive_atlas.py --repo "$TARGET_REPO"
 
@@ -93,6 +96,6 @@ python3 -u scripts/stage3/generate_docs_and_audit.py \
 
 echo "=== [6/6] Running Automated Adversarial Self-Check Gate & Cleaning Temp Files ==="
 python3 -u scripts/stage3/adversarial_self_check.py --repo "$TARGET_REPO" --require-headers
-rm -rf "$BACKUP_SRC" "${BACKUP_SRC}_post_fb" rh_cone.json logs
+rm -rf "$BACKUP_SRC" "${BACKUP_SRC}_post_fb" rh_cone.json rh_rich_telemetry.json logs
 
 echo "=== CLOUD REMEDIATION COMPLETE AND 100% VERIFIED ==="
