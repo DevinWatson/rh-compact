@@ -1,4 +1,4 @@
-import New.Filling.BesselSystem
+import New.Filling.BesselSystem -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Transference.MassBasic
 noncomputable section
 open Finset Set NumberField MeasureTheory Matrix Real Fintype Fin Complex Classical Valued

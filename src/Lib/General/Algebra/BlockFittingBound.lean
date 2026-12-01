@@ -1,4 +1,4 @@
-import Lib.General.Algebra.GeneralisedIndex
+import Lib.General.Algebra.GeneralisedIndex -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.Algebra.FittingDuality
 import Lib.CM.LocalHeight.IsogenyIntegrality
 open IsDiscreteValuationRing Matrix Module Submodule Fintype Ideal LinearMap

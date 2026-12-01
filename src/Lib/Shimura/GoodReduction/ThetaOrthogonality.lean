@@ -1,4 +1,4 @@
-import Lib.CM.Sigma.SigmaFunction
+import Lib.CM.Sigma.SigmaFunction -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Complex Filter Module NNReal QuotientAddGroup Set Submodule thetaSpace ZSpan
 variable {V:Type} [FinComplexSpace V] {L:Submodule ℤ V} {v:Valuation ℂ ℝ≥0} {B B':LatticeForm L} (B:LatticeForm L)
 def torsionPoints (L:Submodule ℤ V):=((torsion' ℤ _ (nonZeroDivisors ℕ)).comap L.mkQ).copy

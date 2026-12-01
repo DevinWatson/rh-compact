@@ -1,4 +1,4 @@
-import Lib.General.Algebra.DepthBounds
+import Lib.General.Algebra.DepthBounds -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.CM.FormalGroup.FormalHeight
 section
 section

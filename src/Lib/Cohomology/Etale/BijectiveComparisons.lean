@@ -1,4 +1,4 @@
-import Lib.General.Algebra.TangentNakayama
+import Lib.General.Algebra.TangentNakayama -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Cohomology.Hodge.WitnessCocycles
 section
 structure LongExactSeq.{u} where

@@ -1,4 +1,4 @@
-import Lib.Weil.MixedModel.EquivariantCoefficients
+import Lib.Weil.MixedModel.EquivariantCoefficients -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 open Matrix MeasureTheory Space G MatMul Finset BigOperators Equiv Fintype Function MulChar IsPartner SemilocalField
 lemma partner_block {n a b R} [Fintype n] [Fintype a] [Fintype b] [CommRing R] (e:b⊕a≃n) (χ : MulChar R ℂ) (f:_→ ℂ):IsPartner ⊤ e χ (fun x↦let x:=x.submatrix id e; χ⁻¹ x.toCols₂.det*f (x.toCols₂⁻¹*x.toCols₁)) fun y↦let y:=y.submatrix e id; χ⁻¹ y.toRows₁.det*f (-(y.toRows₂*y.toRows₁⁻¹)):=by

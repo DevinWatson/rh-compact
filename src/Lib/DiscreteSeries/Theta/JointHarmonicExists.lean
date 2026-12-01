@@ -1,4 +1,4 @@
-import Lib.GLn.SchurModule.Nabla
+import Lib.GLn.SchurModule.Nabla -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.DiscreteSeries.Theta.OscillatorDefs
 import Lib.DiscreteSeries.FlenstedJensen.FlenstedJensenInvariance
 open MvPolynomial Finset

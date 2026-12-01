@@ -1,4 +1,4 @@
-import Lib.Shimura.Uniformisation.PeriodLattice
+import Lib.Shimura.Uniformisation.PeriodLattice -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open NumberField MeasureTheory Matrix Finset ZSpan MeasurableEquiv mixedEmbedding
 variable {E n} [Field E] [CMType E] [Fintype n]
 lemma exists_fundamental_domain_classLattice (t:RealVectors E n) (ht:IsUnit t) (m:GL n (𝔸f E)):∃ F,MeasurableSet F∧volume.real F=(∏ w, ‖∏ j,t j w‖ ^ 2) / genIndex m.1.det / volÔ E^Fintype.card n∧∀ x,∃! l:classLattice m⁻¹ ⊥ (.smulLeft ht.unit),l.1+x∈F := .imp (fun F (And.intro f u)↦⟨f,by

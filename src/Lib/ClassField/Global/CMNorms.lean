@@ -1,4 +1,4 @@
-import Lib.General.NumberTheory.UpsilonValues
+import Lib.General.NumberTheory.UpsilonValues -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Reduction.FirstMinimum
 import Lib.ClassField.Global.NormTheorems
 open NumberField InfinitePlace Classical Complex ComplexOrder Finset QZChar IsCMField IsTotallyReal

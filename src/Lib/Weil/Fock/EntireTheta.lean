@@ -1,4 +1,4 @@
-import Lib.Weil.Construction.Projections
+import Lib.Weil.Construction.Projections -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.Construction.DataProduct
 section
 variable {E n s} [Field E] [CMType E] [WeilData E] [Fintype n] (V:Space E n s) (v w f f')

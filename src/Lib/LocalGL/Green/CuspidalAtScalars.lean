@@ -1,4 +1,4 @@
-import Lib.General.Combinatorics.Average
+import Lib.General.Combinatorics.Average -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.LinearAlgebra.ValuedMatrix
 section
 open ComplexConjugate Submodule AddChar LinearMap IsMulCommutative Classical Finset Fint Subgroup

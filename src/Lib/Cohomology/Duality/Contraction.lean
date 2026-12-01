@@ -1,4 +1,4 @@
-import Lib.Cohomology.Etale.ConnectedComponents
+import Lib.Cohomology.Etale.ConnectedComponents -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Cohomology.Hodge.HodgeSite
 open CategoryTheory.Abelian.Ext in seal CategoryTheory.Abelian.Ext instAddCommGroup comp mk₀ homEquiv mapExactFunctor
 set_option backward.isDefEq.respectTransparency false

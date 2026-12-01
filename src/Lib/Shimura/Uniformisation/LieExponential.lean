@@ -1,4 +1,4 @@
-import Lib.General.Analysis.HolomorphicIntegral
+import Lib.General.Analysis.HolomorphicIntegral -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 section
 open Complex LinearMap Submodule FourierTransform

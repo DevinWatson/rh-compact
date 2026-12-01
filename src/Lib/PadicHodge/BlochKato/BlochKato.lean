@@ -1,4 +1,4 @@
-import Lib.PadicHodge.WachGamma.KisinModuleDefs
+import Lib.PadicHodge.WachGamma.KisinModuleDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 namespace Lift
 variable {p} [ThePrime p] (O Γ : Type) [CommRing O] [Algebra ℤ_[p] O] [Group Γ]

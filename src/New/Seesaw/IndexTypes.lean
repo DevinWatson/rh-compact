@@ -1,4 +1,4 @@
-import Lib.General.Groups.CentralConvolution
+import Lib.General.Groups.CentralConvolution -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Data.Weights
 section
 open Polynomial Finset Nat Fint Fintype Real minpoly ComplexOrder AlgebraicClosure

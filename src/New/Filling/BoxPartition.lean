@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.PartnerAlgebra
+import Lib.General.LinearAlgebra.PartnerAlgebra -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Filling.NearTerms
 seal Finset.univ Finset.sum Finset.prod
 noncomputable section

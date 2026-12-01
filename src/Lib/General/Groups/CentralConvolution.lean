@@ -1,4 +1,4 @@
-import Lib.LocalGL.Green.LabelIdempotents
+import Lib.LocalGL.Green.LabelIdempotents -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 variable {G V} [Group G] [Fintype G] [NormedAddCommGroup V] [InnerProductSpace ℂ V] {e:MonoidAlgebra ℂ G}
 lemma IsCentralProj.self_adjoint (ρ : Representation ℂ G V) (he:IsCentralProj e) (σ : ℂ≃+* ℂ) (B:V→ₛₗ[(.comp ↑σ⁻¹ ((starRingEnd ℂ).comp σ):ℂ→+* ℂ)] V→ₗ[ℂ] ℂ) (hρ : ∀ s x y,B (ρ s x) (ρ s y)=B x y) x y:B (ρ.asAlgebraHom e x) y=B x (ρ.asAlgebraHom e y):=by simpa [asAlgebraHom_eq_sum] using Fintype.sum_equiv (.inv G) _ _ (by simp [← hρ · x,← by simpa using (he.map σ).isChar.apply_inv])
 lemma IsCentralProj.sum_norm_conv_le (he:IsCentralProj e) {H} [Group H] [Fintype H] (φ : G→* H) (f:H→ V):∑ s, ‖∑ t,e.coeff t•f ((φ t)⁻¹*s)‖ ^ 2≤ ∑ s, ‖f s‖ ^ 2:=by

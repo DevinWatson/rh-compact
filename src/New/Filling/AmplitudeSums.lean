@@ -1,4 +1,4 @@
-import New.Filling.UnipotentCovolume
+import New.Filling.UnipotentCovolume -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open NumberField MeasureTheory Measure Complex ENNReal Classical Finset Fintype
 namespace Filling
 variable {E} [Field E] [CMType E] {𝔰} {S :

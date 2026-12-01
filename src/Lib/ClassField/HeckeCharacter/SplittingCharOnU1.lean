@@ -1,4 +1,4 @@
-import Lib.ClassField.GreenbergWiles.ExtendCharacter
+import Lib.ClassField.GreenbergWiles.ExtendCharacter -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.Places.UnramifiedCharacters
 import Lib.ClassField.HeckeCharacter.CharacterLevels
 import Lib.Weil.Construction.PairDefs

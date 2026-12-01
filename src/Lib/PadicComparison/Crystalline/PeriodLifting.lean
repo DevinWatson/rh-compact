@@ -1,4 +1,4 @@
-import Lib.PadicHodge.PeriodRings.BdR
+import Lib.PadicHodge.PeriodRings.BdR -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Cohomology.ProperBaseChange.ValuativeDensity
 noncomputable section
 section

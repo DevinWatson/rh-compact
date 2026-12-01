@@ -1,4 +1,4 @@
-import Lib.Adelic.CuspForms.DeltaForms
+import Lib.Adelic.CuspForms.DeltaForms -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.Places.UnramifiedCharacters
 import Lib.Adelic.Adeles.RationalPoints
 noncomputable section

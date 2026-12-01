@@ -1,4 +1,4 @@
-import Lib.Weil.Periods.FiniteBesselGroup
+import Lib.Weil.Periods.FiniteBesselGroup -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable def ideleLogVal {E} [Field E] [NumberField E] (x:(𝔸f E)ˣ) w:=(Valued.v (x.1 w)).log
 attribute [-instance] IsAddTorsionFree.of_isDomain_charZero instCharZeroOfIsSemireal
 attribute [local simp] HasDegreeGe Grading.stringMap Grading.mem_besselGroup_iff entrywise

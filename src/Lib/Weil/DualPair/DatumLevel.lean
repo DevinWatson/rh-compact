@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.BlockMatrices
+import Lib.General.LinearAlgebra.BlockMatrices -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.DualPair.PairReal
 lemma exists_level_pairWeil {E n n' s s'} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype n'] {S:Space E n s} {T:Space E n' s'} a b {f} (hf:f∈(S.hom T).finitePart) :
   ∃ K K':OpenSubgroup _,∀ᵉ (k∈K) (k'∈K'),pairWeil S T a b ((1,k),1,k') f=f:=by

@@ -1,4 +1,4 @@
-import Lib.ClassField.Global.AlbertBrauerHasseNoether
+import Lib.ClassField.Global.AlbertBrauerHasseNoether -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 open Nat Set QZChar IsCyclotomicExtension MulSemiringAction NumberField Polynomial QZ Valuation ZMod
 variable {Γ K:Type} [Group Γ] [TopologicalSpace Γ] [Field K] [EmbeddedNumberField K]

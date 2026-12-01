@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.Base
+import Lib.General.LinearAlgebra.Base -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 open CategoryTheory Functor AddCommGrpCat AddMonoidHom Function Abelian Ext FreeAbelianGroup
 variable (C) {C'} [Category.{0,1} C] [Category.{0,1} C'] {D T:Type*} [Category* D] [Category* T]

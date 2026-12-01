@@ -1,4 +1,4 @@
-import Lib.ClassField.HeckeL.HeckeContinuation
+import Lib.ClassField.HeckeL.HeckeContinuation -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.HeckeCharacter.SplittingCharOnU1
 noncomputable section
 open WeilData Finset Complex Real

@@ -1,4 +1,4 @@
-import Lib.Weil.Lift.Staircase
+import Lib.Weil.Lift.Staircase -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Rows.StackedDeterminants
 open Finset Kf MatMul Matrix MulChar Fintype PolyRep
 abbrev LevelPlaces.TwistGL {E} [Field E] [CMType E] (S:LevelPlaces E) n [Fintype n]:=∀ i,GL n (ResField (S.placeAt (.inr i)))

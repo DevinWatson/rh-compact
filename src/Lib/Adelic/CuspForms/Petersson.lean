@@ -1,4 +1,4 @@
-import Lib.Adelic.CuspForms.RealConvolution
+import Lib.Adelic.CuspForms.RealConvolution -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Matrix Submodule U Norms.L2Operator MatMul Space G Prod
 private lemma ex_dil {n m:Type} [Fintype n] {J} {A:Matrix n m ℂ} [H:IsHermInvolution J] (hA:Aᴴ * (J*A)=0) x {c} (hc:0 < c):∃ y:U J,dist y.1.1 1≤ c∧(x*y*x⁻¹, .mk0 (1+c) (mod_cast by positivity))∈dilationGroup A:=by
  let B:=Aᴴ * (J*x.1.1*J)

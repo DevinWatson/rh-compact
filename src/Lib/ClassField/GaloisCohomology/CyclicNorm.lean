@@ -1,4 +1,4 @@
-import Lib.ClassField.GreenbergWiles.ExtendCharacter
+import Lib.ClassField.GreenbergWiles.ExtendCharacter -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.GaloisCohomology.SylowReduction
 open Algebra IsLocalRing Quotient DiscreteModule Fint Group Ideal IsGalois LinearMap Module
  MulSemiringAction Polynomial QuotientGroup Submodule DiscreteUnits Valuation groupCohomology

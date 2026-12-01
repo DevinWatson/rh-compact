@@ -1,4 +1,4 @@
-import Lib.ClassField.HeckeL.EulerProduct
+import Lib.ClassField.HeckeL.EulerProduct -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Adeles.RationalPoints
 import Lib.General.Algebra.GeneralisedIndex
 import Lib.Weil.DualPair.Kronecker

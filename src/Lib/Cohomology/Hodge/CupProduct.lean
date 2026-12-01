@@ -1,4 +1,4 @@
-import Lib.Cohomology.Etale.BijectiveComparisons
+import Lib.Cohomology.Etale.BijectiveComparisons -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open CategoryTheory.Abelian.Ext in seal CategoryTheory.Abelian.Ext instAddCommGroup comp mk₀ homEquiv mapExactFunctor
 noncomputable section
 open CategoryTheory Abelian Ext TensorProduct Functor DirectSum Function H LongExactSeq

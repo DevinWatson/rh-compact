@@ -1,4 +1,4 @@
-import Lib.Shimura.ComplexTheta.CanonicalMultiplier
+import Lib.Shimura.ComplexTheta.CanonicalMultiplier -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.LinearAlgebra.CommonEigenvectors
 import Lib.Shimura.Uniformisation.Frames
 import Lib.Shimura.AbelianScheme.KernelRing

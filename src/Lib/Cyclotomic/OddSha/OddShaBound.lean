@@ -1,4 +1,4 @@
-import Lib.PadicHodge.Crystalline.RegularityFrobenius
+import Lib.PadicHodge.Crystalline.RegularityFrobenius -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.GaloisCohomology.TameCocycles
 section
 open Classical Finset Function HasEnoughRootsOfUnity MonoidHom MulAut Multiplicative NeZero

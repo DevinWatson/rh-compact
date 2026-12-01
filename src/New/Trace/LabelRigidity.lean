@@ -1,4 +1,4 @@
-import Lib.GaloisRep.LocalGlobal.LabelCompatibility
+import Lib.GaloisRep.LocalGlobal.LabelCompatibility -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Selmer.LevelPlacesChosen
 import New.Exchange.ChainNorms
 section

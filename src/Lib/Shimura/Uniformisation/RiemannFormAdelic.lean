@@ -1,4 +1,4 @@
-import Lib.General.Geometry.LocalTerms
+import Lib.General.Geometry.LocalTerms -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Shimura.AbelianScheme.ThetaFamily
 import Lib.Shimura.IntegralModel.NeatLevel
 open Matrix NumberField Module Fintype CategoryTheory AlgebraicGeometry Finset FourierTransform

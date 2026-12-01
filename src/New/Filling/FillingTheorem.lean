@@ -1,4 +1,4 @@
-import New.Filling.BlockBound
+import New.Filling.BlockBound -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Seesaw.UnfoldingStages
 import New.Filling.RowDimension
 section

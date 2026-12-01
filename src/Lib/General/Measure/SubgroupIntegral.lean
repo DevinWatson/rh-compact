@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.PartialDerivComm
+import Lib.General.LinearAlgebra.PartialDerivComm -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open AddSubgroup MeasureTheory Set
 attribute [simp] lintegral_count withDensity_smul_measure ENNReal.tsum_prod' ENNReal.tsum_mul_left ENNReal.tsum_mul_right
 variable {H X G} [MeasurableSpace H] [MeasurableSpace X] [SMul H X] (ν : Measure H) (μ : Measure X) [Group G] (N:Subgroup G) [TopologicalSpace G]

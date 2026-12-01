@@ -1,4 +1,4 @@
-import Lib.Adelic.CuspForms.BaseLevel
+import Lib.Adelic.CuspForms.BaseLevel -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Nat Pi Algebra Finset Fintype Matrix NumberField Polynomial Valued Finset.Nat Finset.Pi
 attribute [local simp] algebraMap_eq_smul_one prod_eq_zero_iff mulSingle_apply eval_prod
 variable {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Field E] [CMType E] [Algebra E Ω] [Fintype n] [Nonempty n] {V:Space E n 1} {κ} [V.IsStd] [WeilData E] {w:FinPlace E} {hw:star w≠w} {A:ClosurePlace} (hA:IsPlaceOver A w) {ϖ u} {s τ : decompGroup Gal(Ω/E) A} (hϖ : v ϖ.1 = .exp (-1)) (eϖ : localArtin Gal(Ω/E) A w ϖ = s) (hφ : IsFrob A w.q s.1⁻¹) (hu:v u.1=1) (e:localArtin Gal(Ω/E) A w u = τ) (hτ : ↑τ∈inertiaGroup Gal(Ω/E) A) (hℓ : ↑ℓ∉w.1) {x:Isotypic V κ} {y} (hy:y∈x.1)

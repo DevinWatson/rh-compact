@@ -1,4 +1,4 @@
-import Lib.GaloisRep.BaseChange.ParahoricColumns
+import Lib.GaloisRep.BaseChange.ParahoricColumns -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.GaloisRep.BaseChange.BaseChangeLevel
 import Lib.Weil.CompactLift.RallisFormula
 section

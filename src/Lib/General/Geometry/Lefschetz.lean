@@ -1,4 +1,4 @@
-import Lib.Shimura.Deformation.DrinfeldLifting
+import Lib.Shimura.Deformation.DrinfeldLifting -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Shimura.TraceFormula.MarkedEqDefinite
 section FoldSeg0
 open CategoryTheory AlgebraicGeometry Spec Set IsLocalRing CommRingCat TrivSqZeroExt Algebra Module

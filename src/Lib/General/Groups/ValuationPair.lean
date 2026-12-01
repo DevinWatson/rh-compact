@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.Base
+import Lib.General.LinearAlgebra.Base -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 attribute [-simp] Unitary.mul_star_self_of_mem
 attribute [fun_prop] Continuous.mul_const

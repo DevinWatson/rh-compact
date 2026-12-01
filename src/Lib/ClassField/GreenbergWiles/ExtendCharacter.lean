@@ -1,4 +1,4 @@
-import Lib.ClassField.Places.CyclotomicCharacter
+import Lib.ClassField.Places.CyclotomicCharacter -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.GaloisCohomology.CupProduct
 open Module Nat Submodule AddSubgroup Fint Function LinearMap Matrix MonoidAlgebra Representation
 attribute [-simp] map_inv

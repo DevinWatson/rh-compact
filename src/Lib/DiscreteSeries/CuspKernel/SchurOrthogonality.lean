@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.SmoothMatrices
+import Lib.General.LinearAlgebra.SmoothMatrices -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.DiscreteSeries.FlenstedJensen.FlenstedJensenInvariance
 import Lib.DiscreteSeries.Haar.RegularRepL2
 import Lib.DiscreteSeries.Rigidity.AnalyticVectors

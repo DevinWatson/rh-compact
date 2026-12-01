@@ -1,4 +1,4 @@
-import Lib.Weil.Lift.Staircase
+import Lib.Weil.Lift.Staircase -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 seal Finset.univ Finset.sum Finset.prod
 noncomputable section
 section

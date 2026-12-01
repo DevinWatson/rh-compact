@@ -1,4 +1,4 @@
-import Lib.General.Geometry.Lefschetz
+import Lib.General.Geometry.Lefschetz -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.LocalGL.Iwahori.ExponentOfLabel
 import Lib.GaloisRep.Main.SplitPlaceCount
 import Lib.Adelic.CuspForms.WeightParameter

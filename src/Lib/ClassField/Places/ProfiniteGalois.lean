@@ -1,4 +1,4 @@
-import Lib.ClassField.Places.LocalDefs
+import Lib.ClassField.Places.LocalDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Function MulSemiringAction InfiniteGalois Subgroup Units IntermediateField IsScalarTower Module Fact Subtype DFunLike MulAction Topology algebraMap
 instance {K:Type*} [Field K] [CharZero K] [Algebra K Ω]:IsAlgClosure K Ω := ⟨inferInstance, .tower_top (K:=ℚ) K⟩
 noncomputable def Ω.fieldEmb K [Field K] [NumberField K]:K→+* Ω := Classical.ofNonempty

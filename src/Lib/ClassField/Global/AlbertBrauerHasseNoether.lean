@@ -1,4 +1,4 @@
-import Lib.Adelic.Adeles.NormAbsValue
+import Lib.Adelic.Adeles.NormAbsValue -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.HeckeL.HeckeContinuation
 import Lib.ClassField.Local.ArtinMapAtPlace
 open NumberField InfinitePlace AddChar QZChar DFunLike DiscreteModule Finset Fint Function IsGalois

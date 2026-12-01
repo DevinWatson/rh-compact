@@ -1,4 +1,4 @@
-import Lib.Adelic.Adeles.AdelicModulus
+import Lib.Adelic.Adeles.AdelicModulus -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.Analysis.HolomorphicIntegral
 import Lib.ClassField.Places.AdeleNorm
 import Lib.Adelic.Adeles.MatrixApprox

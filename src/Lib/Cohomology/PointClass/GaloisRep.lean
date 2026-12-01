@@ -1,4 +1,4 @@
-import Lib.Shimura.Eigenspace.EigenQuotient
+import Lib.Shimura.Eigenspace.EigenQuotient -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.PadicComparison.HodgeTate.HodgeTateVectors
 import Lib.General.Geometry.Lefschetz
 section

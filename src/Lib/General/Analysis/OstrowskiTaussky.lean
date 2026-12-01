@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.Base
+import Lib.General.LinearAlgebra.Base -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Finset Real Nat Prime Matrix Polynomial Fin Lagrange MeasureTheory Function
 lemma le_totient_mul_log {n} (h:0 < n):n≤ φ n*(2*Real.log n+1):=by
  have A (S:Finset ℕ):∀ a,(∀ p∈S,a < p)→ a / (a + #S)≤ ∏ p∈S,(1 - (p:ℚ)⁻¹) :=

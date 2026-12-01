@@ -1,3 +1,4 @@
+# Modified in rh-compact from lsernau/grh-lean (Apache-2.0): added "-j1" to moreLeanArgs
 name = "GRH"
 srcDir = "src"
 defaultTargets = ["Lib", "New", "Main"]

@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.Base
+import Lib.General.LinearAlgebra.Base -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 noncomputable section
 open NumberField Pointwise MulAction Units MulSemiringAction ValuationSubring SetLike

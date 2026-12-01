@@ -1,4 +1,4 @@
-import Lib.Adelic.Adeles.FinitePlaceDensity
+import Lib.Adelic.Adeles.FinitePlaceDensity -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Filling.DegreeBounds
 section
 open Filter Fintype Level MatMul Matrix MeasureTheory NNReal Place Pointwise SemilocalField Sum Topology MeasureTheory.Measure

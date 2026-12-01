@@ -1,4 +1,4 @@
-import Lib.General.Algebra.AdicRingHomExt
+import Lib.General.Algebra.AdicRingHomExt -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.Algebra.JetChainRule
 section
 open Nat PowerSeries WithPiTopology

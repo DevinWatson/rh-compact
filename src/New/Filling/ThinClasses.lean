@@ -1,4 +1,4 @@
-import New.Filling.AmplitudeSums
+import New.Filling.AmplitudeSums -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.RealPlace.VolumeKernel
 section
 open Subgroup ComplexOrder ENNReal Finset MeasureTheory Real

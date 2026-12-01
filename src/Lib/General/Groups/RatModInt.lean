@@ -1,4 +1,4 @@
-import Lib.ClassField.Places.LocalDefs
+import Lib.ClassField.Places.LocalDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Nat AddCircle AddMonoidHom Function NeZero QuotientAddGroup ZMod
 variable {n:ℕ} {G H A B W} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Monoid H] [TopologicalSpace H] [ContinuousMul H] [AddCommGroup A] [AddCommGroup B] [AddCommGroup W]
 lemma Continuous.of_isOpen_ker (f:G→* H) (h:f.ker.IsOpen):Continuous f:=continuous_of_tendsto_nhds_one f (tendsto_nhds_of_eventually_eq (h.mem_nhds f.map_one))

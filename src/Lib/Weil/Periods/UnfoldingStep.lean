@@ -1,4 +1,4 @@
-import Lib.Weil.DualPair.TwoEdgesOnePair
+import Lib.Weil.DualPair.TwoEdgesOnePair -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 section
 open Finite Finset MatMul Matrix Space WeilData

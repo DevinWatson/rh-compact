@@ -1,4 +1,4 @@
-import Lib.DiscreteSeries.CuspKernel.BesselSchurBound
+import Lib.DiscreteSeries.CuspKernel.BesselSchurBound -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 namespace IsBesselFunction
 open MeasureTheory
 variable {𝔰 I} [Fintype I] {rep W} (hW : @IsBesselFunction 𝔰 I _ rep W) {s : 𝔰.G₁} (hs :

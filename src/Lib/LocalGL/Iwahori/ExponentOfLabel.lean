@@ -1,4 +1,4 @@
-import Lib.LocalGL.Iwahori.SortedExponents
+import Lib.LocalGL.Iwahori.SortedExponents -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.LocalGL.Green.LabelIdempotents
 section
 open Algebra Algebra.TensorProduct IntermediateField _root_.Subalgebra _root_.TensorProduct ComplexConjugate Fin FiniteField Finset Fint Function Hall IsGalois Module Polynomial Units minpoly

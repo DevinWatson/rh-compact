@@ -1,4 +1,4 @@
-import Lib.Weil.MixedModel.NameModulus
+import Lib.Weil.MixedModel.NameModulus -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.Fock.EntireTheta
 section
 open IsLocallyConstant Matrix Submodule

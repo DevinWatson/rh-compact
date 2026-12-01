@@ -1,4 +1,4 @@
-import Lib.DiscreteSeries.FlenstedJensen.RepresentationDefs
+import Lib.DiscreteSeries.FlenstedJensen.RepresentationDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Reduction.MahlerForms
 noncomputable section
 open Finset ENNReal Fintype MatMul Matrix MeasureTheory Set Submodule

@@ -1,4 +1,4 @@
-import New.SiegelWeil.DescentsVanishPlanes
+import New.SiegelWeil.DescentsVanishPlanes -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Exchange.TriangleLevelExponent
 section FoldSeg0
 open ComplexInnerProductSpace Finset Module ComplexConjugate

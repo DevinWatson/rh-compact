@@ -1,4 +1,4 @@
-import Lib.Adelic.CuspForms.CuspStep
+import Lib.Adelic.CuspForms.CuspStep -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Classical ENNReal Ideal MeasureTheory Set
 attribute [local simp] NumberField.rootDiscr Space.firstMinimum_pos abs_of_nonneg cuspConst le_of_lt
 variable {E:Type} {n s} [Field E] [CMType E] [Fintype n] {V:Space E n s} {e:GInf E s→ ℂ} {F B} (he:IsCuspKernel B e) (K:OpenSubgroup (Gf E n))

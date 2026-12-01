@@ -1,4 +1,4 @@
-import Lib.Weil.Construction.PairDefs
+import Lib.Weil.Construction.PairDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.Fock.FockHarmonicCoeff
 namespace Space
 open MeasureTheory Matrix Set AddChar Prod Heisenberg Rep Gf Circle stdLattice _root_.Sum

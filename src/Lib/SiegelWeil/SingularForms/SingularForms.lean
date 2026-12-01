@@ -1,4 +1,4 @@
-import Lib.Weil.DualPair.PairSumNegation
+import Lib.Weil.DualPair.PairSumNegation -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.SiegelWeil.SingularForms.AdaptedHom
 noncomputable section
 section

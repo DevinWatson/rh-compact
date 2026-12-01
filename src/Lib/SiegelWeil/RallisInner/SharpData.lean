@@ -1,4 +1,4 @@
-import Lib.DiscreteSeries.CuspKernel.BesselSchurBound
+import Lib.DiscreteSeries.CuspKernel.BesselSchurBound -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.Periods.DegreeOfT
 import Lib.Weil.DualPair.Flip
 import Lib.Weil.Lift.Staircase

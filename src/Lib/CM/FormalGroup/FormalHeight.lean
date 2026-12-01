@@ -1,4 +1,4 @@
-import Lib.CM.Genus.QuadraticZeta
+import Lib.CM.Genus.QuadraticZeta -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.CM.LocalHeight.EulerAdditionFormula
 section
 open CMLattice PowerSeries

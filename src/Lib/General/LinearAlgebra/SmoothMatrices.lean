@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.CommonEigenvectors
+import Lib.General.LinearAlgebra.CommonEigenvectors -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Module End LinearMap Submodule
 variable {V V' I I':Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup V'] [Module ℂ V'] [FiniteDimensional ℂ V'] {p:Submodule ℂ V} [FiniteDimensional ℂ p] {b}
 lemma trace_restrict_ne_zero {c} (hc:c≠0) (h0:p≠⊥) (hW:p≤ maxGenEigenspace b c) h:trace ℂ p (restrict b h)≠0:=have:=isNilpotent_trace_of_isNilpotent (isNilpotent_iff_of_finite.2 (mem_genEigenspace_top.1 <| (genEigenspace_restrict _ _ _ _ h).ge <| hW ·.2));by aesop

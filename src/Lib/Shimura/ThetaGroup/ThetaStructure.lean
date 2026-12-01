@@ -1,4 +1,4 @@
-import Lib.Cohomology.Etale.TestRings
+import Lib.Cohomology.Etale.TestRings -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.Geometry.ConstantFunctions
 import Lib.Shimura.AbelianScheme.Specialisation
 section

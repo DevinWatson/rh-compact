@@ -1,4 +1,4 @@
-import Lib.General.Analysis.OstrowskiTaussky
+import Lib.General.Analysis.OstrowskiTaussky -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open MeasureTheory Metric ContinuousMap Module Real Finset AbstractMeasure Complex Set
 variable {E F K} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E] {p:E} [NormedAddCommGroup F] [NormedSpace ℂ F] [TopologicalSpace K] [CompactSpace K] {f:E→ K→ ℂ} {_:MeasurableSpace K} [BorelSpace K] (μ : Measure K) [IsFiniteMeasure μ]
 lemma strongIntegral_eval (f:C(K,ℂ)):strongIntegral μ (evalCLM ℂ) f=∫ k,f k ∂μ := strongIntegral_apply _ _ (·.memLp μ ℂ |>.integrable le_rfl) f

@@ -1,4 +1,4 @@
-import Lib.PadicComparison.HodgeTate.HodgeTatePairs
+import Lib.PadicComparison.HodgeTate.HodgeTatePairs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section FoldSeg0
 open AddCommGrpCat CategoryTheory HodgeTatePair Finset TotalH TensorProduct
 attribute [local simp] Functor.curryObj contractionPow H.smul_eq_push H.map H.push comp_assoc

@@ -1,4 +1,4 @@
-import Lib.ClassField.Places.FrobeniusOnRoots
+import Lib.ClassField.Places.FrobeniusOnRoots -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Valued Valuation MulSemiringAction Classical Fact
 class EmbeddedNumberField K [Field K] extends NumberField K,Algebra K Ω
 instance {K} [Field K] [NumberField K] [Algebra K Ω]:EmbeddedNumberField K where

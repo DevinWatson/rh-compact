@@ -1,4 +1,4 @@
-import Lib.PadicHodge.PeriodRings.BdR
+import Lib.PadicHodge.PeriodRings.BdR -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 open TensorProduct Module DistribSMul RingHomClass
 class OverGp Γ (p:outParam ℕ) [Fact p.Prime] [Group Γ] where

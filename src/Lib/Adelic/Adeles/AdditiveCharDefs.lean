@@ -1,4 +1,4 @@
-import Lib.General.Groups.ValuationPair
+import Lib.General.Groups.ValuationPair -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Adeles.AdeleIdempotent
 noncomputable section
 open NumberField MeasureTheory Measure FourierTransform Algebra AddChar QuotientAddGroup

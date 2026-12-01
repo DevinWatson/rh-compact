@@ -1,4 +1,4 @@
-import Lib.GLn.SchurModule.WeightRepBasic
+import Lib.GLn.SchurModule.WeightRepBasic -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Landherr.WeakApprox
 noncomputable section
 open NormedField Space IsUltrametricDist Matrix Function PolyRep

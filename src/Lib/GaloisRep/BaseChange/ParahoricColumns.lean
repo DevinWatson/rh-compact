@@ -1,4 +1,4 @@
-import Lib.LocalGL.Iwahori.HeckeCounts
+import Lib.LocalGL.Iwahori.HeckeCounts -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 seal Finset.univ Finset.sum Finset.prod
 open DoubleCoset Finset Fint Function IsLocalRing Matrix Polynomial Valued WithZero
 attribute [-simp] RingHom.coe_pow

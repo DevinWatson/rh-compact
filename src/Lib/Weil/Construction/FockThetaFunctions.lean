@@ -1,4 +1,4 @@
-import Lib.Shimura.GoodReduction.ThetaOrthogonality
+import Lib.Shimura.GoodReduction.ThetaOrthogonality -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Shimura.Uniformisation.PeriodLattice
 import Lib.Weil.MixedModel.NameWeilAction
 section

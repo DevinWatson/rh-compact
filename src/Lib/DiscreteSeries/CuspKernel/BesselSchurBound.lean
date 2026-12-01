@@ -1,4 +1,4 @@
-import Lib.DiscreteSeries.Bessel.UnipotentCoords
+import Lib.DiscreteSeries.Bessel.UnipotentCoords -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Matrix MeasureTheory ContinuousLinearMap ENNReal InnerProductSpace
 noncomputable def convolve {G E} [Group G] [MeasureSpace G] [NormedAddCommGroup E] [NormedSpace ℂ E] (F:G→ E) (x:G→ ℂ) y:=∫ a,x a⁻¹•F (y*a)
 variable {𝔰 : Shape} {I} [Fintype I] (rep:U (1:Matrix 𝔰.κ _ ℂ)→* unitaryGroup I ℂ)

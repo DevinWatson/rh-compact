@@ -1,4 +1,4 @@
-import New.Filling.LinkPairing
+import New.Filling.LinkPairing -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 seal Finset.univ Finset.sum Finset.prod
 noncomputable section
 open Fin ENNReal Finset MatMul Matrix Pointwise Submodule

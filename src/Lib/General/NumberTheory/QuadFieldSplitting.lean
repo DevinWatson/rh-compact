@@ -1,4 +1,4 @@
-import Lib.General.Analysis.ZpowSum
+import Lib.General.Analysis.ZpowSum -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.NumberTheory.Embeddings
 noncomputable section
 open NumberField Complex Polynomial InfinitePlace Module IntermediateField AddChar

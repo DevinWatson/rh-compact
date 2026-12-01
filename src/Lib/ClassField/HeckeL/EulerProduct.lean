@@ -1,4 +1,4 @@
-import Lib.ClassField.GaloisCohomology.CyclicClass
+import Lib.ClassField.GaloisCohomology.CyclicClass -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Adeles.AdeleIdempotent
 section
 lemma sum_out_mul {G B} [Group G] [AddCommMonoid B] (H:Subgroup G) [Fintype (G ⧸ H)] (f:G→ B) (hf:∀ᵉ (x) (y∈H),f (x*y)=f x) a:∑ q:G ⧸ H,f (a*q.out)=∑ q:G ⧸ H,f q.out:=Fintype.sum_equiv (MulAction.toPerm a) _ _ (a•·.out |> QuotientGroup.mk_out_eq_mul H |>.rec (by aesop (erase smul_eq_mul)))

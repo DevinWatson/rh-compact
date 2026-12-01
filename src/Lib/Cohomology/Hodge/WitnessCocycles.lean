@@ -1,4 +1,4 @@
-import Lib.Cohomology.Etale.Functoriality
+import Lib.Cohomology.Etale.Functoriality -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 section
 open CategoryTheory NatTrans Function FreeAbelianGroup AddCommGrpCat ShortComplex QuotientAddGroup

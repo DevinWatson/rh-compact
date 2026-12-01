@@ -1,4 +1,4 @@
-import New.Seesaw.BesselGeneric
+import New.Seesaw.BesselGeneric -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 attribute [-simp] Fintype.card_pi
 open Space Fintype Matrix Grading ProbabilityTheory
 lemma Data.exists_last_stage_map {P} (D:Data P) {M} e:∃ R:D.Stage M→ₗ[ℂ] _,(∀ {ϑ Ψ y} {φ : D.Column},liftChainY ϑ M y=R (chainComb ϑ Ψ D.translateDatum M φ)→ ι ϑ y=Bμ ϑ Ψ φ)∧∀ t,∃ C,∀ x {ψ} {F:_→ ℂ},(∀ k,F ((D.lastGrading e).inclX k)=algFormCoeff 1 t ψ (.blockEmb (e := .refl _) Sum.elim_one_one.symm (k,1)))→(D.lastGrading e).ratBessel.qms[F*star x.1]=C*inner ℂ x (R ψ):=by

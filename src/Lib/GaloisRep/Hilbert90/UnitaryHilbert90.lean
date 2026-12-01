@@ -1,4 +1,4 @@
-import Lib.GaloisRep.Hilbert90.TameDescent
+import Lib.GaloisRep.Hilbert90.TameDescent -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Polynomial AdjoinRoot Ideal Matrix U
 attribute [-simp] smul_X
 attribute [local simp ←] mk_C mk_X Algebra.smul_def

@@ -1,4 +1,4 @@
-import Lib.Adelic.Unitary.SpaceDefs
+import Lib.Adelic.Unitary.SpaceDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 open Filter Gf Matrix MonoidHom
 variable {E:Type*} [Field E] [NumberField E] {n:Type*} [Fintype n] (w:FinPlace E)

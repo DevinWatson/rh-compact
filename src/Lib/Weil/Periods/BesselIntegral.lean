@@ -1,4 +1,4 @@
-import Lib.Weil.Periods.DegreeOfT
+import Lib.Weil.Periods.DegreeOfT -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.CompactLift.BranchingPeriod
 noncomputable section
 open MatMul Space Matrix MeasureTheory Measure Subgroup Fintype

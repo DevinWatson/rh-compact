@@ -1,4 +1,4 @@
-import New.Filling.CrudeBoundDefs
+import New.Filling.CrudeBoundDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Matrix Fin Fintype Sum Function
 attribute [local simp] fromBlocks_mulVec neg_mulVec comp_def
 variable {F} [CommRing F] [StarRing F] {𝔰} {T:Shape.Form 𝔰 F} {j} {γ u u':T.G}

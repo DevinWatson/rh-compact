@@ -1,4 +1,4 @@
-import Lib.General.Measure.SubgroupIntegral
+import Lib.General.Measure.SubgroupIntegral -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Adeles.AdditiveCharDefs
 import Lib.General.LinearAlgebra.ValuedMatrix
 noncomputable section

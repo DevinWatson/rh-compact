@@ -1,4 +1,4 @@
-import Lib.DiscreteSeries.Rigidity.CasimirBound
+import Lib.DiscreteSeries.Rigidity.CasimirBound -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.DiscreteSeries.Holomorphic.MinorEquivariance
 open Matrix MeasureTheory Finset ComplexConjugate ComplexOrder Norms.L2Operator ContinuousMap
 variable {n} [Fintype n] (ε) {l h} (hg : @HasGap n _ ε l h) {s v:Matrix n n ℂ}

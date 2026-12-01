@@ -1,15 +1,44 @@
-rh-compact
-Derivative source-compacted Lean 4 formalization of the Riemann Hypothesis
-and Generalized Riemann Hypothesis for Dirichlet L-functions.
+GRH: a Lean 4 proof of the Generalized Riemann Hypothesis for Dirichlet L-functions (compact edition)
+Copyright 2026 Anthropic, PBC
 
-This repository is strictly derived from:
-- lsernau/grh-lean (grh-compact/, commit 72fead102f663d5c7a407964a13dc0cf9d977207)
-  Licensed under the Apache License, Version 2.0
-  Copyright 2026 Anthropic, PBC
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
-Mathematical proof architecture:
-- Levent Alpöge, "Remark on the Generalized Riemann Hypothesis" (https://alpo.ge/remark.pdf)
+This product is a rewriting of Levent Alpöge's Lean proof (see README.md). src/Statements.lean and the names and
+types of the five theorems in src/Main.lean are taken from that proof unchanged; lakefile.toml is adapted from it.
 
-All original theorem statements in `src/Statements.lean`, top-level exports in
-`src/Main.lean`, `Challenge.lean`, `comparator.json`, `lean-toolchain`, and
-`lake-manifest.json` are preserved byte-for-byte unchanged from upstream.
+This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and Mathlib
+(https://github.com/leanprover-community/mathlib4), both under the Apache License, Version 2.0, and Mathlib's
+dependencies. The build tool fetches Mathlib and its dependencies from their public repositories at the revisions
+pinned in lake-manifest.json: batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient and plausible
+under the Apache License, Version 2.0, and Cli (leanprover/lean4-cli) under the MIT License (Copyright (c) 2021
+mhuisi).
+
+src/Lib/General/LinearAlgebra/Base.lean restates about twenty lemma statements on matrices from Mathlib
+(copyright the Mathlib authors, Apache License, Version 2.0) for classical decidability.
+
+Some declarations, or parts of their proofs, adapt definitions, statements and proofs from Mathlib, with changes
+(copyright the Mathlib authors, Apache License, Version 2.0).
+See ATTRIBUTION.md.
+
+-------------------------------------------------------------------------------
+Derivative Work Notice — rh-compact
+-------------------------------------------------------------------------------
+
+This repository (`rh-compact`) is a derivative source-compacted edition of
+`lsernau/grh-lean` (`grh-compact/` @ commit 72fead102f663d5c7a407964a13dc0cf9d977207,
+Copyright 2026 Anthropic, PBC, licensed under the Apache License, Version 2.0).
+
+Summary of modifications made in `rh-compact`:
+- Pruned unreachable modules and declarations outside the kernel dependency cone
+  of `Main`, consolidated single-consumer local modules, stripped comments and
+  blank lines, and compacted Lean syntax across `src/Lib/` and `src/New/` (399
+  modified `.lean` files carry inline modification notices on line 1).
+- Added `"-j1"` to `moreLeanArgs` in `lakefile.toml` for deterministic multi-core
+  build stability alongside `--tstack=400000`.
+- Added standalone verification (`VerifyMain.lean`, `VERIFICATION.md`), compaction
+  and reachability scripts (`scripts/`), and generated dependency maps
+  (`STATEMENTS.md`, `blueprint/src/content.tex`, `docs/index.html`).
+
+`src/Main.lean`, `src/Statements.lean`, `Challenge.lean`, `comparator.json`,
+`lean-toolchain`, and `lake-manifest.json` are preserved byte-for-byte unchanged
+from upstream `lsernau/grh-lean` (`grh-compact/`).

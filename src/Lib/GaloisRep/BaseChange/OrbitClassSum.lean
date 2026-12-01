@@ -1,4 +1,4 @@
-import Lib.Adelic.Hecke.ClassMean
+import Lib.Adelic.Hecke.ClassMean -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.GaloisRep.Hilbert90.UnitaryHilbert90
 import Lib.Adelic.Adeles.LocalComponents
 seal Finset.univ Finset.sum Finset.prod

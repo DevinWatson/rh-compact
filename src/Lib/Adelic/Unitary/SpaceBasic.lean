@@ -1,4 +1,4 @@
-import Lib.GaloisRep.BaseChange.OrbitClassSum
+import Lib.GaloisRep.BaseChange.OrbitClassSum -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Witt.SpaceOperations
 section
 lemma eq_zero_of_norm_Φ {E} [Field E] [NumberField E] [PlaceEmbedding E] {x:E} (h:IsIntegral ℤ x):(∀ v, ‖Φ v x‖ < 1)→ x=0:=Not.imp_symm (NumberField.one_le_house_of_isIntegral h)∘by

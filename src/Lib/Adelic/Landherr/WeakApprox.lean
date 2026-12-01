@@ -1,4 +1,4 @@
-import Lib.Adelic.Adeles.MatrixApprox
+import Lib.Adelic.Adeles.MatrixApprox -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Unitary.SpaceBasic
 namespace Space
 open Matrix Topology Filter G Function Gf RingHom Algebra

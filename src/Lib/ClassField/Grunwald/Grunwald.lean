@@ -1,4 +1,4 @@
-import Lib.GaloisRep.WeightCongruence.WeightCongruence
+import Lib.GaloisRep.WeightCongruence.WeightCongruence -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.Places.Conjugation
 open Subgroup
 variable {E:Type} [Field E] [NumberField E] [Algebra E Ω]

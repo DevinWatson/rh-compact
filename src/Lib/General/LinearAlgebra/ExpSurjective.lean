@@ -1,4 +1,4 @@
-import Lib.General.Analysis.HolomorphicIntegral
+import Lib.General.Analysis.HolomorphicIntegral -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.DiscreteSeries.Haar.HaarMass
 section
 open Matrix Finset Complex ComplexConjugate Norms.L2Operator

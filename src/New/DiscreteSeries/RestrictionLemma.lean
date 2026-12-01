@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.FramedCoefficient
+import Lib.General.LinearAlgebra.FramedCoefficient -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.DiscreteSeries.FlenstedJensen.TailBounds
 import Lib.Weil.DualPair.ModularDataDecay
 section

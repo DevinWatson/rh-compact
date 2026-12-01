@@ -1,4 +1,4 @@
-import Lib.General.Algebra.ZerosCostDegree
+import Lib.General.Algebra.ZerosCostDegree -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.CM.Sigma.PadicSeriesDefs
 open Finset MvPowerSeries WithPiTopology
 open scoped PowerSeries

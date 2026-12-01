@@ -1,4 +1,4 @@
-import New.Trace.LabelRigidity
+import New.Trace.LabelRigidity -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 namespace Data
 open Kf Matrix Module Submodule LinearMap Gf Finset SetLike GradeZero Fint
 attribute [-instance] instCommRing instSemiring instCommSemiring GradeZero.instRing OneMemClass.one AddSubgroupClass.sub

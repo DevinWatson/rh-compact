@@ -1,4 +1,4 @@
-import New.Filling.EichlerFlag
+import New.Filling.EichlerFlag -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.DiscreteSeries.CuspKernel.BesselSchurBound
 noncomputable section
 open MeasureTheory Matrix ComplexConjugate Real Fintype Set Norms.L2Operator

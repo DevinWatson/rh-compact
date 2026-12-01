@@ -1,4 +1,4 @@
-import Lib.DiscreteSeries.Theta.OscillatorDefs
+import Lib.DiscreteSeries.Theta.OscillatorDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.Construction.ThetaFunctional
 noncomputable section
 open Circle Classical Complex Equiv Heisenberg Matrix NumberField Space WeilData IsVacuum Kronecker

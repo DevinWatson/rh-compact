@@ -1,4 +1,4 @@
-import Lib.General.Measure.SubgroupIntegral
+import Lib.General.Measure.SubgroupIntegral -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.DiscreteSeries.CuspKernel.CircleMean
 to_additive_name_hint Quot AddQuot
 section

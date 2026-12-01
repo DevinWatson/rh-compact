@@ -1,4 +1,4 @@
-import Lib.GaloisRep.Hilbert90.TameDescent
+import Lib.GaloisRep.Hilbert90.TameDescent -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 open Algebra Ideal Finset Fint IsTopologicalAddGroup Module NumberField Submodule mixedEmbedding fundamentalCone
 variable {K L M} [Field K] [NumberField K] [Field L] [Field M] [NumberField M] (g : L →+* M) (f : K →+* L) {Φ l n n'} [Fintype l] (τ : Φ) (i : l → n') (j : l → n) {u v : FinPlace M}

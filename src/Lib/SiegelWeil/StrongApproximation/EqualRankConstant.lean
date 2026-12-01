@@ -1,4 +1,4 @@
-import Lib.SiegelWeil.SingularForms.SingularForms
+import Lib.SiegelWeil.SingularForms.SingularForms -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Matrix WeilData Space Splitting G Gf MulAction MatMul Set
 attribute [local simp] smul_smul Prod.map
 attribute [-simp] Algebra.smul_mul_assoc

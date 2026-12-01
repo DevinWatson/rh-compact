@@ -1,4 +1,4 @@
-import Lib.General.NumberTheory.QuadFieldSplitting
+import Lib.General.NumberTheory.QuadFieldSplitting -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open ArithmeticFunction DirichletCharacter Complex Set Filter MeasureTheory Metric ProbabilityTheory
   Nat Topology ComplexOrder AnalyticOnNhd Real Calc
 variable {N} (χ : DirichletCharacter ℂ N) (d : ℕ) [Fact d.Prime]

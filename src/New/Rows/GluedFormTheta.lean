@@ -1,4 +1,4 @@
-import New.Columns.SizeEstimates
+import New.Columns.SizeEstimates -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Rows.MemberKernels
 seal Finset.univ Finset.sum Finset.prod
 open Finset _root_.Nat CMLattice ComplexConjugate Fintype IsUltrametricDist Matrix Modulus MvPowerSeries PadicInt Parameters Real Sum

@@ -1,4 +1,4 @@
-import Lib.DiscreteSeries.Theta.JointHarmonicExists
+import Lib.DiscreteSeries.Theta.JointHarmonicExists -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.Fock.OscillatorPair
 import Lib.DiscreteSeries.Rigidity.KernelFixes
 namespace OscillatorPair

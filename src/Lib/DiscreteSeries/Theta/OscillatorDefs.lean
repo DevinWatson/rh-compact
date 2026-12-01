@@ -1,4 +1,4 @@
-import Lib.DiscreteSeries.FlenstedJensen.RepresentationDefs
+import Lib.DiscreteSeries.FlenstedJensen.RepresentationDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 open Matrix Fintype MvPolynomial Sgn Finset GlModule
 variable {R C ι : Type} [Fintype R] [Fintype C] [Fintype ι] (σ : ℤˣ) (ε : R→ ℤˣ) (ε':C→ ℤˣ)

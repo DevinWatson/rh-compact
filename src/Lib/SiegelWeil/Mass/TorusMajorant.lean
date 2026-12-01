@@ -1,4 +1,4 @@
-import Lib.Adelic.Adeles.OneSidedPoisson
+import Lib.Adelic.Adeles.OneSidedPoisson -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.Algebra.LatticeComplement
 import Lib.Weil.Construction.FiniteVacuum
 noncomputable section

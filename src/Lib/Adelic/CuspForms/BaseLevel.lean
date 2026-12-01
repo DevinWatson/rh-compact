@@ -1,4 +1,4 @@
-import Lib.GaloisRep.Main.SphericalAllRanks
+import Lib.GaloisRep.Main.SphericalAllRanks -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 open NumberField Filter Submodule Set Gf Algebra Classical Fintype Module NormedField
 section

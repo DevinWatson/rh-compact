@@ -1,4 +1,4 @@
-import Lib.Adelic.Adeles.ExtensionByZero
+import Lib.Adelic.Adeles.ExtensionByZero -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.LinearAlgebra.PartnerAlgebra
 import Lib.ClassField.HeckeL.AutCharLFunction
 import Lib.SiegelWeil.SingularForms.AdaptedHom

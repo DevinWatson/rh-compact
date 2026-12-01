@@ -1,4 +1,4 @@
-import Lib.ClassField.GaloisCohomology.DiscreteUnits
+import Lib.ClassField.GaloisCohomology.DiscreteUnits -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 namespace DiscreteModule
 open MulAction Equiv QuotientGroup Finset Finite Submonoid Function commutatorElement Subgroup Module.End Fintype Fint
 variable {R G:Type} [CommRing R] [Group G] [TopologicalSpace G] (l n:ℕ) [F:Fact l.Prime] (U:OpenNormalSubgroup G) (Q:Subgroup G) [i:Finite (G ⧸ Q)] (z:G) (m j:ℕ) (A:DiscreteModule R G)

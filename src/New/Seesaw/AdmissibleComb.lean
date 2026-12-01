@@ -1,4 +1,4 @@
-import Lib.Adelic.CuspForms.ClassReps
+import Lib.Adelic.CuspForms.ClassReps -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.HeckeCharacter.SplittingCharOnU1
 import Lib.Weil.DualPair.TwoEdgesOnePair
 section

@@ -1,4 +1,4 @@
-import Lib.ClassField.Places.DecompositionLocal
+import Lib.ClassField.Places.DecompositionLocal -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Cohomology.ProjectiveLine.NormalizationPullback
 section
 section

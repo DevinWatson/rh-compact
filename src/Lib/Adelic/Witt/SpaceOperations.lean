@@ -1,4 +1,4 @@
-import Lib.GaloisRep.Hilbert90.UnitaryHilbert90
+import Lib.GaloisRep.Hilbert90.UnitaryHilbert90 -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.DiscreteSeries.Bruhat.EichlerMaps
 import Lib.Adelic.Adeles.AdelicModulus
 noncomputable section

@@ -1,4 +1,4 @@
-import Lib.Shimura.ThetaNormality.NormalGeneration
+import Lib.Shimura.ThetaNormality.NormalGeneration -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Shimura.Uniformisation.RiemannFormAdelic
 section
 section

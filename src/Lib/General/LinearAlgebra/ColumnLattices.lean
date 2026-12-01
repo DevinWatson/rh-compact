@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.AdelicRingDefs
+import Lib.General.LinearAlgebra.AdelicRingDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.LinearAlgebra.PartialDerivComm
 section
 open Set Classical Function HasFiniteSupport DoubleCoset QuotientGroup Finset

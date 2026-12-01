@@ -1,4 +1,4 @@
-import Lib.Shimura.Uniformisation.Frames
+import Lib.Shimura.Uniformisation.Frames -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.Unramified.SphericalHecke
 import Lib.General.NumberTheory.QuadFieldSplitting
 import Lib.Adelic.Adeles.OneSidedPoisson

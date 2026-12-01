@@ -1,4 +1,4 @@
-import Lib.General.Geometry.ProperAtlas
+import Lib.General.Geometry.ProperAtlas -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.PadicComparison.Primitive.TiltedTheory
 import Lib.PadicComparison.Duality.IntegrationOverLine
 section

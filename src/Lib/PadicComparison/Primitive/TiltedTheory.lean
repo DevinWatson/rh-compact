@@ -1,4 +1,4 @@
-import Lib.PadicComparison.Descent.AlmostAcyclic
+import Lib.PadicComparison.Descent.AlmostAcyclic -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.PadicComparison.HodgeTate.HodgeTatePairs
 noncomputable section
 open CategoryTheory TensorProduct PrimeSpectrum Functor CommRingCat Ideal PadicTest MonoidalCategory Quotient RingHom IsLocalization Away NeZero Perfection LocallyConstant Submodule CommAlgCat ZMod

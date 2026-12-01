@@ -1,4 +1,4 @@
-import Lib.Shimura.ThetaGroup.ThetaStructure
+import Lib.Shimura.ThetaGroup.ThetaStructure -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 open CategoryTheory AlgebraicGeometry Algebra MorphismProperty TensorProduct Set LocallyOfFiniteType
 lemma isReduced_of_etale {A B} [CommRing A] [CommRing B] [IsDomain A] {_:Algebra A B} (_:Etale A B):IsReduced B:=let F:=FractionRing A;have:=FormallyUnramified.isReduced_of_field F

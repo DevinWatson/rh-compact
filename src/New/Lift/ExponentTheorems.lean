@@ -1,4 +1,4 @@
-import Lib.PadicHodge.Crystalline.GoodCriterion
+import Lib.PadicHodge.Crystalline.GoodCriterion -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Lift.CokernelKillers
 section
 open Algebra Finset IsDiscreteValuationRing LinearMap Module Polynomial Submodule Lift.Pairing Lift.KummerChart.JumpLattice

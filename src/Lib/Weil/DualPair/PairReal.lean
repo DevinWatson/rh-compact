@@ -1,4 +1,4 @@
-import Lib.Adelic.CuspForms.Petersson
+import Lib.Adelic.CuspForms.Petersson -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.DualPair.PairSplitting
 noncomputable section
 section

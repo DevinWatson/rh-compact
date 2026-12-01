@@ -1,4 +1,4 @@
-import Lib.PadicHodge.WachGamma.KisinModuleDefs
+import Lib.PadicHodge.WachGamma.KisinModuleDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 section
 open Finset Algebra Module Set Submodule WittVector Lift.FrobGroup

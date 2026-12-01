@@ -1,4 +1,4 @@
-import Lib.PadicHodge.PeriodRings.Ainf
+import Lib.PadicHodge.PeriodRings.Ainf -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 open IsHausdorff AdicCompletion Submodule
 variable {R R' N M} [CommRing R] [CommRing R'] [AddCommGroup N] [Module R N] [AddCommGroup M] [Module R' M] {π : R} {π':R'}

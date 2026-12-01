@@ -1,4 +1,4 @@
-import New.TwistedHecke.ElementaryDivisors
+import New.TwistedHecke.ElementaryDivisors -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Seesaw.LiftCharacters
 seal Finset.univ Finset.sum Finset.prod
 open Ideal IsSplitLevel QuadField Matrix NumberField Parameters Real Ideal.Quotient Data Finset

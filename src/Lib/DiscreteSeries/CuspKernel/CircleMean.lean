@@ -1,4 +1,4 @@
-import Lib.General.Analysis.ZpowSum
+import Lib.General.Analysis.ZpowSum -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open BoundedContinuousFunction Complex ComplexConjugate ENNReal MeasureTheory ProbabilityTheory
 variable {Z W X} [MeasurableSpace Z] [MeasurableSpace W] {μ : Measure Z} {ν : Measure W} [NormedAddCommGroup X] {F:Z→ X}
 structure IsBoundedMeasurable (F:Z→ X) where

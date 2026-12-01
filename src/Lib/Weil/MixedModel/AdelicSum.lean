@@ -1,4 +1,4 @@
-import Lib.Weil.Construction.FiniteVacuum
+import Lib.Weil.Construction.FiniteVacuum -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.Fock.FockTensor
 noncomputable section
 open NumberField Filter MeasureTheory Matrix ComplexConjugate AddSubgroup QuotientAddGroup OpenAddSubgroup Quotient stdLattice Submodule AddChar Set Prod WeilData Finset Fintype Complex Real

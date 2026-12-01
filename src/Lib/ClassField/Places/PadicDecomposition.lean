@@ -1,4 +1,4 @@
-import Lib.PadicHodge.PeriodRings.CpIntegers
+import Lib.PadicHodge.PeriodRings.CpIntegers -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.Places.UnramifiedCharacters
 open Nat Polynomial Finset InfiniteGalois IntermediateField IsAlgClosed IsPrimitiveRoot IsUltrametricDist Multiset Padic PadicComplex Real UniformSpace.Completion
 variable {F} [NormedField F] [IsUltrametricDist F] {ζ : F} {p:ℕ} [Fact p.Prime]

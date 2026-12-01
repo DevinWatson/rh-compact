@@ -1,4 +1,4 @@
-import New.DiscreteSeries.RestrictionLemma
+import New.DiscreteSeries.RestrictionLemma -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Trace.GoodIdempotent
 local grind_pattern Data.w_add_gap_le => D.w a τ,D.w b τ
 lemma Data.exists_isSteep {P} (D:Data P) z:∃ e:D.InitIndex 0⊕Fin (2*D.ϱ + 2+z.toNat)≃

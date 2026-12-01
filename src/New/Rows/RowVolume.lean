@@ -1,4 +1,4 @@
-import New.Trace.GoodFormTransfer
+import New.Trace.GoodFormTransfer -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Finset Fint LinearMap Module
 variable {U V} [NormedAddCommGroup U] [InnerProductSpace ℂ U] [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Module.Finite ℂ V] {P} (D:Data P)
 private lemma rv_j9 [Module.Finite ℂ U] (u:U→ₗ[ℂ] V) (S:End ℂ U) {a} (h:∀ x y,inner ℂ (u x) (u y) =

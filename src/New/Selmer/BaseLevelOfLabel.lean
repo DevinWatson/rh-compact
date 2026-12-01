@@ -1,4 +1,4 @@
-import Lib.LocalGL.TaylorWiles.HeckeAlgebra
+import Lib.LocalGL.TaylorWiles.HeckeAlgebra -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Trace.LabelRigidity
 import New.Selmer.LabelledColumns
 seal Finset.univ Finset.sum Finset.prod

@@ -1,4 +1,4 @@
-import Lib.General.Measure.HaarModulus
+import Lib.General.Measure.HaarModulus -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 variable {A} [CommRing A] {R:Subring A} {n} [Fintype n] {M:Matrix n n A}
 lemma IsIntMatrix.det_mem (h:IsIntMatrix R M):M.det∈R:=R.subtype.map_det (⟨_,h · ·⟩) ▸ by simp
 lemma IsIntMatrix.adjugate (h:IsIntMatrix R M):IsIntMatrix R M.adjugate:=R.subtype.map_adjugate (⟨_,h · ·⟩) ▸ by aesop_cat

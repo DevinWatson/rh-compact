@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.ExpSurjective
+import Lib.General.LinearAlgebra.ExpSurjective -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 attribute [fun_prop] analyticAt_fst analyticAt_snd analyticAt_weightMinors ContinuousLinearMap.analyticAt
 variable {n} [Fintype n] {ε o w} (ho:o.Injective) (hw:IsKDominant ε o w) {x b:Matrix n n ℂ} (hx:x.det≠0) (hb:b∈blockDiagAlg ε) {Φ : Type} [Fintype Φ] {u : Φ→ _}
 lemma IsHolOfWeight.sum {ι T} {f : ι→ _} (c : ι→ ℂ) (h:∀ i,IsHolOfWeight ε o u (f i)):IsHolOfWeight ε o u (∑ i∈T,c i*f i ·):=(Classical.skolem.1 h).imp' (T.sum <| c•·)

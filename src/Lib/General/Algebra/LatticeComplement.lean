@@ -1,4 +1,4 @@
-import Lib.Adelic.Witt.SpaceOperations
+import Lib.Adelic.Witt.SpaceOperations -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.LinearAlgebra.ExpSurjective
 section
 @[simps! apply_coe_val] noncomputable def U.inl {n m} [Fintype n] [Fintype m] (ε : n→ _) (η : m→ _):=(sum (signMatrix_sum ε η)).comp (.inl ..)

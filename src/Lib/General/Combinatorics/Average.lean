@@ -1,4 +1,4 @@
-import Lib.General.Analysis.OstrowskiTaussky
+import Lib.General.Analysis.OstrowskiTaussky -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 seal Finset.univ Finset.sum Finset.prod
 open NumberField Matrix Submodule Polynomial Finset Lagrange Multiset Set SetLike Fintype
 variable {a ι S K R} [Fintype ι] [Fintype S] [Field K] [CommRing R] [Algebra K R]

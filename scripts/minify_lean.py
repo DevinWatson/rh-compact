@@ -7,6 +7,7 @@
   - Safe token-spacing compaction (delimiters, :=, =, :, unambiguous Unicode ops, left of →/≤/≥)
   - Never modifies frozen files (Statements.lean, Main.lean, Challenge.lean)
 """
+from __future__ import annotations
 import json, os, re, shutil, sys
 
 sys.path.insert(0, os.path.dirname(__file__))

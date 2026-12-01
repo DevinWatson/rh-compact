@@ -1,4 +1,4 @@
-import Lib.Shimura.Uniformisation.LieExponential
+import Lib.Shimura.Uniformisation.LieExponential -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 open Complex Finset
 variable {V V' ι : Type} [FinComplexSpace V] [FinComplexSpace V'] (B:RealComplexForm V) (b:V→L[ℂ] V) {L}

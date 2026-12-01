@@ -1,4 +1,4 @@
-import New.Exchange.ExchangeTheorem
+import New.Exchange.ExchangeTheorem -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Columns.SizeEstimates
 import New.Seesaw.PairTensorData
 section

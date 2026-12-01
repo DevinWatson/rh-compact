@@ -1,4 +1,4 @@
-import Lib.GaloisRep.Main.SphericalAllRanks
+import Lib.GaloisRep.Main.SphericalAllRanks -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 open NumberField Matrix Polynomial Fintype Function Fint Fin Set MulChar Finset
 variable {E n M K ρ : Type} [Field E] [NumberField E] [IsCMField E] [Fintype n] {w:FinPlace E} [Field K] [Algebra (ResField w) K] [Fintype ρ] {s V} [AddCommGroup V] [Module ℂ V] {σ : Representation ℂ (GL ρ (ResField w)) V}

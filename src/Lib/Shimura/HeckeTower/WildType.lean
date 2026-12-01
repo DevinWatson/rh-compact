@@ -1,4 +1,4 @@
-import Lib.Shimura.Uniformisation.RiemannFormAdelic
+import Lib.Shimura.Uniformisation.RiemannFormAdelic -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 open NumberField Matrix CategoryTheory Set Module WithZero Valued IsLocalRing Gf FiniteField IsDedekindDomain.HeightOneSpectrum QuotientAddGroup QZ Polynomial Ideal Fintype IsPrime
 section

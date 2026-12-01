@@ -1,4 +1,4 @@
-import Lib.PadicComparison.Crystalline.PeriodLifting
+import Lib.PadicComparison.Crystalline.PeriodLifting -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Cohomology.Duality.Contraction
 noncomputable section
 attribute [local instance 2000] Algebra.toSMul Algebra.toModule Algebra.FormallyEtale.of_isSeparable

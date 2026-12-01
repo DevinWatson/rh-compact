@@ -1,4 +1,4 @@
-import Lib.Weil.Lift.Staircase
+import Lib.Weil.Lift.Staircase -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open NumberField Matrix Real Finset UpperHalfPlane Function Prod ComplexConjugate Space G
  Norms.L2Operator
 attribute [local simp ←] dotProduct_mulVec stdForm_dotProduct_fst sqrt_inv Space.map_J exp_add

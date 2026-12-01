@@ -10,6 +10,7 @@ Iteratively inlines single-consumer local modules A into their unique importer B
   - Explicitly closes any EOF-open `section`/`namespace` in A and wraps A's body in `section ... end`
   - Hoists and deduplicates A's imports into B (removing `import A` and transitive redundant imports)
 """
+from __future__ import annotations
 import json, os, re, shutil, sys
 from collections import defaultdict
 

@@ -1,4 +1,4 @@
-import Lib.Weil.Unramified.SphericalHecke
+import Lib.Weil.Unramified.SphericalHecke -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.GLn.SchurModule.WeightRepBasic
 import Lib.Adelic.CuspForms.RealConvolution
 noncomputable section

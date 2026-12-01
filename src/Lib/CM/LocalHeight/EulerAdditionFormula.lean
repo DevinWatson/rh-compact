@@ -1,4 +1,4 @@
-import Lib.ClassField.Places.UnramifiedCharacters
+import Lib.ClassField.Places.UnramifiedCharacters -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.CM.LocalHeight.IsogenyIntegrality
 section
 open Complex Set ComplexConjugate Equiv Function IsLocalRing QuadField ModularForm NumberField

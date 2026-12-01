@@ -1,4 +1,4 @@
-import Lib.LocalGL.Green.GreenTau
+import Lib.LocalGL.Green.GreenTau -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Witt.SpaceOperations
 section
 open WittVector Algebra IsIntegral Function RingHom

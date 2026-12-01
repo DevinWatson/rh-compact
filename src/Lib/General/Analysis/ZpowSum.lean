@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.Base
+import Lib.General.LinearAlgebra.Base -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Ideal Set ENNReal Fintype Function MeasureTheory Module NumberField MeasureTheory.Measure
 open scoped _root_.Algebra Polynomial
 variable (K) {L} [Field K] [Field L] [NumberField K] [NumberField L] [IsTotallyComplex K] {x : 𝓞 L}

@@ -1,4 +1,4 @@
-import Lib.Adelic.CuspForms.BaseLevel
+import Lib.Adelic.CuspForms.BaseLevel -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Selmer.BlocksAndCocycles
 import New.Selmer.LevelPlacesChosen
 section

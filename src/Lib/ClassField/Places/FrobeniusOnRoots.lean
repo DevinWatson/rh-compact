@@ -1,4 +1,4 @@
-import Lib.ClassField.Places.PadicDecomposition
+import Lib.ClassField.Places.PadicDecomposition -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 variable {ℓ} [Fact ℓ.Prime] {φ : Gp ℓ} {q M z}
 lemma isUniformiser_ell:IsUniformiser (intQpBar ℓ) (Units.mk0 (ℓ : ℚ_[ℓ]) NeZero.out).1:=(by simpa [valuation_intQpBar_le_iff,norm_p_eq_inv] using ·.norm_lt_pow_iff_norm_le_pow_sub_one 0)
 lemma valuation_natCast_eq_one : ¬ℓ∣M→ intQpBar ℓ M=1:=by erw [eq_iff_le_not_lt,valuation_intQpBar_lt_one_iff,PadicAlgCl.norm_extends _ M];simp

@@ -1,4 +1,4 @@
-import Lib.ClassField.GaloisCohomology.TameCocycles
+import Lib.ClassField.GaloisCohomology.TameCocycles -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Rows.Carrier
 import Lib.GaloisRep.LocalGlobal.LabelCompatibility
 import New.Selmer.HeckeStableSubspaces

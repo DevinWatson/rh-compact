@@ -1,4 +1,4 @@
-import Lib.Cohomology.Etale.ClosedClasses
+import Lib.Cohomology.Etale.ClosedClasses -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Cohomology.Etale.TestRings
 import Lib.PadicHodge.PeriodRings.ThetaKernel
 section

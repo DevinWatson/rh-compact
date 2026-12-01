@@ -1,4 +1,4 @@
-import Lib.Weil.DualPair.PairSplitting
+import Lib.Weil.DualPair.PairSplitting -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 open Fintype G Gf Kronecker Matrix NumberField Space Unitary
 section

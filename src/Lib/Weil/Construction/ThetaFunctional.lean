@@ -1,4 +1,4 @@
-import Lib.Weil.Unramified.HeckeGL
+import Lib.Weil.Unramified.HeckeGL -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Unitary.SpaceBasic
 import Lib.Weil.MixedModel.AdelicSum
 section

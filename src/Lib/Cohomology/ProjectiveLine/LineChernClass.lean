@@ -1,4 +1,4 @@
-import Lib.Cohomology.Duality.Contraction
+import Lib.Cohomology.Duality.Contraction -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 seal CategoryTheory.Abelian.Ext CategoryTheory.Abelian.Ext.instAddCommGroup CategoryTheory.Abelian.Ext.comp CategoryTheory.Abelian.Ext.mk₀ CategoryTheory.Abelian.Ext.homEquiv CategoryTheory.Abelian.Ext.mapExactFunctor
 noncomputable section
 open AddCommGrpCat CategoryTheory FreeAbelianGroup Ideal NeZero Polynomial TotalH TensorProduct

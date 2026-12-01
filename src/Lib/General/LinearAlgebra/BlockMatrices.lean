@@ -1,4 +1,4 @@
-import Lib.Weil.Unramified.SphericalHecke
+import Lib.Weil.Unramified.SphericalHecke -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.Construction.PairDefs
 open MatMul Matrix Set
 attribute [local simp] BlockTriangular Matrix.mul_apply invTransposeGL inclMatrix lt_iff_le_not_ge parabolic

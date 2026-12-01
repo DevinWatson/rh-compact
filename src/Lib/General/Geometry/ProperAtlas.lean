@@ -1,4 +1,4 @@
-import Lib.Cohomology.Hodge.HodgeSite
+import Lib.Cohomology.Hodge.HodgeSite -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.Geometry.ConstantFunctions
 import Lib.Cohomology.ProperBaseChange.ProperBaseChange
 section

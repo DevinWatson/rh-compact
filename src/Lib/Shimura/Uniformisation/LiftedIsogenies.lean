@@ -1,4 +1,4 @@
-import Lib.Shimura.Deformation.DrinfeldLifting
+import Lib.Shimura.Deformation.DrinfeldLifting -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Shimura.Uniformisation.AppellHumbert
 import Lib.Shimura.ThetaNormality.RiemannRelation
 section

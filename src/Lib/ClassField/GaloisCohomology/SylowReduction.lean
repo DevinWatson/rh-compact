@@ -1,4 +1,4 @@
-import Lib.ClassField.GaloisCohomology.CupProduct
+import Lib.ClassField.GaloisCohomology.CupProduct -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.Places.UnramifiedCharacters
 open DFunLike DiscreteModule DistribSMul Fintype Function MulAction NeZero QZ QuotientGroup Set
  Subgroup DiscreteUnits

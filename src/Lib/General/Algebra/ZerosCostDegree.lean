@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.ColumnLattices
+import Lib.General.LinearAlgebra.ColumnLattices -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 open Classical MvPolynomial Module Finset Matrix Nat Sigma Finsupp Fintype Function Submodule Ideal
 variable {σ Φ m R:Type} [CommRing R] [Fintype Φ] (n n' : Φ→ Type) [∀ τ,Fintype (n τ)] [∀ τ,Fintype (n' τ)] (c:m→ Φ) (N e : Φ→ ℕ) (κ : Φ→ ℕ→ ℕ) (τ) (z:∀ _,Matrix _ _ R)

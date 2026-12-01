@@ -1,4 +1,4 @@
-import Lib.DiscreteSeries.Bessel.RealMeasures
+import Lib.DiscreteSeries.Bessel.RealMeasures -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 noncomputable section
 open MeasureTheory Measure Matrix Real Fintype Set Complex ComplexConjugate Sum GaussianFourier ComplexOrder Function

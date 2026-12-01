@@ -1,4 +1,4 @@
-import New.RealPlace.LocalTheorem
+import New.RealPlace.LocalTheorem -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.DiscreteSeries.Bruhat.ComplexFloorMeasure
 import New.Filling.StableCells
 import New.RealPlace.BesselOrthonormal

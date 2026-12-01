@@ -1,4 +1,4 @@
-import Lib.Shimura.Uniformisation.HolomorphicFamily
+import Lib.Shimura.Uniformisation.HolomorphicFamily -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 open CategoryTheory AlgebraicGeometry IsLocalRing PointFn Algebra Spec Limits Set Over LineBundle equalizer
 variable {P} [FinComplexSpace P] {U:Set P} {X R} (s:X ⟶ Spec R) [Countable R] [LocallyOfFiniteType s]

@@ -1,4 +1,4 @@
-import Lib.DiscreteSeries.Bruhat.BigCell
+import Lib.DiscreteSeries.Bruhat.BigCell -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.DiscreteSeries.CuspKernel.CircleMean
 section
 open Matrix FI Sum Fintype MatMul Finset Fin

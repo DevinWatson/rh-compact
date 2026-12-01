@@ -1,4 +1,4 @@
-import Lib.PadicHodge.Comparison.CrystallineLimit
+import Lib.PadicHodge.Comparison.CrystallineLimit -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Polynomial TensorProduct Submodule Module LinearMap IsScalarTower nonZeroDivisors ModuleCat.Algebra DFinsupp
 variable {ℓ Γ ι σ} [ThePrime ℓ] [Group Γ] [Fintype ι] {V : ι→ ModuleCat ℚ_[ℓ]} [∀ i,Module.Finite ℚ_[ℓ] (V i)] (ρ : ∀ i,Representation ℚ_[ℓ] Γ (V i)) (T:∀ i, σ→ End ℚ_[ℓ] (V i)) (θ : σ→ PadicAlgCl ℓ) {N} (r : Γ→* GL (Fin N) (PadicAlgCl ℓ)) (F:∀ i,V i→ₗ[ℚ_[ℓ]] Fin N→ PadicAlgCl ℓ)
 def IsEigenQuotient:=(∀ i g x,matrixRep r g (F i x)=F i (ρ i g x))∧span (PadicAlgCl ℓ) (.range fun x : Σ i,V i↦F _ x.2) = ⊤∧(∀ i s x,F i (T i s x) = θ s•F i x)∧∀ M [AddCommGroup.{0} M] [Module (PadicAlgCl ℓ) M] [Module ℚ_[ℓ] M] [IsScalarTower ℚ_[ℓ] (PadicAlgCl ℓ) M] (f:∀ _,_→ₗ[ℚ_[ℓ]] M),(∀ i s x,f i (T i s x) = θ s•f i x)→ ∃ φ : _→ₗ[PadicAlgCl ℓ] _,∀ i x, φ (F i x)=f i x

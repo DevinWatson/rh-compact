@@ -10,7 +10,9 @@
           plus AST-verified token-spacing compaction (with `_ *` safety fix!).
   Supports per-declaration fallback so even a 1,400-line file compresses 99%+ of its declarations!
 """
-import json, os, re, shutil, sys
+from __future__ import annotations
+import json, os, re, shutil, signal, subprocess, sys, tempfile
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(__file__))
 import rhmin
@@ -246,10 +248,9 @@ def compress_decl_block(blk, do_fold=True, do_chain=True, level=4):
     return [re.sub(r":=\s*by\s+(?:exact\s+)?rfl\s*$", ":=rfl", l) for l in out]
 
 
-def ultra_compress_text(text, do_fold=True, do_chain=True, level=4):
+def split_cleaned_blocks(text: str) -> list[list[str]]:
     nc = rhmin.strip_comments(text)
     lines = [l.rstrip() for l in nc.splitlines() if l.strip()]
-    # Remove empty `section\nend` and join `omit/set_option/open ... in` + standalone `@[...]` onto decl line
     PREFIX_JOIN = re.compile(r"^(?:(?:omit|include|set_option|open|attribute)\s+.*\bin|@\[[^\]]+\])$")
     cleaned = []
     i = 0
@@ -260,20 +261,119 @@ def ultra_compress_text(text, do_fold=True, do_chain=True, level=4):
             lines[i + 1] = lines[i].strip() + ' ' + lines[i + 1].lstrip()
             i += 1; continue
         cleaned.append(lines[i]); i += 1
-    lines = cleaned
-
     blocks, cur = [], []
-    for l in lines:
+    for l in cleaned:
         col = len(l) - len(l.lstrip(' '))
         if col == 0 and cur:
             blocks.append(cur); cur = []
         cur.append(l)
-    if cur: blocks.append(cur)
+    if cur:
+        blocks.append(cur)
+    return blocks
 
+
+def ultra_compress_text(text, do_fold=True, do_chain=True, level=4):
+    blocks = split_cleaned_blocks(text)
     out = []
     for blk in blocks:
         out.extend(compress_decl_block(blk, do_fold=do_fold, do_chain=do_chain, level=level))
     return '\n'.join(out) + '\n'
+
+
+def verify_lean_candidate(
+    repo_root: Path, rel_path: Path, candidate_text: str, lean_bin: str, lean_path: str,
+    timeout_s: int = 120, max_hb: int = 4000000
+) -> bool:
+    with tempfile.NamedTemporaryFile(
+        mode="w", suffix=".lean", dir=repo_root / rel_path.parent, delete=False, encoding="utf-8"
+    ) as tf:
+        tf.write(candidate_text)
+        tmp_path = Path(tf.name)
+    env = os.environ.copy()
+    env["LEAN_PATH"] = lean_path
+    proc = None
+    try:
+        proc = subprocess.Popen(
+            [
+                lean_bin, "--tstack=400000", "-j1",
+                "-DautoImplicit=false", "-DrelaxedAutoImplicit=false",
+                "-DmaxSynthPendingDepth=3", f"-DmaxHeartbeats={max_hb}",
+                str(tmp_path),
+            ],
+            cwd=repo_root, env=env,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            start_new_session=True,
+        )
+        return proc.wait(timeout=timeout_s) == 0
+    except subprocess.TimeoutExpired:
+        if proc is not None:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except OSError:
+                pass
+            try:
+                proc.wait(timeout=5)
+            except Exception:
+                pass
+        return False
+    finally:
+        try:
+            tmp_path.unlink()
+        except OSError:
+            pass
+
+
+def ultra_compress_per_decl_verified(
+    text: str, repo_root: Path, rel_path: Path, lean_bin: str, lean_path: str,
+    max_checks: int = 50, timeout_s: int = 120
+) -> tuple[str, int, int, int]:
+    """Kernel-verified per-declaration fallback via binary-partition delta debugging.
+    Returns (best_text, compressed_blocks, total_compressible_blocks, checks_used).
+    """
+    orig_blocks = split_cleaned_blocks(text)
+    comp_blocks = [compress_decl_block(b, do_fold=True, do_chain=True, level=4) for b in orig_blocks]
+    diff_indices = [i for i in range(len(orig_blocks)) if comp_blocks[i] != orig_blocks[i]]
+    if not diff_indices:
+        return text, 0, 0, 0
+
+    checks = 0
+
+    def render(chosen: set[int]) -> str:
+        out = []
+        for idx in range(len(orig_blocks)):
+            out.extend(comp_blocks[idx] if idx in chosen else orig_blocks[idx])
+        return "\n".join(out) + "\n"
+
+    def check_set(chosen: set[int]) -> bool:
+        nonlocal checks
+        checks += 1
+        return verify_lean_candidate(repo_root, rel_path, render(chosen), lean_bin, lean_path, timeout_s=timeout_s)
+
+    all_set = set(diff_indices)
+    if check_set(all_set):
+        return render(all_set), len(all_set), len(diff_indices), checks
+
+    # Ensure base cleaned blocks alone pass before binary partitioning
+    if not check_set(set()):
+        return text, 0, len(diff_indices), checks
+
+    def maximal_valid(good: set[int], cands: list[int]) -> set[int]:
+        if not cands or checks >= max_checks:
+            return good
+        trial = good | set(cands)
+        if check_set(trial):
+            return trial
+        if len(cands) == 1:
+            return good
+        mid = len(cands) // 2
+        good = maximal_valid(good, cands[:mid])
+        good = maximal_valid(good, cands[mid:])
+        return good
+
+    best = maximal_valid(set(), diff_indices)
+    if not best:
+        return text, 0, len(diff_indices), checks
+    return render(best), len(best), len(diff_indices), checks
 
 
 def run_dir(in_src, out_src, fallback_path=None):
@@ -285,13 +385,24 @@ def run_dir(in_src, out_src, fallback_path=None):
                 fb.add(parts[1].split(' ')[0])
     if os.path.exists(out_src):
         shutil.rmtree(out_src)
+    lean_bin = os.environ.get("LEAN_BIN", "")
+    lean_path = os.environ.get("LEAN_PATH", "")
+    verify_repo = os.environ.get("VERIFY_REPO", "")
     for f in rhmin.lean_files(in_src):
         rel = os.path.relpath(f, in_src)
         q = os.path.join(out_src, rel)
         os.makedirs(os.path.dirname(q), exist_ok=True)
         t = open(f, encoding='utf-8').read()
-        if rel in FROZEN_FILES or rel in fb:
+        if rel in FROZEN_FILES:
             open(q, 'w', encoding='utf-8').write(t)
+        elif rel in fb:
+            if lean_bin and lean_path and verify_repo:
+                best, _, _, _ = ultra_compress_per_decl_verified(
+                    t, Path(verify_repo), Path("src") / rel, lean_bin, lean_path
+                )
+                open(q, 'w', encoding='utf-8').write(best)
+            else:
+                open(q, 'w', encoding='utf-8').write(t)
         else:
             open(q, 'w', encoding='utf-8').write(ultra_compress_text(t, do_fold=True, do_chain=True, level=4))
     print(json.dumps(rhmin.stats(out_src)))

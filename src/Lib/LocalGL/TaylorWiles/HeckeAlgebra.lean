@@ -1,4 +1,4 @@
-import Lib.Adelic.CuspForms.BaseLevel
+import Lib.Adelic.CuspForms.BaseLevel -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Gf LinearMap Module Submodule
 variable {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E] [CMType E] {n} [Fintype n] {V κ c} {D:BaseLevel (n:=n) V κ c} {J} [Finite J] {L:J→ FinPlace E} (t:D.Eigensystem L→ PadicAlgCl ℓ)
 namespace BaseLevel

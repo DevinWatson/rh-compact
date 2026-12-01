@@ -1,4 +1,4 @@
-import Lib.DiscreteSeries.Bessel.UnipotentCoords
+import Lib.DiscreteSeries.Bessel.UnipotentCoords -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.DiscreteSeries.Haar.RegularRepL2
 open Subgroup ENNReal FI Finset Fintype Function Matrix MeasureTheory MeasureTheory.Measure
  Norms.L2Operator

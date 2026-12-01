@@ -1,4 +1,4 @@
-import Lib.ClassField.HeckeCharacter.LocalCharacters
+import Lib.ClassField.HeckeCharacter.LocalCharacters -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.DualPair.PairSumNegation
 import Lib.Weil.DualPair.FourierCoefficient
 noncomputable section

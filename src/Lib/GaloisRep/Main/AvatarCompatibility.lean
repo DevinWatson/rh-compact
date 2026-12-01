@@ -1,4 +1,4 @@
-import Lib.PadicHodge.Characters.LocalCharacters
+import Lib.PadicHodge.Characters.LocalCharacters -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Shimura.Transfer.PELDataExistence
 import Lib.Cohomology.PointClass.GaloisRep
 import Lib.Shimura.IntegralModel.ModelExistence

@@ -1,4 +1,4 @@
-import Lib.Adelic.QuotientMeasure.PeriodicMean
+import Lib.Adelic.QuotientMeasure.PeriodicMean -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.QuotientMeasure.Unimodular
 open ContinuousMap Set Complex IsDualFamily MeasureTheory NumberField QuotientAddGroup Submodule ZSpan nonZeroDivisors MeasureTheory.ContinuousMap MeasureTheory.Measure mixedEmbedding
 variable {B} {I:outParam _} [AddCommGroup B] [TopologicalSpace B] [AddCommGroup I] {B₀:AddSubgroup B} {F:B→ ℂ} {χ : outParam (I→ B→ ℂ)}

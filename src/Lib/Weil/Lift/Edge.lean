@@ -1,4 +1,4 @@
-import Lib.DiscreteSeries.Theta.LocalThetaCorrespondence
+import Lib.DiscreteSeries.Theta.LocalThetaCorrespondence -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.DualPair.FourierCoefficient
 import Lib.Adelic.CuspForms.ReproducingKernel
 noncomputable section

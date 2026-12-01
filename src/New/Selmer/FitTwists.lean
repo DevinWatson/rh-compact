@@ -1,4 +1,4 @@
-import Lib.LocalGL.TraceFormula.ChangingSigns
+import Lib.LocalGL.TraceFormula.ChangingSigns -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Exchange.AlgebraicPartDefs
 section
 open Filter Finset IntermediateField Module Real AdjoinSimple

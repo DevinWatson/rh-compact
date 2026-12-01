@@ -1,4 +1,4 @@
-import Lib.GaloisRep.Main.LocalEmbedding
+import Lib.GaloisRep.Main.LocalEmbedding -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.Chebotarev.FrobeniusFilter
 import Lib.GaloisRep.BaseChange.BaseChangeLevel
 import Lib.Shimura.HeckeTower.WildType

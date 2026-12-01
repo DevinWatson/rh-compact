@@ -1,4 +1,4 @@
-import Lib.GLn.SchurModule.SchurOrthogonality
+import Lib.GLn.SchurModule.SchurOrthogonality -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.CuspForms.Petersson
 open MeasureTheory Complex ComplexConjugate Finset Fintype
 variable {Φ n} [Fintype Φ] [Fintype n] {κ e N} {l : Φ→ @HCParam n 1} (h:IsHCParam κ e l) (w)

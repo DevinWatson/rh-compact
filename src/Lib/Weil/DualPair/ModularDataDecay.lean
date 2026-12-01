@@ -1,4 +1,4 @@
-import Lib.Weil.DualPair.PairReal
+import Lib.Weil.DualPair.PairReal -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 attribute [-instance] Prod.isMulCommutative CommMonoid.toCommSemigroup
 open MeasureTheory Space

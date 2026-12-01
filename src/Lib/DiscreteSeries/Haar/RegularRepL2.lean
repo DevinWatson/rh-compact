@@ -1,4 +1,4 @@
-import Lib.DiscreteSeries.Haar.HaarMass
+import Lib.DiscreteSeries.Haar.HaarMass -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open ENNReal Fintype MatMul MeasureTheory Matrix.Norms.L2Operator ContinuousLinearMap LinearIsometry
 variable {n} [Fintype.{0} n] {J} [@IsHermInvolution n _ J] {S} [Group.{0} S] [MeasurableSpace S] (ν : Measure S)
 omit [@IsHermInvolution n _ J] in

@@ -1,4 +1,4 @@
-import Lib.General.Geometry.ReducedClosure
+import Lib.General.Geometry.ReducedClosure -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Shimura.GoodReduction.ThetaOrthogonality
 open Ideal IsLocalRing AlgebraicGeometry CategoryTheory CommRingCat IsIntegrallyClosed Module MvPolynomial NNReal Set Valuation ValuativeRel Scheme AlgebraicGeometry.Spec IsLocalization.AtPrime
 set_option synthInstance.maxHeartbeats 200000 in

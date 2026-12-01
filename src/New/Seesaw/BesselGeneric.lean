@@ -1,4 +1,4 @@
-import New.Seesaw.PairTensorData
+import New.Seesaw.PairTensorData -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.RealPlace.BandLimits
 import New.RealPlace.BesselCut
 import New.Exchange.SteepParameters

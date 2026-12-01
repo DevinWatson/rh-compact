@@ -1,4 +1,4 @@
-import New.Trace.GoodIdempotent
+import New.Trace.GoodIdempotent -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Rows.MemberKernels
 section
 open Nat Finset Parameters Real

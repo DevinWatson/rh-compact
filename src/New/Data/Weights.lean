@@ -1,4 +1,4 @@
-import Lib.ClassField.HeckeCharacter.SplittingCharExists
+import Lib.ClassField.HeckeCharacter.SplittingCharExists -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.HeckeL.AutCharLFunction
 import Lib.Weil.Construction.FockThetaFunctions
 import New.Curve.KatzDivisibility

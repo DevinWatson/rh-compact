@@ -1,4 +1,4 @@
-import Lib.General.Algebra.JetChainRule
+import Lib.General.Algebra.JetChainRule -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Finset _root_.Nat Fin Finsupp IsUltrametricDist MvPowerSeries
 variable {p:ℕ} [Fact p.Prime] {I X R:Type} [CommRing R] {H H':MvPowerSeries X ℂ_[p]} {D D':X→₀ ℕ} {N k k' r r'} {a:ℂ_[p]} (c:X→ _) (g:PowerSeries ℂ_[p]) (w:X→ ℕ)
 lemma HasLargeSplit.mono:HasLargeSplit N k D r→ r'≤ r→ HasLargeSplit N k D r':=by grind [HasLargeSplit]

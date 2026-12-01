@@ -1,4 +1,4 @@
-import Lib.Cohomology.ProjectiveLine.LineChernClass
+import Lib.Cohomology.ProjectiveLine.LineChernClass -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 section
 open CategoryTheory Fin TotalH

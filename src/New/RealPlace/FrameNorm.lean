@@ -1,4 +1,4 @@
-import New.Filling.BesselSystem
+import New.Filling.BesselSystem -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open CStarRing Finset InnerProductSpace MatMul Matrix Subgroup WithLp Norms.L2Operator
 variable {𝔰:Shape} (a) {y s:𝔰.G₁} (x y':𝔰.G₁) {M} (a' b)
 @[fun_prop] lemma wU:Continuous (@frameVector 𝔰 · a):=by fun_prop [frameVector]

@@ -1,4 +1,4 @@
-import Lib.ClassField.Global.CMNorms
+import Lib.ClassField.Global.CMNorms -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 open Algebra QuadraticAlgebra Set NumberField
 lemma exists_sq_add_sq_quadraticAlgebra {E} [Field.{0} E] [CMType E] [StablyUnram E] (p q B:maximalRealSubfield E) {S:Set (FinPlace E)} (t:IsTotallyPositive p) (a:∀ w∉S,w.valuation E p=1) (c:∀ w∈S.conjClosure,w.valuation E q=1):∃ z:QuadraticAlgebra (QuadraticAlgebra _ (q*p - B^2) 0) (-1) 0,z.norm=⟨p,0⟩:=by

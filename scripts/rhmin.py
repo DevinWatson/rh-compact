@@ -7,6 +7,7 @@ Subcommands:
   prune  <dump.tsv> <in_src> <out_src> --level {1,2}
   strip  <in_src> <out_src>                  comment/docstring/blank-line stripping (column-preserving)
 """
+from __future__ import annotations
 import json, os, re, sys, shutil
 from collections import defaultdict, deque
 

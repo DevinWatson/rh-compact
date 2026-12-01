@@ -1,4 +1,4 @@
-import Lib.General.NumberTheory.Embeddings
+import Lib.General.NumberTheory.Embeddings -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Adeles.RationalPoints
 open NumberField RingOfIntegers AddChar FractionalIdeal Finset Algebra Int InfinitePlace
 variable {E} [Field E] [NumberField E]

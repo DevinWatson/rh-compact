@@ -1,4 +1,4 @@
-import Lib.ClassField.Places.SelmerDefs
+import Lib.ClassField.Places.SelmerDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.Global.Avatars
 variable {ℓ} [ThePrime ℓ] {E:Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
  {A:ClosurePlace} {v:FinPlace E} (b:Bool) (g:Gal(Ω/E))

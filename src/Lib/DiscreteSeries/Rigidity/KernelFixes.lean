@@ -1,4 +1,4 @@
-import Lib.DiscreteSeries.CuspKernel.SchurOrthogonality
+import Lib.DiscreteSeries.CuspKernel.SchurOrthogonality -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Matrix MeasureTheory ComplexConjugate Complex Norms.L2Operator ComplexOrder GlModule Submodule WithLp HCParam
 attribute [-simp] _root_.mul_apply
 variable {n} [Fintype n] {ε A X} {l : @HCParam n ε} [NormedAddCommGroup X] [NormedSpace ℂ X] (π : USign ε→* X→L[ℂ] X) (f:USign ε→ ℂ)

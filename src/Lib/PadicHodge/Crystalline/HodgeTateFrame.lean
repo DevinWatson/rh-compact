@@ -1,4 +1,4 @@
-import Lib.PadicHodge.WachKisin.HodgeFrame
+import Lib.PadicHodge.WachKisin.HodgeFrame -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Module Filter Finset LinearMap Matrix Multiplicative Submodule TensorProduct
 variable {p:ℕ} [ThePrime p] {T T' T'' A A':Type} [AddCommGroup T] [Module ℤ_[p] T]
  [AddCommGroup T'] [Module ℤ_[p] T'] [AddCommGroup T''] [Module ℤ_[p] T''] [CommRing A]

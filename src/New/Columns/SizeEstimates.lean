@@ -1,4 +1,4 @@
-import New.Filling.BoxPartition
+import New.Filling.BoxPartition -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Columns.ColumnDefs
 section
 open NumberField Matrix Fintype DoubleCoset Units

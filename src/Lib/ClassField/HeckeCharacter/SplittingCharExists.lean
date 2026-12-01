@@ -1,4 +1,4 @@
-import Lib.ClassField.Global.CMNorms
+import Lib.ClassField.Global.CMNorms -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open NumberField Units Finset Complex ComplexOrder Embeddings Circle Function Submonoid
 lemma nonempty_splittingChar {E:Type} [Field E] [CMType E] [StablyUnram E] (hE:∀ y,IsOfFinOrder
   y→ ∃ δ : (𝓞 E)ˣ,∏ w, Φ w (δ : E)=1∧y*star (δ : E) = δ):Nonempty (SplittingChar E):=by

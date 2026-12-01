@@ -1,4 +1,4 @@
-import Lib.LocalGL.TaylorWiles.HeckeAlgebra
+import Lib.LocalGL.TaylorWiles.HeckeAlgebra -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 attribute [-simp] mul_apply one_apply
 namespace BaseLevel

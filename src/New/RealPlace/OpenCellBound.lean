@@ -1,4 +1,4 @@
-import New.Filling.StableCells
+import New.Filling.StableCells -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.RealPlace.BesselOrthonormal
 open Finset Fintype Subgroup Matrix MeasureTheory Norms.L2Operator ProbabilityTheory ENNReal Metric IdemSemiring Measure ComplexConjugate Fin
 attribute [-instance] toMulLeftMono toCanonicallyOrderedAdd

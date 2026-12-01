@@ -1,4 +1,4 @@
-import Lib.Weil.Lift.Edge
+import Lib.Weil.Lift.Edge -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.HeckeCharacter.LevelModulus
 noncomputable section
 open Ideal Int Finset Function MeasureTheory Modulus NumberField FockDualPair Space

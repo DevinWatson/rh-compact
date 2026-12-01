@@ -1,4 +1,4 @@
-import Lib.GaloisRep.Main.AvatarCompatibility
+import Lib.GaloisRep.Main.AvatarCompatibility -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.GaloisRep.EvenRank.ThetaLift
 section
 open NumberField Matrix Polynomial Filter Fintype Finset AlgHeckeChar AutChar Metric Classical Units

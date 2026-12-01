@@ -1,4 +1,4 @@
-import Lib.Shimura.ComplexTheta.CanonicalMultiplier
+import Lib.Shimura.ComplexTheta.CanonicalMultiplier -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Shimura.Uniformisation.Frames
 import Lib.Adelic.Adeles.MatrixApprox
 import Lib.Adelic.Unitary.SpaceBasic

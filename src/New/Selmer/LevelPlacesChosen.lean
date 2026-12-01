@@ -1,4 +1,4 @@
-import Lib.GaloisRep.Main.AvatarCompatibility
+import Lib.GaloisRep.Main.AvatarCompatibility -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Exchange.TriangleLevelExponent
 open Matrix.GeneralLinearGroup Polynomial Units AlgHeckeChar WeilData AutChar.HasWeight
 variable {P} (D:Data P) (ℓ) [ThePrime ℓ]

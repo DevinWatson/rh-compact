@@ -1,28 +1,47 @@
 #!/usr/bin/env bash
 set -euo pipefail
-export PATH="/mnt/math/elan/bin:/home/devin/.elan/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
+
+# Portable Stage 3 dual-mode compaction runner (no hardcoded host paths).
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+
+SEMANTIC_REPO="${SEMANTIC_REPO:-}"
+READABLE_REPO="${READABLE_REPO:-$REPO_ROOT}"
+CONE_JSON="${CONE_JSON:-$REPO_ROOT/rh_cone.json}"
+WORKERS="${WORKERS:-20}"
+FROZEN="${FROZEN:-src/Main.lean,src/Statements.lean,Challenge.lean,VerifyMain.lean}"
+
 export LEAN_NUM_THREADS=1
-FROZEN='src/Main.lean,src/VerifyMain.lean,src/RiemannHypothesis.lean,src/GRH.lean,src/Definitions.lean'
 
-echo "=== [1/4] Stage 3 Genuine Semantic Smallest (rh-stage3-semantic) ==="
-export LEAN_PATH="$(cd /mnt/math/work/rh-stage3-semantic && lake env printenv LEAN_PATH)"
-python3 -u /mnt/math/work/lean_parallel_compress.py   --repo /mnt/math/work/rh-stage3-semantic   --cone-json /mnt/math/work/rh_cone.json   --src-dir src --mode smallest --golf --workers 20 --frozen "$FROZEN"
+if [[ -n "$SEMANTIC_REPO" && -d "$SEMANTIC_REPO" ]]; then
+  echo "=== [1/4] Stage 3 Semantic Smallest ($SEMANTIC_REPO) ==="
+  export LEAN_PATH="$(cd "$SEMANTIC_REPO" && lake env printenv LEAN_PATH)"
+  python3 -u "$SCRIPT_DIR/lean_parallel_compress.py" \
+    --repo "$SEMANTIC_REPO" --cone-json "$CONE_JSON" \
+    --src-dir src --mode smallest --golf --workers "$WORKERS" --frozen "$FROZEN"
 
-echo "=== [2/4] Full Kernel Verification: rh-stage3-semantic ==="
-cd /mnt/math/work/rh-stage3-semantic
-unset LEAN_PATH
-lake build Main
-lake env lean VerifyMain.lean
-echo "SEMANTIC_SMALLEST_LINES=$(find src -name '*.lean' -exec cat {} + | wc -l)"
+  echo "=== [2/4] Full Kernel Verification ($SEMANTIC_REPO) ==="
+  (
+    cd "$SEMANTIC_REPO"
+    unset LEAN_PATH
+    lake build Main
+    lake env lean VerifyMain.lean
+    echo "SEMANTIC_SMALLEST_LINES=$(find src -name '*.lean' -exec cat {} + | wc -l)"
+  )
+fi
 
-echo "=== [3/4] Stage 3 Human-Readable Edition (rh-readable-lean) ==="
-export LEAN_PATH="$(cd /mnt/math/work/rh-readable-lean && lake env printenv LEAN_PATH)"
-python3 -u /mnt/math/work/lean_parallel_compress.py   --repo /mnt/math/work/rh-readable-lean   --cone-json /mnt/math/work/rh_cone.json   --src-dir src --mode readable --workers 20 --frozen "$FROZEN"
+echo "=== [3/4] Stage 3 Statements-Preserved Compact Edition ($READABLE_REPO) ==="
+export LEAN_PATH="$(cd "$READABLE_REPO" && lake env printenv LEAN_PATH)"
+python3 -u "$SCRIPT_DIR/lean_parallel_compress.py" \
+  --repo "$READABLE_REPO" --cone-json "$CONE_JSON" \
+  --src-dir src --mode readable --workers "$WORKERS" --frozen "$FROZEN"
 
-echo "=== [4/4] Full Kernel Verification: rh-readable-lean ==="
-cd /mnt/math/work/rh-readable-lean
-unset LEAN_PATH
-lake build Main
-lake env lean VerifyMain.lean
-echo "READABLE_EDITION_LINES=$(find src -name '*.lean' -exec cat {} + | wc -l)"
+echo "=== [4/4] Full Kernel Verification ($READABLE_REPO) ==="
+(
+  cd "$READABLE_REPO"
+  unset LEAN_PATH
+  lake build Main
+  lake env lean VerifyMain.lean
+  echo "COMPACT_EDITION_LINES=$(find src -name '*.lean' -exec cat {} + | wc -l)"
+)
 echo "RH_STAGE3_DUAL_COMPLETE_OK"

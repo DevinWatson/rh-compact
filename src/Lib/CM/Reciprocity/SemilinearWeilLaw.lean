@@ -1,4 +1,4 @@
-import Lib.Weil.Lift.Staircase
+import Lib.Weil.Lift.Staircase -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Matrix ComplexConjugate WeilData stdLattice Submodule Unitary Complex Space
 unseal finitePart
 variable {E} [Field.{0} E] [CMType E] [WeilData E] {n} [Fintype.{0} n] {s} {V:Space E n s}

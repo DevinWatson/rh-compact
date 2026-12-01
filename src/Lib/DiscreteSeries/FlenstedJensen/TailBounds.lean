@@ -1,4 +1,4 @@
-import Lib.DiscreteSeries.CuspKernel.SchurOrthogonality
+import Lib.DiscreteSeries.CuspKernel.SchurOrthogonality -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Fintype GlModule MatMul MeasureTheory Ring U Matrix.Norms.L2Operator
 variable {n} [Fintype n] {ε l} [Nonempty n] {B} [hg : @HCParam.HasLargeGap n _ ε l B] {L:ℕ} (hL:∀ a, |l a|≤ L) (x g:USign ε)
 include B hL

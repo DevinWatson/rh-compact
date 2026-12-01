@@ -1,4 +1,4 @@
-import Lib.GLn.SchurModule.Nabla
+import Lib.GLn.SchurModule.Nabla -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.DiscreteSeries.CuspKernel.CircleMean
 import Lib.DiscreteSeries.Theta.OscillatorDefs
 import Lib.Weil.Fock.MixedFockModel

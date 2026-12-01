@@ -1,4 +1,4 @@
-import Lib.General.Geometry.OpenSubfunctors
+import Lib.General.Geometry.OpenSubfunctors -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Cohomology.Etale.RelativeChains
 import Lib.PadicComparison.Crystalline.PeriodLifting
 section FoldSeg0

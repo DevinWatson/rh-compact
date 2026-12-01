@@ -1,4 +1,4 @@
-import Lib.LocalGL.Green.CuspidalAtScalars
+import Lib.LocalGL.Green.CuspidalAtScalars -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 open IntermediateField Complex ComplexConjugate Finset Hall IsGalois LinearEquiv Module MulChar Polynomial Units LinearMap.GeneralLinearGroup
 variable {k K:Type*} [Field k] [Finite k] [Field K] [Algebra k K] (T:MulChar K ℂ) {Q m} {x y z:K} (hQ:2≤ Q) (hx:x^(Q - 1)=1) (η : K→ ℂ)

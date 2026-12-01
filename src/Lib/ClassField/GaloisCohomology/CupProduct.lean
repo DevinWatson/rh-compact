@@ -1,4 +1,4 @@
-import Lib.ClassField.GaloisCohomology.DiscreteUnits
+import Lib.ClassField.GaloisCohomology.DiscreteUnits -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 open Function AddSubgroup QuotientAddGroup AddMonoidHom DFunLike Nat DiscreteModule
 variable {R R' S} (Γ) [CommRing R] [CommRing R'] [CommRing S] [Group Γ] [TopologicalSpace Γ]

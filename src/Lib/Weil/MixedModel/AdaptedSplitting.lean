@@ -1,4 +1,4 @@
-import Lib.Weil.MixedModel.NameWeilAction
+import Lib.Weil.MixedModel.NameWeilAction -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Landherr.Landherr
 section FoldSeg0
 open stdLattice MatMul Matrix

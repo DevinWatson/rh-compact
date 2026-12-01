@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.Base
+import Lib.General.LinearAlgebra.Base -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open IsLocalization Polynomial Ideal Padic
 @[simps! -fullyApplied] def frobPow {p B} [Fact (Nat.Prime p)] [CommRing B] (h:(p:B)=0) (f:ℕ):B→+* B := .mk' (powMonoidHom (p^f)) (by simp [add_pow_prime_pow_eq Fact.out, *])
 class IsAIC A [CommRing A] where exists_root P:Monic P→ 0 < P.natDegree→ ∃ x:A,P.IsRoot x

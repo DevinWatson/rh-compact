@@ -48,7 +48,7 @@ def constDeps (ci : ConstantInfo) : Array Name := Id.run do
 
 #eval show CoreM Unit from do
   let env ← getEnv
-  let out := (← IO.getEnv "RHMIN_OUT").getD "/mnt/math/work/rh-compressed-lean/reachability_dump.tsv"
+  let out := (← IO.getEnv "RHMIN_OUT").getD "reachability_dump.tsv"
   let h ← IO.FS.Handle.mk out .write
   let names := env.header.moduleNames
   let mut localIdx : Std.HashSet Nat := {}

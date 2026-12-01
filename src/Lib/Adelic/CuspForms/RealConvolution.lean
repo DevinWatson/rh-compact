@@ -1,4 +1,4 @@
-import Lib.Adelic.Reduction.Defs
+import Lib.Adelic.Reduction.Defs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Transference.MassBasic
 import Lib.DiscreteSeries.Rigidity.KernelFixes
 section

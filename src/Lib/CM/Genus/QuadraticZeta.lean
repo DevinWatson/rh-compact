@@ -1,4 +1,4 @@
-import Lib.Analytic.Landau.PolarLandau
+import Lib.Analytic.Landau.PolarLandau -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.GaloisRep.Main.LocalEmbedding
 lemma isAlgebraic_of_padic {x c} (h:∀ ι, ‖complexToCp (p:=2) ι x‖≤ c):IsAlgebraic ℚ x:=by
   obtain ⟨_,_,⟨k⟩⟩:=(Polynomial.basisMonomials ℚ).1.injective.countable,

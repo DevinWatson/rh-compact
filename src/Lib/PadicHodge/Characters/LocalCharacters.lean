@@ -1,4 +1,4 @@
-import Lib.PadicHodge.Crystalline.GoodCriterion
+import Lib.PadicHodge.Crystalline.GoodCriterion -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.Global.Avatars
 import Lib.ClassField.HeckeL.AutCharLFunction
 section FoldSeg0

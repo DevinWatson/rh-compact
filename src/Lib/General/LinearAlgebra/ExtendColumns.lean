@@ -1,4 +1,4 @@
-import Lib.General.Groups.ValuationPair
+import Lib.General.Groups.ValuationPair -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 open Fin Finset LinearEquiv Matrix
 structure Shape where (ϱ : ℕ) (κ : Type) [fintypeIndex:Fintype κ] (k₀ : κ)

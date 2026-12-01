@@ -1,4 +1,4 @@
-import New.Seesaw.SeesawTheorem
+import New.Seesaw.SeesawTheorem -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Exchange.CrudeRows
 import New.Selmer.FitTwistsExist
 import New.Rows.LiftVolumeHeight

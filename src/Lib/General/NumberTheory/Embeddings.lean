@@ -1,4 +1,4 @@
-import Lib.Adelic.Adeles.CoprimeValuation
+import Lib.Adelic.Adeles.CoprimeValuation -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open NumberField Polynomial ComplexEmbedding InfinitePlace Finset IsTotallyComplex
 variable {E} [Field E] [IsTotallyComplex E]
 @[simp,grind] lemma s11_d2 σ : @conjugate E _ σ≠σ := complexEmbedding_not_isReal _

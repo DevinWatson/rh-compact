@@ -1,4 +1,4 @@
-import Lib.Weil.Construction.FockThetaFunctions
+import Lib.Weil.Construction.FockThetaFunctions -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.CM.FormalGroup.FormalHeight
 import Lib.LocalGL.Green.LabelIdempotents
 import Lib.SiegelWeil.Formula.ZeroTermHeight

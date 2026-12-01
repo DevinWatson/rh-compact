@@ -1,4 +1,4 @@
-import Lib.General.Groups.ValuationPair
+import Lib.General.Groups.ValuationPair -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Finset Algebra ComplexOrder Equiv MatMul Matrix Polynomial Sgn Valued WithZero Module.End
 variable {R S n m} [CommRing R] [CommRing S] [Fintype n] {σ : _} [Fintype m] (ψ : R→+* S) {c:Matrix m n R} {x Y:Matrix n n R} {g h:Matrix n n ℂ}
 lemma star_aeval {A} [StarRing R] [Ring A] [StarRing A] [Algebra R A] [StarModule R A] (x:A) q:star (aeval x q)=aeval (star x) (q.map (starRingEnd R)):=by simp [aeval_def,eval₂_map,eval₂,commutes,starRingEnd_apply,sum]

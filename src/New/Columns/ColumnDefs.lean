@@ -1,4 +1,4 @@
-import Lib.Shimura.IntegralModel.NeatLevel
+import Lib.Shimura.IntegralModel.NeatLevel -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.SiegelWeil.Formula.SiegelWeilFormula
 import New.Seesaw.IndexTypes
 import New.Seesaw.NamesAtSplitLevel

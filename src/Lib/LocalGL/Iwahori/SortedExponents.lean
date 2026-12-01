@@ -1,4 +1,4 @@
-import Lib.Shimura.IntegralModel.NeatLevel
+import Lib.Shimura.IntegralModel.NeatLevel -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 open Polynomial Finset Set
 variable {E n M:Type} [Field E] [CMType E] [Fintype n]

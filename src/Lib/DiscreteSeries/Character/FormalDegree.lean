@@ -1,4 +1,4 @@
-import Lib.GLn.SchurModule.SchurOrthogonality
+import Lib.GLn.SchurModule.SchurOrthogonality -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 noncomputable section
 namespace Orbital

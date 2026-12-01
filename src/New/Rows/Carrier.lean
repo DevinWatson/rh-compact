@@ -1,4 +1,4 @@
-import New.Rows.StackedDeterminants
+import New.Rows.StackedDeterminants -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Exchange.ExchangeTheorem
 section
 seal Finset.univ Finset.sum Finset.prod

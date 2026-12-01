@@ -1,4 +1,4 @@
-import Lib.PadicHodge.WachKisin.CrystallinePeriodMatrix
+import Lib.PadicHodge.WachKisin.CrystallinePeriodMatrix -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 namespace Lift.Chart
 open BPlus Matrix Algebra PowerSeries WittVector Ideal Function NeZero RingHom Finset Nat
 variable {p} [ThePrime p] {c:Chart} {d:Type} [Fintype d] {t} (hΛ : c.FixesThetaZ t)

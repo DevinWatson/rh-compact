@@ -1,4 +1,4 @@
-import Lib.Adelic.Adeles.LocalComponents
+import Lib.Adelic.Adeles.LocalComponents -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.Algebra.FittingDuality
 import Lib.ClassField.HeckeCharacter.CharacterLevels
 import Lib.ClassField.Local.ArtinMapAtPlace

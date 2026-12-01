@@ -1,4 +1,4 @@
-import Lib.Shimura.Extension.ArcExtension
+import Lib.Shimura.Extension.ArcExtension -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 open CategoryTheory AlgebraicGeometry TrivSqZeroExt DualNumber Algebra TensorProduct specOver Over Module Ideal CharP RingHom Pointwise CartesianMonoidalCategory NumberField Category Submodule CommRingCat Finset AddMonObj Fint Matrix
 attribute [-simp] TensorProduct.algebraMap_apply

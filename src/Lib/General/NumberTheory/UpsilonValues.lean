@@ -1,4 +1,4 @@
-import Lib.ClassField.HeckeCharacter.CharacterDefs
+import Lib.ClassField.HeckeCharacter.CharacterDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Unitary.CongruenceLevel
 open Ideal NumberField Valued WithZero IsDedekindDomain.HeightOneSpectrum
 variable (E) [Field E] [CMType E]

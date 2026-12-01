@@ -1,49 +1,242 @@
 #!/usr/bin/env python3
-r"""
-Repo-Agnostic Lean 4 Mathematical Blueprint, Statements Dictionary & Interactive Proof Atlas Generator.
-
-Reads `proof_cone.json` (from `lean_cone_extractor.lean`) and emits:
-1. `blueprint/src/content.tex`  — leanblueprint-compatible LaTeX with exact \lean{}, \uses{}, \leanok tags.
-2. `STATEMENTS.md`              — side-by-side mathematical index of every live module and key theorem.
-3. `docs/PROOF_ATLAS.html`      — self-contained interactive browser DAG & search explorer (zero Lean install needed).
 """
+Lean 4 Mathematical Blueprint, Real Statements Catalog & Atlas Seed Generator.
+
+Fixes vs earlier version:
+1. Python 3.9+ compatible (`from __future__ import annotations`).
+2. Filters out all compiler-generated auxiliary constants (`eq_1`, `match_1_1`,
+   `congr_simp`, `casesOn`, `recOn`, `noConfusion`, etc.) and separates `inst*` instances.
+3. Extracts actual Lean declaration signatures (`theorem`/`lemma`/`def`/`structure`/`class`)
+   directly from `src/**/*.lean` so `STATEMENTS.md` contains real mathematical types and
+   statements rather than truncated auxiliary identifier names.
+4. Emits real, fully-qualified kernel constant names in `\\lean{...}` inside
+   `blueprint/src/content.tex` (never module names).
+"""
+from __future__ import annotations
+
 import argparse
-import html
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 
+AUX_SEG_EXACT = {
+    "casesOn", "recOn", "brecOn", "below", "ibelow", "ndrec", "ndrecOn",
+    "noConfusion", "noConfusionType", "toCtorIdx", "inj", "injEq", "sizeOf_spec",
+}
+AUX_SEG_PREFIXES = ("_", "eq_", "match_", "proof_", "hcongr_", "congr_")
+AUX_SEG_SUFFIXES = ("_sunfold", "_main")
 
-def main():
+DECL_HEAD_RE = re.compile(
+    r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|partial|unsafe|scoped|local)\s+)*"
+    r"(theorem|lemma|def|abbrev|structure|class|inductive)\s+([A-Za-z0-9_'.«»]+)"
+)
+
+
+def is_aux_name(full_name: str) -> bool:
+    for seg in full_name.split("."):
+        if (
+            seg in AUX_SEG_EXACT
+            or seg.startswith(AUX_SEG_PREFIXES)
+            or seg.endswith(AUX_SEG_SUFFIXES)
+        ):
+            return True
+    return False
+
+
+def is_inst_name(full_name: str) -> bool:
+    last = full_name.split(".")[-1]
+    return last.startswith("inst")
+
+
+def split_top_level_header(block_text: str, kind: str) -> str:
+    """Extract declaration header + type signature up to depth-0 `:=` or `where`."""
+    depth = 0
+    in_str = False
+    in_guil = False
+    i = 0
+    n = len(block_text)
+    end_pos = n
+    while i < n:
+        ch = block_text[i]
+        if in_str:
+            if ch == "\\" and i + 1 < n:
+                i += 2
+                continue
+            if ch == '"':
+                in_str = False
+            i += 1
+            continue
+        if in_guil:
+            if ch == "»":
+                in_guil = False
+            i += 1
+            continue
+        if ch == '"':
+            in_str = True
+            i += 1
+            continue
+        if ch == "«":
+            in_guil = True
+            i += 1
+            continue
+        if ch in "([{⟨":
+            depth += 1
+            i += 1
+            continue
+        if ch in ")]}⟩":
+            depth = max(0, depth - 1)
+            i += 1
+            continue
+        if depth == 0:
+            if block_text.startswith(":=", i):
+                end_pos = i
+                break
+            if kind in ("structure", "class", "inductive") and re.match(r"\bwhere\b", block_text[i:]):
+                if i == 0 or not (block_text[i - 1].isalnum() or block_text[i - 1] == "_"):
+                    end_pos = i
+                    break
+            if kind == "inductive" and ch == "\n":
+                nxt = block_text[i + 1:].lstrip(" ")
+                if nxt.startswith("|"):
+                    end_pos = i
+                    break
+        i += 1
+
+    sig = " ".join(block_text[:end_pos].split())
+    # Strip leading attributes / modifiers noise for clean display while keeping kind + signature
+    sig = re.sub(r"^(?:@\[[^\]]*\]\s*)+", "", sig)
+    if len(sig) > 340:
+        sig = sig[:337] + "..."
+    return sig
+
+
+def extract_module_signatures(lean_path: Path) -> list[dict[str, str]]:
+    """Extract ordered human-authored declaration signatures from a `.lean` source file."""
+    if not lean_path.is_file():
+        return []
+    lines = lean_path.read_text(encoding="utf-8").splitlines()
+    out: list[dict[str, str]] = []
+    n = len(lines)
+    i = 0
+    while i < n:
+        m = DECL_HEAD_RE.match(lines[i])
+        if not m:
+            i += 1
+            continue
+        indent = len(lines[i]) - len(lines[i].lstrip(" "))
+        kind = m.group(1)
+        raw_name = m.group(2)
+        if raw_name.startswith("_root_."):
+            short = raw_name[len("_root_."):].split(".")[-1]
+        else:
+            short = raw_name.split(".")[-1]
+        j = i + 1
+        while j < n:
+            ln = lines[j]
+            st = ln.strip()
+            if not st:
+                j += 1
+                continue
+            cur_ind = len(ln) - len(ln.lstrip(" "))
+            if DECL_HEAD_RE.match(ln):
+                break
+            if cur_ind <= indent and st.startswith(
+                ("end", "namespace", "section", "open", "variable", "universe",
+                 "attribute", "set_option", "#", "import", "instance", "alias")
+            ):
+                break
+            j += 1
+        sig = split_top_level_header("\n".join(lines[i:j]), kind)
+        out.append({"kind": kind, "raw_name": raw_name, "short": short, "sig": sig})
+        i = j
+    return out
+
+
+def ensure_all_src_modules(src_root: Path, mod_deps: dict[str, list[str]]) -> dict[str, list[str]]:
+    """Ensure every imported `.lean` file in `src/` is represented in `mod_deps`."""
+    disk_mods: dict[str, Path] = {}
+    for fp in sorted(src_root.rglob("*.lean")):
+        mid = ".".join(fp.relative_to(src_root).with_suffix("").parts)
+        disk_mods[mid] = fp
+
+    disk_imps: dict[str, list[str]] = {}
+    for mid, fp in disk_mods.items():
+        imps = []
+        for ln in fp.read_text(encoding="utf-8").splitlines():
+            if ln.startswith("import "):
+                for tok in ln[len("import "):].split():
+                    if tok.startswith("--"):
+                        break
+                    if tok in disk_mods:
+                        imps.append(tok)
+        disk_imps[mid] = sorted(set(imps))
+
+    # Syntactic import closure from Main
+    vis: set[str] = set()
+    stack = ["Main"] if "Main" in disk_mods else list(disk_mods.keys())
+    while stack:
+        cur = stack.pop()
+        if cur in vis:
+            continue
+        vis.add(cur)
+        for dep in disk_imps.get(cur, []):
+            if dep not in vis:
+                stack.append(dep)
+
+    merged: dict[str, list[str]] = {}
+    for mid in sorted(vis):
+        if mid in mod_deps:
+            # Union with direct local imports on disk that belong to `vis`
+            merged[mid] = sorted((set(mod_deps[mid]) | set(disk_imps.get(mid, []))) & vis)
+        else:
+            merged[mid] = [d for d in disk_imps.get(mid, []) if d in vis]
+    return merged
+
+
+def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", required=True)
     ap.add_argument("--cone-json", required=True)
-    ap.add_argument("--title", default="Formalized Proof Atlas")
+    ap.add_argument("--title", default="rh-compact — Statements-Preserved Compact Lean 4 Formalization")
     args = ap.parse_args()
 
     repo = Path(args.repo).resolve()
+    src_root = repo / "src"
     cone = json.loads(Path(args.cone_json).read_text(encoding="utf-8"))
 
-    mod_deps: dict[str, list[str]] = cone.get("module_deps", {})
+    raw_mod_deps: dict[str, list[str]] = cone.get("module_deps", {})
+    mod_deps = ensure_all_src_modules(src_root, raw_mod_deps)
     live_decls: list[dict] = cone.get("live_decls", [])
 
-    decls_by_mod: dict[str, list[dict]] = defaultdict(list)
+    all_decls_by_mod: dict[str, list[dict]] = defaultdict(list)
+    clean_decls_by_mod: dict[str, list[dict]] = defaultdict(list)
     for d in live_decls:
-        decls_by_mod[d["module"]].append(d)
+        m = d["module"]
+        nm = d["name"]
+        all_decls_by_mod[m].append(d)
+        is_aux = d.get("aux", False) or is_aux_name(nm)
+        is_inst = d.get("inst", False) or is_inst_name(nm)
+        if not is_aux and not is_inst:
+            clean_decls_by_mod[m].append(d)
 
-    # Group modules into top-level pillars (first 2 name segments, e.g. New.Exchange, Lib.Shimura)
+    sigs_by_mod: dict[str, list[dict[str, str]]] = {}
+    for m in sorted(mod_deps.keys()):
+        rel_fp = src_root / (m.replace(".", "/") + ".lean")
+        sigs_by_mod[m] = extract_module_signatures(rel_fp)
+
     pillars: dict[str, list[str]] = defaultdict(list)
     for m in sorted(mod_deps.keys()):
         parts = m.split(".")
         key = ".".join(parts[:2]) if len(parts) >= 2 else parts[0]
         pillars[key].append(m)
 
-    # 1. Generate leanblueprint-compatible LaTeX (`blueprint/src/content.tex`)
+    # 1. Generate `blueprint/src/content.tex` with real kernel declaration names in \lean{...}
     bp_dir = repo / "blueprint" / "src"
     bp_dir.mkdir(parents=True, exist_ok=True)
     tex = [
-        f"% Auto-generated from kernel-verified proof_cone.json for {args.title}",
-        "% Compatible with Patrick Massot's leanblueprint (\\lean, \\uses, \\leanok).",
+        f"% Auto-generated from kernel-verified rh_cone.json & src/ for {args.title}",
+        "% Every \\lean{...} tag references real kernel constants in `Main` (never module names).",
         "",
     ]
     for pillar, mods in sorted(pillars.items()):
@@ -51,136 +244,115 @@ def main():
         for m in mods:
             label = "mod:" + m.replace(".", "_")
             deps_labels = ["mod:" + dep.replace(".", "_") for dep in sorted(mod_deps.get(m, []))]
-            theorems = [d for d in decls_by_mod.get(m, []) if d["kind"] in ("theorem", "def", "structure", "inductive")]
+            clean_list = clean_decls_by_mod.get(m, [])
+            fallback_list = [d for d in all_decls_by_mod.get(m, []) if not is_aux_name(d["name"])] or all_decls_by_mod.get(m, [])
+            chosen_decls = [d["name"] for d in (clean_list[:6] if clean_list else fallback_list[:3])]
+            mod_sigs = sigs_by_mod.get(m, [])
+
             tex.append(f"\\section{{{m}}}")
             tex.append(f"\\begin{{theorem}}\\label{{{label}}}")
-            tex.append(f"  \\lean{{{m}}}")
+            if chosen_decls:
+                tex.append("  \\lean{" + ", ".join(chosen_decls) + "}")
             tex.append("  \\leanok")
             if deps_labels:
                 tex.append("  \\uses{" + ", ".join(deps_labels) + "}")
             tex.append(
-                f"  Kernel-verified module \\texttt{{{m}}} contributing {len(theorems)} live declarations "
-                f"({len(decls_by_mod.get(m, []))} total live constants) to \\texttt{{{cone.get('root_module', 'Main')}}}."
+                f"  Module \\texttt{{{m}}} ({len(mod_sigs)} source declarations; "
+                f"{len(all_decls_by_mod.get(m, []))} kernel constants in cone of \\texttt{{{cone.get('root_module', 'Main')}}})."
             )
+            if mod_sigs:
+                tex.append("  \\begin{verbatim}")
+                for s_item in mod_sigs[:5]:
+                    tex.append("  " + s_item["sig"])
+                tex.append("  \\end{verbatim}")
             tex.append("\\end{theorem}")
             tex.append("")
     (bp_dir / "content.tex").write_text("\n".join(tex), encoding="utf-8")
 
-    # 2. Generate STATEMENTS.md
+    # 2. Generate `STATEMENTS.md` with REAL Lean signatures across all 401 modules
+    total_sigs = sum(len(v) for v in sigs_by_mod.values())
     md = [
-        f"# {args.title} — Kernel-Verified Statements & Module Dictionary",
+        f"# {args.title} — Module & Statement Catalog",
         "",
-        f"- **Root Module:** `{cone.get('root_module')}`",
-        f"- **Live Modules:** `{cone.get('live_local_modules')}` / `{cone.get('total_local_modules')}`",
-        f"- **Live Declarations:** `{cone.get('live_local_decls')}` / `{cone.get('total_local_decls')}`",
+        f"- **Root Module:** `{cone.get('root_module', 'Main')}`",
+        f"- **Compiled Modules in `Main` Import Cone:** `{len(mod_deps)}` / `{len(mod_deps)}`",
+        f"- **Extracted Human-Authored Declarations (`src/`):** `{total_sigs:,}`",
+        f"- **Kernel Constants in `Main` Cone:** `{cone.get('live_local_decls', 0):,}`",
         "",
         "## Pillar Overview",
         "",
-        "| Pillar | Modules | Live Declarations |",
-        "|---|---:|---:|",
+        "| Pillar | Modules | Source Declarations | Kernel Constants |",
+        "|---|---:|---:|---:|",
     ]
     for pillar, mods in sorted(pillars.items()):
-        n_decls = sum(len(decls_by_mod.get(m, [])) for m in mods)
-        md.append(f"| `{pillar}` | {len(mods)} | {n_decls} |")
+        n_src = sum(len(sigs_by_mod.get(m, [])) for m in mods)
+        n_kern = sum(len(all_decls_by_mod.get(m, [])) for m in mods)
+        md.append(f"| `{pillar}` | {len(mods)} | {n_src} | {n_kern} |")
     md.append("")
+
     for pillar, mods in sorted(pillars.items()):
         md.append(f"## {pillar}")
         md.append("")
         for m in mods:
-            thms = [d["name"] for d in decls_by_mod.get(m, []) if d["kind"] == "theorem"]
-            defs = [d["name"] for d in decls_by_mod.get(m, []) if d["kind"] in ("def", "structure", "inductive")]
             deps = sorted(mod_deps.get(m, []))
+            msigs = sigs_by_mod.get(m, [])
+            thm_sigs = [x["sig"] for x in msigs if x["kind"] in ("theorem", "lemma")]
+            def_sigs = [x["sig"] for x in msigs if x["kind"] not in ("theorem", "lemma")]
             md.append(f"### `{m}`")
-            md.append(f"- **Depends on ({len(deps)}):** " + (", ".join(f"`{x}`" for x in deps) if deps else "_none (leaf)_"))
-            md.append(f"- **Live Theorems ({len(thms)}):** " + (", ".join(f"`{x.split('.')[-1]}`" for x in thms[:12]) + (" ..." if len(thms) > 12 else "") if thms else "_none_"))
-            md.append(f"- **Live Definitions ({len(defs)}):** " + (", ".join(f"`{x.split('.')[-1]}`" for x in defs[:12]) + (" ..." if len(defs) > 12 else "") if defs else "_none_"))
+            md.append(
+                f"- **Imports ({len(deps)}):** "
+                + (", ".join(f"`{x}`" for x in deps) if deps else "_Mathlib only (leaf)_")
+            )
+            md.append(
+                f"- **Declarations:** `{len(thm_sigs)}` theorems/lemmas, `{len(def_sigs)}` definitions/structures"
+            )
+            shown = (def_sigs[:4] + thm_sigs[:6])[:8]
+            if shown:
+                md.append("```lean")
+                for sg in shown:
+                    md.append(sg)
+                if len(msigs) > len(shown):
+                    md.append(f"-- ... (+{len(msigs) - len(shown)} more declarations in src/{m.replace('.', '/')}.lean)")
+                md.append("```")
             md.append("")
     (repo / "STATEMENTS.md").write_text("\n".join(md), encoding="utf-8")
 
-    # 3. Generate self-contained interactive docs/PROOF_ATLAS.html
-    docs_dir = repo / "docs"
-    docs_dir.mkdir(parents=True, exist_ok=True)
-    atlas_data = {
+    # 3. Write clean seed JSON for `build_interactive_atlas.py`
+    atlas_modules = []
+    for m in sorted(mod_deps.keys()):
+        clean_thms = [d["name"] for d in clean_decls_by_mod.get(m, []) if d["kind"] == "theorem"]
+        clean_defs = [d["name"] for d in clean_decls_by_mod.get(m, []) if d["kind"] in ("def", "inductive")]
+        msigs = sigs_by_mod.get(m, [])
+        if not clean_thms:
+            clean_thms = [x["short"] for x in msigs if x["kind"] in ("theorem", "lemma")]
+        if not clean_defs:
+            clean_defs = [x["short"] for x in msigs if x["kind"] not in ("theorem", "lemma")]
+        atlas_modules.append({
+            "id": m,
+            "pillar": ".".join(m.split(".")[:2]) if len(m.split(".")) >= 2 else m,
+            "deps": sorted(mod_deps.get(m, [])),
+            "theorems": clean_thms[:25],
+            "defs": clean_defs[:25],
+            "signatures": [x["sig"] for x in msigs[:8]],
+            "src_decls": len(msigs),
+            "total_live": len(all_decls_by_mod.get(m, [])) or len(msigs),
+        })
+
+    seed = {
         "title": args.title,
-        "root": cone.get("root_module"),
-        "live_modules": cone.get("live_local_modules"),
-        "live_decls": cone.get("live_local_decls"),
-        "modules": [
-            {
-                "id": m,
-                "pillar": ".".join(m.split(".")[:2]) if len(m.split(".")) >= 2 else m,
-                "deps": sorted(mod_deps.get(m, [])),
-                "theorems": [d["name"] for d in decls_by_mod.get(m, []) if d["kind"] == "theorem"][:25],
-                "defs": [d["name"] for d in decls_by_mod.get(m, []) if d["kind"] in ("def", "structure", "inductive")][:25],
-                "total_live": len(decls_by_mod.get(m, [])),
-            }
-            for m in sorted(mod_deps.keys())
-        ],
+        "root": cone.get("root_module", "Main"),
+        "live_modules": len(mod_deps),
+        "live_decls": cone.get("live_local_decls", 0),
+        "total_src_decls": total_sigs,
+        "modules": atlas_modules,
     }
-    html_doc = f"""<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>{html.escape(args.title)} — Interactive Proof Atlas</title>
-<style>
-  body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }}
-  header {{ padding: 20px 28px; background: #1e293b; border-bottom: 1px solid #334155; }}
-  h1 {{ margin: 0 0 6px; font-size: 22px; }}
-  .meta {{ color: #94a3b8; font-size: 14px; }}
-  .controls {{ padding: 14px 28px; display: flex; gap: 12px; background: #0f172a; border-bottom: 1px solid #1e293b; }}
-  input, select {{ padding: 8px 12px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-size: 14px; }}
-  input {{ flex: 1; }}
-  .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; padding: 20px 28px; }}
-  .card {{ background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px; }}
-  .card h3 {{ margin: 0 0 6px; font-size: 15px; color: #38bdf8; word-break: break-all; }}
-  .pill {{ display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; background: #065f46; color: #a7f3d0; margin-right: 6px; }}
-  .deps {{ font-size: 12px; color: #cbd5e1; margin-top: 8px; }}
-  .list {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #94a3b8; margin-top: 6px; max-height: 110px; overflow-y: auto; }}
-</style>
-</head>
-<body>
-<header>
-  <h1>{html.escape(args.title)} — Interactive Proof Atlas</h1>
-  <div class="meta">Root: <code>{html.escape(str(atlas_data['root']))}</code> &middot; {atlas_data['live_modules']} kernel-verified modules &middot; {atlas_data['live_decls']} live declarations &middot; 0 sorry</div>
-</header>
-<div class="controls">
-  <input id="q" placeholder="Filter modules, theorems, or definitions (e.g. Shimura, Exchange, Zeta)...">
-  <select id="pillar"><option value="">All Pillars</option></select>
-</div>
-<div class="grid" id="grid"></div>
-<script>
-const DATA = {json.dumps(atlas_data)};
-const sel = document.getElementById('pillar');
-[...new Set(DATA.modules.map(m => m.pillar))].sort().forEach(p => {{
-  const o = document.createElement('option'); o.value = p; o.textContent = p; sel.appendChild(o);
-}});
-function render() {{
-  const q = document.getElementById('q').value.toLowerCase();
-  const p = sel.value;
-  const g = document.getElementById('grid');
-  g.innerHTML = '';
-  for (const m of DATA.modules) {{
-    if (p && m.pillar !== p) continue;
-    const hay = (m.id + ' ' + m.theorems.join(' ') + ' ' + m.defs.join(' ')).toLowerCase();
-    if (q && !hay.includes(q)) continue;
-    const el = document.createElement('div');
-    el.className = 'card';
-    el.innerHTML = `<h3>${{m.id}}</h3>
-      <span class="pill">VERIFIED</span><span class="pill">${{m.total_live}} live decls</span><span class="pill">${{m.deps.length}} deps</span>
-      <div class="deps"><strong>Depends on:</strong> ${{m.deps.length ? m.deps.join(', ') : '<em>leaf module</em>'}}</div>
-      <div class="list"><strong>Theorems:</strong> ${{m.theorems.map(t=>t.split('.').pop()).join(', ') || 'none'}}</div>`;
-    g.appendChild(el);
-  }}
-}}
-document.getElementById('q').addEventListener('input', render);
-sel.addEventListener('change', render);
-render();
-</script>
-</body>
-</html>
-"""
-    (docs_dir / "PROOF_ATLAS.html").write_text(html_doc, encoding="utf-8")
-    print(f"Generated blueprint/src/content.tex, STATEMENTS.md, and docs/PROOF_ATLAS.html ({len(mod_deps)} modules).")
+    seed_path = repo / "docs" / ".atlas_seed.json"
+    seed_path.parent.mkdir(parents=True, exist_ok=True)
+    seed_path.write_text(json.dumps(seed), encoding="utf-8")
+    print(
+        f"Generated blueprint/src/content.tex, STATEMENTS.md, and {seed_path} "
+        f"({len(mod_deps)} modules, {total_sigs} extracted signatures)."
+    )
 
 
 if __name__ == "__main__":

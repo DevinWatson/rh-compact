@@ -2,9 +2,9 @@ import Lean
 import Main
 
 /-!
-Standalone verification gate for `/mnt/math/work/rh-compressed-lean/`.
+Standalone verification gate for `rh-compact`.
 1. Checks that `Main` proves all five verbatim theorem statements from `Challenge.lean`
-   and their expanded Mathlib types (with zero weakening).
+   and all five expanded Mathlib types (with zero weakening).
 2. Prints `#print axioms` for all five headline theorems.
 3. Programmatically enforces that every axiom used is strictly a subset of
    `[propext, Classical.choice, Quot.sound]` (zero `sorryAx`, zero `ofReduceBool`,
@@ -18,10 +18,14 @@ example : DirichletLNonvanishingRightOfHalf := LFunction_ne_zero_of_half_lt_re
 example : DirichletLZerosOnLine := LFunction_eq_zero_re
 example : PrimitiveDirichletLZerosOnLine := LFunction_eq_zero_re_of_isPrimitive
 
--- Expanded Mathlib statement checks (zero hidden wrapper indirection)
+-- Expanded Mathlib statement checks (all 5 theorems, zero hidden wrapper indirection)
 example :
     ∀ s : ℂ, riemannZeta s = 0 → (¬∃ n : ℕ, s = -2 * ((n : ℂ) + 1)) → s ≠ 1 → s.re = 1 / 2 :=
   riemannHypothesis
+
+example :
+    ∀ s : ℂ, riemannZeta s = 0 → (¬∃ n : ℕ, s = -2 * ((n : ℂ) + 1)) → s ≠ 1 → s.re = 1 / 2 :=
+  riemannZeta_eq_zero_re
 
 example :
     ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),

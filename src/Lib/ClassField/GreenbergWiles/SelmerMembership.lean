@@ -1,4 +1,4 @@
-import Lib.Cyclotomic.Stickelberger.GaussSums
+import Lib.Cyclotomic.Stickelberger.GaussSums -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 variable {G K R X:Type} [Group G] [TopologicalSpace G] [Field K] [EmbeddedNumberField K]
  [MulSemiringAction G Ω] [IsProGalois G K Ω] [CommRing R] (m N:ℕ) [NeZero m] [MulAction G X] (I:Set G) {M:DiscreteModule R G} (x:Z1 M.ρ) (V:DiscreteModule R Gal(Ω/K)) {v:FinPlace K} {B:ClosurePlace} (U:OpenNormalSubgroup G)

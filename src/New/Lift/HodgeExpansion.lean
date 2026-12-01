@@ -1,4 +1,4 @@
-import New.Lift.ExponentLattices
+import New.Lift.ExponentLattices -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 attribute [-simp] map_smul smul_algebraMap_eq_algebraMap_smul
 namespace Lift.KummerChart.JumpLattice

@@ -1,4 +1,4 @@
-import Lib.ClassField.Places.CyclotomicCharacter
+import Lib.ClassField.Places.CyclotomicCharacter -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.Groups.ArtinDefs
 import Lib.General.Algebra.AdicRingHomExt
 section

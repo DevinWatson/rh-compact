@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.Base
+import Lib.General.LinearAlgebra.Base -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open AlgebraicGeometry CategoryTheory IsLocalRing RingHom Spec Scheme.IdealSheafData
 variable {X Y Z:Scheme.{0}} {ι κ : Type} {t:Y ⟶ X} {U':X.Opens} (ξ : κ→ (Spec ⟨ℂ⟩ ⟶ X))
 noncomputable abbrev specMap [CommRing ι] [CommRing κ] (φ : ι→+* κ):=Spec.map (CommRingCat.ofHom φ)

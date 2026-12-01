@@ -1,4 +1,4 @@
-import Lib.Adelic.Adeles.AdeleSelfDual
+import Lib.Adelic.Adeles.AdeleSelfDual -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open MeasureTheory Measure Complex QuotientAddGroup NumberField Finset Circle
 lemma IsDualFamily.sum_le_of_fourier {E} [Field E] [NumberField E] [IsTotallyComplex E] [PlaceEmbedding E] {S} {F : 𝔸 E→ ℝ} (hF:Integrable F) (h₀:0≤ F) (T:Finset (ratAdeles E)) (hT:∀ t∈T,LowerSemicontinuousAt F t) (hS:∀ Y,∑ i∈Y, ‖∫ x,stdAddChar E (toAdele i * -x)*ofReal (F x)‖≤ S):∑ t∈T,F t≤ S:=le_of_forall_lt_imp_le_of_dense fun m _↦by
  choose f _ fc f₀ hf _ using exists_continuousMap_one_of_isCompact_subset_isOpen isCompact_singleton (isOpenMap_coe _ isOpen_setOfPred_eventually_nhds) (forall_eq.2 ⟨0,lowerSemicontinuousAt_sum (a:=T) (add_zero ·.1 ▸ hT _ · |>.comp (by fun_prop)) m (by simpa),mk_zero (ratAdeles E)⟩)

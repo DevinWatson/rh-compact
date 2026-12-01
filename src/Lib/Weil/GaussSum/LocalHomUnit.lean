@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.AdelicRingDefs
+import Lib.General.LinearAlgebra.AdelicRingDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open AddChar Finset Function Matrix MulAction TensorProduct
 lemma exists_primitive_residue_addChar {R F} [CommRing R] [CommRing F] {O:Subring F} {π : O→+* R} {g} {ψ : AddChar F ℂ} (h:Surjective π∧∀ x, π x=0↔g*x.1∈O) (hψ : ∀ t,(∀ s∈O, ψ (t*s)=1)↔t∈O):∃ φ : AddChar R ℂ, φ.IsPrimitive∧∀ x, φ (π x) = ψ (g*x):=by have e:=FactorsThrough.extend_apply (f := π) (fun x y k↦eq_of_div_eq_one (by simpa [mul_sub,map_sub_eq_div] using (hψ (g * ↑(x - y))).2 (by grind) 1)) 1;use ⟨_,by simpa using e 0, ?_⟩ <;> simp [AddChar.IsPrimitive,h.1.forall, *,AddChar.ext_iff,← map_mul,← mul_assoc,← map_add,mul_add,map_add_eq_mul, -not_forall]
 variable {R a N} [CommRing R] [Fintype R] [Fintype a] [Fintype N] {ψ : AddChar R ℂ} (ψ':AddChar R ℂ) {χ : MulChar R ℂ} {ψ : AddChar R ℂ} (hψ : ψ.IsPrimitive) (f:Matrix N a R→ ℂ) {n} [Fintype n]

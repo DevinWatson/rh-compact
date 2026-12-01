@@ -1,4 +1,4 @@
-import Lib.General.Topology.LocalDefs
+import Lib.General.Topology.LocalDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.DiscreteSeries.Bruhat.BigCell
 seal Finset.univ Finset.sum Finset.prod
 noncomputable section

@@ -1,4 +1,4 @@
-import Lib.Adelic.Unitary.CongruenceLevel
+import Lib.Adelic.Unitary.CongruenceLevel -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Adeles.AdelicModulus
 seal Finset.univ Finset.sum Finset.prod
 noncomputable section

@@ -1,4 +1,4 @@
-import Lib.General.Groups.ValuationPair
+import Lib.General.Groups.ValuationPair -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.LinearAlgebra.HaarUnique
 noncomputable section
 open Matrix Complex MvPolynomial MeasureTheory Real GaussianFourier Finset Fintype

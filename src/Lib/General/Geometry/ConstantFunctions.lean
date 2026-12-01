@@ -1,4 +1,4 @@
-import Lib.General.Algebra.TangentNakayama
+import Lib.General.Algebra.TangentNakayama -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Shimura.AbelianScheme.KernelRing
 open CategoryTheory AlgebraicGeometry Ideal.Quotient Limits.pullback CommRingCat Spec RingHom
 lemma le_ker_iff_factors {S B} [CommRing S] [CommRing B] {I} {γ : S→+* B} : I≤ ker γ↔∃ l,l ≫ specMap (mk I)=specMap γ := ⟨(⟨specMap <| lift _ _ ·,(map_comp ..).symm⟩),fun ⟨l,h⟩ x m↦by simpa [eq_zero_iff_mem.2 m] using congr(preimage $h x).symm⟩

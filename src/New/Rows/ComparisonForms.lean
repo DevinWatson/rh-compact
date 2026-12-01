@@ -1,4 +1,4 @@
-import New.Rows.RowVolume
+import New.Rows.RowVolume -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Filling.FillingTheorem
 section
 seal Finset.univ Finset.sum Finset.prod

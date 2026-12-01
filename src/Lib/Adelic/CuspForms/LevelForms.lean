@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.BlockMatrices
+import Lib.General.LinearAlgebra.BlockMatrices -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.CuspForms.ClassReps
 import Lib.Adelic.CuspForms.SmoothFormPairing
 import Lib.Weil.Unramified.UniformiserScalar

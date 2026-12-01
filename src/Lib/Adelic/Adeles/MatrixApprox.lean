@@ -1,4 +1,4 @@
-import Lib.Adelic.Adeles.IdeleHilbert90
+import Lib.Adelic.Adeles.IdeleHilbert90 -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Adeles.AdeleSelfDual
 open Set QuotientAddGroup Rat MeasureTheory IsDualFamily
 variable {E} [Field E] [NumberField E] [NumberField.IsTotallyComplex E] [PlaceEmbedding E]

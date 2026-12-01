@@ -1,4 +1,4 @@
-import Lib.Adelic.Unitary.SpaceBasic
+import Lib.Adelic.Unitary.SpaceBasic -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Matrix Set Units
 variable {E:Type*} [Field E] [CMType E] {n} [Fintype n]
 lemma exists_eq_zero_of_zpow_mul_mem {B} (hB:IsCompact B):∃ c:ℤ,∀ e < c,∀ {a:E},(twoAtInfinity E^(-e)).1*a∈B→ a=0:=have F:=isCovolOneLattice_ratAdeles.finite_preimage (isCompact_closedBall_prod_integral.mul hB);((F.div F).preimage_embedding Nat.castEmbedding).exists_notMem.imp' (-↑·) fun N h e k a l↦by

@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.ValuedMatrix
+import Lib.General.LinearAlgebra.ValuedMatrix -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Adeles.AdeleIdempotent
 open Algebra Nat Quotient Filter Finset Function Ideal Matrix MulEquiv Subgroup Ideal.Quotient
 attribute [local simp] map_smul' RingHom.ext_iff add_assoc mul_assoc

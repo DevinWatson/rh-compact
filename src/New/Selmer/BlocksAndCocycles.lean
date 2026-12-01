@@ -1,4 +1,4 @@
-import Lib.ClassField.Places.SelmerDefs
+import Lib.ClassField.Places.SelmerDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 open Matrix LinearMap Module Submodule Finsupp Ideal
 variable {O X G σ d} [CommRing O] [Group G] [Fintype σ] [Fintype d] (u:X→ G→* Matrix σ σ O) (ρ : G→* Matrix d d O) [Finite X] [IsNoetherianRing O]

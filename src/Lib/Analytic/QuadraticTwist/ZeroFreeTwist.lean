@@ -1,4 +1,4 @@
-import Lib.General.NumberTheory.ZeroSymmetry
+import Lib.General.NumberTheory.ZeroSymmetry -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Analytic.Landau.PolarLandau
 section
 open Complex Finset DirichletCharacter Real ZMod ArithmeticFunction Moebius NeZero Nat

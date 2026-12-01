@@ -1,4 +1,4 @@
-import Lib.ClassField.LocalDuality.CrystallineDuality
+import Lib.ClassField.LocalDuality.CrystallineDuality -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Lift.ExponentTheorems
 import Lib.Cyclotomic.OddSha.OddShaBound
 import New.Patching.OnePrimeTie

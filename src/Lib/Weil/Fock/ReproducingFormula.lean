@@ -1,4 +1,4 @@
-import Lib.Cohomology.Etale.TestRings
+import Lib.Cohomology.Etale.TestRings -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.GaloisRep.EvenRank.ThetaLift
 open MeasureTheory Set Matrix MvPolynomial Finset Submodule NumberField Sum Sgn Heisenberg.IsVacuum Fintype ComplexConjugate Space Function Complex
 variable {n n'} [Fintype n] [Fintype n'] {s O} (ho : @IsPosFirstOrder n s O) {E} [Field E] [CMType E] {p q} [Fintype.{0} p] [Fintype q] {s':n'→ _}

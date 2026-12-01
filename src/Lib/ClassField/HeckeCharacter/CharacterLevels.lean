@@ -1,4 +1,4 @@
-import Lib.ClassField.Places.AdeleNorm
+import Lib.ClassField.Places.AdeleNorm -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.HeckeCharacter.CharacterDefs
 noncomputable section
 open Subgroup

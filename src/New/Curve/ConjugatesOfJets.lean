@@ -1,4 +1,4 @@
-import New.Data.Weights
+import New.Data.Weights -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Core.ModuleIndex
 import New.Seesaw.AdmissibleComb
 import New.Rows.StackedDeterminants

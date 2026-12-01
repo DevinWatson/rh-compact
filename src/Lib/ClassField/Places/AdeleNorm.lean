@@ -1,4 +1,4 @@
-import Lib.General.Groups.ArtinDefs
+import Lib.General.Groups.ArtinDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Adeles.IdeleHilbert90
 import Lib.Adelic.Adeles.RationalPoints
 open Algebra FractionalIdeal Function Module NumberField Subgroup Valued WithZero

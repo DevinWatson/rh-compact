@@ -1,4 +1,4 @@
-import Lib.Weil.CompactLift.RallisFormula
+import Lib.Weil.CompactLift.RallisFormula -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Cohomology.Etale.TestRings
 open NumberField Matrix Finset Fintype
 lemma exists_dual_pairing_of_isHCParam {E n} [Field E] [CMType E] [Fintype n] {κ κ':InfinitePlace E→ _} {e e' l} [Nonempty n] (h:IsHCParam κ e l) (h':IsHCParam κ' e' (-l)):∃ A:Matrix _ _ ℤ,(∀ R [Field R] [CharZero R] g v' (v:_→ R),weylRep _ e' g *ᵥ v' ⬝ᵥ A.map (↑) *ᵥ weylRep κ e g *ᵥ v=v' ⬝ᵥ A.map (↑) *ᵥ v)∧(∀ s (η : AlgForm n κ' e') x g,ofAlgForm (-l) s η (x,g)=(dotProductBilin ℂ ℂ).compl₂ (A.map (↑)).mulVecLin (η.1 g) (conjWeylRep κ e x (highestVector κ l)))∧(∃ C:Matrix _ _ ℤ,∀ v:_→ ℂ,C.map (↑) *ᵥ A.map (↑) *ᵥ v=(hookNumber κ' (rankAt n):ℂ)•v)∧∀ v,∃ v',weylNormSq v'=weylNormSq v∧∀ u,u ⬝ᵥ A.map (↑) *ᵥ v=gramForm v' u:=by

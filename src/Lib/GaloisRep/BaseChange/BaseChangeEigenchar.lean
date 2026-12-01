@@ -1,4 +1,4 @@
-import Lib.GaloisRep.BaseChange.WeilDataExtension
+import Lib.GaloisRep.BaseChange.WeilDataExtension -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.GaloisRep.BaseChange.ParahoricColumns
 import Lib.GaloisRep.BaseChange.BaseChangeLevel
 open Module Filter Matrix Polynomial Space U Matrix.Module

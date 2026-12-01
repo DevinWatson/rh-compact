@@ -1,4 +1,4 @@
-import New.Selmer.BlocksAndCocycles
+import New.Selmer.BlocksAndCocycles -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.Algebra.BlockFittingBound
 seal Finset.univ Finset.sum Finset.prod
 section

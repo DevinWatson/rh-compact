@@ -1,4 +1,4 @@
-import New.Rows.GluedFormTheta
+import New.Rows.GluedFormTheta -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Seesaw.BesselGeneric
 import New.Selmer.LevelPlacesChosen
 import New.Exchange.RowLadder

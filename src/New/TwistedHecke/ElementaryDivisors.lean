@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.HaarUnique
+import Lib.General.LinearAlgebra.HaarUnique -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.Algebra.ZerosCostDegree
 import Lib.LocalGL.Green.CuspidalAtScalars
 import New.Core.ModuleIndex

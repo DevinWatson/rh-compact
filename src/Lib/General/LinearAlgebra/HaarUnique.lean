@@ -1,4 +1,4 @@
-import Lib.General.Analysis.OstrowskiTaussky
+import Lib.General.Analysis.OstrowskiTaussky -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open CStarAlgebra Complex ComplexOrder Finset Matrix MatrixOrder MeasureTheory PiLp
 variable {ι} [Fintype ι] (x : ι→ ℂ) {A P Q:Matrix ι ι ℂ} {Y α} {n : ι→ _} [Fintype Y] [∀ i,Fintype (n i)] [MeasureSpace α] [SigmaFinite (@volume α _)]
 def Matrix.IsAccretive (A:Matrix ι ι ℂ):=(A+Aᴴ).PosDef

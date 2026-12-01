@@ -1,4 +1,4 @@
-import New.Columns.ChainValuation
+import New.Columns.ChainValuation -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 seal Finset.univ Finset.sum Finset.prod
 open Finset Fintype Gf IsSplitLevel Matrix NeZero Valued WithZero Equiv
 attribute [-simp] WithZero.inv_exp

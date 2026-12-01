@@ -1,4 +1,4 @@
-import Lib.General.Analysis.ZpowSum
+import Lib.General.Analysis.ZpowSum -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open DualNumber Module RingHom Algebra FinitePresentation Ideal Quotient TrivSqZeroExt
 lemma exists_mem_colon_of_tangent {V S k} [CommRing V] [CommRing S] [Algebra V S] [FiniteType V S] [Field k] [Algebra V k] {x:S→ₐ[V] V} {o} (e:(ofId V k).comp x=o) {I} (hI:I≤ ker x) (h:∀ w:S→ₐ[V] k[ε],(∀ s,(w s).fst=o s)→ I≤ ker w→ ∀ s,(w s).snd=0):∃ b∈I.colon (ker x),o b≠0:=by
  algebraize [x.1];by_contra! H

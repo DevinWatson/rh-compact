@@ -1,4 +1,4 @@
-import Lib.DiscreteSeries.Rigidity.CasimirBound
+import Lib.DiscreteSeries.Rigidity.CasimirBound -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.LinearAlgebra.ExpSurjective
 open Int InnerProductSpace Fintype
 section

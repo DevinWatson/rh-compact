@@ -1,4 +1,4 @@
-import New.Filling.CrudeBoundDefs
+import New.Filling.CrudeBoundDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 namespace Filling
 section
 variable {E 𝔰} [Field E] [CMType E] {S:Filling E 𝔰} [σ : Side] {γ}

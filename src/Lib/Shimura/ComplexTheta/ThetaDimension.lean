@@ -1,4 +1,4 @@
-import Lib.Adelic.Adeles.AdditiveCharDefs
+import Lib.Adelic.Adeles.AdditiveCharDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Shimura.Uniformisation.LieExponential
 import Lib.General.Analysis.FundamentalDomain
 open FourierTransform Complex Module MeasureTheory QuotientAddGroup Fintype Quotient LinearMap.BilinForm Submodule Finset ComplexConjugate IsZLattice

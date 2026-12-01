@@ -70,8 +70,8 @@ partial def collectLeanFiles (dir : System.FilePath) : IO (Array System.FilePath
 open scoped Matrix Finset MeasureTheory FourierTransform Complex BigOperators Topology Filter Polynomial PowerSeries Pointwise ProbabilityTheory Classical InnerProductSpace TensorProduct DirectSum CategoryTheory in
 #eval show CoreM Unit from do
   let env ← getEnv
-  let origDir := (← IO.getEnv "ORIG_DIR").getD "/mnt/math/work/rh-compressed-lean/stages/s0/src"
-  let minDir  := (← IO.getEnv "MIN_DIR").getD "/mnt/math/work/rh-compressed-lean/stages/s3a/src"
+  let origDir := (← IO.getEnv "ORIG_DIR").getD "orig_src"
+  let minDir  := (← IO.getEnv "MIN_DIR").getD "src"
   let files ← collectLeanFiles minDir
   let files := files.qsort (fun a b => a.toString < b.toString)
   let mut nRegress := 0

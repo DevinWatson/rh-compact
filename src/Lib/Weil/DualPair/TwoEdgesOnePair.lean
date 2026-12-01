@@ -1,4 +1,4 @@
-import Lib.Weil.DualPair.Flip
+import Lib.Weil.DualPair.Flip -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.Periods.BesselIntegral
 seal Finset.univ Finset.sum Finset.prod
 lemma x_inv_mulVec_matToVec {E ι ι'} [Field E] [CMType E] [Fintype ι] [Fintype ι'] {ε ε'} {V:Space E ι ε} {V':Space E ι' ε'} w:(V.hom V').x⁻¹.1.mulVec (matToVec w)=V.homAtPoint V' w:=kronecker_mulVec_eq_matToVec ..

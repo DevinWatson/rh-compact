@@ -1,4 +1,4 @@
-import Lib.Weil.DualPair.DatumLevel
+import Lib.Weil.DualPair.DatumLevel -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.Lift.Edge
 import Lib.Weil.Unramified.UniformiserScalar
 import Lib.SiegelWeil.Formula.ZeroTermHeight

@@ -1,4 +1,4 @@
-import Lib.ClassField.Places.PadicDecomposition
+import Lib.ClassField.Places.PadicDecomposition -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.PadicHodge.Crystalline.Defs
 import Lib.Weil.Unramified.SphericalHecke
 variable (ℓ) [ThePrime ℓ] (E m:Type) [Fintype m] [Field E] [Algebra E Ω]

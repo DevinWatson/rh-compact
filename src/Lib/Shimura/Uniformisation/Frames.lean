@@ -1,4 +1,4 @@
-import Lib.Adelic.Adeles.AdeleIdempotent
+import Lib.Adelic.Adeles.AdeleIdempotent -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.LinearAlgebra.ValuedMatrix
 noncomputable section
 open NumberField ConjAct Matrix GeneralLinearGroup ComplexOrder Pointwise

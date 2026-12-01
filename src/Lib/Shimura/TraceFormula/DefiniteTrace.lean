@@ -1,4 +1,4 @@
-import Lib.GaloisRep.Pseudocharacter.FibreSum
+import Lib.GaloisRep.Pseudocharacter.FibreSum -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.LocalGL.TraceFormula.ChangingSigns
 noncomputable section
 section

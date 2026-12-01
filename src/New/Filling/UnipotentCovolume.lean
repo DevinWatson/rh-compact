@@ -1,4 +1,4 @@
-import Lib.General.NumberTheory.FundamentalDomains
+import Lib.General.NumberTheory.FundamentalDomains -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.RealPlace.BesselOrthonormal
 import New.Filling.BoxPartition
 open Classical ENNReal Finset Fintype Function Matrix MeasureTheory NumberField Sum

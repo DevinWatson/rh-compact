@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.ColumnLattices
+import Lib.General.LinearAlgebra.ColumnLattices -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 open IsLocalRing Matrix Finset ValuationRing MatMul
 section

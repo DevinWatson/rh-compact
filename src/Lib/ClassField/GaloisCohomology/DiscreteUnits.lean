@@ -1,4 +1,4 @@
-import Lib.General.Groups.RatModInt
+import Lib.General.Groups.RatModInt -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.Places.ProfiniteGalois
 open Quotient AddMonoidHom AddSubgroup Classical Function MulAction QZ ZMod
 variable {ℓ r k:ℕ} (R Γ : Type) [CommRing R] [Group Γ] [TopologicalSpace Γ]

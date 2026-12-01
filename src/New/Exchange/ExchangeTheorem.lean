@@ -1,4 +1,4 @@
-import Lib.SiegelWeil.Tower.LargeSideConstantTerm
+import Lib.SiegelWeil.Tower.LargeSideConstantTerm -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.MixedModel.RapidSections
 import Lib.Weil.DualPair.Flip
 import New.Exchange.SquareLawFourier

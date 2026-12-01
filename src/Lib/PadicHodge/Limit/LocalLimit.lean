@@ -1,4 +1,4 @@
-import Lib.PadicHodge.Comparison.CrystallineLimit
+import Lib.PadicHodge.Comparison.CrystallineLimit -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 section
 open Module Nat crysCocycles PadicInt LinearMap LE DiscreteModule Function Classical AddSubgroup Fint Topology

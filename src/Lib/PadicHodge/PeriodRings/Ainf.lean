@@ -1,4 +1,4 @@
-import Lib.PadicHodge.PeriodRings.CpIntegers
+import Lib.PadicHodge.PeriodRings.CpIntegers -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 attribute [-simp] IsUnit.dvd pow_left_inj₀ map_smul
 open MulSemiringAction Polynomial PreTilt IsOfFinOrder nonZeroDivisors WittVector Perfection NeZero Ideal.Quotient Fact ZMod ValuationRing Cardinal Complex IsPrimitiveRoot

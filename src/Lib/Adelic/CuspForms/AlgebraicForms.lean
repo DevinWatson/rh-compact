@@ -1,4 +1,4 @@
-import Lib.Weil.Unramified.SphericalHecke
+import Lib.Weil.Unramified.SphericalHecke -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.CuspForms.WeightParameter
 noncomputable section
 seal Finset.univ Finset.sum Finset.prod

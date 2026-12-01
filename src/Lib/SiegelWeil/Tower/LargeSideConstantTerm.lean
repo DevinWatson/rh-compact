@@ -1,4 +1,4 @@
-import Lib.Weil.MixedModel.EquivariantCoefficients
+import Lib.Weil.MixedModel.EquivariantCoefficients -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 variable {E n n' r r' b s s' t t'} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype n'] [Fintype r] [Fintype r'] {W:Space E n s} {W':Space E n' s'} {V:Space E r t} {V':Space E r' t'} (A:W'.Splitting W Unit)
 section

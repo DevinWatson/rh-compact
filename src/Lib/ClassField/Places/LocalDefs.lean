@@ -1,4 +1,4 @@
-import Lib.ClassField.GaloisCohomology.CyclicClass
+import Lib.ClassField.GaloisCohomology.CyclicClass -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.Analysis.OstrowskiTaussky
 noncomputable section
 open NumberField Units Classical

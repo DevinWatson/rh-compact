@@ -1,4 +1,4 @@
-import Lib.Adelic.Landherr.WeakApprox
+import Lib.Adelic.Landherr.WeakApprox -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.Fock.OscillatorPair
 import Lib.Weil.MixedModel.AdaptedSplitting
 seal Finset.univ Finset.sum Finset.prod

@@ -1,4 +1,4 @@
-import Lib.Adelic.Adeles.AdditiveCharDefs
+import Lib.Adelic.Adeles.AdditiveCharDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.Topology.LocalDefs
 attribute [-simp] Subtype.forall
 variable {E:Type} [Field E] [NumberField E] {P:Finset (FinPlace E)}

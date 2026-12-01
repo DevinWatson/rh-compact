@@ -1,4 +1,4 @@
-import Lib.DiscreteSeries.Haar.UnitaryNorm
+import Lib.DiscreteSeries.Haar.UnitaryNorm -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.LinearAlgebra.PartialDerivComm
 section
 open Matrix LinearMap Algebra Fintype IsHermInvolution Topology

@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.ExtendColumns
+import Lib.General.LinearAlgebra.ExtendColumns -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.Analysis.ZpowSum
 open Matrix Pi Submodule
 variable {k l m n} [Field k] [Fintype l] [Fintype m] [Fintype n] {x:Matrix m n k}

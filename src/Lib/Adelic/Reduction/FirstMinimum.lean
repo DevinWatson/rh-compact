@@ -1,4 +1,4 @@
-import Lib.Adelic.Unitary.SpaceBasic
+import Lib.Adelic.Unitary.SpaceBasic -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 seal Finset.univ Finset.sum Finset.prod
 open EuclideanSpace Matrix Finset ComplexOrder Norms.L2Operator Classical Prod
 namespace Space

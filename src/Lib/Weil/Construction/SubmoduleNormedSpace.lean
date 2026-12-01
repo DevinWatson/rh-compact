@@ -1,4 +1,4 @@
-import Lib.General.Groups.ValuationPair
+import Lib.General.Groups.ValuationPair -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 attribute [simp] Heisenberg.norm_eq_one Heisenberg.self_eq_one Heisenberg.Rep.norm_map
  Heisenberg.Rep.mul Heisenberg.MultiplierAction.Δ_one Heisenberg.MultiplierAction.Δ_inv
 attribute [fun_prop] Heisenberg.cont Heisenberg.Rep.cont

@@ -1,4 +1,4 @@
-import Lib.General.Algebra.JetChainRule
+import Lib.General.Algebra.JetChainRule -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.CuspForms.AlgebraicForms
 import Lib.Weil.DualPair.DatumLevel
 section

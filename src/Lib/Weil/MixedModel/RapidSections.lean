@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.SmoothMatrices
+import Lib.General.LinearAlgebra.SmoothMatrices -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.Fock.MixedFockModel
 open Continuous Complex ContDiff ContinuousLinearMap ENNReal Finset Matrix MeasureTheory Real Heisenberg.IsVacuum Norms.Elementwise
 lemma MixedModel.exists_section {ι ι'} [Fintype ι] [Fintype ι'] {ε : ι→ _} {ε' : ι'→ _} {p:Type} [Fintype p] (h:MixedModel ε' ε p) {τ : _→ ℂ} (hτ : ContDiff ℝ ∞ τ) (hc:HasCompactSupport τ) {u:_→ _} (hu:ContDiff ℝ ∞ fun x↦(u x).1.1) {ξ} (hξ : IsRapidDatum ξ):∃ Φ,IsRapidDatum Φ∧∀ x,h.slice x Φ = τ x•realWeil (u x) ξ := by

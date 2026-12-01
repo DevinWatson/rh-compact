@@ -1,4 +1,4 @@
-import New.DiscreteSeries.BesselExistence
+import New.DiscreteSeries.BesselExistence -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.RealPlace.OpenCellBound
 seal Finset.univ Finset.sum Finset.prod
 open ENNReal Fintype Matrix MeasureTheory Set Norms.L2Operator

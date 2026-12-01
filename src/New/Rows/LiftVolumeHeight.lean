@@ -1,4 +1,4 @@
-import New.Rows.ComparisonForms
+import New.Rows.ComparisonForms -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 open AutChar DoubleCoset Finset Fintype IsUltrametricDist LValueData Matrix LevelPlaces QuotientGroup Real Submodule Data.Pair
 variable {P} {D:Data P} {l:ℕ} [Fact l.Prime] {E κ n:Type} [Fintype n] {X :

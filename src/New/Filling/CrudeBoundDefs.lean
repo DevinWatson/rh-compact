@@ -1,4 +1,4 @@
-import New.Filling.LevelBridge
+import New.Filling.LevelBridge -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 open Fintype Function Matrix
 variable {E} [Field E] [CMType E] {𝔰} {S:Filling E 𝔰}

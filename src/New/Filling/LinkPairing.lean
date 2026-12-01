@@ -1,4 +1,4 @@
-import New.Filling.BoxPartition
+import New.Filling.BoxPartition -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 seal Finset.univ Finset.sum Finset.prod
 open Fin Module Equiv Fintype MatMul Matrix Pointwise Submodule Sum
 namespace Filling

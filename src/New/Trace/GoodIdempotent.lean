@@ -1,4 +1,4 @@
-import New.Columns.ColumnDefs
+import New.Columns.ColumnDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 noncomputable section
 namespace Data

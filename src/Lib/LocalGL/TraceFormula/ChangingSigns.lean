@@ -1,4 +1,4 @@
-import Lib.GaloisRep.BaseChange.BaseChangePlaces
+import Lib.GaloisRep.BaseChange.BaseChangePlaces -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.Global.CMNorms
 import Lib.Shimura.IntegralModel.NeatLevel
 open Finset Polynomial RingHom AdjoinRoot Algebra ComplexOrder Equiv IsAlgClosed Lagrange Matrix MulAction NumberField

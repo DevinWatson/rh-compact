@@ -1,4 +1,4 @@
-import Lib.General.Analysis.OstrowskiTaussky
+import Lib.General.Analysis.OstrowskiTaussky -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 section
 open PadicInt Filter Subgroup ZMod Nat Units

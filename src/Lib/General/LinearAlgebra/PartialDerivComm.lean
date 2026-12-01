@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.Base
+import Lib.General.LinearAlgebra.Base -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Polynomial AdjoinRoot ComplexOrder DoubleCoset Fintype Function IsLocallyConstant Matrix MeasureTheory Submodule
 variable {B A n Λ} [CommRing B] [CommRing A] [Fintype n] [Algebra B A] [Ring Λ] [Algebra B Λ]
 lemma exists_adjugate_of_charpoly_mem (ρ : Λ→ₐ[B] Matrix n n A) (c : ∀ w k,(ρ w).charpoly.coeff k∈(algebraMap B A).range) w : ∃ v F,(ρ w).det=algebraMap B A F∧ρ (v*w) = ρ (F•1)∧ρ w * ρ v=F•1:=by have ⟨Q,hQ⟩:=(lifts_iff_coeff_lifts _).2 (c (-w));have:=Q.divX_mul_X_add ▸ hQ ▸ And.intro (aeval_self_charpoly _) (eval_charpoly _ 0);have:=congr(aeval (-ρ w) $Q.divX.X_mul);use Q.divX.aeval (-w),Q.coeff 0;simp_all [← aeval_algHom_apply,neg_add_eq_zero,Algebra.algebraMap_eq_smul_one]

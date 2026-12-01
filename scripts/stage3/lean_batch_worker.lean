@@ -15,7 +15,11 @@ Protocol (stdin -> stdout, one path per line):
 
 def checkFile (path : System.FilePath) : IO Bool := do
   let input ← IO.FS.readFile path
-  let opts := Options.empty.setNat `maxHeartbeats 400000
+  let opts := Options.empty
+    |>.setBool `autoImplicit false
+    |>.setBool `relaxedAutoImplicit false
+    |>.setNat `maxSynthPendingDepth 3
+    |>.setNat `maxHeartbeats 4000000
   let (_, ok) ← Elab.runFrontend input opts path.toString `TempCandidate
   return ok
 

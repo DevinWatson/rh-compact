@@ -1,4 +1,4 @@
-import New.RealPlace.WeightPlancherel
+import New.RealPlace.WeightPlancherel -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Filling.BesselSystem
 noncomputable section
 open Matrix MeasureTheory Measure ENNReal Fintype ComplexConjugate InnerProductSpace Level Finset Function RCLike Place

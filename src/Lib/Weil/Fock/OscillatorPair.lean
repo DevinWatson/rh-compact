@@ -1,4 +1,4 @@
-import Lib.Weil.Fock.FockHarmonicCoeff
+import Lib.Weil.Fock.FockHarmonicCoeff -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.DualPair.Kronecker
 import Lib.DiscreteSeries.Rigidity.AnalyticVectors
 noncomputable section

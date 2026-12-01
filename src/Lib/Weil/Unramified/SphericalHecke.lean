@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.CommonEigenvectors
+import Lib.General.LinearAlgebra.CommonEigenvectors -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.Unramified.HeckeGL
 noncomputable section
 section

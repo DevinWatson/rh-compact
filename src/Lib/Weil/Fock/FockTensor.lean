@@ -1,4 +1,4 @@
-import Lib.Weil.Construction.SubmoduleNormedSpace
+import Lib.Weil.Construction.SubmoduleNormedSpace -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.DiscreteSeries.Haar.UnitaryNorm
 import Lib.General.Measure.HaarModulus
 import Lib.General.Analysis.HolomorphicIntegral

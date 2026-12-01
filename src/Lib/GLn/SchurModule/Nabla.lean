@@ -1,4 +1,4 @@
-import Lib.General.Algebra.ZerosCostDegree
+import Lib.General.Algebra.ZerosCostDegree -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Finset MvPolynomial Matrix Sigma SetLike
 variable {σ Φ m R S:Type} {l : Φ×ℕ→₀ ℕ} [CommRing R] [CommRing S] {c:m→ Φ} (φ : R→+* S) (p q:MvPolynomial σ R) {n n' n'' : Φ→ _} [∀ τ,Fintype (n τ)] [∀ τ,Fintype (n' τ)] (z:∀ τ,Matrix (n' τ) (n τ) R) {f}
 attribute [local simp] rowSubst det_apply map_finsuppProd coeff_map aeval_bind₁ diagramWeight tableauPoly pow_add ite_and minor borelMul highestPoly smul_sum Matrix.mul_apply jet_monomial nablaBasis detPow

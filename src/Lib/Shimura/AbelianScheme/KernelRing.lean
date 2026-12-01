@@ -1,4 +1,4 @@
-import Lib.General.Geometry.TensorPowers
+import Lib.General.Geometry.TensorPowers -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 open CategoryTheory AlgebraicGeometry MonoidalCategory CartesianMonoidalCategory Adjunction CommRingCat Over Equiv Obj AddMonObj AddGrpObj Functor Over.OverMorphism Spec MorphismProperty
 variable {S S':Scheme.{0}} (b:S' ⟶ S) (O:outParam Type) [CommRing O] (A:Over S)

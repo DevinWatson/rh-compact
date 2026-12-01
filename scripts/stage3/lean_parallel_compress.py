@@ -11,6 +11,7 @@ Implements all 5 performance & efficiency levers:
      `simp` argument stripping + safe comment/whitespace compaction.
   5. Dual pure-`.lean` outputs: `--mode readable` (pruned, non-minified) and `--mode smallest`.
 """
+from __future__ import annotations
 import argparse
 import concurrent.futures
 import json
@@ -163,7 +164,13 @@ def verify_single_file(
     env["LEAN_NUM_THREADS"] = "2"
     try:
         proc = subprocess.run(
-            ["lake", "env", "lean", f"-DmaxHeartbeats={max_hb}", str(tmp_path)],
+            [
+                "lake", "env", "lean",
+                "--tstack=400000", "-j1",
+                "-DautoImplicit=false", "-DrelaxedAutoImplicit=false",
+                "-DmaxSynthPendingDepth=3", f"-DmaxHeartbeats={max_hb}",
+                str(tmp_path),
+            ],
             cwd=repo_root,
             env=env,
             stdout=subprocess.DEVNULL,
@@ -192,7 +199,7 @@ def try_tactic_golfing(repo_root: Path, rel_path: Path, src: str, max_golf_attem
     for idx, (s, e, kind, name) in enumerate(blocks):
         if kind in ("theorem", "lemma") and (e - s) >= 5:
             block_txt = "".join(lines[s:e])
-            if ":= by" in block_txt:
+            if re.search(r":=\s*by\b", block_txt):
                 cands.append((e - s, idx, s, e, block_txt))
     cands.sort(reverse=True)
 
@@ -202,7 +209,10 @@ def try_tactic_golfing(repo_root: Path, rel_path: Path, src: str, max_golf_attem
     for _len, _idx, _s, _e, block_txt in cands[:max_golf_attempts]:
         if block_txt not in cur_src:
             continue
-        head = block_txt.split(":= by", 1)[0]
+        m_by = re.search(r":=\s*by\b", block_txt)
+        if not m_by:
+            continue
+        head = block_txt[:m_by.start()]
         for closer in TACTIC_LADDER:
             rep = f"{head}:= {closer}\n"
             trial = cur_src.replace(block_txt, rep, 1)

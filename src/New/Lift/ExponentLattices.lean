@@ -1,4 +1,4 @@
-import Lib.PadicHodge.WachGamma.GaloisOnFrames
+import Lib.PadicHodge.WachGamma.GaloisOnFrames -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 open Finset Algebra MulAction MulSemiringAction NeZero Pointwise Polynomial Set Submodule Lift.FrobGroup
 attribute [-instance] NormedAlgebra.toAlgebra NormedSpace.toModule SubsemiringClass.toCommSemiring

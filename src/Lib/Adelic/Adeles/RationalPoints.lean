@@ -1,4 +1,4 @@
-import Lib.Adelic.Unitary.SpaceDefs
+import Lib.Adelic.Unitary.SpaceDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.Analysis.FundamentalDomain
 noncomputable section
 open NumberField InfinitePlace Algebra Classical Finset MeasureTheory Metric IsCMField IsTotallyComplex IsTotallyReal

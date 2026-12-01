@@ -1,4 +1,4 @@
-import New.Filling.FillingTheorem
+import New.Filling.FillingTheorem -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 seal Finset.univ Finset.sum Finset.prod
 open Finset Function Gf IsTopologicalGroup MeasureTheory MulAction ProbabilityTheory TensorChain
 namespace Data

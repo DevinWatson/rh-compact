@@ -1,4 +1,4 @@
-import Lib.PadicHodge.Crystalline.HodgeTateFrame
+import Lib.PadicHodge.Crystalline.HodgeTateFrame -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 open TensorProduct Module
 variable {p} [ThePrime p] {Γ T R:Type} [Group Γ] [OverGp Γ p] [AddCommGroup T] [Module ℤ_[p] T] [CommRing R] [Module R T] [Algebra ℤ_[p] R] [IsScalarTower ℤ_[p] R T]

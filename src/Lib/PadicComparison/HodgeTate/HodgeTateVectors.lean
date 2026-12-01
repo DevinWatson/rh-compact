@@ -1,4 +1,4 @@
-import Lib.Shimura.AbelianScheme.Specialisation
+import Lib.Shimura.AbelianScheme.Specialisation -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Cohomology.SmoothBaseChange.SmoothBaseChange
 import Lib.PadicComparison.HodgeTate.GaloisTwist
 import Lib.PadicHodge.Crystalline.RegularityFrobenius

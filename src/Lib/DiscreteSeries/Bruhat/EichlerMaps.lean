@@ -1,4 +1,4 @@
-import Lib.Adelic.Witt.FrameAction
+import Lib.Adelic.Witt.FrameAction -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Fin Fintype Matrix
 variable {A} [CommRing A] [StarRing A] {n} [Fintype n] (J:Matrix n n A) (x u:n→ A) (ς : A)
 noncomputable def eichlerMap:=1+vecMulVec x (star u ᵥ* J) - vecMulVec (u + ς•x) (star x ᵥ* J)

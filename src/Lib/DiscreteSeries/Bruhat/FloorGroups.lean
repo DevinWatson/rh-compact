@@ -1,4 +1,4 @@
-import Lib.Adelic.Witt.FrameAction
+import Lib.Adelic.Witt.FrameAction -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 open Matrix FI Sum Subgroup Ring Fintype
 variable {A:Type} [CommRing A] [StarRing A] {𝔰 : Shape} {T : 𝔰.Form A} (l:ℕ) {a:Fin 𝔰.ϱ}

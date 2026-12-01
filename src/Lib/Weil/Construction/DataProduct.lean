@@ -1,4 +1,4 @@
-import Lib.GLn.SchurModule.RationalRep
+import Lib.GLn.SchurModule.RationalRep -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.Construction.PairDefs
 seal Finset.univ Finset.sum Finset.prod
 noncomputable section

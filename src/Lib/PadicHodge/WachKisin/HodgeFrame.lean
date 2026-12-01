@@ -1,4 +1,4 @@
-import Lib.ClassField.Places.FrobeniusOnRoots
+import Lib.ClassField.Places.FrobeniusOnRoots -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.Places.TameInertia
 import Lib.PadicHodge.Crystalline.Defs
 section

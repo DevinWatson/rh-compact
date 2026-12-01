@@ -1,4 +1,4 @@
-import New.Exchange.AlgebraicPartDefs
+import New.Exchange.AlgebraicPartDefs -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 open Classical Finset Fint Gf IsLocalRing Kf MatMul Matrix Space Valued
 variable {E r n} [Field E] [CMType E] [Fintype r] [Fintype n] {O:AuxPair E r n}

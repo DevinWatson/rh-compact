@@ -1,4 +1,4 @@
-import New.RealPlace.BesselOrthonormal
+import New.RealPlace.BesselOrthonormal -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.DiscreteSeries.RestrictionLemma
 open Matrix
 class Frame (𝔰 : Shape) (ε :

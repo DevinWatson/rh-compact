@@ -1,4 +1,4 @@
-import New.Exchange.SteepParameters
+import New.Exchange.SteepParameters -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Exchange.RowLadder
 section FoldSeg0
 open ComplexConjugate Finset Matrix MeasureTheory Space Submodule U

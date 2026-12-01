@@ -1,4 +1,4 @@
-import Lib.DiscreteSeries.Rigidity.KernelFixes
+import Lib.DiscreteSeries.Rigidity.KernelFixes -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 open Matrix Finset Norms.Frobenius Complex intervalIntegral ComplexConjugate MatrixOrder WithLp
 variable {n} [Fintype n] {ε h} {l : @HCParam n ε} {P X Y:Matrix n n ℂ} {ρ σ : ℝ}

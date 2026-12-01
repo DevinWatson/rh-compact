@@ -1,4 +1,4 @@
-import Lib.LocalGL.Iwahori.SortedExponents
+import Lib.LocalGL.Iwahori.SortedExponents -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.CuspForms.SmoothFormPairing
 import Lib.GLn.SchurModule.SchurOrthogonality
 import Lib.GaloisRep.BaseChange.BaseChangePlaces

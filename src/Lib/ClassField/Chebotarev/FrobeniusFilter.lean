@@ -1,4 +1,4 @@
-import Lib.GaloisRep.Pseudocharacter.FibreSum
+import Lib.GaloisRep.Pseudocharacter.FibreSum -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.Global.NormTheorems
 open QZChar Filter QuotientGroup Subgroup Topology
 lemma chebotarev {K:Type} [Field K] [NumberField K] [Algebra K Ω] {W:Set Gal(Ω/K)} (hW:IsOpen W) (h:W.Nonempty) {S} (hS : @Set.Finite (FinPlace K) S):∃ v∉S,v.q.Prime∧

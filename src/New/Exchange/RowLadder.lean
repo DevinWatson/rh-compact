@@ -1,4 +1,4 @@
-import New.Exchange.ChainNorms
+import New.Exchange.ChainNorms -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 open BigOperators Finset Fintype Function Matrix
 variable {P} {D':Data P} (ϑ : D'.MFoldTwist) {ϑ':D'.MFoldTwist} (g :

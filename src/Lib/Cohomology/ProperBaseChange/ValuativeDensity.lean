@@ -1,4 +1,4 @@
-import Lib.Cohomology.Etale.ConnectedComponents
+import Lib.Cohomology.Etale.ConnectedComponents -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 section
 attribute [-simp] RingHomCompTriple.comp_apply

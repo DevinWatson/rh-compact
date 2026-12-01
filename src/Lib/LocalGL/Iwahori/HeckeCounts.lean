@@ -1,4 +1,4 @@
-import Lib.LocalGL.Iwahori.SortedExponents
+import Lib.LocalGL.Iwahori.SortedExponents -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Fin Module Nat Pi DoubleCoset Finset Matrix Valued WithZero Function.HasFiniteSupport Ideal.Quotient
 attribute [-simp] coe_units_inv WithZero.inv_exp
 attribute [local simp] mulSingle_apply Set.indicator transposeGL ite_apply WithZero.exp_neg

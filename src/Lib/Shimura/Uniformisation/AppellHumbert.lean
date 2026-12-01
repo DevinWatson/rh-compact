@@ -1,4 +1,4 @@
-import Lib.Shimura.AbelianScheme.ThetaFamily
+import Lib.Shimura.AbelianScheme.ThetaFamily -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.Geometry.SerreSaturation
 seal Finset.univ Finset.sum Finset.prod
 open CategoryTheory CartesianMonoidalCategory Complex Over LineBundle PointFn NormedAddGroup

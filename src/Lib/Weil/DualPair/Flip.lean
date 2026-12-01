@@ -1,4 +1,4 @@
-import Lib.Weil.DualPair.PairSumNegation
+import Lib.Weil.DualPair.PairSumNegation -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Matrix Fintype G Int stdLattice MvPolynomial NumberField Sgn Std WeilData
 attribute [-simp] matToVec_smul
 variable {E:Type} [Field E] [CMType E] [WeilData E] {n a:Type}

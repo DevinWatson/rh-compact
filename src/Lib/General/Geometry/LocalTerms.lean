@@ -1,4 +1,4 @@
-import Lib.Cohomology.Etale.Functoriality
+import Lib.Cohomology.Etale.Functoriality -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open AlgebraicGeometry CategoryTheory Polynomial LaurentPolynomial CommAlgCat TrivSqZeroExt Module
 variable {k} [CommRing.{0} k] {C} [Category.{0,1} C] (F:C ⥤ ModuleCat k)
 def moduleCoeff:=liftCoeff (F ⋙ forget₂ ..)

@@ -1,4 +1,4 @@
-import Lib.General.Groups.RatModInt
+import Lib.General.Groups.RatModInt -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.HeckeL.EulerProduct
 open Nat Subgroup Fact QuotientGroup MonoidHom QZ DFunLike
 variable {G C} [Group G] [CommGroup C] [TopologicalSpace G] [IsTopologicalGroup G]

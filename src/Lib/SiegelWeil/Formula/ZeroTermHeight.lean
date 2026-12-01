@@ -1,4 +1,4 @@
-import Lib.Weil.DualPair.ThetaIntegralLaws
+import Lib.Weil.DualPair.ThetaIntegralLaws -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 open ContinuousLinearMap ENNReal Filling Fintype Matrix Real Space Subsingleton Splitting
 attribute [-simp] map_zero

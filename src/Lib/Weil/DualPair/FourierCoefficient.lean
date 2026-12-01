@@ -1,4 +1,4 @@
-import Lib.SiegelWeil.SingularForms.AdaptedHom
+import Lib.SiegelWeil.SingularForms.AdaptedHom -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.DualPair.ModularDataDecay
 seal Finset.univ Finset.sum Finset.prod
 section

@@ -1,4 +1,4 @@
-import Lib.General.Measure.SubgroupIntegral
+import Lib.General.Measure.SubgroupIntegral -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 open Pointwise Nat DoubleCoset Finset SetLike Function Classical MulAut Subgroup IsTopologicalGroup
 variable {G W W':Type*} [Group G]

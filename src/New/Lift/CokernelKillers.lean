@@ -1,4 +1,4 @@
-import Lib.PadicHodge.BlochKato.BlochKato
+import Lib.PadicHodge.BlochKato.BlochKato -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Lift.HodgeExpansion
 noncomputable section
 namespace Lift

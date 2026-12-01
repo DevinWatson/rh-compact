@@ -1,4 +1,4 @@
-import Lib.Weil.Fock.FockTensor
+import Lib.Weil.Fock.FockTensor -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Calc ENNReal Filter Matrix MeasureTheory Real Heisenberg.IsVacuum
 variable {ι} [Fintype ι] {ε : ι→ ℤˣ} (N:ℕ) (v:fockSpace ε) (c:ℂ) (v':fockSpace ε)
 section

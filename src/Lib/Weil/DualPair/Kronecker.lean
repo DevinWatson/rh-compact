@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.ExtendColumns
+import Lib.General.LinearAlgebra.ExtendColumns -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Matrix Kronecker
 scoped[Kronecker] attribute [simp] conjTranspose_kronecker det_kronecker' transpose_map conjTranspose_transpose_eq_transpose_conjTranspose
 scoped[Kronecker] attribute [simp ←] mul_kronecker_mul transpose_mul

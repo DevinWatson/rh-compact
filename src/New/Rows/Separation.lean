@@ -1,4 +1,4 @@
-import Lib.DiscreteSeries.Holomorphic.NearMaximum
+import Lib.DiscreteSeries.Holomorphic.NearMaximum -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Rows.Carrier
 import Lib.Weil.Fock.ReproducingFormula
 import New.Filling.DegreeBounds

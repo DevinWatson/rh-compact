@@ -1,4 +1,4 @@
-import Lib.SiegelWeil.SingularForms.SingularForms
+import Lib.SiegelWeil.SingularForms.SingularForms -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.DualPair.FourierCoefficient
 open ContinuousMap Subgroup AddChar G Gf MatMul Matrix MeasureTheory Space WeilData Splitting
 attribute [local simp ←] Circle.coe_inv_eq_conj conjTranspose_mul ext_iff add_mul map_add map_mul

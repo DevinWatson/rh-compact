@@ -1,4 +1,4 @@
-import Lib.Shimura.Uniformisation.LiftedIsogenies
+import Lib.Shimura.Uniformisation.LiftedIsogenies -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.Geometry.Lefschetz
 section FoldSeg0
 open CategoryTheory AlgebraicGeometry Submodule LineBundle Set Nat IsLocalRing Spec

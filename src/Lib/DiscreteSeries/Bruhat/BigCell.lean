@@ -1,4 +1,4 @@
-import Lib.General.Measure.SubgroupIntegral
+import Lib.General.Measure.SubgroupIntegral -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.DiscreteSeries.Bruhat.FloorGroups
 import Lib.General.Measure.HaarModulus
 import Lib.DiscreteSeries.Bruhat.EichlerMaps

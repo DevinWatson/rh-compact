@@ -1,4 +1,4 @@
-import Lib.Weil.Construction.Projections
+import Lib.Weil.Construction.Projections -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.Algebra.LatticeComplement
 noncomputable section
 namespace Space

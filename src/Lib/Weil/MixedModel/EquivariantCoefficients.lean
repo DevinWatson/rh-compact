@@ -1,4 +1,4 @@
-import Lib.SiegelWeil.StrongApproximation.EqualRankConstant
+import Lib.SiegelWeil.StrongApproximation.EqualRankConstant -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.DualPair.ThetaIntegralLaws
 open ENNReal Fintype IntegralFrame G stdLattice MatMul Matrix MeasureTheory SemilocalField Space Splitting
 variable {E} [Field E] [CMType E] [WeilData E] {n n' r r'} [Fintype n] [Fintype n'] [Fintype r] [Fintype r'] {s s' t t'} {W:Space E n s} {W':Space E n' s'} {V:Space E r t} {V':Space E r' t'} (A:W'.Splitting W Unit) (X:V'.Splitting V Unit) [IsBaseAdapted A] [IsBaseAdapted X] (μ : NumberField.InfinitePlace E→ ℤ)

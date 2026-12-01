@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.HuaIntegral
+import Lib.General.LinearAlgebra.HuaIntegral -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Matrix CStarRing Norms.L2Operator
 class IsHermInvolution {n} [Fintype n] (J:Matrix n n ℂ) where (isHermitian:J.IsHermitian) (mul_self:J*J=1)
 variable {n} [Fintype n] {J:Matrix n n ℂ} [IsHermInvolution J] (g:U J)

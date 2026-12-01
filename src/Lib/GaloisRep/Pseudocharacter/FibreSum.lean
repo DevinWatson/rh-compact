@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.CommonEigenvectors
+import Lib.General.LinearAlgebra.CommonEigenvectors -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 open Algebra ConjAct Fintype IsArtinianRing LinearMap Matrix Pi Submodule Units
 attribute [local simp ←] single_mul_left

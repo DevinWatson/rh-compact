@@ -1,4 +1,4 @@
-import Statements
+import Statements -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Analytic.QuadraticTwist.ZeroFreeTwist
 import New.Endgame.LongForms
 section

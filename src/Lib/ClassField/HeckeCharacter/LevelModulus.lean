@@ -1,4 +1,4 @@
-import Lib.Adelic.CuspForms.LevelForms
+import Lib.Adelic.CuspForms.LevelForms -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.CompactLift.BranchingPeriod
 import Lib.Weil.DualPair.ThetaIntegralLaws
 seal Finset.univ Finset.sum Finset.prod

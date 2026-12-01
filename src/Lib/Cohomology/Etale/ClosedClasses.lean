@@ -1,4 +1,4 @@
-import Lib.General.Geometry.LocalTerms
+import Lib.General.Geometry.LocalTerms -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Cohomology.Etale.BijectiveComparisons
 section
 open CategoryTheory Limits Subfunctor IsCohomEquiv Comparison Types biprod ShortComplex IsPushout

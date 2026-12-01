@@ -1,4 +1,4 @@
-import Lib.GLn.SchurModule.RationalRep
+import Lib.GLn.SchurModule.RationalRep -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.LinearAlgebra.SubmersionZero
 import Lib.Adelic.Witt.FrameAction
 import Lib.General.LinearAlgebra.ExpSurjective

@@ -1,4 +1,4 @@
-import Lib.PadicHodge.Limit.LocalLimit
+import Lib.PadicHodge.Limit.LocalLimit -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 noncomputable section
 section
 namespace Lift

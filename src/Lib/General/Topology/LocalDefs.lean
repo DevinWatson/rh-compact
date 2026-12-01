@@ -1,4 +1,4 @@
-import Lib.Weil.GaussSum.LocalHomUnit
+import Lib.Weil.GaussSum.LocalHomUnit -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Witt.FrameAction
 variable {X} [TopologicalSpace X] {s:Set X} {φ Γ Y Z} {F:Type} [TopologicalSpace Γ] [TopologicalSpace Y]
 def schwartzBruhat s:=Submodule.ofLinearComb {f:X→ ℂ | IsLocallyConstant f∧HasCompactSupport f∧f.support⊆s} ⟨0, .zero, .zero,nofun⟩ fun _ ⟨f,p,_⟩ _ ⟨g,q,_⟩ a b↦

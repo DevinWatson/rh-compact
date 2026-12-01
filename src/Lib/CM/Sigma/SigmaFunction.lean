@@ -1,4 +1,4 @@
-import Lib.Shimura.ComplexTheta.ThetaDimension
+import Lib.Shimura.ComplexTheta.ThetaDimension -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.LinearAlgebra.HuaIntegral
 open AddSubgroup Complex ComplexConjugate IsAppellHumbert Module PeriodPair Set thetaSpace
 variable {V:Type} [FinComplexSpace V] (L:PeriodPair) {f g:ℂ→ ℂ}

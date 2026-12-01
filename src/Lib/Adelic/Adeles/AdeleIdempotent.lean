@@ -1,4 +1,4 @@
-import Lib.Adelic.Adeles.CoprimeValuation
+import Lib.Adelic.Adeles.CoprimeValuation -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.General.Analysis.OstrowskiTaussky
 noncomputable section
 open Nat Set Fact IsIntegralClosure IsLocalRing NumberField RestrictedProduct Valued WithZero WithZeroTopology IsDedekindDomain.HeightOneSpectrum integer StarSubsemiring Ideal

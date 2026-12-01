@@ -1,4 +1,4 @@
-import Lib.PadicHodge.Crystalline.RegularityFrobenius
+import Lib.PadicHodge.Crystalline.RegularityFrobenius -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 variable {p} [ThePrime p] {Γ R T C:Type} [Group Γ] [CommRing R] [Algebra ℤ_[p] R] [AddCommGroup T]
  [Module R T] [Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [AddCommGroup C] [Module R C]

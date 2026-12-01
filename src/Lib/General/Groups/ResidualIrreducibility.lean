@@ -1,4 +1,4 @@
-import Lib.General.NumberTheory.QuadFieldSplitting
+import Lib.General.NumberTheory.QuadFieldSplitting -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.Places.SelmerDefs
 section
 open ENNReal IsDiscreteValuationRing NeZero Real ZMod

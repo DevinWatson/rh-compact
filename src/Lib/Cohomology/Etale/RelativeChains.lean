@@ -1,4 +1,4 @@
-import Lib.Cohomology.Etale.ClosedClasses
+import Lib.Cohomology.Etale.ClosedClasses -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Cohomology.Hodge.CupProduct
 section
 open CategoryTheory Preadditive Subfunctor

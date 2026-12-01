@@ -1,4 +1,4 @@
-import Lib.Weil.GaussSum.LocalHomUnit
+import Lib.Weil.GaussSum.LocalHomUnit -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Unitary.SpaceDefs
 open Matrix
 section

@@ -1,4 +1,4 @@
-import Lib.Shimura.Uniformisation.PeriodLattice
+import Lib.Shimura.Uniformisation.PeriodLattice -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Shimura.Uniformisation.UniformisationExists
 noncomputable section
 section

@@ -1,4 +1,4 @@
-import New.Selmer.RibetFirstOrder
+import New.Selmer.RibetFirstOrder -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.GaloisRep.LocalGlobal.TypeFrobenius
 import Lib.LocalGL.TaylorWiles.AuxPlaceOperators
 section

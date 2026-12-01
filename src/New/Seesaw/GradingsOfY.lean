@@ -1,4 +1,4 @@
-import Lib.Weil.Periods.UnfoldingStep
+import Lib.Weil.Periods.UnfoldingStep -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.SiegelWeil.RallisInner.SharpData
 import New.Exchange.AlgebraicPartDefs
 section

@@ -1,4 +1,4 @@
-import Lib.GaloisRep.BaseChange.BaseChangePlaces
+import Lib.GaloisRep.BaseChange.BaseChangePlaces -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Landherr.Landherr
 import Lib.ClassField.Global.Avatars
 section

@@ -1,4 +1,4 @@
-import Lib.Cohomology.ProperBaseChange.ValuativeDensity
+import Lib.Cohomology.ProperBaseChange.ValuativeDensity -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 namespace IsProperOver
 open CategoryTheory CartesianMonoidalCategory CommRingCat Functor ResiduePlace Pi Limits

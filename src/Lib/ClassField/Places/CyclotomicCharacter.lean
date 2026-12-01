@@ -1,4 +1,4 @@
-import Lib.ClassField.Places.ProfiniteGalois
+import Lib.ClassField.Places.ProfiniteGalois -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Function HasEnoughRootsOfUnity IntermediateField IsCyclotomicExtension MonoidHom NeZero
  PadicInt Subgroup Units ZMod rootsOfUnity
 attribute [local simp↓] mul_smul mem_decompGroup_iff

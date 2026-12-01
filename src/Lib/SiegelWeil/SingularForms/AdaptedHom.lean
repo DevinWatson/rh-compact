@@ -1,4 +1,4 @@
-import Lib.SiegelWeil.Mass.TorusMajorant
+import Lib.SiegelWeil.Mass.TorusMajorant -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Weil.DualPair.PairSplitting
 noncomputable section
 namespace Space.Splitting

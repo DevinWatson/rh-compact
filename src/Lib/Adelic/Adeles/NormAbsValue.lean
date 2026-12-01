@@ -1,4 +1,4 @@
-import Lib.ClassField.Places.AdeleNorm
+import Lib.ClassField.Places.AdeleNorm -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Adeles.AdelicModulus
 open NumberField WithZeroMulInt FinitePlace Algebra Valued HeightOneSpectrum
 variable {K L} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L] {w:FinPlace L}

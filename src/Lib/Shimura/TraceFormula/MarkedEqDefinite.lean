@@ -1,4 +1,4 @@
-import Lib.Shimura.HeckeTower.WildType
+import Lib.Shimura.HeckeTower.WildType -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Shimura.TraceFormula.DefiniteTrace
 attribute [-instance] instCoeTCOfCoe
 open Function NumberField Matrix Polynomial Set QuotientGroup MulAction Pointwise ConjAct Fintype

@@ -1,4 +1,4 @@
-import Lib.General.LinearAlgebra.ColumnLattices
+import Lib.General.LinearAlgebra.ColumnLattices -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open MeasureTheory Measure Set Pointwise ENNReal Function AddSubgroup
 variable {n R A B Z G} [Fintype n] [Group Z] [MeasurableSpace Z] [MeasurableMul Z] [Group G] [AddCommGroup A] [TopologicalSpace A] [IsTopologicalAddGroup A] [LocallyCompactSpace A] [AddGroup B] [TopologicalSpace B] [IsTopologicalAddGroup B] [DistribMulAction G A] [ContinuousConstSMul G A] [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [LocallyCompactSpace R] [PolishSpace A]
 @[to_additive] lemma measure_le_of_div_mem {ζ} [IsMulRightInvariant ζ] {E K:Set Z} (h:∀ y∈E,∃ g,∀ z∈E,z / g∈K) : ζ E≤ ζ K:=E.eq_empty_or_nonempty.elim (by aesop) (·.elim h |>.elim

@@ -1,4 +1,4 @@
-import Lib.LocalGL.TraceFormula.TraceComparison
+import Lib.LocalGL.TraceFormula.TraceComparison -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Hecke.ClassSumBounds
 import New.Trace.GoodIdempotent
 import New.Rows.MemberKernels

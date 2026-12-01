@@ -1,4 +1,4 @@
-import Lib.Analytic.Landau.PolarLandau
+import Lib.Analytic.Landau.PolarLandau -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.SiegelWeil.Formula.SiegelWeilFormula
 seal Finset.univ Finset.sum Finset.prod
 open NumberField Real Matrix MeasureTheory Complex Finset Function WeilData Space Int AddChar GaussianFourier FractionalIdeal CompleteSplitting Splitting Prod Fintype Lagrangian Nat FourierTransform MatMul

@@ -1,4 +1,4 @@
-import Lib.General.Analysis.HolomorphicIntegral
+import Lib.General.Analysis.HolomorphicIntegral -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.RealPlace.FrameNorm
 import Lib.DiscreteSeries.Bessel.BesselNormInvariance
 import Lib.DiscreteSeries.Bessel.RealMeasures

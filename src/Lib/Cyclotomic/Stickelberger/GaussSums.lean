@@ -1,4 +1,4 @@
-import Lib.General.NumberTheory.ZeroSymmetry
+import Lib.General.NumberTheory.ZeroSymmetry -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.Places.Conjugation
 section
 open Finset DirichletCharacter Matrix Nat Polynomial Complex NeZero ZMod Real

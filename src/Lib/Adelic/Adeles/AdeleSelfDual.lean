@@ -1,4 +1,4 @@
-import Lib.Adelic.Adeles.AdditiveCharBasic
+import Lib.Adelic.Adeles.AdditiveCharBasic -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open NumberField Matrix Circle
 variable {E m n:Type _} [Field E] [NumberField E]
 attribute [local simp] AddChar.map_add_eq_mul norm_coe coe_eq_one add_mul mul_add ratAdeles ratMatrices trace single_apply ite_and

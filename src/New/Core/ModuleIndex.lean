@@ -1,4 +1,4 @@
-import Lib.Adelic.Witt.FrameAction
+import Lib.Adelic.Witt.FrameAction -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Matrix Submodule Finset Pointwise Module
 variable {O U V ι} [CommRing O] [AddCommGroup U] [Module O U] [AddCommGroup V] [Module O V]
  {M N P:Submodule O V} {M' N':Submodule O U} {z z' a:O} {f:V→ₗ[O] V}

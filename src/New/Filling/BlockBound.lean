@@ -1,4 +1,4 @@
-import New.RealPlace.OpenCellBound
+import New.RealPlace.OpenCellBound -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Filling.ThinClasses
 seal Finset.univ Finset.sum Finset.prod
 open AddSubgroup Module DoubleCoset ENNReal Fintype MatMul Matrix MeasureTheory Submodule

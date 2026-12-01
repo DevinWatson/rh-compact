@@ -1,4 +1,4 @@
-import Lib.GaloisRep.BaseChange.OrbitClassSum
+import Lib.GaloisRep.BaseChange.OrbitClassSum -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.Places.AdeleNorm
 open NumberField InfinitePlace Module Fintype Polynomial AdjoinRoot Algebra ComplexConjugate
 lemma s08_z7 E {L} [Field E] [IsTotallyComplex E] [Field L] [Algebra E L] [NumberField L] (H:∀ x,∃ y,∀ φ : L→+* ℂ, φ y=star (φ x)):IsCMField L:=have:=isTotallyComplex_of_algebra E L;{is_quadratic:=⟨by

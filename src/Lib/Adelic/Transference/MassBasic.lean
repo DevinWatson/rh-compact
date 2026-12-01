@@ -1,4 +1,4 @@
-import Lib.Adelic.Adeles.AdditiveCharBasic
+import Lib.Adelic.Adeles.AdditiveCharBasic -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.Adelic.Reduction.FirstMinimum
 import Lib.Adelic.Reduction.MahlerForms
 open Fintype Function Matrix NumberField PiLp QuotientGroup RealInnerProductSpace Space Submodule U

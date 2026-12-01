@@ -1,4 +1,4 @@
-import Lib.ClassField.HeckeCharacter.LevelModulus
+import Lib.ClassField.HeckeCharacter.LevelModulus -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 section
 variable {Φ n:Type} [Fintype Φ] [Fintype n]
 def HasWeightNormLe (p:Prop) κ F b:=∃ ξ,toPoly (Φ := Φ) n κ ξ = F∧(p→ weylNormSq ξ≤ b)

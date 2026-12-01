@@ -1,4 +1,4 @@
-import Lib.PadicHodge.Limit.LocalLimit
+import Lib.PadicHodge.Limit.LocalLimit -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Submodule Subgroup IsIntegral Module.End NonarchimedeanGroup
 lemma IsPotCrys.isCrystalline_of_inertia_fixes {p} [ThePrime p] {Γ R T} [Group Γ] [CommRing R] [AddCommGroup T] [Module R T] [Algebra ℤ_[p] R] [Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [𝒥 : OverGp Γ p] {ρ : Representation R Γ T} (h:IsPotCrys ρ) (hI:∀ s,IsWeilPair (toGp s) 0→ linearFrob ρ s 0=1):IsCrystalline ρ := eq_top_mono (span_le.2 fun y a↦by
  let ⟨V,W⟩:=is_nonarchimedean _ (nhds_one_le_map_nearOne Γ (Filter.image_mem_map a))

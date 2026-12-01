@@ -1,4 +1,4 @@
-import Lib.DiscreteSeries.Bruhat.BigCell
+import Lib.DiscreteSeries.Bruhat.BigCell -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.DiscreteSeries.Haar.HaarMass
 section
 attribute [local simp] Matrix.mul_apply splitGram

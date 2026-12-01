@@ -1,4 +1,4 @@
-import Lib.Adelic.Cartan.ProjectiveModules
+import Lib.Adelic.Cartan.ProjectiveModules -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import Lib.ClassField.GaloisCohomology.CyclicNorm
 import Lib.ClassField.Places.TameInertia
 import Lib.ClassField.Places.DecompositionLocal

@@ -1,4 +1,4 @@
-import Lib.ClassField.Chebotarev.FrobeniusFilter
+import Lib.ClassField.Chebotarev.FrobeniusFilter -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 open Function Nat Set QZChar Fact Fint NumberField Pi QZ QuotientGroup Subgroup DiscreteUnits
 variable {Γ K : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [NumberField K] (n : ℕ) [NeZero n]
   (S :

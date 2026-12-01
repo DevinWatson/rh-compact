@@ -1,4 +1,4 @@
-import New.Forms.AuxiliaryPair
+import New.Forms.AuxiliaryPair -- Modified in rh-compact from lsernau/grh-lean (Apache-2.0)
 import New.Trace.GoodIdempotent
 seal Finset.univ Finset.sum Finset.prod
 open Finset PolyRep Matrix MvPolynomial Space
