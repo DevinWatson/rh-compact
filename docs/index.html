@@ -255,69 +255,81 @@ table.dsm-table td.dsm-cell:hover { outline: 2px solid var(--accent); z-index: 3
   max-height: none !important; flex: 1;
 }
 
-/* Mode 5: Non-Symbolic Alien Sensory Proof Stage */
+/* Mode 5: Monolithic Non-Symbolic Sensory Proof Cinema (Zero Emojis, Frameless Optics, HDR Bloom) */
 .btn-sensory-mode {
-  border-color: #d97706 !important; background: #fffbeb !important; color: #92400e !important;
+  border-color: #b45309 !important; background: #18181b !important; color: #fde68a !important; letter-spacing: 0.02em;
 }
+.btn-sensory-mode:hover { background: #27272a !important; border-color: #fbbf24 !important; }
 .btn-sensory-mode.active {
-  border-color: #fbbf24 !important; background: #1e293b !important; color: #fde68a !important;
+  border-color: #fde047 !important; background: #090d16 !important; color: #fef08a !important;
+  box-shadow: inset 0 0 12px rgba(250,204,21,0.22);
 }
-#subview-sensory { background: #05070d; user-select: none; }
+#subview-sensory { background: #020306; user-select: none; overflow: hidden; }
 .sensory-hud-cv {
   position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 18;
 }
 .sensory-start-gate {
   position: absolute; inset: 0; z-index: 26; display: flex; align-items: center; justify-content: center;
-  background: radial-gradient(circle at center, rgba(10,15,28,0.45) 0%, rgba(5,7,13,0.82) 100%);
-  cursor: pointer; transition: opacity 0.45s ease;
+  background: radial-gradient(circle at center, rgba(4,7,15,0.28) 0%, rgba(2,3,6,0.88) 100%);
+  cursor: pointer; transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .sensory-start-gate.hidden { opacity: 0; pointer-events: none; }
-.sensory-medallion {
-  width: 132px; height: 132px; border-radius: 50%;
-  border: 2px solid rgba(251,191,36,0.78);
-  background: radial-gradient(circle, rgba(251,191,36,0.18) 0%, rgba(15,23,42,0.88) 72%);
-  box-shadow: 0 0 42px rgba(251,191,36,0.28), inset 0 0 24px rgba(56,189,248,0.22);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-  color: #fde68a; font-size: 30px; animation: pulseMedallion 2.4s infinite ease-in-out;
+.sensory-astrolabe {
+  width: 176px; height: 176px; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  color: #fef08a; transition: transform 0.4s ease;
 }
-@keyframes pulseMedallion {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 36px rgba(251,191,36,0.25); }
-  50% { transform: scale(1.06); box-shadow: 0 0 58px rgba(251,191,36,0.52); }
-}
+.sensory-start-gate:hover .sensory-astrolabe { transform: scale(1.06); }
+.sensory-astrolabe svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 18px rgba(250,204,21,0.28)); }
+.astrolabe-ring-slow { transform-origin: 88px 88px; animation: spinAstrolabe 28s linear infinite; }
+.astrolabe-ring-rev { transform-origin: 88px 88px; animation: spinAstrolabeRev 19s linear infinite; }
+@keyframes spinAstrolabe { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes spinAstrolabeRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
 .sensory-bar {
-  position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
-  width: min(820px, 94vw); z-index: 28;
-  background: rgba(8, 12, 22, 0.86); backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,0.15); border-radius: 999px;
-  padding: 6px 14px; display: flex; align-items: center; gap: 10px;
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 28;
+  background: linear-gradient(180deg, rgba(2,3,6,0) 0%, rgba(2,3,6,0.86) 45%, rgba(2,3,6,0.96) 100%);
+  padding: 18px 24px 12px; display: flex; align-items: center; gap: 14px;
 }
 .s-glyph-btn {
-  width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2);
-  background: rgba(255,255,255,0.06); color: #f8fafc; font-size: 13px;
+  width: 28px; height: 28px; border-radius: 2px; border: 1px solid rgba(248,250,252,0.18);
+  background: rgba(255,255,255,0.03); color: rgba(248,250,252,0.82);
   display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+  padding: 0; transition: all 0.2s ease;
 }
-.s-glyph-btn:hover { background: rgba(251,191,36,0.22); border-color: #fbbf24; color: #fde68a; }
-.s-glyph-btn.active { background: rgba(251,191,36,0.28); border-color: #fbbf24; color: #fde68a; }
-.s-timeline-wrap { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.s-act-row { display: flex; justify-content: space-between; align-items: center; padding: 0 4px; }
+.s-glyph-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+.s-glyph-btn:hover { border-color: rgba(253,224,71,0.75); color: #fef08a; background: rgba(250,204,21,0.08); }
+.s-glyph-btn.active { border-color: rgba(253,224,71,0.85); color: #fef08a; background: rgba(250,204,21,0.12); }
+
+.s-timeline-wrap { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.s-act-row { display: flex; justify-content: space-between; align-items: center; padding: 0 2px; }
 .s-act-node {
-  width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.18);
-  background: rgba(15,23,42,0.9); color: #94a3b8; font-size: 12px;
-  display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s;
+  width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(248,250,252,0.16);
+  background: rgba(5,8,16,0.85); color: rgba(148,163,184,0.75); padding: 0;
+  display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.25s ease;
 }
-.s-act-node:hover { color: #f8fafc; border-color: #38bdf8; }
-.s-act-node.active { background: #fbbf24; color: #090d16; border-color: #fef08a; font-weight: 700; transform: scale(1.14); }
-.s-act-node.done { border-color: rgba(251,191,36,0.55); color: #fde68a; }
+.s-act-node svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.3; }
+.s-act-node:hover { color: #f8fafc; border-color: rgba(103,232,249,0.75); }
+.s-act-node.active {
+  background: rgba(250,204,21,0.16); color: #fef08a; border-color: #fde047;
+  box-shadow: 0 0 14px rgba(250,204,21,0.35); transform: scale(1.15);
+}
+.s-act-node.done { border-color: rgba(250,204,21,0.42); color: rgba(253,224,71,0.82); }
 .s-scrub-track {
-  width: 100%; height: 5px; background: rgba(255,255,255,0.14); border-radius: 99px;
-  position: relative; cursor: pointer; overflow: hidden;
+  width: 100%; height: 2px; background: rgba(248,250,252,0.14);
+  position: relative; cursor: pointer; padding: 4px 0; background-clip: content-box;
 }
-.s-scrub-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #14b8a6, #38bdf8, #fbbf24); border-radius: 99px; }
+.s-scrub-fill {
+  height: 2px; width: 0%;
+  background: linear-gradient(90deg, rgba(103,232,249,0.85), rgba(253,224,71,0.98));
+  box-shadow: 0 0 8px rgba(253,224,71,0.55);
+}
 .sensory-rosetta {
-  position: absolute; bottom: 64px; left: 50%; transform: translateX(-50%);
-  width: min(760px, 92vw); z-index: 27; display: none;
-  background: rgba(10, 15, 28, 0.92); border: 1px solid rgba(251,191,36,0.35); border-radius: 6px;
-  padding: 9px 14px; color: #e2e8f0; font-size: 12px; line-height: 1.45;
+  position: absolute; bottom: 62px; left: 50%; transform: translateX(-50%);
+  width: min(780px, 92vw); z-index: 27; display: none;
+  background: rgba(4, 7, 15, 0.90); backdrop-filter: blur(12px);
+  border: 1px solid rgba(253,224,71,0.28); border-radius: 2px;
+  padding: 9px 15px; color: #e2e8f0; font-size: 12px; line-height: 1.48;
 }
 .sensory-rosetta.visible { display: block; }
 .view-lab-wrap:fullscreen .lab-bar, .view-lab-wrap:-webkit-full-screen .lab-bar, .view-lab-wrap.zen-fullscreen .lab-bar {
@@ -541,46 +553,72 @@ table.dsm-table td.dsm-cell:hover { outline: 2px solid var(--accent); z-index: 3
           </div>
         </div>
 
-        <!-- Subview 5: Non-Symbolic Alien Sensory Transmission (Zero Text/Numerals on Stage · 3D + Cymatics + WebAudio + Haptics) -->
+        <!-- Subview 5: Monolithic 9-Movement Sensory Proof Symphony (Zero Words, Zero Emojis, HDR GLSL + Convolution Audio) -->
         <div class="lab-subview" id="subview-sensory">
           <div id="sensory3dMount" class="lab-canvas"></div>
           <canvas id="sensoryHudCanvas" class="sensory-hud-cv"></canvas>
 
-          <!-- Pure Geometric Initiation Gate (Unlocks WebAudio & Haptics on First Gesture — 0 Human Words) -->
+          <!-- Voyager / Astrolabe Precision Geometric Initiation Portal (Zero Words, Zero Emojis) -->
           <div class="sensory-start-gate" id="sensoryStartGate">
-            <div class="sensory-medallion">
-              <span>&#9654;</span>
-              <span style="font-size:16px;opacity:0.85">&#9673; &#8779; &#10022;</span>
+            <div class="sensory-astrolabe">
+              <svg viewBox="0 0 176 176" aria-hidden="true">
+                <g class="astrolabe-ring-slow" stroke="rgba(253,224,71,0.42)" fill="none" stroke-width="0.9">
+                  <circle cx="88" cy="88" r="80" stroke-dasharray="2 6"/>
+                  <circle cx="88" cy="88" r="68"/>
+                  <line x1="88" y1="4" x2="88" y2="18"/>
+                  <line x1="88" y1="158" x2="88" y2="172"/>
+                  <line x1="4" y1="88" x2="18" y2="88"/>
+                  <line x1="158" y1="88" x2="172" y2="88"/>
+                </g>
+                <g class="astrolabe-ring-rev" stroke="rgba(103,232,249,0.45)" fill="none" stroke-width="0.85">
+                  <circle cx="88" cy="88" r="52"/>
+                  <polygon points="88,36 133,114 43,114" stroke="rgba(253,224,71,0.32)"/>
+                </g>
+                <circle cx="88" cy="88" r="30" fill="rgba(5,8,18,0.82)" stroke="rgba(253,224,71,0.85)" stroke-width="1.2"/>
+                <polygon points="82,76 103,88 82,100" fill="#fef08a"/>
+              </svg>
             </div>
           </div>
 
-          <!-- Optional Human Rosetta Decoder (Strictly Hidden by Default; Toggled only via '?') -->
+          <!-- Optional Human Rosetta Decoder (Strictly Hidden by Default) -->
           <div class="sensory-rosetta" id="sensoryRosettaCard">
             <div style="font-family:var(--mono);font-weight:700;color:#fde68a;margin-bottom:3px" id="rosettaTitle"></div>
             <div id="rosettaBody"></div>
           </div>
 
-          <!-- Universal Non-Verbal Glyph Scrubber Bar (Zero Words, Zero Numerals) -->
+          <!-- Architectural Hairline Horizon Bar (9 Bespoke Geometric SVG Movements · Zero Text · Zero Emojis) -->
           <div class="sensory-bar" id="sensoryTimelineBar">
-            <button class="s-glyph-btn" id="btnSensoryPlay" aria-label="Play/Pause">&#9654;</button>
-            <button class="s-glyph-btn" id="btnSensoryRestart" aria-label="Restart">&#8634;</button>
+            <button class="s-glyph-btn" id="btnSensoryPlay" aria-label="Play/Pause">
+              <svg viewBox="0 0 16 16"><polygon points="4,2.5 13.5,8 4,13.5" fill="currentColor" stroke="none"/></svg>
+            </button>
+            <button class="s-glyph-btn" id="btnSensoryRestart" aria-label="Restart">
+              <svg viewBox="0 0 16 16"><path d="M3.5 8a4.5 4.5 0 1 0 1.3-3.2L3 6.5"/><polyline points="3,3 3,6.5 6.5,6.5"/></svg>
+            </button>
             <div class="s-timeline-wrap">
               <div class="s-act-row" id="sensoryActRow">
-                <button class="s-act-node active" data-act="0">&#9673;</button>
-                <button class="s-act-node" data-act="1">&#10991;</button>
-                <button class="s-act-node" data-act="2">&#9889;</button>
-                <button class="s-act-node" data-act="3">&#9676;</button>
-                <button class="s-act-node" data-act="4">&#8862;</button>
-                <button class="s-act-node" data-act="5">&#10710;</button>
-                <button class="s-act-node" data-act="6">&#10022;</button>
+                <button class="s-act-node active" data-act="0"><svg viewBox="0 0 16 16"><path d="M1.5 8 Q4.5 2, 8 8 T14.5 8"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg></button>
+                <button class="s-act-node" data-act="1"><svg viewBox="0 0 16 16"><polyline points="2,13 5,13 5,9.5 8.5,9.5 8.5,6 12,6 12,2.5 14.5,2.5"/></svg></button>
+                <button class="s-act-node" data-act="2"><svg viewBox="0 0 16 16"><line x1="8" y1="1.5" x2="8" y2="14.5"/><circle cx="8" cy="8" r="3.5"/><line x1="2.5" y1="3.5" x2="2.5" y2="12.5"/><line x1="13.5" y1="3.5" x2="13.5" y2="12.5"/></svg></button>
+                <button class="s-act-node" data-act="3"><svg viewBox="0 0 16 16"><line x1="6" y1="2" x2="6" y2="14" stroke-dasharray="1.5 1.5"/><circle cx="11.5" cy="8" r="2.6"/><path d="M9.5 4.5 L13.5 11.5"/></svg></button>
+                <button class="s-act-node" data-act="4"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><line x1="2" y1="5.5" x2="14" y2="10.5"/></svg></button>
+                <button class="s-act-node" data-act="5"><svg viewBox="0 0 16 16"><ellipse cx="6" cy="8" rx="4" ry="5.5"/><ellipse cx="10" cy="8" rx="4" ry="5.5"/></svg></button>
+                <button class="s-act-node" data-act="6"><svg viewBox="0 0 16 16"><rect x="3" y="2.5" width="10" height="8.5"/><line x1="3" y1="6.8" x2="13" y2="6.8"/><line x1="8" y1="2.5" x2="8" y2="11"/><polygon points="8,11.5 5.5,14.5 10.5,14.5"/></svg></button>
+                <button class="s-act-node" data-act="7"><svg viewBox="0 0 16 16"><line x1="2" y1="11" x2="14" y2="5"/><line x1="2" y1="14" x2="11" y2="3"/><circle cx="8.8" cy="7.6" r="2"/></svg></button>
+                <button class="s-act-node" data-act="8"><svg viewBox="0 0 16 16"><polygon points="8,2 14,13.5 2,13.5"/><line x1="8" y1="2" x2="8" y2="13.5"/></svg></button>
               </div>
               <div class="s-scrub-track" id="sensoryScrubTrack">
                 <div class="s-scrub-fill" id="sensoryScrubFill"></div>
               </div>
             </div>
-            <button class="s-glyph-btn active" id="btnSensorySound" aria-label="Sound">&#128266;</button>
-            <button class="s-glyph-btn" id="btnSensoryRosetta" aria-label="Human Rosetta Key">?</button>
-            <button class="s-glyph-btn" id="btnSensoryPureFs" aria-label="Pure Stage Fullscreen">&#x26F6;</button>
+            <button class="s-glyph-btn active" id="btnSensorySound" aria-label="Acoustic Synthesis">
+              <svg viewBox="0 0 16 16"><path d="M1.5 8 Q3.5 2, 5.5 8 T9.5 8 T14.5 8"/></svg>
+            </button>
+            <button class="s-glyph-btn" id="btnSensoryRosetta" aria-label="Rosetta Key">
+              <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.8"/><circle cx="8" cy="8" r="2.2"/><line x1="8" y1="2.2" x2="8" y2="5.8"/></svg>
+            </button>
+            <button class="s-glyph-btn" id="btnSensoryPureFs" aria-label="Cinema Fullscreen">
+              <svg viewBox="0 0 16 16"><polyline points="2,6 2,2 6,2"/><polyline points="10,2 14,2 14,6"/><polyline points="14,10 14,14 10,14"/><polyline points="6,14 2,14 2,10"/></svg>
+            </button>
           </div>
         </div>
 
@@ -2069,7 +2107,9 @@ function syncFullscreenButtons() {
   btnLabFs.textContent = labLbl;
   btnStageFs.textContent = labLbl;
   btnDsmFs.textContent = dsmOn ? "\u2715 Exit Fullscreen" : "\u26F6 Fullscreen";
-  btnSensoryPureFs.textContent = senOn ? "\u2715" : "\u26F6";
+  btnSensoryPureFs.innerHTML = senOn
+    ? '<svg viewBox="0 0 16 16"><polyline points="5.5,2 5.5,5.5 2,5.5"/><polyline points="10.5,2 10.5,5.5 14,5.5"/><polyline points="14,10.5 10.5,10.5 10.5,14"/><polyline points="2,10.5 5.5,10.5 5.5,14"/></svg>'
+    : '<svg viewBox="0 0 16 16"><polyline points="2,6 2,2 6,2"/><polyline points="10,2 14,2 14,6"/><polyline points="14,10 14,14 10,14"/><polyline points="6,14 2,14 2,10"/></svg>';
   btnSensoryPureFs.classList.toggle("active", senOn);
   setTimeout(() => window.dispatchEvent(new Event("resize")), 25);
   setTimeout(() => window.dispatchEvent(new Event("resize")), 140);
@@ -2149,6 +2189,10 @@ setTimeout(() => {
 <script type="module">
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 
 const { ATLAS_DATA, modById, spineSet, getUpSet, getDownSet, openDossier, showTip, hideTip, esc } = window.__ATLAS_BRIDGE__;
 
@@ -2692,7 +2736,8 @@ document.getElementById("btnZetaReset").addEventListener("click", () => {
 });
 
 // ============================================================================
-// SCENE 3: NON-SYMBOLIC 7-ACT SENSORY PROOF (0 WORDS · 3D + CYMATICS + WEBAUDIO + HAPTICS)
+// SCENE 3: MONOLITHIC 9-MOVEMENT SENSORY SYMPHONY
+// (HDR UnrealBloom + Custom GLSL Interferogram & Photon Shaders + Convolution Reverb + Frameless Vector Optics)
 // ============================================================================
 const sensoryMount = document.getElementById("sensory3dMount");
 const sensoryHudCv = document.getElementById("sensoryHudCanvas");
@@ -2707,21 +2752,29 @@ const scrubTrack = document.getElementById("sensoryScrubTrack");
 const scrubFill = document.getElementById("sensoryScrubFill");
 const actNodeBtns = [...document.querySelectorAll("#sensoryActRow .s-act-node")];
 
-const ACT_LEN = 16.0;
-const TOTAL_SENSORY_SEC = ACT_LEN * 7; // 112s across 7 acts
+const MOV_COUNT = 9;
+const MOV_LEN = 20.0;
+const TOTAL_SENSORY_SEC = MOV_LEN * MOV_COUNT; // 180s (3:00) continuous 9-movement symphony
 const ZEROS_10 = [14.1347, 21.0220, 25.0109, 30.4249, 32.9351, 37.5862, 40.9187, 43.3271, 48.0052, 49.7738];
-const PRIMES_LIST = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43];
-const PRIME_SET = new Set(PRIMES_LIST);
+const PRIMES_37 = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37];
+const PRIME_SET = new Set(PRIMES_37);
 
-// Optional Human Rosetta Key (strictly hidden unless '?' clicked)
+const SVG_PLAY = '<svg viewBox="0 0 16 16"><polygon points="4,2.5 13.5,8 4,13.5" fill="currentColor" stroke="none"/></svg>';
+const SVG_PAUSE = '<svg viewBox="0 0 16 16"><line x1="5.2" y1="3" x2="5.2" y2="13" stroke-width="2"/><line x1="10.8" y1="3" x2="10.8" y2="13" stroke-width="2"/></svg>';
+const SVG_SOUND_ON = '<svg viewBox="0 0 16 16"><path d="M1.5 8 Q3.5 2, 5.5 8 T9.5 8 T14.5 8"/></svg>';
+const SVG_SOUND_OFF = '<svg viewBox="0 0 16 16"><line x1="1.5" y1="8" x2="14.5" y2="8" stroke-dasharray="2 2"/></svg>';
+
+// Optional Human Rosetta Decoder (strictly hidden unless concentric key SVG clicked)
 const ROSETTA_ACTS = [
-  ["Act I · Prime Indivisibility", "Composite counts factor into rectangular crystal grids; indivisible primes resist tiling and ignite fundamental log(p) harmonics."],
-  ["Act II · Bilateral Mirror & Null Vortices", "Waves reflect symmetrically across the strip walls (functional equation s <-> 1-s), cancelling to exact zero vortices along the center mirror plane."],
-  ["Act III · Counterfactual Off-Center Zero (Landau + QuadraticTwist)", "Assuming a zero displaced off-center by Delta breaks mirror symmetry, pans audio off-axis, and forces runaway x^beta prime-error shockwaves."],
-  ["Act IV · Behrend Sphere & Pigeonhole Lock (New.Data)", "Eliminating collinear 3-term progressions on a high-dimensional sphere + finite class-group torus collision locks an interference-free probe configuration."],
-  ["Act V · Weil / Siegel-Weil Seesaw Lattice (New.Seesaw, New.Rows, New.Columns)", "Orthogonal Row and Column channels balance on a symplectic conservation fulcrum while Selmer/Curve rings seal boundary leakage."],
-  ["Act VI · Alpoge's 8/51 Squeeze & Annihilation (New.Main.star_inequality)", "Dual lattice conservation caps growth at (8/51)*Delta — strictly inside the 51/51 rogue slope — shattering the off-center vortex back onto the mirror plane."],
-  ["Act VII · Critical-Line Harmony & 401-Module Proof Crystal (Main.riemannHypothesis)", "Every zero stands locked on the bilateral symmetry bisector as the 401 Lean 4 modules crystallize up the 42-step critical spine. (Drag off-center to test!)"]
+  ["I · Eratosthenes Wave Sieve (Indivisible Atoms)", "Periodic standing waves from 2, 3, 5, 7 strike composite multiples into silver dust; unstruck survivors ignite in liquid gold as irreducible prime oscillators."],
+  ["II · Logarithmic Scaling & Prime Impulse Staircase", "Compressing space logarithmically turns prime powers into upward von Mangoldt light columns, isolating the oscillating prime-error filament (psi(x) - x)/sqrt(x)."],
+  ["III · Phase Interferogram & Bilateral Mirror (s <-> 1 - s)", "GPU phase contours reflect identically between boundary mirrors; on the exact symmetry meridian, all prime harmonics cancel at 10 razor-sharp zero vortices."],
+  ["IV · Counterfactual Off-Axis Singularity (Landau + QuadraticTwist)", "Displacing a singularity off-center by +Delta warps phase symmetry, pans audio off-axis, and drives an exponentially growing Landau shockwave locked inside a twist gyroscope."],
+  ["V · Behrend Convex Sphere & Pigeonhole Fusion (New.Data)", "A strictly convex spherical shell slices a 3D lattice — straight lines pierce a sphere in at most 2 points (eliminating 3-term progressions) — before torus collision fuses Data P."],
+  ["VI · Siegel–Weil Symplectic Theta Bridge (Lib.Weil, Lib.SiegelWeil)", "Luminous geodesic filaments weave discrete arithmetic lattice pulses on the left through a central symplectic Theta torus into smooth automorphic eigenmodes on the right."],
+  ["VII · 12x12 Seesaw Laser Matrix & Selmer Irises (New.Seesaw, New.Selmer)", "Orthogonal Row and Column wave channels balance on a central fulcrum while interlocking golden p-adic Selmer/Curve irises seal every boundary leakage port."],
+  ["VIII · Alpoge's 8 : 51 Vault Collision & Implosion (New.Main.star_inequality)", "A hairline vernier caliper marks 8 of 51 offset ticks: the steeper 51/51 rogue ramp slams into the impenetrable 8/51 Seesaw vault, shattering back onto the golden meridian."],
+  ["IX · Universal Equilibrium & 401-Module Cathedral (Main.riemannHypothesis)", "All zeros pulse in unbroken bilateral symmetry as 3,600 photons ascend the 401-module deductive cathedral of rh-compact to Main. (Touch/drag off-center anywhere to test!)"]
 ];
 
 let sensoryPlaying = false;
@@ -2729,21 +2782,27 @@ let sensorySoundOn = true;
 let sensoryRosettaOn = false;
 let sensoryTime = 0.0;
 let lastSensoryTs = 0;
-let lastTriggeredStep = -1;
+let lastTriggeredKey = "";
 let implosionFiredForCycle = false;
 
-// Interactive kinesthetic rogue-zero perturbation state
 let isDraggingRogue = false;
-let userRogueDelta = 0.0; // in [-0.46, +0.46], snaps back to 0 via 8/51 spring when released!
+let userRogueDelta = 0.0;
 let snapShockTimer = 0.0;
 
-// Procedural Web Audio + Haptic Synthesizer
+// ============================================================================
+// SYMPHONIC PROCEDURAL WEB AUDIO + CONVOLUTION REVERB + FFT ANALYSER ENGINE
+// ============================================================================
 const SensorySynth = {
   ctx: null,
   master: null,
+  analyser: null,
+  waveData: null,
+  dryBus: null,
+  wetBus: null,
   dGain: null,
   dFilter: null,
   dPan: null,
+  subOsc: null,
   osc1: null,
   osc2: null,
   oscBeat: null,
@@ -2755,17 +2814,46 @@ const SensorySynth = {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       this.ctx = new AC();
+
       const comp = this.ctx.createDynamicsCompressor();
-      comp.threshold.value = -18; comp.ratio.value = 6;
-      comp.connect(this.ctx.destination);
+      comp.threshold.value = -16; comp.knee.value = 18; comp.ratio.value = 5;
+      this.analyser = this.ctx.createAnalyser();
+      this.analyser.fftSize = 512;
+      this.waveData = new Uint8Array(this.analyser.frequencyBinCount);
 
       this.master = this.ctx.createGain();
-      this.master.gain.value = sensorySoundOn ? 0.28 : 0.0001;
+      this.master.gain.value = sensorySoundOn ? 0.32 : 0.0001;
       this.master.connect(comp);
+      comp.connect(this.analyser);
+      this.analyser.connect(this.ctx.destination);
 
+      // Build lush 3.0-second stereo cosmic cathedral impulse response buffer
+      const sr = this.ctx.sampleRate;
+      const irLen = Math.floor(sr * 3.0);
+      const irBuf = this.ctx.createBuffer(2, irLen, sr);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = irBuf.getChannelData(ch);
+        for (let i = 0; i < irLen; i++) {
+          const u = i / irLen;
+          const env = Math.pow(1 - u, 2.8) * (i < sr * 0.03 ? (i / (sr * 0.03)) : 1.0);
+          d[i] = (Math.random() * 2 - 1) * env * 0.42;
+        }
+      }
+      const convolver = this.ctx.createConvolver();
+      convolver.buffer = irBuf;
+
+      this.dryBus = this.ctx.createGain(); this.dryBus.gain.value = 0.72;
+      this.wetBus = this.ctx.createGain(); this.wetBus.gain.value = 0.38;
+      this.dryBus.connect(this.master);
+      convolver.connect(this.wetBus);
+      this.wetBus.connect(this.master);
+      this.reverbIn = convolver;
+
+      // Continuous Spatial Harmonic Architecture
       this.dFilter = this.ctx.createBiquadFilter();
       this.dFilter.type = "lowpass";
-      this.dFilter.frequency.value = 480;
+      this.dFilter.frequency.value = 420;
+      this.dFilter.Q.value = 1.4;
 
       this.dGain = this.ctx.createGain();
       this.dGain.gain.value = 0.0001;
@@ -2777,23 +2865,29 @@ const SensorySynth = {
       } else {
         this.dFilter.connect(this.dGain);
       }
-      this.dGain.connect(this.master);
+      this.dGain.connect(this.dryBus);
+      this.dGain.connect(this.reverbIn);
+
+      this.subOsc = this.ctx.createOscillator();
+      this.subOsc.type = "sine"; this.subOsc.frequency.value = 55.0;
+      const gSub = this.ctx.createGain(); gSub.gain.value = 0.55;
+      this.subOsc.connect(gSub); gSub.connect(this.dFilter);
 
       this.osc1 = this.ctx.createOscillator();
-      this.osc1.type = "sine"; this.osc1.frequency.value = 110;
+      this.osc1.type = "sine"; this.osc1.frequency.value = 110.0;
       this.osc2 = this.ctx.createOscillator();
-      this.osc2.type = "triangle"; this.osc2.frequency.value = 165;
-      const g2 = this.ctx.createGain(); g2.gain.value = 0.35;
+      this.osc2.type = "triangle"; this.osc2.frequency.value = 165.0;
+      const g2 = this.ctx.createGain(); g2.gain.value = 0.28;
       this.osc1.connect(this.dFilter);
       this.osc2.connect(g2); g2.connect(this.dFilter);
 
       this.oscBeat = this.ctx.createOscillator();
-      this.oscBeat.type = "sawtooth"; this.oscBeat.frequency.value = 116;
+      this.oscBeat.type = "sawtooth"; this.oscBeat.frequency.value = 115.5;
       this.beatGain = this.ctx.createGain(); this.beatGain.gain.value = 0.0001;
       this.oscBeat.connect(this.beatGain);
       this.beatGain.connect(this.dFilter);
 
-      this.osc1.start(); this.osc2.start(); this.oscBeat.start();
+      this.subOsc.start(); this.osc1.start(); this.osc2.start(); this.oscBeat.start();
       this.ready = true;
     }
     if (this.ctx && this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
@@ -2807,84 +2901,105 @@ const SensorySynth = {
 
   setMute(muted) {
     if (!this.ready) return;
-    const now = this.ctx.currentTime;
-    this.master.gain.setTargetAtTime(muted ? 0.0001 : 0.28, now, 0.06);
+    this.master.gain.setTargetAtTime(muted ? 0.0001 : 0.32, this.ctx.currentTime, 0.06);
   },
 
   silenceDrone() {
     if (!this.ready) return;
     const now = this.ctx.currentTime;
-    this.dGain.gain.setTargetAtTime(0.0001, now, 0.08);
-    this.beatGain.gain.setTargetAtTime(0.0001, now, 0.06);
+    this.dGain.gain.setTargetAtTime(0.0001, now, 0.1);
+    this.beatGain.gain.setTargetAtTime(0.0001, now, 0.08);
   },
 
-  updateContinuous(actIdx, tAct, activeDelta) {
+  sampleEnergy() {
+    if (!this.ready || !this.analyser) return 0;
+    this.analyser.getByteTimeDomainData(this.waveData);
+    let sum = 0;
+    for (let i = 0; i < this.waveData.length; i++) {
+      const v = (this.waveData[i] - 128) / 128;
+      sum += v * v;
+    }
+    return Math.sqrt(sum / this.waveData.length);
+  },
+
+  updateContinuous(movIdx, tMov, activeDelta) {
     if (!this.ready || !sensorySoundOn || (!sensoryPlaying && !isDraggingRogue && Math.abs(userRogueDelta) < 0.005)) {
       this.silenceDrone();
       return;
     }
     const now = this.ctx.currentTime;
     const absD = Math.abs(activeDelta);
-    const baseDrone = actIdx === 6 ? 0.20 : (actIdx === 1 ? 0.16 : 0.12);
-    this.dGain.gain.setTargetAtTime(baseDrone, now, 0.08);
+    const droneLvl = movIdx === 8 ? 0.22 : (movIdx === 2 ? 0.18 : 0.14);
+    this.dGain.gain.setTargetAtTime(droneLvl, now, 0.1);
 
-    // Stereo pan + microtonal acoustic roughness proportional to off-center symmetry breaking!
     if (this.dPan) {
-      const targetPan = actIdx === 4 && absD < 0.01
-        ? Math.sin(tAct * Math.PI * 16) * 0.72
-        : Math.max(-0.88, Math.min(0.88, activeDelta * 2.1));
-      this.dPan.pan.setTargetAtTime(targetPan, now, 0.05);
+      const panGoal = (movIdx === 6 && absD < 0.01)
+        ? Math.sin(tMov * Math.PI * 20) * 0.78
+        : Math.max(-0.9, Math.min(0.9, activeDelta * 2.2));
+      this.dPan.pan.setTargetAtTime(panGoal, now, 0.05);
     }
     if (absD > 0.012) {
-      this.oscBeat.frequency.setTargetAtTime(110 + 5.5 + absD * 48, now, 0.05);
-      this.beatGain.gain.setTargetAtTime(Math.min(0.14, 0.03 + absD * 0.26), now, 0.05);
-      this.dFilter.frequency.setTargetAtTime(520 + absD * 1500, now, 0.06);
+      const riser = movIdx === 7 && tMov < 0.58 ? (1 + tMov * 0.65) : 1.0;
+      this.osc1.frequency.setTargetAtTime(110 * riser, now, 0.08);
+      this.oscBeat.frequency.setTargetAtTime(110 * riser + 5.2 + absD * 52, now, 0.05);
+      this.beatGain.gain.setTargetAtTime(Math.min(0.16, 0.03 + absD * 0.28), now, 0.05);
+      this.dFilter.frequency.setTargetAtTime(480 + absD * 1900, now, 0.06);
     } else {
-      this.beatGain.gain.setTargetAtTime(0.0001, now, 0.06);
-      this.dFilter.frequency.setTargetAtTime(actIdx === 6 ? 920 : 460, now, 0.1);
+      this.osc1.frequency.setTargetAtTime(110, now, 0.12);
+      this.beatGain.gain.setTargetAtTime(0.0001, now, 0.08);
+      this.dFilter.frequency.setTargetAtTime(movIdx === 8 ? 1050 : 440, now, 0.14);
     }
   },
 
-  chime(freq, dur = 0.55, type = "sine", panVal = 0, vol = 0.16) {
+  bell(freq, dur = 1.1, panVal = 0, vol = 0.13, fmRatio = 2.0) {
     if (!this.ready || !sensorySoundOn) return;
     const now = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const g = this.ctx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, now);
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.linearRampToValueAtTime(vol, now + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    const car = this.ctx.createOscillator();
+    const mod = this.ctx.createOscillator();
+    const modG = this.ctx.createGain();
+    const env = this.ctx.createGain();
+
+    car.type = "sine"; car.frequency.setValueAtTime(freq, now);
+    mod.type = "sine"; mod.frequency.setValueAtTime(freq * fmRatio, now);
+    modG.gain.setValueAtTime(freq * 0.45, now);
+    modG.gain.exponentialRampToValueAtTime(0.01, now + dur * 0.45);
+
+    env.gain.setValueAtTime(0.0001, now);
+    env.gain.linearRampToValueAtTime(vol, now + 0.008);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+    mod.connect(modG); modG.connect(car.frequency);
     if (this.ctx.createStereoPanner) {
       const p = this.ctx.createStereoPanner();
       p.pan.value = Math.max(-1, Math.min(1, panVal));
-      osc.connect(p); p.connect(g);
+      car.connect(p); p.connect(env);
     } else {
-      osc.connect(g);
+      car.connect(env);
     }
-    g.connect(this.master);
-    osc.start(now);
-    osc.stop(now + dur + 0.03);
+    env.connect(this.dryBus);
+    env.connect(this.reverbIn);
+    car.start(now); mod.start(now);
+    car.stop(now + dur + 0.04); mod.stop(now + dur + 0.04);
   },
 
   implosion() {
     if (!this.ready || !sensorySoundOn) return;
     const now = this.ctx.currentTime;
-    // Sub-bass contradiction drop + pure centered harmonic triad resolution
     const sub = this.ctx.createOscillator();
     const sg = this.ctx.createGain();
     sub.type = "sine";
-    sub.frequency.setValueAtTime(175, now);
-    sub.frequency.exponentialRampToValueAtTime(36, now + 0.45);
-    sg.gain.setValueAtTime(0.34, now);
-    sg.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
-    sub.connect(sg); sg.connect(this.master);
-    sub.start(now); sub.stop(now + 0.55);
+    sub.frequency.setValueAtTime(210, now);
+    sub.frequency.exponentialRampToValueAtTime(32, now + 0.65);
+    sg.gain.setValueAtTime(0.42, now);
+    sg.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
+    sub.connect(sg); sg.connect(this.dryBus); sg.connect(this.reverbIn);
+    sub.start(now); sub.stop(now + 0.78);
 
-    [220, 275, 330, 440, 660].forEach((f, idx) => {
-      this.chime(f, 1.35, idx % 2 === 0 ? "sine" : "triangle", 0, 0.09);
+    // Pure harmonic overtone series resolution at dead center
+    [110, 165, 220, 275, 330, 440, 660].forEach((f, idx) => {
+      this.bell(f, 2.6, (idx - 3) * 0.08, 0.065, 1.0);
     });
-    this.haptic([55, 25, 95]);
+    this.haptic([60, 25, 110]);
   }
 };
 
@@ -2892,24 +3007,23 @@ window.pauseSensoryAudio = () => {
   SensorySynth.silenceDrone();
 };
 
-// Sensory UI Controls
 function syncSensoryUI() {
-  btnSPlay.innerHTML = sensoryPlaying ? "&#10074;&#10074;" : "&#9654;";
+  btnSPlay.innerHTML = sensoryPlaying ? SVG_PAUSE : SVG_PLAY;
   btnSPlay.classList.toggle("active", sensoryPlaying);
-  btnSSound.innerHTML = sensorySoundOn ? "&#128266;" : "&#128263;";
+  btnSSound.innerHTML = sensorySoundOn ? SVG_SOUND_ON : SVG_SOUND_OFF;
   btnSSound.classList.toggle("active", sensorySoundOn);
   btnSRosetta.classList.toggle("active", sensoryRosettaOn);
   rosettaCard.classList.toggle("visible", sensoryRosettaOn);
 
-  const actIdx = Math.min(6, Math.floor(sensoryTime / ACT_LEN));
+  const movIdx = Math.min(MOV_COUNT - 1, Math.floor(sensoryTime / MOV_LEN));
   actNodeBtns.forEach((b, i) => {
-    b.classList.toggle("active", i === actIdx);
-    b.classList.toggle("done", i < actIdx);
+    b.classList.toggle("active", i === movIdx);
+    b.classList.toggle("done", i < movIdx);
   });
   scrubFill.style.width = `${Math.min(100, (sensoryTime / TOTAL_SENSORY_SEC) * 100).toFixed(2)}%`;
   if (sensoryRosettaOn) {
-    document.getElementById("rosettaTitle").textContent = ROSETTA_ACTS[actIdx][0];
-    document.getElementById("rosettaBody").textContent = ROSETTA_ACTS[actIdx][1];
+    document.getElementById("rosettaTitle").textContent = ROSETTA_ACTS[movIdx][0];
+    document.getElementById("rosettaBody").textContent = ROSETTA_ACTS[movIdx][1];
   }
 }
 
@@ -2917,9 +3031,7 @@ function startSensoryExperience(fromZero = false) {
   SensorySynth.unlock();
   startGateEl.classList.add("hidden");
   if (fromZero || sensoryTime >= TOTAL_SENSORY_SEC - 0.1) {
-    sensoryTime = 0;
-    lastTriggeredStep = -1;
-    implosionFiredForCycle = false;
+    sensoryTime = 0; lastTriggeredKey = ""; implosionFiredForCycle = false;
   }
   sensoryPlaying = true;
   lastSensoryTs = performance.now();
@@ -2931,7 +3043,7 @@ btnSPlay.addEventListener("click", () => {
   SensorySynth.unlock();
   startGateEl.classList.add("hidden");
   if (!sensoryPlaying && sensoryTime >= TOTAL_SENSORY_SEC - 0.1) {
-    sensoryTime = 0; lastTriggeredStep = -1; implosionFiredForCycle = false;
+    sensoryTime = 0; lastTriggeredKey = ""; implosionFiredForCycle = false;
   }
   sensoryPlaying = !sensoryPlaying;
   lastSensoryTs = performance.now();
@@ -2954,8 +3066,8 @@ actNodeBtns.forEach(b => {
     SensorySynth.unlock();
     startGateEl.classList.add("hidden");
     const idx = parseInt(b.dataset.act, 10);
-    sensoryTime = idx * ACT_LEN + 0.01;
-    lastTriggeredStep = -1;
+    sensoryTime = idx * MOV_LEN + 0.01;
+    lastTriggeredKey = "";
     implosionFiredForCycle = false;
     sensoryPlaying = true;
     lastSensoryTs = performance.now();
@@ -2968,40 +3080,178 @@ function scrubFromEvent(ev) {
   const r = scrubTrack.getBoundingClientRect();
   const u = Math.max(0, Math.min(1, (ev.clientX - r.left) / Math.max(1, r.width)));
   sensoryTime = u * (TOTAL_SENSORY_SEC - 0.05);
-  lastTriggeredStep = -1;
-  implosionFiredForCycle = (sensoryTime > 5 * ACT_LEN + ACT_LEN * 0.63);
+  lastTriggeredKey = "";
+  implosionFiredForCycle = (sensoryTime > 7 * MOV_LEN + MOV_LEN * 0.59);
   syncSensoryUI();
 }
 scrubTrack.addEventListener("pointerdown", (ev) => {
-  SensorySynth.unlock();
-  startGateEl.classList.add("hidden");
-  scrubbingTimeline = true;
-  scrubFromEvent(ev);
+  SensorySynth.unlock(); startGateEl.classList.add("hidden");
+  scrubbingTimeline = true; scrubFromEvent(ev);
 });
 window.addEventListener("pointermove", (ev) => { if (scrubbingTimeline) scrubFromEvent(ev); });
 window.addEventListener("pointerup", () => { scrubbingTimeline = false; });
 
-// Three.js Scene 3 Objects
-let senScene, senCam, senRenderer, senFailed = false;
-let senWaveGeo, senWaveMesh;
-let senMirrorL, senMirrorR, senMedianPlane;
-let senZeroRings = [];
-let senRogueGroup, senBarrierPos, senBarrierNeg, senShockRing;
-let senLatticeLines, senSpineLine;
-let qMeshes = [];
-let qTargets = { primes: [], mirror: [], sphere: [], torus: [], seesaw: [], squeeze: [], cone: [] };
-let qMeta = [];
+// ============================================================================
+// CUSTOM GLSL SHADERS + UNREALBLOOM 3D ARCHITECTURE
+// ============================================================================
+const ZETA_VERT_GLSL = `
+  uniform float uTime;
+  uniform float uMode;
+  uniform float uRogueDelta;
+  uniform float uShock;
+  varying vec2 vSt;
+  varying vec3 vPhaseData;
+  varying vec3 vWorldPos;
+
+  void main() {
+    vSt = uv;
+    float sigma = uv.x;
+    float t = 10.0 + uv.y * 42.0;
+
+    // 10-Prime Dirichlet + Bilateral Mirror Wave Interferogram on GPU!
+    float reA = 0.0, imA = 0.0;
+    float reB = 0.0, imB = 0.0;
+    float primes[8];
+    primes[0]=2.0; primes[1]=3.0; primes[2]=5.0; primes[3]=7.0;
+    primes[4]=11.0; primes[5]=13.0; primes[6]=17.0; primes[7]=19.0;
+    for (int k = 0; k < 8; k++) {
+      float lp = log(primes[k]);
+      float ang = -t * lp + uTime * 0.55;
+      float m1 = exp(-sigma * lp);
+      float m2 = exp(-(1.0 - sigma) * lp);
+      reA += m1 * cos(ang); imA += m1 * sin(ang);
+      reB += m2 * cos(-ang); imB += m2 * sin(-ang);
+    }
+    // Bilateral mirror symmetric superposition (xi(s) = xi(1 - s))
+    float re = 0.5 * (reA + reB);
+    float im = 0.5 * (imA + imB);
+    float mag = sqrt(re * re + im * im + 0.004);
+    float phase = atan(im, re);
+
+    vec3 pos = position;
+    float symDist = abs(sigma - 0.5);
+    float wellHeight = clamp(-log(mag * 0.55 + 0.06) * 2.4, -3.5, 6.5) * uMode;
+
+    // Counterfactual off-center rogue shockwave distortion
+    float absD = abs(uRogueDelta);
+    float rogueWave = 0.0;
+    if (absD > 0.005) {
+      float rSig = 0.5 + uRogueDelta;
+      float distR = abs(sigma - rSig);
+      float expGrow = exp(uv.y * (1.1 + absD * 2.9));
+      rogueWave = sin(uv.y * 28.0 - uTime * 7.2) * expGrow * exp(-distR * 6.5) * absD * 4.2;
+    }
+
+    // Radially propagating shockwave ring on contradiction implosion
+    float rCenter = length(vec2(pos.x, pos.z * 0.65));
+    float shockRipple = uShock * sin(rCenter * 0.55 - (1.0 - uShock) * 22.0) * exp(-rCenter * 0.04) * 5.5;
+
+    pos.y += wellHeight + rogueWave + shockRipple - symDist * 2.2 * uMode;
+    vec4 wp = modelMatrix * vec4(pos, 1.0);
+    vWorldPos = wp.xyz;
+    vPhaseData = vec3(mag, phase, rogueWave);
+    gl_Position = projectionMatrix * viewMatrix * wp;
+  }
+`;
+
+const ZETA_FRAG_GLSL = `
+  uniform float uTime;
+  uniform float uMode;
+  uniform float uRogueDelta;
+  uniform float uAudio;
+  varying vec2 vSt;
+  varying vec3 vPhaseData;
+  varying vec3 vWorldPos;
+
+  void main() {
+    float mag = vPhaseData.x;
+    float phase = vPhaseData.y;
+    float rogueW = vPhaseData.z;
+    float symDist = abs(vSt.x - 0.5);
+
+    // Anti-aliased complex phase contour filaments + equipotential lines via screen-space derivatives
+    float pGrid = abs(fract(phase * 1.2732395) - 0.5);
+    float pLine = 1.0 - smoothstep(0.0, fwidth(phase * 1.2732395) * 1.6 + 0.015, pGrid);
+
+    float mGrid = abs(fract(log(mag + 0.08) * 1.8) - 0.5);
+    float mLine = 1.0 - smoothstep(0.0, fwidth(mGrid) * 1.5 + 0.02, mGrid);
+
+    // Incandescent golden bilateral symmetry meridian (sigma = 1/2)
+    float meridian = exp(-symDist * 46.0) * (0.85 + 0.5 * uAudio);
+
+    vec3 baseCol = vec3(0.012, 0.022, 0.048);
+    vec3 cyanFil = vec3(0.22, 0.78, 0.96) * pLine * (0.28 + 0.45 * uMode);
+    vec3 ivoryFil = vec3(0.75, 0.84, 0.95) * mLine * 0.20;
+    vec3 goldMer = vec3(1.0, 0.84, 0.32) * meridian * 1.35;
+
+    // Crimson anomaly luminescence when off-center rogue singularity is active
+    float rDist = abs(vSt.x - (0.5 + uRogueDelta));
+    float rogueGlow = (abs(uRogueDelta) > 0.008) ? exp(-rDist * 14.0) * min(1.4, abs(rogueW) * 0.35 + abs(uRogueDelta) * 2.2) : 0.0;
+    vec3 crimCol = vec3(0.98, 0.16, 0.34) * rogueGlow;
+
+    // Edge vignette along corridor walls
+    float zFade = smoothstep(0.0, 0.12, vSt.y) * smoothstep(1.0, 0.88, vSt.y);
+    vec3 col = (baseCol + cyanFil + ivoryFil + goldMer + crimCol) * zFade;
+    gl_FragColor = vec4(col, 0.88 * zFade);
+  }
+`;
+
+const PHOTON_VERT_GLSL = `
+  attribute float aSize;
+  attribute vec3 aColor;
+  varying vec3 vColor;
+  void main() {
+    vColor = aColor;
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    gl_PointSize = clamp(aSize * (250.0 / max(1.0, -mv.z)), 1.2, 34.0);
+    gl_Position = projectionMatrix * mv;
+  }
+`;
+
+const PHOTON_FRAG_GLSL = `
+  varying vec3 vColor;
+  void main() {
+    vec2 uv = gl_PointCoord - vec2(0.5);
+    float d = length(uv) * 2.0;
+    if (d > 1.0) discard;
+    float core = exp(-d * d * 8.5);
+    float halo = exp(-d * d * 2.2) * 0.38;
+    float alpha = clamp(core + halo, 0.0, 1.0);
+    gl_FragColor = vec4(vColor * (core * 2.1 + halo), alpha);
+  }
+`;
+
+let senScene, senCam, senRenderer, senComposer, senBloom, senFailed = false;
+let senZetaMat, senWaveMesh;
+let senPhotonGeo, senPhotonSys;
+let senMirrorL, senMirrorR, senMedianBeam;
+let senZeroVortices = [];
+let senRogueGroup, senSphereShell, senThetaTorus, senSeesawGrid, senSelmerIrises = [];
+let senBarrierPos, senBarrierNeg, senShockSphere;
+let senCathedralEdges, senSpineTube;
+
+const N_PHOTONS = 3200;
+let pTargets = []; // 9 Float32Arrays of length N_PHOTONS * 3
+let pColors = [];  // 9 Float32Arrays of length N_PHOTONS * 3
+let pSizes = [];   // 9 Float32Arrays of length N_PHOTONS
+let cathedralCurves = [];
+
+function setRGB(arr, idx, r, g, b) {
+  arr[idx * 3] = r; arr[idx * 3 + 1] = g; arr[idx * 3 + 2] = b;
+}
+function setXYZ(arr, idx, x, y, z) {
+  arr[idx * 3] = x; arr[idx * 3 + 1] = y; arr[idx * 3 + 2] = z;
+}
 
 function initSensory3D() {
   if (senRenderer || senFailed) return;
   const w = sensoryMount.clientWidth || 960, h = sensoryMount.clientHeight || 640;
   senScene = new THREE.Scene();
-  senScene.background = new THREE.Color(0x05070d);
-  senScene.fog = new THREE.FogExp2(0x05070d, 0.0042);
+  senScene.background = new THREE.Color(0x020306);
+  senScene.fog = new THREE.FogExp2(0x020306, 0.0045);
 
-  senCam = new THREE.PerspectiveCamera(46, w / h, 0.5, 600);
-  senCam.position.set(0, 26, 68);
-  senCam.lookAt(0, 0, 0);
+  senCam = new THREE.PerspectiveCamera(44, w / h, 0.5, 650);
+  senCam.position.set(0, 22, 68);
 
   try {
     senRenderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
@@ -3011,206 +3261,341 @@ function initSensory3D() {
   }
   senRenderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   senRenderer.setSize(w, h);
+  senRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+  senRenderer.toneMappingExposure = 1.12;
   sensoryMount.appendChild(senRenderer.domElement);
 
-  senScene.add(new THREE.AmbientLight(0xffffff, 0.75));
-  const dl1 = new THREE.DirectionalLight(0xffffff, 1.25);
-  dl1.position.set(40, 80, 50);
-  senScene.add(dl1);
-  const dl2 = new THREE.DirectionalLight(0x38bdf8, 0.65);
-  dl2.position.set(-50, 20, -40);
-  senScene.add(dl2);
-
-  // 1. Deep-Space Quantum Starfield
-  const starPos = new Float32Array(1100 * 3);
-  for (let i = 0; i < 1100; i++) {
-    const r = 95 + Math.random() * 140;
-    const th = Math.random() * Math.PI * 2;
-    const ph = Math.acos(2 * Math.random() - 1);
-    starPos[i * 3] = r * Math.sin(ph) * Math.cos(th);
-    starPos[i * 3 + 1] = r * Math.cos(ph);
-    starPos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
+  try {
+    senComposer = new EffectComposer(senRenderer);
+    senComposer.addPass(new RenderPass(senScene, senCam));
+    senBloom = new UnrealBloomPass(new THREE.Vector2(w, h), 0.88, 0.45, 0.16);
+    senComposer.addPass(senBloom);
+    senComposer.addPass(new OutputPass());
+  } catch (_) {
+    senComposer = null;
   }
-  const starGeo = new THREE.BufferGeometry();
-  starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
-  senScene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.9, transparent: true, opacity: 0.45 })));
 
-  // 2. Dynamic Wave-Corridor Surface (`x in [-22,+22]` <-> sigma in [0,1], `z in [-42,+42]`)
-  senWaveGeo = new THREE.PlaneGeometry(44, 84, 44, 92);
-  senWaveGeo.rotateX(-Math.PI / 2);
-  const wCols = new Float32Array(senWaveGeo.attributes.position.count * 3);
-  senWaveGeo.setAttribute("color", new THREE.BufferAttribute(wCols, 3));
-  senWaveMesh = new THREE.Mesh(
-    senWaveGeo,
-    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.35, metalness: 0.15, side: THREE.DoubleSide, transparent: true, opacity: 0.88 })
-  );
-  senWaveMesh.position.y = -10;
+  // 1. Custom GLSL Zeta Phase-Interferogram Manifold (`128 x 240` GPU sheet)
+  const zGeo = new THREE.PlaneGeometry(46, 92, 128, 240);
+  zGeo.rotateX(-Math.PI / 2);
+  senZetaMat = new THREE.ShaderMaterial({
+    extensions: { derivatives: true },
+    uniforms: {
+      uTime: { value: 0 },
+      uMode: { value: 0 },
+      uRogueDelta: { value: 0 },
+      uShock: { value: 0 },
+      uAudio: { value: 0 }
+    },
+    vertexShader: ZETA_VERT_GLSL,
+    fragmentShader: ZETA_FRAG_GLSL,
+    transparent: true,
+    side: THREE.DoubleSide,
+    depthWrite: false
+  });
+  senWaveMesh = new THREE.Mesh(zGeo, senZetaMat);
+  senWaveMesh.position.y = -11;
   senScene.add(senWaveMesh);
 
-  // 3. Bilateral Mirror Corridor Walls (x = -22, x = +22) & Golden Symmetry Bisector (x = 0)
-  const wallGeo = new THREE.PlaneGeometry(84, 28);
+  // 2. Bilateral Mirror Curtains & Incandescent Golden Symmetry Meridian
+  const wallGeo = new THREE.PlaneGeometry(92, 32);
   wallGeo.rotateY(Math.PI / 2);
-  senMirrorL = new THREE.Mesh(wallGeo, new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.06, side: THREE.DoubleSide, depthWrite: false }));
-  senMirrorL.position.set(-22, 2, 0);
-  senMirrorR = new THREE.Mesh(wallGeo, new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.06, side: THREE.DoubleSide, depthWrite: false }));
-  senMirrorR.position.set(22, 2, 0);
-  senMedianPlane = new THREE.Mesh(wallGeo, new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.14, side: THREE.DoubleSide, depthWrite: false }));
-  senMedianPlane.position.set(0, 2, 0);
-  senScene.add(senMirrorL, senMirrorR, senMedianPlane);
+  senMirrorL = new THREE.Mesh(wallGeo, new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.035, side: THREE.DoubleSide, depthWrite: false }));
+  senMirrorL.position.set(-23, 3, 0);
+  senMirrorR = senMirrorL.clone();
+  senMirrorR.position.set(23, 3, 0);
+  senMedianBeam = new THREE.Mesh(wallGeo, new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.07, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+  senMedianBeam.position.set(0, 3, 0);
+  senScene.add(senMirrorL, senMirrorR, senMedianBeam);
 
-  // 4. 10 Golden Critical-Line Zero Vortex Rings along x = 0
-  const zRingGeo = new THREE.TorusGeometry(1.55, 0.14, 12, 36);
-  zRingGeo.rotateX(Math.PI / 2);
+  // 3. 10 Precision Zero Vortex Reticles on x = 0
+  const vGeo = new THREE.RingGeometry(1.15, 1.38, 48);
+  vGeo.rotateX(-Math.PI / 2);
   ZEROS_10.forEach((tz) => {
-    const zc = -38 + ((tz - 12) / 40) * 76;
-    const rm = new THREE.Mesh(zRingGeo, new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.0 }));
-    rm.position.set(0, -8.5, zc);
-    senScene.add(rm);
-    senZeroRings.push(rm);
+    const zc = -40 + ((tz - 12) / 40) * 80;
+    const vm = new THREE.Mesh(vGeo, new THREE.MeshBasicMaterial({ color: 0xfef08a, side: THREE.DoubleSide, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+    vm.position.set(0, -10.2, zc);
+    senScene.add(vm);
+    senZeroVortices.push(vm);
   });
 
-  // 5. Rogue Off-Center Vortex + Counter-Rotating Quadratic-Twist Spinners + 8/51 Emerald Containment Walls + Shock Ring
+  // 4. Rogue Singularity + 3 Interlocking Quadratic-Twist Gyroscopic Rings
   senRogueGroup = new THREE.Group();
-  const rCore = new THREE.Mesh(new THREE.OctahedronGeometry(2.1, 0), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xe11d48, emissiveIntensity: 0.85 }));
-  const twRing1 = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.15, 10, 40), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
-  const twRing2 = new THREE.Mesh(new THREE.TorusGeometry(4.2, 0.12, 10, 40), new THREE.MeshBasicMaterial({ color: 0xfda4af }));
-  twRing2.rotation.x = Math.PI / 3;
-  senRogueGroup.add(rCore, twRing1, twRing2);
+  const rCore = new THREE.Mesh(new THREE.OctahedronGeometry(1.75, 1), new THREE.MeshBasicMaterial({ color: 0xff2a55 }));
+  const g1 = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.07, 8, 64), new THREE.MeshBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.85 }));
+  const g2 = new THREE.Mesh(new THREE.TorusGeometry(4.1, 0.06, 8, 64), new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.75 }));
+  const g3 = new THREE.Mesh(new THREE.TorusGeometry(5.0, 0.05, 8, 64), new THREE.MeshBasicMaterial({ color: 0xfda4af, transparent: true, opacity: 0.65 }));
+  g2.rotation.x = Math.PI / 2.6; g3.rotation.y = Math.PI / 3;
+  senRogueGroup.add(rCore, g1, g2, g3);
   senRogueGroup.visible = false;
   senScene.add(senRogueGroup);
 
-  const barMat = new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false });
-  senBarrierPos = new THREE.Mesh(wallGeo, barMat);
-  senBarrierNeg = new THREE.Mesh(wallGeo, barMat.clone());
+  // 5. Behrend Convex Spherical Wireframe Shell (Mov V) + Symplectic Theta Torus (Mov VI)
+  senSphereShell = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(15.5, 3),
+    new THREE.MeshBasicMaterial({ color: 0xfde047, wireframe: true, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false })
+  );
+  senSphereShell.position.set(0, 8, 0);
+  senScene.add(senSphereShell);
+
+  senThetaTorus = new THREE.Mesh(
+    new THREE.TorusKnotGeometry(5.2, 1.15, 140, 20, 2, 3),
+    new THREE.MeshBasicMaterial({ color: 0xfef08a, wireframe: true, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false })
+  );
+  senThetaTorus.position.set(0, 6, 0);
+  senScene.add(senThetaTorus);
+
+  // 6. 12 x 12 Orthogonal Seesaw Laser Matrix & 8 Golden Selmer Containment Irises (Mov VII)
+  const gridVerts = [];
+  for (let i = -5; i <= 5; i++) {
+    const c = i * 3.1;
+    gridVerts.push(-16.5, 6, c, 16.5, 6, c);
+    gridVerts.push(c, 6, -16.5, c, 6, 16.5);
+  }
+  const gridGeo = new THREE.BufferGeometry();
+  gridGeo.setAttribute("position", new THREE.Float32BufferAttribute(gridVerts, 3));
+  senSeesawGrid = new THREE.LineSegments(gridGeo, new THREE.LineBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false }));
+  senScene.add(senSeesawGrid);
+
+  const irisGeo = new THREE.RingGeometry(1.9, 2.25, 8);
+  for (let k = 0; k < 8; k++) {
+    const ang = (k / 8) * Math.PI * 2;
+    const im = new THREE.Mesh(irisGeo, new THREE.MeshBasicMaterial({ color: 0xfde047, side: THREE.DoubleSide, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+    im.position.set(Math.cos(ang) * 18.5, 6, Math.sin(ang) * 18.5);
+    im.lookAt(0, 6, 0);
+    senScene.add(im);
+    senSelmerIrises.push(im);
+  }
+
+  // 7. Ice-Emerald 8/51 Containment Laser Walls & HDR Supernova Shock Sphere (Mov VIII)
+  const bMat = new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false });
+  senBarrierPos = new THREE.Mesh(wallGeo, bMat);
+  senBarrierNeg = new THREE.Mesh(wallGeo, bMat.clone());
   senScene.add(senBarrierPos, senBarrierNeg);
 
-  senShockRing = new THREE.Mesh(
-    new THREE.RingGeometry(0.8, 2.2, 64),
-    new THREE.MeshBasicMaterial({ color: 0xfef08a, side: THREE.DoubleSide, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false })
+  senShockSphere = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.8, 2),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false })
   );
-  senShockRing.rotation.x = -Math.PI / 2;
-  senScene.add(senShockRing);
+  senScene.add(senShockSphere);
 
-  // 6. Orthogonal Row x Column Seesaw Lattice Wireframe (Act V)
-  const latVerts = [];
-  for (let i = -3; i <= 3; i++) {
-    const c = i * 4.5;
-    latVerts.push(-15, 6, c, 15, 6, c);
-    latVerts.push(c, 6, -15, c, 6, 15);
+  // 8. Precompute All 9 Movement Coordinate, Color & Size Fields for 3,200 GPU Photons!
+  for (let m = 0; m < MOV_COUNT; m++) {
+    pTargets.push(new Float32Array(N_PHOTONS * 3));
+    pColors.push(new Float32Array(N_PHOTONS * 3));
+    pSizes.push(new Float32Array(N_PHOTONS));
   }
-  const latGeo = new THREE.BufferGeometry();
-  latGeo.setAttribute("position", new THREE.Float32BufferAttribute(latVerts, 3));
-  senLatticeLines = new THREE.LineSegments(latGeo, new THREE.LineBasicMaterial({ color: 0x2dd4bf, transparent: true, opacity: 0.0 }));
-  senScene.add(senLatticeLines);
 
-  // 7. Precompute 7-Act Morph Targets for all 401 `rh-compact` Quanta!
-  const NQ = ATLAS_DATA.modules.length; // 401
-  const qGeo = new THREE.IcosahedronGeometry(0.68, 1);
   const maxD = ATLAS_DATA.max_depth;
   const pIdxMap = Object.fromEntries(ATLAS_DATA.pillars.map((p, idx) => [p.id, idx]));
   const nPil = ATLAS_DATA.pillars.length;
+  const modConePos = {};
 
-  // Build cluster table for Act I (N = 2..19 -> 170 quanta + outer halo)
-  const act1Coords = [];
-  const act1IsPrime = [];
-  for (let n = 2; n <= 19; n++) {
-    const isP = PRIME_SET.has(n);
-    const ang = ((n - 2) / 18) * Math.PI * 2 - Math.PI / 2;
-    const cx = Math.cos(ang) * 20, cz = Math.sin(ang) * 20;
-    let rows = 2;
-    for (let r = Math.floor(Math.sqrt(n)); r >= 2; r--) { if (n % r === 0) { rows = r; break; } }
-    const cols = Math.ceil(n / rows);
-    for (let k = 0; k < n; k++) {
-      if (isP) {
-        const ringA = (k / n) * Math.PI * 2;
-        act1Coords.push(new THREE.Vector3(cx + Math.cos(ringA) * 2.1, 5.5 + Math.log(n) * 2.6 + Math.sin(ringA) * 2.1, cz));
-      } else {
-        const rr = Math.floor(k / cols), cc = k % cols;
-        act1Coords.push(new THREE.Vector3(cx + (cc - (cols - 1) / 2) * 1.15, -6.5, cz + (rr - (rows - 1) / 2) * 1.15));
+  ATLAS_DATA.modules.forEach((mod, idx) => {
+    const uD = mod.depth / maxD;
+    const cy = -9 + uD * 39;
+    if (mod.id === "Main") {
+      modConePos[mod.id] = new THREE.Vector3(0, 32, 0);
+    } else {
+      const pAng = (pIdxMap[mod.pillar] / nPil) * Math.PI * 2 + ((idx % 9) - 4) * 0.032;
+      const cRad = Math.max(2.0, 25 * Math.pow(1 - 0.88 * uD, 0.92));
+      modConePos[mod.id] = new THREE.Vector3(Math.cos(pAng) * cRad, cy, Math.sin(pAng) * cRad);
+    }
+  });
+
+  // Build Cathedral Geodesic Wireframe for Movement IX
+  const catSegs = [];
+  for (const mod of ATLAS_DATA.modules) {
+    const pTo = modConePos[mod.id];
+    for (const d of mod.deps) {
+      const pFrom = modConePos[d];
+      const mid = pFrom.clone().add(pTo).multiplyScalar(0.5);
+      mid.x *= 0.72; mid.z *= 0.72;
+      const curve = new THREE.QuadraticBezierCurve3(pFrom, mid, pTo);
+      cathedralCurves.push({ curve, spine: spineSet.has(d) && spineSet.has(mod.id) });
+      const pts = curve.getPoints(5);
+      for (let s = 0; s < 5; s++) {
+        catSegs.push(pts[s].x, pts[s].y, pts[s].z, pts[s + 1].x, pts[s + 1].y, pts[s + 1].z);
       }
-      act1IsPrime.push(isP);
+    }
+  }
+  const catGeo = new THREE.BufferGeometry();
+  catGeo.setAttribute("position", new THREE.Float32BufferAttribute(catSegs, 3));
+  senCathedralEdges = new THREE.LineSegments(catGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false }));
+  senScene.add(senCathedralEdges);
+
+  const spPts = ATLAS_DATA.critical_spine.map(id => modConePos[id]);
+  senSpineTube = new THREE.Line(new THREE.BufferGeometry().setFromPoints(spPts), new THREE.LineBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.0 }));
+  senScene.add(senSpineTube);
+
+  // Populate all 3,200 Photon Targets across Movements 0..8
+  for (let i = 0; i < N_PHOTONS; i++) {
+    const u = i / N_PHOTONS;
+
+    // MOV 0: Eratosthenes Standing-Wave Sieve (n = 2..37 along central rail)
+    const nInt = 2 + (i % 36);
+    const isP = PRIME_SET.has(nInt);
+    const x0 = -28 + (nInt - 2) * 1.6;
+    const subIdx = Math.floor(i / 36);
+    if (isP) {
+      const fountainY = -4 + (subIdx / 89) * (6 + Math.log(nInt) * 4.5);
+      const ringA = subIdx * 0.42;
+      setXYZ(pTargets[0], i, x0 + Math.cos(ringA) * 0.55, fountainY, Math.sin(ringA) * 0.55);
+      setRGB(pColors[0], i, 1.0, 0.86, 0.32);
+      pSizes[0][i] = subIdx === 0 ? 5.2 : 2.3;
+    } else {
+      const scatterA = subIdx * 2.399;
+      const scatterR = 1.2 + (subIdx / 89) * 14.0;
+      setXYZ(pTargets[0], i, x0, -9.5 - (subIdx % 5) * 0.4, Math.sin(scatterA) * scatterR);
+      setRGB(pColors[0], i, 0.38, 0.46, 0.58);
+      pSizes[0][i] = 1.3;
+    }
+
+    // MOV 1: Logarithmic Prime Staircase & Fluctuation Filament
+    if (i < 1600) {
+      const pPick = PRIMES_37[i % PRIMES_37.length];
+      const lx = -26 + (Math.log(pPick) / Math.log(37)) * 52;
+      const hFrac = (Math.floor(i / PRIMES_37.length) / 134);
+      setXYZ(pTargets[1], i, lx, -9 + hFrac * Math.log(pPick) * 5.8, -6);
+      setRGB(pColors[1], i, 1.0, 0.84, 0.28);
+      pSizes[1][i] = 2.4;
+    } else {
+      const wU = (i - 1600) / 1600;
+      const wx = -28 + wU * 56;
+      const psiErr = Math.sin(wU * 14.13) * 2.8 + Math.sin(wU * 21.02) * 1.9 + Math.sin(wU * 25.01) * 1.4;
+      setXYZ(pTargets[1], i, wx, 4 + psiErr, 8);
+      setRGB(pColors[1], i, 0.55, 0.92, 1.0);
+      pSizes[1][i] = 2.6;
+    }
+
+    // MOV 2: Bilateral Mirror Corridor & 10 Zero Vortex Galaxies
+    const zIdx = i % 10;
+    const zCenter = -40 + ((ZEROS_10[zIdx] - 12) / 40) * 80;
+    const armA = (i * 0.618) * Math.PI * 2;
+    const armR = 1.2 + ((i / 10) / 320) * 15.0;
+    setXYZ(pTargets[2], i, Math.cos(armA) * armR, -9.5 + Math.sin(armR * 0.6) * 1.2, zCenter + Math.sin(armA) * armR * 0.36);
+    if (armR < 3.0) { setRGB(pColors[2], i, 1.0, 0.92, 0.45); pSizes[2][i] = 3.6; }
+    else { setRGB(pColors[2], i, 0.35, 0.82, 0.98); pSizes[2][i] = 1.9; }
+
+    // MOV 3: Off-Axis Crimson Rogue Funnel + Disrupted Mirror Field
+    if (i < 2000) {
+      const fU = i / 2000;
+      const fAng = fU * 38.0;
+      const fRad = 1.0 + Math.pow(fU, 0.85) * 13.5;
+      setXYZ(pTargets[3], i, 12.8 + Math.cos(fAng) * fRad, -9 + fU * 25, Math.sin(fAng) * fRad);
+      setRGB(pColors[3], i, 1.0, 0.18, 0.36);
+      pSizes[3][i] = 2.6;
+    } else {
+      setXYZ(pTargets[3], i, pTargets[2][i * 3], pTargets[2][i * 3 + 1], pTargets[2][i * 3 + 2]);
+      setRGB(pColors[3], i, 0.25, 0.32, 0.44);
+      pSizes[3][i] = 1.3;
+    }
+
+    // MOV 4: Behrend Strictly Convex Spherical Shell + Cyclic Torus Fusion
+    const phi = Math.acos(1 - 2 * (i + 0.5) / N_PHOTONS);
+    const th = Math.PI * (1 + Math.sqrt(5)) * i;
+    if (i < 2400) {
+      const sr = 15.5;
+      setXYZ(pTargets[4], i, sr * Math.sin(phi) * Math.cos(th), 8 + sr * Math.cos(phi), sr * Math.sin(phi) * Math.sin(th));
+      setRGB(pColors[4], i, 1.0, 0.88, 0.36);
+      pSizes[4][i] = 2.4;
+    } else {
+      // Inner cyclic torus ring with bright golden collision cluster at angle 0!
+      const isFusion = i > 3050;
+      const slotA = isFusion ? 0 : ((i % 16) / 16) * Math.PI * 2;
+      const subA = i * 0.7;
+      const rM = 9.5, rm = isFusion ? 0.45 : 1.3;
+      setXYZ(pTargets[4], i, (rM + rm * Math.cos(subA)) * Math.cos(slotA), 8 + rm * Math.sin(subA), (rM + rm * Math.cos(subA)) * Math.sin(slotA));
+      if (isFusion) { setRGB(pColors[4], i, 1.0, 0.98, 0.75); pSizes[4][i] = 4.5; }
+      else { setRGB(pColors[4], i, 0.42, 0.86, 0.98); pSizes[4][i] = 1.9; }
+    }
+
+    // MOV 5: Siegel–Weil Symplectic Theta Bridge (Left Lattice <-> Torus <-> Right Eigenmodes)
+    if (i < 1200) {
+      // Left Arithmetic Lattice Cube
+      const gx = (i % 10) - 4.5, gy = (Math.floor(i / 10) % 10) - 4.5, gz = Math.floor(i / 100) - 5.5;
+      setXYZ(pTargets[5], i, -19 + gx * 1.4, 6 + gy * 1.4, gz * 1.4);
+      setRGB(pColors[5], i, 1.0, 0.84, 0.30);
+      pSizes[5][i] = 2.3;
+    } else if (i < 2000) {
+      // Geodesic bridge filaments arching through Theta Torus (0,6,0)
+      const bU = ((i - 1200) % 80) / 79;
+      const strand = Math.floor((i - 1200) / 80) - 4.5;
+      const bx = -18 + bU * 36;
+      const by = 6 + Math.sin(bU * Math.PI) * (4.5 + strand * 0.8);
+      const bz = strand * 2.2 * (1 - 0.65 * Math.sin(bU * Math.PI));
+      setXYZ(pTargets[5], i, bx, by, bz);
+      setRGB(pColors[5], i, 0.95, 0.96, 1.0);
+      pSizes[5][i] = 2.2;
+    } else {
+      // Right Smooth Automorphic Harmonic Standing-Wave Shells
+      const sU = (i - 2000) / 1200;
+      const sa = sU * Math.PI * 16;
+      const sr = 3.5 + (i % 5) * 1.8;
+      setXYZ(pTargets[5], i, 19 + Math.cos(sa) * sr, 6 + Math.sin(sa * 1.5) * 6.5, Math.sin(sa) * sr);
+      setRGB(pColors[5], i, 0.35, 0.90, 0.98);
+      pSizes[5][i] = 2.4;
+    }
+
+    // MOV 6: 12 x 12 x 5 Orthogonal Seesaw Laser Matrix
+    const mx = (i % 12) - 5.5, mz = (Math.floor(i / 12) % 12) - 5.5, my = Math.floor(i / 144) % 5;
+    setXYZ(pTargets[6], i, mx * 2.85, 1.5 + my * 2.4, mz * 2.85);
+    if ((i % 2) === 0) setRGB(pColors[6], i, 0.38, 0.88, 1.0);
+    else setRGB(pColors[6], i, 0.22, 0.94, 0.68);
+    pSizes[6][i] = 2.5;
+
+    // MOV 7: Alpoge's 8 : 51 Vault Collision Sheets
+    const cU = (i % 160) / 159;
+    const cW = ((Math.floor(i / 160) % 10) - 4.5) * 1.2;
+    const cz = -38 + cU * 76;
+    if (i < 1600) {
+      // Ice-Emerald 8/51 Seesaw Ceiling Vault
+      setXYZ(pTargets[7], i, 2.1 + cW * 0.25, -4.5 + 7.5 * Math.exp(0.52 * cU), cz);
+      setRGB(pColors[7], i, 0.20, 0.95, 0.68);
+      pSizes[7][i] = 2.6;
+    } else {
+      // Steep Crimson 51/51 Rogue Shock-Ramp colliding at cU ~ 0.58!
+      setXYZ(pTargets[7], i, 12.8 * (1 - 0.65 * cU) + cW * 0.3, -9.0 + 7.5 * Math.exp(1.52 * cU), cz);
+      setRGB(pColors[7], i, 1.0, 0.18, 0.36);
+      pSizes[7][i] = 2.7;
+    }
+
+    // MOV 8: The 401-Module Deductive Cathedral of `rh-compact` + 2,799 Ascending Proof Photons!
+    if (i < ATLAS_DATA.modules.length) {
+      const mod = ATLAS_DATA.modules[i];
+      const cp = modConePos[mod.id];
+      setXYZ(pTargets[8], i, cp.x, cp.y, cp.z);
+      if (mod.id === "Main") { setRGB(pColors[8], i, 1.0, 0.98, 0.72); pSizes[8][i] = 8.5; }
+      else if (mod.on_spine) { setRGB(pColors[8], i, 1.0, 0.84, 0.28); pSizes[8][i] = 4.6; }
+      else if (mod.domain === "Library (Lib)") { setRGB(pColors[8], i, 0.22, 0.88, 0.82); pSizes[8][i] = 3.1; }
+      else { setRGB(pColors[8], i, 0.96, 0.36, 0.52); pSizes[8][i] = 3.3; }
+    } else {
+      const cc = cathedralCurves[i % cathedralCurves.length];
+      const pt = cc.curve.getPoint((i * 0.137) % 1.0);
+      setXYZ(pTargets[8], i, pt.x, pt.y, pt.z);
+      if (cc.spine) { setRGB(pColors[8], i, 1.0, 0.90, 0.42); pSizes[8][i] = 2.6; }
+      else { setRGB(pColors[8], i, 0.55, 0.85, 0.98); pSizes[8][i] = 1.6; }
     }
   }
 
-  for (let i = 0; i < NQ; i++) {
-    const m = ATLAS_DATA.modules[i];
-    const baseHex = m.id === "Main" ? 0xfef08a : (m.on_spine ? 0xf59e0b : (m.domain === "Library (Lib)" ? 0x14b8a6 : 0xf43f5e));
-    const mat = new THREE.MeshStandardMaterial({ color: baseHex, emissive: baseHex, emissiveIntensity: 0.35, roughness: 0.3, metalness: 0.15 });
-    const mesh = new THREE.Mesh(qGeo, mat);
-    senScene.add(mesh);
-    qMeshes.push(mesh);
+  senPhotonGeo = new THREE.BufferGeometry();
+  senPhotonGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(pTargets[0]), 3));
+  senPhotonGeo.setAttribute("aColor", new THREE.BufferAttribute(new Float32Array(pColors[0]), 3));
+  senPhotonGeo.setAttribute("aSize", new THREE.BufferAttribute(new Float32Array(pSizes[0]), 1));
+  const photonMat = new THREE.ShaderMaterial({
+    vertexShader: PHOTON_VERT_GLSL,
+    fragmentShader: PHOTON_FRAG_GLSL,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  senPhotonSys = new THREE.Points(senPhotonGeo, photonMat);
+  senScene.add(senPhotonSys);
 
-    // Act I target (Prime rings vs Composite grids)
-    if (i < act1Coords.length) {
-      qTargets.primes.push(act1Coords[i]);
-    } else {
-      const ha = (i / NQ) * Math.PI * 2;
-      qTargets.primes.push(new THREE.Vector3(Math.cos(ha) * 32, -8, Math.sin(ha) * 32));
-    }
-
-    // Act II target (Orbiting the 10 Zero Vortices along x = 0)
-    const zBucket = i % 10;
-    const zc = -38 + ((ZEROS_10[zBucket] - 12) / 40) * 76;
-    const oa = ((i * 37) % 40) / 40 * Math.PI * 2;
-    const orad = 2.0 + (i % 3) * 1.1;
-    qTargets.mirror.push(new THREE.Vector3(Math.cos(oa) * orad, -7.5 + Math.sin(oa) * 0.8, zc + Math.sin(oa) * orad));
-
-    // Act IVa target (3D Fibonacci Behrend Sphere at y = 9)
-    const phi = Math.acos(1 - 2 * (i + 0.5) / NQ);
-    const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-    const sRad = 15.5;
-    qTargets.sphere.push(new THREE.Vector3(sRad * Math.sin(phi) * Math.cos(theta), 9 + sRad * Math.cos(phi), sRad * Math.sin(phi) * Math.sin(theta)));
-
-    // Act IVb target (12-chamber Pigeonhole Torus; indices 0 & 1 collide at top golden slot!)
-    const slot = i < 2 ? 0 : (i % 12);
-    const tAng = (slot / 12) * Math.PI * 2;
-    const subA = (i * 1.7) % (Math.PI * 2);
-    const rMaj = 15, rMin = i < 2 ? 0.25 : 2.1;
-    qTargets.torus.push(new THREE.Vector3(
-      (rMaj + rMin * Math.cos(subA)) * Math.cos(tAng),
-      5 + rMin * Math.sin(subA),
-      (rMaj + rMin * Math.cos(subA)) * Math.sin(tAng)
-    ));
-
-    // Act V target (8 x 8 x 6 Orthogonal Row x Column Seesaw Lattice)
-    const lx = (i % 8) - 3.5, lz = (Math.floor(i / 8) % 8) - 3.5, ly = Math.floor(i / 64);
-    qTargets.seesaw.push(new THREE.Vector3(lx * 4.1, 2.5 + ly * 2.3, lz * 4.1));
-
-    // Act VI target (Competing Growth Ribbons: even = Emerald 8/51 ceiling, odd = Crimson 51/51 Landau blowup)
-    const u6 = Math.floor(i / 2) / 200; // 0..1
-    const z6 = -36 + u6 * 72;
-    if (i % 2 === 0) {
-      qTargets.squeeze.push(new THREE.Vector3(2.2, -5.5 + 8.5 * Math.exp(0.55 * u6), z6));
-    } else {
-      qTargets.squeeze.push(new THREE.Vector3(12.5, -8.5 + 8.5 * Math.exp(1.55 * u6), z6));
-    }
-
-    // Act VII target (True 401-Module Deductive Proof Cone of `rh-compact`!)
-    const uD = m.depth / maxD;
-    const cy = -12 + uD * 38;
-    if (m.id === "Main") {
-      qTargets.cone.push(new THREE.Vector3(0, 28, 0));
-    } else {
-      const pAng = (pIdxMap[m.pillar] / nPil) * Math.PI * 2 + (i % 7 - 3) * 0.04;
-      const cRad = Math.max(2.2, 24 * Math.pow(1 - 0.88 * uD, 0.9));
-      qTargets.cone.push(new THREE.Vector3(Math.cos(pAng) * cRad, cy, Math.sin(pAng) * cRad));
-    }
-
-    qMeta.push({ baseHex, isPrimeAct1: i < act1IsPrime.length ? act1IsPrime[i] : false, apKill: (i % 5 === 2), isHeroPair: i < 2, mod: m });
-    mesh.position.copy(qTargets.primes[i]);
-  }
-
-  // 8. 42-Step Critical Spine Golden Beam for Act VII
-  const modIndexById = Object.fromEntries(ATLAS_DATA.modules.map((m, idx) => [m.id, idx]));
-  const spPts = ATLAS_DATA.critical_spine.map(id => qTargets.cone[modIndexById[id]]);
-  const spGeo = new THREE.BufferGeometry().setFromPoints(spPts);
-  senSpineLine = new THREE.Line(spGeo, new THREE.LineBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.0 }));
-  senScene.add(senSpineLine);
-
-  // 9. Interactive Kinesthetic Perturbation: Drag Anywhere on 3D Stage to Test an Off-Center Rogue Zero!
+  // 9. Kinesthetic Touch Perturbation: Drag Anywhere Off-Center to Pull a Rogue Singularity!
   const ray = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
-  const stripPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 8);
+  const stripPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 9);
   const hitPt = new THREE.Vector3();
 
   function updateRogueFromPointer(ev) {
@@ -3219,26 +3604,22 @@ function initSensory3D() {
     ndc.y = -((ev.clientY - r.top) / Math.max(1, r.height)) * 2 + 1;
     ray.setFromCamera(ndc, senCam);
     if (ray.ray.intersectPlane(stripPlane, hitPt)) {
-      userRogueDelta = Math.max(-0.46, Math.min(0.46, hitPt.x / 44));
+      userRogueDelta = Math.max(-0.45, Math.min(0.45, hitPt.x / 46));
     } else {
-      userRogueDelta = Math.max(-0.46, Math.min(0.46, ndc.x * 0.42));
+      userRogueDelta = Math.max(-0.45, Math.min(0.45, ndc.x * 0.42));
     }
   }
 
   senRenderer.domElement.addEventListener("pointerdown", (ev) => {
-    SensorySynth.unlock();
-    startGateEl.classList.add("hidden");
-    isDraggingRogue = true;
-    updateRogueFromPointer(ev);
+    SensorySynth.unlock(); startGateEl.classList.add("hidden");
+    isDraggingRogue = true; updateRogueFromPointer(ev);
     SensorySynth.haptic(14);
   });
-  window.addEventListener("pointermove", (ev) => {
-    if (isDraggingRogue) updateRogueFromPointer(ev);
-  });
+  window.addEventListener("pointermove", (ev) => { if (isDraggingRogue) updateRogueFromPointer(ev); });
   window.addEventListener("pointerup", () => {
     if (isDraggingRogue) {
       isDraggingRogue = false;
-      if (Math.abs(userRogueDelta) > 0.03) {
+      if (Math.abs(userRogueDelta) > 0.025) {
         snapShockTimer = 1.0;
         SensorySynth.implosion();
       }
@@ -3246,8 +3627,10 @@ function initSensory3D() {
   });
 }
 
-// 100% Wordless / Numeral-Free Cymatic & Geometric HUD Diagram Renderer
-function drawSensoryHud2D(actIdx, tAct, activeDelta, tSec) {
+// ============================================================================
+// FRAMELESS ARCHITECTURAL VECTOR OPTICS + LIVE OSCILLOSCOPE (ZERO TEXT / ZERO BOXES)
+// ============================================================================
+function drawSensoryHud2D(movIdx, tMov, activeDelta, tSec) {
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   const rect = sensoryHudCv.getBoundingClientRect();
   if (!rect.width || !rect.height) return;
@@ -3255,204 +3638,231 @@ function drawSensoryHud2D(actIdx, tAct, activeDelta, tSec) {
     sensoryHudCv.width = Math.round(rect.width * dpr);
     sensoryHudCv.height = Math.round(rect.height * dpr);
   }
+  const W = rect.width, H = rect.height;
   shCtx.save();
   shCtx.scale(dpr, dpr);
-  shCtx.clearRect(0, 0, rect.width, rect.height);
+  shCtx.clearRect(0, 0, W, H);
 
-  // Subtle translucent geometric lens frame in upper-left (ZERO letters, ZERO digits!)
-  const lx = 18, ly = 18, lw = 248, lh = 166;
-  shCtx.fillStyle = "rgba(8, 12, 24, 0.78)";
-  shCtx.strokeStyle = "rgba(251, 191, 36, 0.32)";
-  shCtx.lineWidth = 1.2;
+  // 1. Hairline Optical Corner Registration Ticks (Ikeda / Voyager Aesthetic)
+  shCtx.strokeStyle = "rgba(248, 250, 252, 0.24)";
+  shCtx.lineWidth = 1;
+  const m = 16, tk = 10;
   shCtx.beginPath();
-  shCtx.roundRect(lx, ly, lw, lh, 8);
-  shCtx.fill();
+  shCtx.moveTo(m, m + tk); shCtx.lineTo(m, m); shCtx.lineTo(m + tk, m);
+  shCtx.moveTo(W - m - tk, m); shCtx.lineTo(W - m, m); shCtx.lineTo(W - m, m + tk);
   shCtx.stroke();
 
-  const cx = lx + lw * 0.5, cy = ly + lh * 0.5;
-  const userTesting = isDraggingRogue || Math.abs(userRogueDelta) > 0.015;
+  // 2. Live Web Audio Oscilloscope Horizon Trace above Bottom Scrubber
+  if (SensorySynth.ready && SensorySynth.waveData) {
+    const wd = SensorySynth.waveData;
+    const yBase = H - 56;
+    const xL = Math.max(24, W * 0.12), xR = Math.min(W - 24, W * 0.88);
+    shCtx.beginPath();
+    for (let i = 0; i < wd.length; i++) {
+      const u = i / (wd.length - 1);
+      const px = xL + u * (xR - xL);
+      const amp = ((wd[i] - 128) / 128) * 16;
+      const env = Math.sin(u * Math.PI);
+      const py = yBase + amp * env;
+      if (i === 0) shCtx.moveTo(px, py); else shCtx.lineTo(px, py);
+    }
+    shCtx.strokeStyle = Math.abs(activeDelta) > 0.02 ? "rgba(251, 113, 133, 0.65)" : "rgba(253, 224, 71, 0.45)";
+    shCtx.lineWidth = 1.05;
+    shCtx.stroke();
+  }
 
-  if (userTesting || actIdx === 5) {
-    // GEOMETRIC 51-TICK vs 8-TICK ALPOGE BARRIER SQUEEZE DIAGRAM (0 Numerals!)
-    const disp = userTesting ? Math.abs(userRogueDelta) / 0.46 : (tAct < 0.62 ? 1.0 : Math.max(0, 1 - (tAct - 0.62) * 3.2));
-    const x0 = lx + 24, xMax = lx + lw - 24, barY = ly + 36;
-    const span = (xMax - x0) * Math.max(0.12, disp);
+  // 3. Frameless Upper-Left Precision Geometric Proof Reticle (Zero Words, Zero Numerals!)
+  const ox = 34, oy = 34, ow = 236, oh = 132;
+  const cx = ox + ow * 0.5, cy = oy + oh * 0.5;
+  const userTesting = isDraggingRogue || Math.abs(userRogueDelta) > 0.012;
 
-    // Center mirror reference line
-    shCtx.strokeStyle = "#fbbf24"; shCtx.lineWidth = 2;
-    shCtx.beginPath(); shCtx.moveTo(x0, ly + 18); shCtx.lineTo(x0, ly + lh - 18); shCtx.stroke();
+  shCtx.lineWidth = 1.05;
+  if (userTesting || movIdx === 7) {
+    // PRECISION 51 : 8 HAIRLINE VERNIER CALIPER & TRAJECTORY INTERSECTION
+    const disp = userTesting ? Math.min(1, Math.abs(userRogueDelta) / 0.45) : (tMov < 0.58 ? 1.0 : Math.max(0, 1 - (tMov - 0.58) * 3.5));
+    const x0 = ox + 12, span = (ow - 24) * Math.max(0.15, disp);
 
-    // Draw 51 discrete unit ticks of hypothetical zero offset, first 8 lit emerald!
+    // Golden mirror datum
+    shCtx.strokeStyle = "rgba(253, 224, 71, 0.9)";
+    shCtx.beginPath(); shCtx.moveTo(x0, oy); shCtx.lineTo(x0, oy + oh); shCtx.stroke();
+
+    // 51 razor-sharp vernier micro-ticks: ticks 0..7 in ice-emerald, 8..50 in burnt-crimson
     for (let k = 0; k < 51; k++) {
-      const tx = x0 + ((k + 0.5) / 51) * span;
-      shCtx.strokeStyle = k < 8 ? "#10b981" : "rgba(244, 63, 94, 0.72)";
-      shCtx.lineWidth = k < 8 ? 2.2 : 1.1;
+      const tx = x0 + ((k + 1) / 51) * span;
+      const inVault = k < 8;
+      shCtx.strokeStyle = inVault ? "rgba(52, 211, 153, 0.95)" : "rgba(251, 113, 133, 0.62)";
+      shCtx.lineWidth = inVault ? 1.5 : 0.85;
       shCtx.beginPath();
-      shCtx.moveTo(tx, barY - (k < 8 ? 8 : 5));
-      shCtx.lineTo(tx, barY + (k < 8 ? 8 : 5));
+      shCtx.moveTo(tx, oy + 18 - (inVault ? 7 : 3.5));
+      shCtx.lineTo(tx, oy + 18 + (inVault ? 7 : 3.5));
       shCtx.stroke();
     }
 
-    // Competing growth curves: Emerald (slope 8) vs Crimson (slope 51 -> collides!)
-    const gx0 = x0 + 8, gy0 = ly + lh - 22, gw = lw - 52;
-    const prog = userTesting ? 1.0 : Math.min(1.0, tAct / 0.64);
+    // Converging trajectory vectors
+    const prog = userTesting ? 1.0 : Math.min(1.0, tMov / 0.60);
+    const gy0 = oy + oh - 8, gw = ow - 28;
     shCtx.beginPath();
-    for (let s = 0; s <= 50; s++) {
-      const u = (s / 50) * prog;
-      const px = gx0 + u * gw;
-      const py = gy0 - 18 - u * 26;
+    for (let s = 0; s <= 48; s++) {
+      const u = (s / 48) * prog;
+      const px = x0 + u * gw, py = gy0 - 16 - u * 24;
       if (s === 0) shCtx.moveTo(px, py); else shCtx.lineTo(px, py);
     }
-    shCtx.strokeStyle = "#10b981"; shCtx.lineWidth = 2.4; shCtx.stroke();
+    shCtx.strokeStyle = "rgba(52, 211, 153, 0.92)"; shCtx.lineWidth = 1.4; shCtx.stroke();
 
     shCtx.beginPath();
-    for (let s = 0; s <= 50; s++) {
-      const u = (s / 50) * prog;
-      const px = gx0 + u * gw;
-      const py = gy0 - 4 - Math.pow(u, 1.35) * 86 * Math.max(0.25, disp);
+    for (let s = 0; s <= 48; s++) {
+      const u = (s / 48) * prog;
+      const px = x0 + u * gw, py = gy0 - 2 - Math.pow(u, 1.45) * 82 * Math.max(0.25, disp);
       if (s === 0) shCtx.moveTo(px, py); else shCtx.lineTo(px, py);
     }
-    shCtx.strokeStyle = "#f43f5e"; shCtx.lineWidth = 2.2; shCtx.stroke();
+    shCtx.strokeStyle = "rgba(251, 113, 133, 0.92)"; shCtx.lineWidth = 1.3; shCtx.stroke();
 
-    // Collision burst at intersection
-    if (prog > 0.55 && disp > 0.15) {
-      const ix = gx0 + 0.58 * gw, iy = gy0 - 33;
-      shCtx.strokeStyle = "#fef08a"; shCtx.lineWidth = 2;
-      shCtx.beginPath(); shCtx.arc(ix, iy, 7 + Math.sin(tSec * 14) * 3, 0, Math.PI * 2); shCtx.stroke();
+    if (prog > 0.52 && disp > 0.14) {
+      const ix = x0 + 0.56 * gw, iy = gy0 - 29;
+      shCtx.strokeStyle = "rgba(254, 240, 138, 0.95)"; shCtx.lineWidth = 1.1;
+      shCtx.beginPath(); shCtx.arc(ix, iy, 6 + Math.sin(tSec * 14) * 2.5, 0, Math.PI * 2); shCtx.stroke();
     }
-  } else if (actIdx === 0) {
-    // ACT I: Live Dot-Grid Factorization Proof of Primality (N = 2..13, 0 Numerals!)
-    const seq = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
-    const sIdx = Math.min(seq.length - 1, Math.floor(tAct * seq.length));
-    const N = seq[sIdx];
-    const isP = PRIME_SET.has(N);
-    let rows = 2;
-    for (let r = Math.floor(Math.sqrt(N)); r >= 2; r--) { if (N % r === 0) { rows = r; break; } }
-    const cols = isP ? Math.ceil((N - 1) / 2) : (N / rows);
-    const cell = 18;
-    const gx = cx - ((cols - 1) * cell) * 0.5 - (isP ? 10 : 0);
-    const gy = cy - ((rows - 1) * cell) * 0.5 - 12;
-
-    if (!isP && N > 3) {
-      shCtx.strokeStyle = "rgba(45, 212, 191, 0.55)";
-      shCtx.strokeRect(gx - 10, gy - 10, (cols - 1) * cell + 20, (rows - 1) * cell + 20);
-    }
-    for (let k = 0; k < N; k++) {
-      const isRem = isP && N > 2 && k === N - 1;
-      const rr = k % 2, cc = Math.floor(k / 2);
-      const px = isP ? (N === 2 ? cx + (k - 0.5) * 22 : (isRem ? gx + cols * cell + 8 : gx + cc * cell)) : (gx + (k % cols) * cell);
-      const py = isP ? (N === 2 ? cy - 12 : (isRem ? cy - 12 : gy + rr * cell)) : (gy + Math.floor(k / cols) * cell);
+  } else if (movIdx === 0) {
+    // MOV I: Eratosthenes Standing-Wave Sieve Harmonics over Discrete Quanta
+    const yAxis = cy + 16;
+    shCtx.strokeStyle = "rgba(248,250,252,0.25)";
+    shCtx.beginPath(); shCtx.moveTo(ox, yAxis); shCtx.lineTo(ox + ow, yAxis); shCtx.stroke();
+    const activeWaves = [2, 3, 5].slice(0, 1 + Math.floor(tMov * 3));
+    activeWaves.forEach((p, idx) => {
       shCtx.beginPath();
-      shCtx.arc(px, py, isRem || isP ? 5.5 : 4.5, 0, Math.PI * 2);
-      shCtx.fillStyle = isP ? (isRem ? "#fef08a" : "#fbbf24") : "#2dd4bf";
-      shCtx.fill();
-      if (isRem) {
-        shCtx.strokeStyle = "#fde047"; shCtx.lineWidth = 1.5;
-        shCtx.beginPath(); shCtx.arc(px, py, 9.5 + Math.sin(tSec * 10) * 2, 0, Math.PI * 2); shCtx.stroke();
+      for (let s = 0; s <= 90; s++) {
+        const u = s / 90;
+        const nVal = 2 + u * 17;
+        const px = ox + u * ow;
+        const py = yAxis - Math.abs(Math.sin((Math.PI * nVal) / p)) * (26 - idx * 6);
+        if (s === 0) shCtx.moveTo(px, py); else shCtx.lineTo(px, py);
       }
-    }
-    // Accumulated prime spectrum beads at bottom of lens
-    const foundPrimes = seq.slice(0, sIdx + 1).filter(x => PRIME_SET.has(x));
-    foundPrimes.forEach((p, idx) => {
-      const bx = lx + 26 + idx * 34, by = ly + lh - 22;
-      shCtx.strokeStyle = "#fbbf24"; shCtx.lineWidth = 1.8;
-      shCtx.beginPath(); shCtx.arc(bx, by, 4 + Math.log(p) * 1.8, 0, Math.PI * 2); shCtx.stroke();
+      shCtx.strokeStyle = idx === 0 ? "rgba(103,232,249,0.55)" : (idx === 1 ? "rgba(253,224,71,0.48)" : "rgba(248,250,252,0.38)");
+      shCtx.stroke();
     });
-  } else if (actIdx === 1) {
-    // ACT II: Complex Prime-Phasor Spiral Hitting Exact Origin Bullseye on Mirror Bisector
-    const tVal = 12 + tAct * 38;
-    shCtx.strokeStyle = "rgba(251, 191, 36, 0.35)"; shCtx.lineWidth = 1;
-    shCtx.beginPath(); shCtx.arc(cx, cy, 52, 0, Math.PI * 2); shCtx.stroke();
-    shCtx.beginPath(); shCtx.moveTo(cx, ly + 14); shCtx.lineTo(cx, ly + lh - 14); shCtx.stroke();
-
-    let x = cx, y = cy;
-    shCtx.beginPath(); shCtx.moveTo(x, y);
-    for (let k = 1; k <= 26; k++) {
-      const mag = 36 / Math.sqrt(k);
-      const ang = -tVal * Math.log(k + 1);
-      x += Math.cos(ang) * mag * 0.42;
-      y += Math.sin(ang) * mag * 0.42;
-      shCtx.lineTo(x, y);
+    for (let n = 2; n <= 19; n++) {
+      const px = ox + ((n - 2) / 17) * ow;
+      const isP = PRIME_SET.has(n);
+      shCtx.fillStyle = isP ? "#fef08a" : "rgba(148,163,184,0.35)";
+      shCtx.beginPath(); shCtx.arc(px, yAxis, isP ? 3.2 : 1.6, 0, Math.PI * 2); shCtx.fill();
     }
-    shCtx.strokeStyle = "#38bdf8"; shCtx.lineWidth = 1.8; shCtx.stroke();
-    shCtx.fillStyle = "#fef08a"; shCtx.beginPath(); shCtx.arc(cx, cy, 4, 0, Math.PI * 2); shCtx.fill();
-  } else if (actIdx === 2) {
-    // ACT III: Broken Bilateral Symmetry & Exponentially Diverging Rogue Wave
-    shCtx.strokeStyle = "#fbbf24"; shCtx.setLineDash([4, 4]);
-    shCtx.beginPath(); shCtx.moveTo(lx + 70, ly + 18); shCtx.lineTo(lx + 70, ly + lh - 18); shCtx.stroke();
-    shCtx.setLineDash([]);
-    const rx = lx + 70 + 68 * Math.min(1, tAct * 2.2);
-    shCtx.fillStyle = "#f43f5e"; shCtx.beginPath(); shCtx.arc(rx, ly + 36, 6.5, 0, Math.PI * 2); shCtx.fill();
-
+  } else if (movIdx === 1) {
+    // MOV II: Prime Staircase vs Smooth Trend -> Pure Fluctuation Wave
+    shCtx.strokeStyle = "rgba(148,163,184,0.35)";
+    shCtx.beginPath(); shCtx.moveTo(ox, oy + 76); shCtx.lineTo(ox + ow, oy + 12); shCtx.stroke();
+    shCtx.strokeStyle = "rgba(253,224,71,0.88)";
+    shCtx.beginPath();
+    let curY = oy + 76;
+    shCtx.moveTo(ox, curY);
+    for (let n = 2; n <= 19; n++) {
+      const px = ox + (Math.log(n) / Math.log(19)) * ow;
+      shCtx.lineTo(px, curY);
+      if (PRIME_SET.has(n)) curY -= 8.5;
+      shCtx.lineTo(px, curY);
+    }
+    shCtx.stroke();
     shCtx.beginPath();
     for (let s = 0; s <= 80; s++) {
       const u = s / 80;
-      const px = lx + 20 + u * (lw - 40);
-      const amp = 4 + Math.pow(u, 1.8) * 44 * Math.min(1, tAct * 1.6);
-      const py = ly + 108 + Math.sin(u * 26 - tSec * 7) * amp;
+      const py = oy + 108 + (Math.sin(u * 14.13 - tSec * 2) * 8 + Math.sin(u * 21.02) * 5);
+      if (s === 0) shCtx.moveTo(ox + u * ow, py); else shCtx.lineTo(ox + u * ow, py);
+    }
+    shCtx.strokeStyle = "rgba(103,232,249,0.82)"; shCtx.stroke();
+  } else if (movIdx === 2) {
+    // MOV III: Complex Phasor Spiral Converging into Bilateral Mirror Origin
+    const tVal = 13 + tMov * 37;
+    shCtx.strokeStyle = "rgba(248,250,252,0.22)";
+    shCtx.beginPath(); shCtx.arc(cx, cy, 48, 0, Math.PI * 2); shCtx.stroke();
+    shCtx.beginPath(); shCtx.moveTo(cx, oy + 6); shCtx.lineTo(cx, oy + oh - 6); shCtx.stroke();
+    let x = cx, y = cy;
+    shCtx.beginPath(); shCtx.moveTo(x, y);
+    for (let k = 1; k <= 32; k++) {
+      const r = (28 / Math.sqrt(k)) * 0.48;
+      const a = -tVal * Math.log(k + 1);
+      x += Math.cos(a) * r; y += Math.sin(a) * r;
+      shCtx.lineTo(x, y);
+    }
+    shCtx.strokeStyle = "rgba(103,232,249,0.88)"; shCtx.stroke();
+    shCtx.fillStyle = "#fef08a"; shCtx.beginPath(); shCtx.arc(cx, cy, 2.8, 0, Math.PI * 2); shCtx.fill();
+  } else if (movIdx === 3) {
+    // MOV IV: Displaced Singularity & Exponentially Diverging Envelope
+    shCtx.strokeStyle = "rgba(253,224,71,0.5)"; shCtx.setLineDash([3, 4]);
+    shCtx.beginPath(); shCtx.moveTo(ox + 48, oy + 6); shCtx.lineTo(ox + 48, oy + oh - 6); shCtx.stroke();
+    shCtx.setLineDash([]);
+    const rx = ox + 48 + 56 * Math.min(1, tMov * 1.8);
+    shCtx.strokeStyle = "rgba(251,113,133,0.9)";
+    shCtx.beginPath(); shCtx.arc(rx, oy + 24, 5, 0, Math.PI * 2); shCtx.stroke();
+    shCtx.beginPath();
+    for (let s = 0; s <= 80; s++) {
+      const u = s / 80;
+      const amp = 2 + Math.pow(u, 1.85) * 42;
+      const py = oy + 86 + Math.sin(u * 28 - tSec * 7) * amp;
+      if (s === 0) shCtx.moveTo(ox + u * ow, py); else shCtx.lineTo(ox + u * ow, py);
+    }
+    shCtx.stroke();
+  } else if (movIdx === 4) {
+    // MOV V: Strictly Convex Sphere 2-Point Secant Proof (Eliminating 3-Point Collinear APs!)
+    shCtx.strokeStyle = "rgba(253,224,71,0.75)";
+    shCtx.beginPath(); shCtx.arc(cx, cy, 46, 0, Math.PI * 2); shCtx.stroke();
+    // Secant line piercing circle in ONLY 2 golden boundary points while interior midpoint is excluded!
+    shCtx.strokeStyle = "rgba(248,250,252,0.38)";
+    shCtx.beginPath(); shCtx.moveTo(cx - 58, cy - 22); shCtx.lineTo(cx + 58, cy - 22); shCtx.stroke();
+    const dxSec = Math.sqrt(46 * 46 - 22 * 22);
+    [-dxSec, dxSec].forEach(dx => {
+      shCtx.fillStyle = "#fef08a"; shCtx.beginPath(); shCtx.arc(cx + dx, cy - 22, 3.6, 0, Math.PI * 2); shCtx.fill();
+    });
+    // Excluded interior midpoint (cross)
+    shCtx.strokeStyle = "rgba(251,113,133,0.85)";
+    shCtx.beginPath(); shCtx.moveTo(cx - 4, cy - 26); shCtx.lineTo(cx + 4, cy - 18); shCtx.moveTo(cx + 4, cy - 26); shCtx.lineTo(cx - 4, cy - 18); shCtx.stroke();
+  } else if (movIdx === 5) {
+    // MOV VI: Symplectic Theta Duality (Discrete Dirac Comb <-> Torus <-> Smooth Wave)
+    for (let k = 0; k < 6; k++) {
+      const px = ox + 10 + k * 12;
+      shCtx.strokeStyle = "rgba(253,224,71,0.82)";
+      shCtx.beginPath(); shCtx.moveTo(px, cy + 22); shCtx.lineTo(px, cy - 8 - (k % 3) * 10); shCtx.stroke();
+    }
+    shCtx.strokeStyle = "rgba(248,250,252,0.55)";
+    shCtx.beginPath(); shCtx.arc(cx, cy, 14, 0, Math.PI * 2); shCtx.stroke();
+    shCtx.strokeStyle = "rgba(103,232,249,0.88)";
+    shCtx.beginPath();
+    for (let s = 0; s <= 50; s++) {
+      const u = s / 50;
+      const px = cx + 24 + u * 84;
+      const py = cy + Math.sin(u * Math.PI * 4 - tSec * 3) * 20 * Math.sin(u * Math.PI);
       if (s === 0) shCtx.moveTo(px, py); else shCtx.lineTo(px, py);
     }
-    shCtx.strokeStyle = "#f43f5e"; shCtx.lineWidth = 2; shCtx.stroke();
-  } else if (actIdx === 3) {
-    // ACT IV: Collinear 3-Term Progression Prohibition -> Torus Chamber Collision
-    if (tAct < 0.52) {
-      shCtx.strokeStyle = "rgba(56,189,248,0.4)"; shCtx.lineWidth = 1.4;
-      shCtx.beginPath(); shCtx.arc(cx, cy, 54, 0, Math.PI * 2); shCtx.stroke();
-      // Forbidden 3 equally-spaced collinear dots flashing red
-      shCtx.strokeStyle = "rgba(244,63,94,0.75)"; shCtx.lineWidth = 1.6;
-      shCtx.beginPath(); shCtx.moveTo(cx - 38, cy - 18); shCtx.lineTo(cx + 38, cy - 18); shCtx.stroke();
-      [-38, 0, 38].forEach(dx => {
-        shCtx.fillStyle = "#f43f5e"; shCtx.beginPath(); shCtx.arc(cx + dx, cy - 18, 4.5, 0, Math.PI * 2); shCtx.fill();
-      });
-      // Allowed non-collinear golden prime constellation
-      [[cx - 28, cy + 22], [cx + 6, cy + 36], [cx + 32, cy + 12]].forEach(([px, py]) => {
-        shCtx.fillStyle = "#fbbf24"; shCtx.beginPath(); shCtx.arc(px, py, 5.2, 0, Math.PI * 2); shCtx.fill();
-      });
-    } else {
-      // Pigeonhole ring: 8 chambers, top chamber receives 2 golden quanta!
-      for (let k = 0; k < 8; k++) {
-        const a = (k / 8) * Math.PI * 2 - Math.PI / 2;
-        const bx = cx + Math.cos(a) * 50, by = cy + Math.sin(a) * 50;
-        shCtx.strokeStyle = k === 0 ? "#fef08a" : "rgba(148,163,184,0.45)";
-        shCtx.lineWidth = k === 0 ? 2.2 : 1.2;
-        shCtx.strokeRect(bx - 11, by - 9, 22, 18);
-        if (k === 0) {
-          shCtx.fillStyle = "#fef08a";
-          shCtx.beginPath(); shCtx.arc(bx - 4.5, by, 4, 0, Math.PI * 2); shCtx.fill();
-          shCtx.beginPath(); shCtx.arc(bx + 4.5, by, 4, 0, Math.PI * 2); shCtx.fill();
-        } else if (k < 6) {
-          shCtx.fillStyle = "#38bdf8";
-          shCtx.beginPath(); shCtx.arc(bx, by, 3.5, 0, Math.PI * 2); shCtx.fill();
-        }
-      }
-    }
-  } else if (actIdx === 4) {
-    // ACT V: Row x Column Conservation Seesaw Scale
-    const tilt = Math.sin(tSec * 2.4) * 0.06;
+    shCtx.stroke();
+  } else if (movIdx === 6) {
+    // MOV VII: Precision Seesaw Fulcrum & Sealed Conservation Vectors
+    const tilt = Math.sin(tSec * 2.2) * 0.05;
     shCtx.save();
-    shCtx.translate(cx, cy + 28);
-    shCtx.fillStyle = "#fbbf24";
-    shCtx.beginPath(); shCtx.moveTo(0, 0); shCtx.lineTo(-10, 18); shCtx.lineTo(10, 18); shCtx.closePath(); shCtx.fill();
+    shCtx.translate(cx, cy + 32);
+    shCtx.strokeStyle = "rgba(253,224,71,0.85)";
+    shCtx.beginPath(); shCtx.moveTo(0, 0); shCtx.lineTo(-8, 14); shCtx.lineTo(8, 14); shCtx.closePath(); shCtx.stroke();
     shCtx.rotate(tilt);
-    shCtx.strokeStyle = "#e2e8f0"; shCtx.lineWidth = 2.6;
-    shCtx.beginPath(); shCtx.moveTo(-76, 0); shCtx.lineTo(76, 0); shCtx.stroke();
-    // Equal-area Row bar (left, cyan) & Column bar (right, emerald)
-    shCtx.fillStyle = "#38bdf8"; shCtx.fillRect(-68, -46, 36, 44);
-    shCtx.fillStyle = "#10b981"; shCtx.fillRect(32, -46, 36, 44);
+    shCtx.strokeStyle = "rgba(248,250,252,0.8)";
+    shCtx.beginPath(); shCtx.moveTo(-78, 0); shCtx.lineTo(78, 0); shCtx.stroke();
+    shCtx.strokeStyle = "rgba(103,232,249,0.9)"; shCtx.strokeRect(-66, -42, 32, 40);
+    shCtx.strokeStyle = "rgba(52,211,153,0.9)"; shCtx.strokeRect(34, -42, 32, 40);
     shCtx.restore();
   } else {
-    // ACT VII: Aligned Mirror Zeros + 401-Node Triangle Crystal
-    shCtx.strokeStyle = "#fbbf24"; shCtx.lineWidth = 2;
-    shCtx.beginPath(); shCtx.moveTo(cx, ly + 18); shCtx.lineTo(cx, ly + lh - 18); shCtx.stroke();
-    shCtx.strokeStyle = "rgba(56,189,248,0.5)"; shCtx.lineWidth = 1.4;
-    shCtx.beginPath(); shCtx.moveTo(cx, ly + 22); shCtx.lineTo(cx - 68, ly + lh - 22); shCtx.lineTo(cx + 68, ly + lh - 22); shCtx.closePath(); shCtx.stroke();
+    // MOV IX: Unbroken Meridian & Geodesic Apex Spire
+    shCtx.strokeStyle = "rgba(253,224,71,0.88)";
+    shCtx.beginPath(); shCtx.moveTo(cx, oy + 8); shCtx.lineTo(cx, oy + oh - 8); shCtx.stroke();
+    shCtx.strokeStyle = "rgba(103,232,249,0.45)";
+    shCtx.beginPath(); shCtx.moveTo(cx, oy + 10); shCtx.lineTo(cx - 64, oy + oh - 10); shCtx.lineTo(cx + 64, oy + oh - 10); shCtx.closePath(); shCtx.stroke();
     for (let k = 0; k < 5; k++) {
-      shCtx.fillStyle = "#fef08a";
-      shCtx.beginPath(); shCtx.arc(cx, ly + 26 + k * 28, 4.2, 0, Math.PI * 2); shCtx.fill();
+      shCtx.strokeStyle = "#fef08a";
+      shCtx.beginPath(); shCtx.arc(cx, oy + 18 + k * 24, 3, 0, Math.PI * 2); shCtx.stroke();
     }
   }
 
   shCtx.restore();
+}
+
+function smoothstepJS(e0, e1, x) {
+  const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+  return t * t * (3 - 2 * t);
 }
 
 function renderSensoryFrame(ts) {
@@ -3473,273 +3883,256 @@ function renderSensoryFrame(ts) {
     syncSensoryUI();
   }
 
-  // Spring physics when user releases a dragged rogue zero: 8/51 barrier snaps it back to 0!
   if (!isDraggingRogue && Math.abs(userRogueDelta) > 0.0005) {
-    userRogueDelta *= Math.pow(0.015, dt);
+    userRogueDelta *= Math.pow(0.012, dt);
     if (Math.abs(userRogueDelta) < 0.001) userRogueDelta = 0;
   }
-  if (snapShockTimer > 0) snapShockTimer = Math.max(0, snapShockTimer - dt * 1.4);
+  if (snapShockTimer > 0) snapShockTimer = Math.max(0, snapShockTimer - dt * 1.25);
 
-  const actIdx = Math.min(6, Math.floor(sensoryTime / ACT_LEN));
-  const tAct = (sensoryTime - actIdx * ACT_LEN) / ACT_LEN; // 0..1
+  const movIdx = Math.min(MOV_COUNT - 1, Math.floor(sensoryTime / MOV_LEN));
+  const tMov = (sensoryTime - movIdx * MOV_LEN) / MOV_LEN; // 0..1
+  const nextMov = Math.min(MOV_COUNT - 1, movIdx + 1);
+  // Smooth 3-second cross-blend into next movement (ZERO abrupt cuts!)
+  const crossBlend = movIdx < MOV_COUNT - 1 ? smoothstepJS(0.84, 1.0, tMov) : 0.0;
   const tSec = ts * 0.001;
 
-  // Compute active off-center rogue displacement `activeDelta`
   let scriptedDelta = 0;
-  if (actIdx === 2) scriptedDelta = 0.28 * Math.min(1, tAct * 2.0);
-  else if (actIdx === 5) scriptedDelta = tAct < 0.62 ? 0.28 : 0.28 * Math.max(0, 1 - (tAct - 0.62) * 5.0);
+  if (movIdx === 3) scriptedDelta = 0.28 * smoothstepJS(0.0, 0.35, tMov);
+  else if (movIdx === 4) scriptedDelta = 0.28 * (1 - smoothstepJS(0.0, 0.25, tMov));
+  else if (movIdx === 7) scriptedDelta = tMov < 0.58 ? 0.28 : 0.28 * Math.max(0, 1 - (tMov - 0.58) * 5.5);
   const activeDelta = (isDraggingRogue || Math.abs(userRogueDelta) > 0.005) ? userRogueDelta : scriptedDelta;
+  const absD = Math.abs(activeDelta);
 
-  // Trigger synchronized audio/haptic mathematical events
-  SensorySynth.updateContinuous(actIdx, tAct, activeDelta);
+  // Audio-Visual Synchronization & Symphonic Triggers
+  SensorySynth.updateContinuous(movIdx, tMov, activeDelta);
+  const audioEnergy = SensorySynth.sampleEnergy();
+
   if (sensoryPlaying) {
-    if (actIdx === 0) {
-      const step = Math.floor(tAct * 12);
-      if (step !== lastTriggeredStep) {
-        lastTriggeredStep = step;
-        const n = step + 2;
-        if (PRIME_SET.has(n)) {
-          SensorySynth.chime(220 * Math.pow(n, 0.38), 0.65, "sine", 0, 0.18);
-          SensorySynth.haptic(18);
+    if (movIdx === 0) {
+      const step = Math.floor(tMov * 18);
+      const key = `0:${step}`;
+      if (key !== lastTriggeredKey) {
+        lastTriggeredKey = key;
+        const n = 2 + step * 2;
+        const p = PRIMES_37[step % PRIMES_37.length];
+        if (step < PRIMES_37.length) {
+          SensorySynth.bell(165 * Math.pow(p, 0.34), 1.4, (step % 2 ? 0.35 : -0.35), 0.14, 2.0);
+          SensorySynth.haptic(15);
         } else {
-          SensorySynth.chime(165, 0.32, "triangle", -0.2, 0.08);
-          SensorySynth.chime(220, 0.32, "triangle", 0.2, 0.08);
+          SensorySynth.bell(110 * (1 + (n % 3) * 0.5), 0.55, 0, 0.06, 1.5);
         }
       }
-    } else if (actIdx === 1) {
-      const step = Math.floor(tAct * 10);
-      if (step !== lastTriggeredStep && step < 10) {
-        lastTriggeredStep = step;
-        SensorySynth.chime(330 + step * 36, 0.7, "sine", 0, 0.14);
+    } else if (movIdx === 1) {
+      const step = Math.floor(tMov * 14);
+      const key = `1:${step}`;
+      if (key !== lastTriggeredKey) {
+        lastTriggeredKey = key;
+        const p = PRIMES_37[step % PRIMES_37.length];
+        SensorySynth.bell(220 + Math.log(p) * 92, 0.85, -0.5 + (step / 14), 0.12, 3.0);
       }
-    } else if (actIdx === 3) {
-      const step = Math.floor(tAct * 8);
-      if (step !== lastTriggeredStep) {
-        lastTriggeredStep = step;
-        if (step === 5) {
-          SensorySynth.chime(440, 0.95, "sine", 0, 0.20);
-          SensorySynth.chime(660, 0.95, "triangle", 0, 0.14);
+    } else if (movIdx === 2) {
+      // True Riemann Zero Eigenchord Partials!
+      const step = Math.floor(tMov * 10);
+      const key = `2:${step}`;
+      if (key !== lastTriggeredKey && step < 10) {
+        lastTriggeredKey = key;
+        const fZero = 110 * (ZEROS_10[step] / ZEROS_10[0]);
+        SensorySynth.bell(fZero, 2.2, 0.0, 0.13, 1.0);
+      }
+    } else if (movIdx === 4) {
+      const step = Math.floor(tMov * 10);
+      const key = `4:${step}`;
+      if (key !== lastTriggeredKey) {
+        lastTriggeredKey = key;
+        if (step === 7) {
+          SensorySynth.bell(330, 1.8, 0, 0.16, 1.0);
+          SensorySynth.bell(495, 1.8, 0, 0.13, 1.0);
           SensorySynth.haptic([14, 28, 22]);
         } else {
-          SensorySynth.chime(260 + (step * 55) % 280, 0.35, "sine", (step % 2 ? 0.45 : -0.45), 0.10);
+          SensorySynth.bell(240 + (step * 67) % 320, 0.55, (step % 2 ? 0.55 : -0.55), 0.08, 2.4);
         }
       }
-    } else if (actIdx === 4) {
-      const step = Math.floor(tAct * 12);
-      if (step !== lastTriggeredStep) {
-        lastTriggeredStep = step;
-        const isRow = step % 2 === 0;
-        SensorySynth.chime(isRow ? 293.66 : 440.0, 0.38, "triangle", isRow ? -0.75 : 0.75, 0.13);
+    } else if (movIdx === 5) {
+      const step = Math.floor(tMov * 12);
+      const key = `5:${step}`;
+      if (key !== lastTriggeredKey) {
+        lastTriggeredKey = key;
+        const isLeft = step % 2 === 0;
+        SensorySynth.bell(isLeft ? 220 : 330, isLeft ? 0.45 : 1.6, isLeft ? -0.65 : 0.65, 0.11, isLeft ? 2.5 : 1.0);
       }
-    } else if (actIdx === 5) {
-      if (tAct >= 0.62 && !implosionFiredForCycle) {
+    } else if (movIdx === 6) {
+      const step = Math.floor(tMov * 16);
+      const key = `6:${step}`;
+      if (key !== lastTriggeredKey) {
+        lastTriggeredKey = key;
+        const rowSide = step % 2 === 0;
+        SensorySynth.bell(rowSide ? 293.66 : 440.0, 0.42, rowSide ? -0.82 : 0.82, 0.11, 1.5);
+      }
+    } else if (movIdx === 7) {
+      if (tMov >= 0.58 && !implosionFiredForCycle) {
         implosionFiredForCycle = true;
         SensorySynth.implosion();
       }
-    } else if (actIdx === 6) {
-      const step = Math.floor(tAct * 4);
-      if (step !== lastTriggeredStep && step === 0) {
-        lastTriggeredStep = step;
-        [220, 275, 330, 440, 550, 660].forEach((f, idx) => SensorySynth.chime(f, 2.2, "sine", (idx - 2.5) * 0.15, 0.08));
+    } else if (movIdx === 8) {
+      const step = Math.floor(tMov * 3);
+      const key = `8:${step}`;
+      if (key !== lastTriggeredKey && step === 0) {
+        lastTriggeredKey = key;
+        [110, 165, 220, 275, 330, 440].forEach((f, idx) => SensorySynth.bell(f, 3.4, (idx - 2.5) * 0.12, 0.075, 1.0));
       }
     }
   }
 
-  // Camera Choreography across the 7 Acts
-  const camGoal = new THREE.Vector3(0, 24, 64);
-  const lookGoal = new THREE.Vector3(0, 0, 0);
-  if (actIdx === 0) {
-    const a = tSec * 0.22;
-    camGoal.set(Math.sin(a) * 52, 22, Math.cos(a) * 52);
-    lookGoal.set(0, -1, 0);
-  } else if (actIdx === 1) {
-    camGoal.set(Math.sin(tAct * Math.PI * 0.7) * 28, 16, 54 - tAct * 26);
-    lookGoal.set(0, -7, -6);
-  } else if (actIdx === 2) {
-    camGoal.set(34, 18, 48);
-    lookGoal.set(6, -5, 0);
-  } else if (actIdx === 3) {
-    const a = tAct * Math.PI * 1.4;
-    camGoal.set(Math.cos(a) * 46, 18, Math.sin(a) * 46);
-    lookGoal.set(0, tAct < 0.52 ? 8 : 4, 0);
-  } else if (actIdx === 4) {
-    const a = 0.65 + tAct * 0.9;
-    camGoal.set(Math.cos(a) * 44, 22, Math.sin(a) * 44);
-    lookGoal.set(0, 6, 0);
-  } else if (actIdx === 5) {
-    camGoal.set(38, 15, 46);
-    lookGoal.set(4, -2, 6);
-  } else {
-    const a = tSec * 0.32;
-    camGoal.set(Math.cos(a) * 56, 16, Math.sin(a) * 56);
-    lookGoal.set(0, 6, 0);
-  }
-  senCam.position.lerp(camGoal, 0.045);
-  senCam.lookAt(lookGoal);
+  // Smooth Continuous 9-Movement Camera Choreography
+  const camPosGoals = [
+    new THREE.Vector3(Math.sin(tSec * 0.16) * 14, 15, 52),
+    new THREE.Vector3(-6 + tMov * 12, 12, 50),
+    new THREE.Vector3(Math.sin(tMov * 2.0) * 24, 18, 54 - tMov * 22),
+    new THREE.Vector3(34, 16, 48),
+    new THREE.Vector3(Math.cos(tMov * 3.6) * 44, 16, Math.sin(tMov * 3.6) * 44),
+    new THREE.Vector3(Math.sin(tMov * 1.4) * 12, 16, 52),
+    new THREE.Vector3(Math.cos(0.6 + tMov * 0.8) * 42, 22, Math.sin(0.6 + tMov * 0.8) * 42),
+    new THREE.Vector3(38, 13, 46),
+    new THREE.Vector3(Math.cos(tSec * 0.25) * 54, 16, Math.sin(tSec * 0.25) * 54)
+  ];
+  const camLookGoals = [
+    new THREE.Vector3(0, -3, 0),
+    new THREE.Vector3(0, -1, 0),
+    new THREE.Vector3(0, -8, -4),
+    new THREE.Vector3(6, -4, 0),
+    new THREE.Vector3(0, 8, 0),
+    new THREE.Vector3(0, 6, 0),
+    new THREE.Vector3(0, 5, 0),
+    new THREE.Vector3(4, -3, 4),
+    new THREE.Vector3(0, 8, 0)
+  ];
+  const gCam = camPosGoals[movIdx].clone().lerp(camPosGoals[nextMov], crossBlend);
+  const gLook = camLookGoals[movIdx].clone().lerp(camLookGoals[nextMov], crossBlend);
+  senCam.position.lerp(gCam, 0.04);
+  senCam.lookAt(gLook);
 
-  // Update Dynamic Wave-Corridor Surface
-  const posAttr = senWaveGeo.attributes.position;
-  const colAttr = senWaveGeo.attributes.color;
-  const cTmp = new THREE.Color();
-  const absD = Math.abs(activeDelta);
-  for (let i = 0; i < posAttr.count; i++) {
-    const x = posAttr.getX(i), z = posAttr.getZ(i);
-    const sig = (x + 22) / 44; // 0..1
-    const symDist = Math.abs(sig - 0.5);
-    let hVal = 0;
-    if (actIdx === 0) {
-      const r = Math.hypot(x, z);
-      hVal = Math.sin(r * 0.45 - tSec * 3.2) * 1.1;
-    } else if (actIdx === 1 || (actIdx === 6 && absD < 0.01)) {
-      // Exact bilateral mirror-symmetric interference with deep wells along x = 0!
-      const w1 = Math.cos(z * 0.32 - tSec * 2.4) * Math.cosh(symDist * 2.6);
-      const w2 = Math.sin(z * 0.57 + tSec * 1.7) * Math.cos(symDist * 6.2);
-      hVal = (w1 + w2) * 1.35 + symDist * 4.2;
-    } else if (absD > 0.008 || actIdx === 2 || actIdx === 5) {
-      const rogueX = activeDelta * 44;
-      const dR = Math.abs(x - rogueX);
-      const uZ = (z + 42) / 84;
-      const growth = Math.exp(uZ * (1.2 + absD * 2.8));
-      hVal = Math.sin(z * 0.55 - tSec * 6.5) * growth * Math.exp(-dR * 0.11) * (absD * 3.4);
-    } else {
-      hVal = Math.sin(x * 0.3 + tSec * 2) * Math.cos(z * 0.3 + tSec * 2) * 0.7;
-    }
-    posAttr.setY(i, hVal);
-    const norm = Math.max(0, Math.min(1, (hVal + 4) / 11));
-    if (absD > 0.02 && Math.abs(x - activeDelta * 44) < 12) {
-      cTmp.setHSL(0.97, 0.85, 0.18 + norm * 0.42);
-    } else {
-      cTmp.setHSL(0.54 - norm * 0.38, 0.82, 0.12 + norm * 0.36);
-    }
-    colAttr.setXYZ(i, cTmp.r, cTmp.g, cTmp.b);
-  }
-  posAttr.needsUpdate = true;
-  colAttr.needsUpdate = true;
+  // Update GLSL Interferogram Uniforms
+  const act7Shock = (movIdx === 7 && tMov >= 0.58 && tMov < 0.88) ? (1 - (tMov - 0.58) / 0.30) : 0;
+  const shockVal = Math.max(act7Shock, snapShockTimer);
+  const stripWeight = (movIdx === 2 || movIdx === 3 || movIdx === 7 || movIdx === 8) ? 1.0 : 0.28;
+  senZetaMat.uniforms.uTime.value = tSec;
+  senZetaMat.uniforms.uMode.value += (stripWeight - senZetaMat.uniforms.uMode.value) * 0.06;
+  senZetaMat.uniforms.uRogueDelta.value = activeDelta;
+  senZetaMat.uniforms.uShock.value = shockVal;
+  senZetaMat.uniforms.uAudio.value = audioEnergy;
 
-  // Zero Vortex Rings along x = 0
-  const showZeros = (actIdx === 1 || actIdx === 5 || actIdx === 6) ? 0.85 : 0.18;
-  senZeroRings.forEach((rm, idx) => {
-    rm.material.opacity += (showZeros - rm.material.opacity) * 0.08;
-    rm.rotation.z = tSec * (1.4 + idx * 0.12);
+  if (senBloom) {
+    senBloom.strength = 0.82 + audioEnergy * 0.85 + shockVal * 1.15;
+  }
+
+  // Update Hero Geometric Structures
+  const zeroOpGoal = (movIdx === 2 || movIdx === 7 || movIdx === 8) ? 0.85 : 0.12;
+  senZeroVortices.forEach((vm, idx) => {
+    vm.material.opacity += (zeroOpGoal - vm.material.opacity) * 0.08;
+    vm.scale.setScalar(1.0 + 0.15 * Math.sin(tSec * 3 + idx));
   });
 
-  // Rogue Vortex + 8/51 Emerald Containment Walls + Contradiction Shock Ring
   if (absD > 0.008) {
     senRogueGroup.visible = true;
-    senRogueGroup.position.set(activeDelta * 44, -2 + Math.sin(tSec * 6) * 0.8, 0);
-    senRogueGroup.children[1].rotation.y = tSec * 3.8;
-    senRogueGroup.children[2].rotation.z = -tSec * 3.1;
+    senRogueGroup.position.set(activeDelta * 46, -2.5 + Math.sin(tSec * 5) * 0.6, 0);
+    senRogueGroup.children[1].rotation.x = tSec * 2.8;
+    senRogueGroup.children[2].rotation.y = -tSec * 3.4;
+    senRogueGroup.children[3].rotation.z = tSec * 2.1;
   } else {
     senRogueGroup.visible = false;
   }
 
-  const showBarriers = (actIdx === 5 || isDraggingRogue || Math.abs(userRogueDelta) > 0.01);
-  const barX = Math.max(1.4, (8 / 51) * Math.max(0.12, absD) * 44);
-  senBarrierPos.position.set(barX, 2, 0);
-  senBarrierNeg.position.set(-barX, 2, 0);
-  const targetBarOp = showBarriers ? 0.32 : 0.0;
-  senBarrierPos.material.opacity += (targetBarOp - senBarrierPos.material.opacity) * 0.1;
+  const sphereOpGoal = movIdx === 4 ? (tMov < 0.62 ? 0.24 : 0.06) : 0.0;
+  senSphereShell.material.opacity += (sphereOpGoal - senSphereShell.material.opacity) * 0.08;
+  senSphereShell.rotation.y = tSec * 0.22;
+
+  const thetaOpGoal = movIdx === 5 ? 0.34 : 0.0;
+  senThetaTorus.material.opacity += (thetaOpGoal - senThetaTorus.material.opacity) * 0.08;
+  senThetaTorus.rotation.x = tSec * 0.55; senThetaTorus.rotation.y = tSec * 0.38;
+
+  const seesawTilt = Math.sin(tSec * 2.2) * 0.09;
+  senSeesawGrid.rotation.z = seesawTilt;
+  senSeesawGrid.material.opacity += ((movIdx === 6 ? 0.36 : 0.0) - senSeesawGrid.material.opacity) * 0.08;
+  senSelmerIrises.forEach((im, idx) => {
+    const lockProg = movIdx === 6 ? smoothstepJS(idx * 0.08, idx * 0.08 + 0.25, tMov) : 0.0;
+    im.material.opacity += ((lockProg * 0.78) - im.material.opacity) * 0.1;
+    im.rotation.z = tSec * 0.9 + idx;
+    im.scale.setScalar(1.45 - lockProg * 0.45);
+  });
+
+  const showVault = (movIdx === 7 || isDraggingRogue || Math.abs(userRogueDelta) > 0.01);
+  const barX = Math.max(1.4, (8 / 51) * Math.max(0.12, absD) * 46);
+  senBarrierPos.position.set(barX, 3, 0);
+  senBarrierNeg.position.set(-barX, 3, 0);
+  senBarrierPos.material.opacity += ((showVault ? 0.22 : 0.0) - senBarrierPos.material.opacity) * 0.1;
   senBarrierNeg.material.opacity = senBarrierPos.material.opacity;
 
-  // Shockwave Ring on Act VI Collision or User Snap-Back
-  const act6Shock = (actIdx === 5 && tAct >= 0.62 && tAct < 0.88) ? (1 - (tAct - 0.62) / 0.26) : 0;
-  const shockVal = Math.max(act6Shock, snapShockTimer);
   if (shockVal > 0.01) {
-    const sScale = 1 + (1 - shockVal) * 24;
-    senShockRing.scale.setScalar(sScale);
-    senShockRing.position.set(0, -1, 0);
-    senShockRing.material.opacity = shockVal * 0.9;
+    senShockSphere.visible = true;
+    senShockSphere.position.set(0, -1, 4);
+    senShockSphere.scale.setScalar(1 + (1 - shockVal) * 22);
+    senShockSphere.material.opacity = shockVal * 0.85;
+    senShockSphere.rotation.y = tSec * 2;
   } else {
-    senShockRing.material.opacity = 0;
+    senShockSphere.visible = false;
   }
 
-  // Orthogonal Seesaw Lattice Wireframe (Act V) & Critical Spine Line (Act VII)
-  const seesawTilt = Math.sin(tSec * 2.4) * 0.11;
-  senLatticeLines.rotation.z = seesawTilt;
-  senLatticeLines.material.opacity += ((actIdx === 4 ? 0.45 : 0.0) - senLatticeLines.material.opacity) * 0.08;
-  senSpineLine.material.opacity += ((actIdx === 6 ? 0.92 : 0.0) - senSpineLine.material.opacity) * 0.06;
+  const catOpGoal = (movIdx === 8 || (movIdx === 7 && tMov > 0.62)) ? 0.26 : 0.0;
+  senCathedralEdges.material.opacity += (catOpGoal - senCathedralEdges.material.opacity) * 0.06;
+  senSpineTube.material.opacity += (((movIdx === 8) ? 0.92 : 0.0) - senSpineTube.material.opacity) * 0.06;
 
-  // Morph all 401 Quanta smoothly across the 7 Acts!
-  const tmpGoal = new THREE.Vector3();
-  for (let i = 0; i < qMeshes.length; i++) {
-    const mesh = qMeshes[i];
-    const meta = qMeta[i];
-    let goalHex = meta.baseHex;
-    let goalScale = 1.0;
+  // Morph All 3,200 GPU Photons Smoothly with Per-Movement Micro-Kinematics!
+  const posArr = senPhotonGeo.attributes.position.array;
+  const colArr = senPhotonGeo.attributes.aColor.array;
+  const sizArr = senPhotonGeo.attributes.aSize.array;
 
-    if (actIdx === 0) {
-      tmpGoal.copy(qTargets.primes[i]);
-      if (meta.isPrimeAct1) {
-        tmpGoal.y += Math.sin(tSec * 3 + i) * 0.6;
-        goalHex = 0xfbbf24; goalScale = 1.35;
-      } else {
-        goalHex = 0x0d9488; goalScale = 0.78;
-      }
-    } else if (actIdx === 1) {
-      tmpGoal.copy(qTargets.mirror[i]);
-      const a = tSec * 1.8 + i;
-      tmpGoal.x += Math.cos(a) * 0.7; tmpGoal.z += Math.sin(a) * 0.7;
-      goalHex = i % 5 === 0 ? 0xfef08a : 0x38bdf8;
-    } else if (actIdx === 2) {
-      if (i % 2 === 0) {
-        const u = (i / 401);
-        const ang = u * 18 - tSec * 4.5;
-        const rad = 2.5 + u * 12;
-        tmpGoal.set(activeDelta * 44 + Math.cos(ang) * rad, -4 + u * 22, Math.sin(ang) * rad);
-        goalHex = 0xf43f5e; goalScale = 1.15;
-      } else {
-        tmpGoal.copy(qTargets.mirror[i]);
-        goalHex = 0x334155; goalScale = 0.65;
-      }
-    } else if (actIdx === 3) {
-      if (tAct < 0.52) {
-        tmpGoal.copy(qTargets.sphere[i]);
-        if (meta.apKill && tAct > 0.22) {
-          goalHex = 0xf43f5e; goalScale = Math.max(0.15, 1 - (tAct - 0.22) * 3);
-        } else {
-          goalHex = 0xfbbf24; goalScale = 1.05;
-        }
-      } else {
-        tmpGoal.copy(qTargets.torus[i]);
-        if (meta.isHeroPair) {
-          goalHex = 0xfef08a; goalScale = 2.2 + Math.sin(tSec * 8) * 0.3;
-        } else {
-          goalHex = 0x38bdf8; goalScale = 0.85;
-        }
-      }
-    } else if (actIdx === 4) {
-      tmpGoal.copy(qTargets.seesaw[i]);
-      // Apply seesaw conservation tilt
-      const rx = tmpGoal.x * Math.cos(seesawTilt) - (tmpGoal.y - 6) * Math.sin(seesawTilt);
-      const ry = 6 + tmpGoal.x * Math.sin(seesawTilt) + (tmpGoal.y - 6) * Math.cos(seesawTilt);
-      tmpGoal.x = rx; tmpGoal.y = ry;
-      goalHex = (i % 2 === 0) ? 0x38bdf8 : 0x10b981;
-      goalScale = 0.95 + 0.25 * Math.sin(tSec * 5 + (i % 8));
-    } else if (actIdx === 5) {
-      if (tAct < 0.62) {
-        tmpGoal.copy(qTargets.squeeze[i]);
-        goalHex = (i % 2 === 0) ? 0x10b981 : 0xf43f5e;
-        goalScale = 1.05;
-      } else {
-        // Post-collision: rogue curve collapses onto the critical-line cone!
-        tmpGoal.copy(qTargets.cone[i]);
-        goalHex = meta.baseHex;
-        goalScale = meta.mod.id === "Main" ? 2.4 : 1.0;
-      }
+  const effMovA = (movIdx === 7 && tMov >= 0.58) ? 8 : movIdx;
+  const effMovB = (movIdx === 7 && tMov >= 0.58) ? 8 : nextMov;
+  const tA = pTargets[effMovA], tB = pTargets[effMovB];
+  const cA = pColors[effMovA], cB = pColors[effMovB];
+  const sA = pSizes[effMovA], sB = pSizes[effMovB];
+
+  const ptTmp = new THREE.Vector3();
+  for (let i = 0; i < N_PHOTONS; i++) {
+    const i3 = i * 3;
+    let gx = tA[i3] + (tB[i3] - tA[i3]) * crossBlend;
+    let gy = tA[i3 + 1] + (tB[i3 + 1] - tA[i3 + 1]) * crossBlend;
+    let gz = tA[i3 + 2] + (tB[i3 + 2] - tA[i3 + 2]) * crossBlend;
+
+    // Live micro-kinematics inside active movement
+    if (effMovA === 6 && crossBlend < 0.5) {
+      const rx = gx * Math.cos(seesawTilt) - (gy - 6) * Math.sin(seesawTilt);
+      const ry = 6 + gx * Math.sin(seesawTilt) + (gy - 6) * Math.cos(seesawTilt);
+      gx = rx; gy = ry;
+    } else if (effMovA === 8 && i >= ATLAS_DATA.modules.length) {
+      const cc = cathedralCurves[i % cathedralCurves.length];
+      cc.curve.getPoint((tSec * (cc.spine ? 0.28 : 0.14) + i * 0.137) % 1.0, ptTmp);
+      gx = ptTmp.x; gy = ptTmp.y; gz = ptTmp.z;
     } else {
-      tmpGoal.copy(qTargets.cone[i]);
-      goalHex = meta.baseHex;
-      goalScale = meta.mod.id === "Main" ? 2.6 : (meta.mod.on_spine ? 1.35 : 0.92);
+      gy += Math.sin(tSec * 2.2 + i * 0.37) * 0.22;
     }
 
-    mesh.position.lerp(tmpGoal, 0.08);
-    mesh.scale.setScalar(mesh.scale.x + (goalScale - mesh.scale.x) * 0.1);
-    mesh.material.color.setHex(goalHex);
-    mesh.material.emissive.setHex(goalHex);
-  }
+    posArr[i3] += (gx - posArr[i3]) * 0.085;
+    posArr[i3 + 1] += (gy - posArr[i3 + 1]) * 0.085;
+    posArr[i3 + 2] += (gz - posArr[i3 + 2]) * 0.085;
 
-  senRenderer.render(senScene, senCam);
-  drawSensoryHud2D(actIdx, tAct, activeDelta, tSec);
+    const cr = cA[i3] + (cB[i3] - cA[i3]) * crossBlend;
+    const cg = cA[i3 + 1] + (cB[i3 + 1] - cA[i3 + 1]) * crossBlend;
+    const cb = cA[i3 + 2] + (cB[i3 + 2] - cA[i3 + 2]) * crossBlend;
+    colArr[i3] += (cr - colArr[i3]) * 0.09;
+    colArr[i3 + 1] += (cg - colArr[i3 + 1]) * 0.09;
+    colArr[i3 + 2] += (cb - colArr[i3 + 2]) * 0.09;
+
+    const gs = sA[i] + (sB[i] - sA[i]) * crossBlend;
+    sizArr[i] += (gs - sizArr[i]) * 0.1;
+  }
+  senPhotonGeo.attributes.position.needsUpdate = true;
+  senPhotonGeo.attributes.aColor.needsUpdate = true;
+  senPhotonGeo.attributes.aSize.needsUpdate = true;
+
+  if (senComposer) senComposer.render();
+  else senRenderer.render(senScene, senCam);
+  drawSensoryHud2D(movIdx, tMov, activeDelta, tSec);
 }
 
 // Resize & Render Hooks
@@ -3755,9 +4148,12 @@ window.addEventListener("resize", () => {
     zetaRenderer.setSize(zetaMount.clientWidth, zetaMount.clientHeight);
   }
   if (senRenderer && sensoryMount.clientWidth > 0 && sensoryMount.clientHeight > 0) {
-    senCam.aspect = sensoryMount.clientWidth / sensoryMount.clientHeight;
+    const sw = sensoryMount.clientWidth, sh = sensoryMount.clientHeight;
+    senCam.aspect = sw / sh;
     senCam.updateProjectionMatrix();
-    senRenderer.setSize(sensoryMount.clientWidth, sensoryMount.clientHeight);
+    senRenderer.setSize(sw, sh);
+    if (senComposer) senComposer.setSize(sw, sh);
+    if (senBloom) senBloom.setSize(sw, sh);
   }
 });
 
