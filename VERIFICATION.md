@@ -63,8 +63,8 @@ VERIFY_MAIN_OK: all 5 RH/GRH theorems strictly use <= [propext, Classical.choice
 
 Executed `lake env lean --run scripts/stage3/lean_cone_extractor.lean Main Main,Statements,New,Lib rh_cone.json`:
 - **Compiled local modules in `Main` import cone:** `401` / `401` (`100%` of shipped `src/` modules mapped in `STATEMENTS.md`, `blueprint/src/content.tex`, and `docs/index.html`).
-- **Term-reachable local modules:** `347`.
-- **Reachable kernel constants from `Main`:** `11,487` / `18,858` non-internal local constants.
+- **Term-reachable local modules:** `401`.
+- **Reachable kernel constants from `Main`:** `15,855` / `18,858` non-internal local constants.
 
 ---
 

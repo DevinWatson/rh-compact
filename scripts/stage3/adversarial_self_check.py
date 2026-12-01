@@ -94,6 +94,9 @@ def main() -> None:
     main_cone_lines = next(x["cone_lines"] for x in adata["modules"] if x["id"] == "Main")
     if main_cone_lines != total_src_lines:
         fail(f"Atlas Main cone_lines ({main_cone_lines}) != total src/ lines ({total_src_lines})")
+    zero_pillars = [p["id"] for p in adata.get("pillars", []) if p.get("live_decls", 0) == 0 and p["id"] != "Statements"]
+    if zero_pillars:
+        fail(f"Atlas pillars have 0 reachable constants (severed _private bridge?): {zero_pillars}")
     if (repo / "docs/PROOF_ATLAS.html").stat().st_size > 4096:
         fail("docs/PROOF_ATLAS.html is still a bloated duplicate instead of a redirect")
 

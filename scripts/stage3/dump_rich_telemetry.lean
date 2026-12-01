@@ -119,21 +119,24 @@ set_option maxHeartbeats 0 in
     | some idx => modNames[idx.toNat]?
     | none => none
 
-  -- Collect all non-internal local constants from moduleData
+  -- Collect ALL local constants (including `_private` and `._proof_N` where `isInternal == true`)
+  -- so BFS reachability never severs paths through private lemmas or subproof helpers!
   let mut constToMod : Std.HashMap Name Name := {}
   let mut constToInfo : Std.HashMap Name ConstantInfo := {}
   let mut rootDecls : Array Name := #[]
+  let mut totalNonInternalLocal : Nat := 0
   for i in [:modNames.size] do
     unless localModIdx.contains i do continue
     let m := modNames[i]!
     let md := env.header.moduleData[i]!
     for ci in md.constants do
       let n := ci.name
-      if n.isInternal then continue
       constToMod := constToMod.insert n m
       constToInfo := constToInfo.insert n ci
-      if m == `Main then
-        rootDecls := rootDecls.push n
+      if !n.isInternal then
+        totalNonInternalLocal := totalNonInternalLocal + 1
+        if m == `Main then
+          rootDecls := rootDecls.push n
 
   -- Reachability BFS from `Main` theorems
   let mut liveSet : Std.HashSet Name := {}
@@ -180,24 +183,29 @@ set_option maxHeartbeats 0 in
   -- Pretty-printed non-aux, non-instance declarations per module
   -- Tuple: (fullName, kind, l0, l1, axMask, ppSig, localPrimaryDeps)
   let mut modRichDecls : Std.HashMap Name (Array (Name × String × Nat × Nat × Nat × String × Array Name)) := {}
+  let mut liveNonInternalCount : Nat := 0
 
   for n in q do
     let some m := constToMod[n]? | continue
     let some ci := constToInfo[n]? | continue
     let kStr := kindStr ci
+    let isNonInt := !n.isInternal
 
-    -- Update kind count
-    let kc := modKindCounts.getD m {}
-    modKindCounts := modKindCounts.insert m (kc.insert kStr (kc.getD kStr 0 + 1))
+    if isNonInt then
+      liveNonInternalCount := liveNonInternalCount + 1
+      -- Update kind count (non-internal constants)
+      let kc := modKindCounts.getD m {}
+      modKindCounts := modKindCounts.insert m (kc.insert kStr (kc.getD kStr 0 + 1))
 
-    -- Axiom bitmask via Lean.collectAxioms
-    let axs ← Lean.collectAxioms n
-    let mask := axiomMaskOf axs
-    modAxiomMask := modAxiomMask.insert m ((modAxiomMask.getD m 0) ||| mask)
-    let bucket := if mask < 8 then mask else 8
-    globalAxiomCensus := globalAxiomCensus.set! bucket (globalAxiomCensus[bucket]! + 1)
+      -- Axiom bitmask via Lean.collectAxioms
+      let axs ← Lean.collectAxioms n
+      let mask := axiomMaskOf axs
+      modAxiomMask := modAxiomMask.insert m ((modAxiomMask.getD m 0) ||| mask)
+      let bucket := if mask < 8 then mask else 8
+      globalAxiomCensus := globalAxiomCensus.set! bucket (globalAxiomCensus[bucket]! + 1)
 
-    -- Traverse used constants for cross-module weights & Mathlib footprint
+    -- Traverse used constants on ALL reached constants (including `_private` and `._proof_N`)
+    -- so cross-module constant weights and Mathlib footprints inside proof terms are 100% captured!
     let isNewDomain := m == `Main || (`New).isPrefixOf m
     let mut primaryLocalDeps : Array Name := #[]
     for dep in ci.getUsedConstantsAsSet do
@@ -206,7 +214,7 @@ set_option maxHeartbeats 0 in
         if depMod != m then
           let key := (m, depMod)
           modEdgeWeights := modEdgeWeights.insert key (modEdgeWeights.getD key 0 + 1)
-        if !isAuxConst dep && !isInstConst dep && primaryLocalDeps.size < 16 then
+        if isNonInt && !isAuxConst dep && !isInstConst dep && primaryLocalDeps.size < 16 then
           primaryLocalDeps := primaryLocalDeps.push dep
       else if let some extMod := getModOf dep then
         if let some area := mathlibAreaOf extMod then
@@ -225,7 +233,9 @@ set_option maxHeartbeats 0 in
             libMathlibConsts := libMathlibConsts.insert area (lc.insert dep)
 
     -- Delaborate human-authored declarations (non-aux, non-instance, non-ctor, non-rec)
-    if !isAuxConst n && !isInstConst n && (kStr == "theorem" || kStr == "def" || kStr == "inductive") then
+    if isNonInt && !isAuxConst n && !isInstConst n && (kStr == "theorem" || kStr == "def" || kStr == "inductive") then
+      let axs2 ← Lean.collectAxioms n
+      let mask := axiomMaskOf axs2
       let rng ← findDeclarationRanges? n
       let (l0, l1) := match rng with
         | some r => (r.range.pos.line, r.range.endPos.line)
@@ -243,8 +253,8 @@ set_option maxHeartbeats 0 in
   let h ← IO.FS.Handle.mk outPath .write
   h.putStrLn "{"
   h.putStrLn s!"  \"total_local_modules\": {localMods.size},"
-  h.putStrLn s!"  \"total_local_consts\": {constToMod.size},"
-  h.putStrLn s!"  \"live_local_consts\": {q.size},"
+  h.putStrLn s!"  \"total_local_consts\": {totalNonInternalLocal},"
+  h.putStrLn s!"  \"live_local_consts\": {liveNonInternalCount},"
 
   -- Global axiom census (indices 0..7 represent bitmasks of {1=propext, 2=Quot.sound, 4=Classical.choice})
   let axStr := String.intercalate ", " (globalAxiomCensus.toList.map toString)
@@ -308,4 +318,4 @@ set_option maxHeartbeats 0 in
   h.putStrLn "  ]"
   h.putStrLn "}"
   h.flush
-  IO.println s!"RICH_TELEMETRY_OK: wrote {outPath} ({localMods.size} modules, {q.size} live constants)"
+  IO.println s!"RICH_TELEMETRY_OK: wrote {outPath} ({localMods.size} modules, {liveNonInternalCount}/{totalNonInternalLocal} live non-internal constants, {q.size} total traversed nodes)"

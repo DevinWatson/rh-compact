@@ -3,29 +3,18 @@ import Lean
 open Lean
 
 /-!
-# High-Performance Repo-Agnostic Lean 4 Kernel Reachability & DAG Extractor (v2)
+# High-Performance Repo-Agnostic Lean 4 Kernel Reachability & DAG Extractor (v2.1)
 
 Supports **both** classic Lean 4 projects (`rh-compact`) and Lean `v4.35.0` `module`-system
 repositories (`requiresModuleSystem = true`, e.g. `AxiomMath/CFSG` at 12.5+ GB):
 
 1. **Direct Local `.olean` + `.olean.private` `ModuleData` Graph Walking:**
    Reads only local modules' `.olean` (plus `.olean.server` and `.olean.private` when
-   `main.isModule == true`), traversing **both** `public import` and private `import` edges
-   and loading private theorem proof bodies without deserializing external Mathlib / TauCeti
-   `.olean` files into RAM.
+   `md0.isModule == true`), traversing **both** `public import` and private `import` edges,
+   AND traversing through `isInternal` constants (`_private` lemmas, `._proof_N` subterms)
+   during BFS so private helpers never sever reachability to downstream modules.
 2. **Zero-Copy Streaming JSON Output (`IO.FS.Handle`):**
-   Streams declarations and dependency edges directly to disk in `O(1)` buffer memory
-   (eliminating `env.constants.map₁.toList` and `String.intercalate` heap blowups).
-
-Usage (from any Lake project root after `lake build <RootModule>`):
-  lake env lean --run scripts/stage3/lean_cone_extractor.lean <RootModule> <LocalPrefixesCSV> <OutJsonPath>
-
-Examples:
-  # rh-compact:
-  lake env lean --run scripts/stage3/lean_cone_extractor.lean Main Main,Statements,New,Lib rh_cone.json
-
-  # AxiomMath/CFSG:
-  lake env lean --run scripts/stage3/lean_cone_extractor.lean Comparator.Solution Comparator,CFSGWithCertificates,CFSG,Certificates cfsg_cone.json
+   Streams declarations and dependency edges directly to disk in `O(1)` buffer memory.
 -/
 
 def hasLocalPrefix (prefixes : List String) (n : Name) : Bool :=
@@ -90,8 +79,6 @@ def cinfoKind : ConstantInfo → String
   | .ctorInfo _   => "ctor"
   | .recInfo _    => "recursor"
 
-/-- Read a local module's `.olean` (and `.olean.server` + `.olean.private` if compiled under `module`).
-    Note: Returned `CompactedRegion`s are kept alive in an array for the lifetime of `main`. -/
 def loadLocalModuleParts (mod : Name) : IO (Array (ModuleData × CompactedRegion)) := do
   let mFile ← findOLean mod
   unless (← mFile.pathExists) do
@@ -117,16 +104,16 @@ def main (args : List String) : IO Unit := do
 
   initSearchPath (← findSysroot)
 
-  -- Keep all CompactedRegions alive until exit
   let mut regionPin : Array CompactedRegion := #[]
   let mut importedMods : Std.HashSet Name := {}
   let mut modOrder : Array Name := #[]
   let mut modImports : Std.HashMap Name (Array Name) := {}
+  -- Include ALL local constants (including `_private` and `._proof_N` where `isInternal == true`)
+  -- in `constMap` so BFS never severs dependency paths through private helpers or proof subterms!
   let mut constMap : Std.HashMap Name ConstantInfo := {}
   let mut constMod : Std.HashMap Name Name := {}
   let mut rootDecls : Array Name := #[]
 
-  -- 1. BFS over local modules' .olean (+ .olean.private) files starting at `rootMod`
   importedMods := importedMods.insert rootMod
   modOrder := modOrder.push rootMod
   let mut mHead : Nat := 0
@@ -151,8 +138,6 @@ def main (args : List String) : IO Unit := do
 
       for ci in md.constants do
         let n := ci.name
-        if n.isInternal then continue
-        -- Prefer non-opaque definition/theorem body from `.olean.private` when present
         let shouldInsert := match constMap[n]? with
           | none => true
           | some (.opaqueInfo _) => !(ci matches .opaqueInfo _)
@@ -160,12 +145,12 @@ def main (args : List String) : IO Unit := do
         if shouldInsert then
           constMap := constMap.insert n ci
           constMod := constMod.insert n curM
-          if curM == rootMod then
+          if curM == rootMod && !n.isInternal then
             rootDecls := rootDecls.push n
 
     modImports := modImports.insert curM localImps
 
-  -- 2. BFS from `rootDecls` over `constMap` (O(1) HashMap lookups, zero RBTree->List conversions)
+  -- 2. BFS from `rootDecls` over ALL local constants (traversing through `_private` and `._proof_N`)
   let mut visited : Std.HashSet Name := {}
   let mut queue : Array Name := #[]
   for r in rootDecls do
@@ -183,24 +168,29 @@ def main (args : List String) : IO Unit := do
           visited := visited.insert dep
           queue := queue.push dep
 
-  -- 3. Partition declarations & modules
+  -- 3. Partition non-internal declarations into live vs dead, while marking modules live if ANY
+  --    constant (public or `_private`) in that module was reached!
   let mut liveLocalDecls : Array Name := #[]
   let mut deadLocalDecls : Array Name := #[]
   let mut termLiveMods : Std.HashSet Name := {}
+  let mut totalNonInternal : Nat := 0
 
   for (n, m) in constMod.toArray do
     if visited.contains n then
-      liveLocalDecls := liveLocalDecls.push n
       termLiveMods := termLiveMods.insert m
+      if !n.isInternal then
+        totalNonInternal := totalNonInternal + 1
+        liveLocalDecls := liveLocalDecls.push n
     else
-      deadLocalDecls := deadLocalDecls.push n
+      if !n.isInternal then
+        totalNonInternal := totalNonInternal + 1
+        deadLocalDecls := deadLocalDecls.push n
 
   let mut deadMods : Array Name := #[]
   for m in modOrder do
     unless termLiveMods.contains m do
       deadMods := deadMods.push m
 
-  -- 4. Stream JSON directly to buffered file handle (O(1) string memory)
   let h ← IO.FS.Handle.mk outPath .write
   h.putStrLn "{"
   h.putStrLn s!"  \"root_module\": \"{jsonEscape rootModStr}\","
@@ -209,7 +199,7 @@ def main (args : List String) : IO Unit := do
   h.putStrLn s!"  \"live_local_modules\": {modOrder.size},"
   h.putStrLn s!"  \"term_live_local_modules\": {termLiveMods.size},"
   h.putStrLn s!"  \"dead_local_modules\": {deadMods.size},"
-  h.putStrLn s!"  \"total_local_decls\": {constMod.size},"
+  h.putStrLn s!"  \"total_local_decls\": {totalNonInternal},"
   h.putStrLn s!"  \"live_local_decls\": {liveLocalDecls.size},"
   h.putStrLn s!"  \"dead_local_decls\": {deadLocalDecls.size},"
 
@@ -246,7 +236,7 @@ def main (args : List String) : IO Unit := do
     let mut depArr : Array String := #[]
     if let some c := ci? then
       for dep in c.getUsedConstantsAsSet do
-        if dep != n && visited.contains dep then
+        if dep != n && !dep.isInternal && visited.contains dep then
           depArr := depArr.push s!"\"{jsonEscape dep.toString}\""
     let depStr := String.intercalate ", " depArr.toList
     let comma := if i + 1 < liveLocalDecls.size then "," else ""
@@ -255,6 +245,5 @@ def main (args : List String) : IO Unit := do
   h.putStrLn "}"
   h.flush
 
-  -- Keep regionPin referenced past flush
   if regionPin.isEmpty then pure ()
-  IO.println s!"Wrote {outPath}: imported_mods={modOrder.size}, term_live_mods={termLiveMods.size}/{modOrder.size}, live_decls={liveLocalDecls.size}/{constMod.size} (dead_decls={deadLocalDecls.size})"
+  IO.println s!"Wrote {outPath}: imported_mods={modOrder.size}, term_live_mods={termLiveMods.size}/{modOrder.size}, live_decls={liveLocalDecls.size}/{totalNonInternal} (dead_decls={deadLocalDecls.size})"

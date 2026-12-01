@@ -2,49 +2,49 @@
 
 - **Root Module:** `Main`
 - **Compiled Modules in `Main` Import Cone:** `401` / `401`
-- **Delaborated Mathematical Declarations:** `10,265`
-- **Reachable Kernel Constants in `Main` Cone:** `11,487`
+- **Delaborated Mathematical Declarations:** `11,305`
+- **Reachable Kernel Constants in `Main` Cone:** `15,855`
 
 ## Pillar Overview
 
 | Pillar | Modules | Mathematical Declarations | Reachable Kernel Constants |
 |---|---:|---:|---:|
-| `Lib.Adelic` | 42 | 926 | 1264 |
-| `Lib.Analytic` | 2 | 41 | 61 |
-| `Lib.CM` | 7 | 185 | 298 |
-| `Lib.ClassField` | 36 | 741 | 1003 |
-| `Lib.Cohomology` | 16 | 804 | 8 |
-| `Lib.Cyclotomic` | 2 | 39 | 63 |
-| `Lib.DiscreteSeries` | 25 | 731 | 975 |
-| `Lib.GLn` | 6 | 133 | 151 |
-| `Lib.GaloisRep` | 17 | 187 | 296 |
-| `Lib.General` | 51 | 1009 | 1003 |
-| `Lib.LocalGL` | 10 | 259 | 371 |
-| `Lib.PadicComparison` | 7 | 218 | 1 |
-| `Lib.PadicHodge` | 17 | 507 | 717 |
-| `Lib.Shimura` | 27 | 519 | 167 |
-| `Lib.SiegelWeil` | 9 | 167 | 248 |
-| `Lib.Weil` | 41 | 1097 | 1339 |
+| `Lib.Adelic` | 42 | 957 | 1338 |
+| `Lib.Analytic` | 2 | 42 | 64 |
+| `Lib.CM` | 7 | 191 | 321 |
+| `Lib.ClassField` | 36 | 757 | 1068 |
+| `Lib.Cohomology` | 16 | 903 | 1297 |
+| `Lib.Cyclotomic` | 2 | 39 | 64 |
+| `Lib.DiscreteSeries` | 25 | 756 | 1028 |
+| `Lib.GLn` | 6 | 163 | 200 |
+| `Lib.GaloisRep` | 17 | 216 | 343 |
+| `Lib.General` | 51 | 1121 | 1398 |
+| `Lib.LocalGL` | 10 | 271 | 402 |
+| `Lib.PadicComparison` | 7 | 245 | 348 |
+| `Lib.PadicHodge` | 17 | 669 | 1020 |
+| `Lib.Shimura` | 27 | 848 | 1271 |
+| `Lib.SiegelWeil` | 9 | 171 | 256 |
+| `Lib.Weil` | 41 | 1131 | 1408 |
 | `Main` | 1 | 5 | 5 |
-| `New.Columns` | 4 | 116 | 159 |
-| `New.Core` | 1 | 9 | 10 |
-| `New.Curve` | 2 | 51 | 66 |
-| `New.Data` | 1 | 211 | 309 |
-| `New.DiscreteSeries` | 2 | 52 | 79 |
-| `New.Endgame` | 1 | 30 | 37 |
-| `New.Exchange` | 8 | 232 | 339 |
-| `New.Filling` | 18 | 554 | 756 |
-| `New.Forms` | 1 | 19 | 23 |
-| `New.Lift` | 4 | 140 | 0 |
+| `New.Columns` | 4 | 126 | 179 |
+| `New.Core` | 1 | 10 | 11 |
+| `New.Curve` | 2 | 52 | 69 |
+| `New.Data` | 1 | 231 | 340 |
+| `New.DiscreteSeries` | 2 | 55 | 84 |
+| `New.Endgame` | 1 | 30 | 38 |
+| `New.Exchange` | 8 | 238 | 364 |
+| `New.Filling` | 18 | 563 | 784 |
+| `New.Forms` | 1 | 19 | 24 |
+| `New.Lift` | 4 | 156 | 218 |
 | `New.Main` | 1 | 11 | 24 |
-| `New.Patching` | 1 | 8 | 17 |
-| `New.RealPlace` | 8 | 278 | 375 |
-| `New.Rows` | 10 | 241 | 309 |
-| `New.Seesaw` | 9 | 360 | 461 |
-| `New.Selmer` | 8 | 217 | 319 |
+| `New.Patching` | 1 | 9 | 18 |
+| `New.RealPlace` | 8 | 288 | 395 |
+| `New.Rows` | 10 | 256 | 339 |
+| `New.Seesaw` | 9 | 370 | 509 |
+| `New.Selmer` | 8 | 236 | 378 |
 | `New.SiegelWeil` | 1 | 7 | 11 |
-| `New.Trace` | 3 | 65 | 88 |
-| `New.TwistedHecke` | 1 | 92 | 131 |
+| `New.Trace` | 3 | 67 | 96 |
+| `New.TwistedHecke` | 1 | 92 | 139 |
 | `Statements` | 1 | 4 | 4 |
 
 ## Lib.Adelic
@@ -79,7 +79,7 @@ theorem ψf_eq.{u_1} {E : Type u_1} [Field E] [NumberField E] (a : E) : (ψf E) 
 
 ### `Lib.Adelic.Adeles.AdeleIdempotent` (`src/Lib/Adelic/Adeles/AdeleIdempotent.lean`)
 - **Imports (2):** `Lib.Adelic.Adeles.CoprimeValuation`, `Lib.General.Analysis.OstrowskiTaussky`
-- **Declarations:** `41` theorems/lemmas, `1` definitions/inductives (`57` reachable kernel constants)
+- **Declarations:** `43` theorems/lemmas, `1` definitions/inductives (`59` reachable kernel constants)
 ```lean
 def idem.{u_1} {E : Type u_1} [Field E] [NumberField E] (S : Set (FinPlace E)) : 𝔸f E -- L64
 theorem residue_eq_iff_valuation_sub_lt_one.{u_2, u_3} {F : Type u_2} {Γ : Type u_3} [Field F] [LinearOrderedCommGroupWithZero Γ] {v : Valuation F Γ} {a b : ↥v.valuationSubring} : (IsLocalRing.residue ↥v.valuationSubring) a = (IsLocalRing.residue ↥v.valuationSubring) b ↔ v (↑a - ↑b) < 1 -- L8
@@ -88,7 +88,7 @@ theorem isOpen_v_lt.{u_1} {E : Type u_1} [Field E] [NumberField E] (w : FinPlace
 theorem algebraMap_ResField_surjective.{u_1} {E : Type u_1} [Field E] [NumberField E] (w : FinPlace E) : Function.Surjective ⇑(algebraMap (NumberField.RingOfIntegers E) (ResField w)) -- L12
 theorem card_ResField.{u_1} {E : Type u_1} [Field E] [NumberField E] (w : FinPlace E) : Nat.card (ResField w) = w.q -- L13
 theorem compactSpace_LocInt.{u_1} {E : Type u_1} [Field E] [NumberField E] (w : FinPlace E) : CompactSpace ↥(LocInt w) -- L16
--- ... (+35 additional declarations in src/Lib/Adelic/Adeles/AdeleIdempotent.lean)
+-- ... (+37 additional declarations in src/Lib/Adelic/Adeles/AdeleIdempotent.lean)
 ```
 
 ### `Lib.Adelic.Adeles.AdeleSelfDual` (`src/Lib/Adelic/Adeles/AdeleSelfDual.lean`)
@@ -103,22 +103,22 @@ theorem isDualFamily_ratMatrices.{u_1, u_2, u_3} {E : Type u_1} {m : Type u_2} {
 
 ### `Lib.Adelic.Adeles.AdelicModulus` (`src/Lib/Adelic/Adeles/AdelicModulus.lean`)
 - **Imports (5):** `Lib.Adelic.Adeles.RationalPoints`, `Lib.Adelic.Unitary.SpaceGram`, `Lib.ClassField.HeckeL.EulerProduct`, `Lib.General.Algebra.GeneralisedIndex`, `Lib.Weil.DualPair.Kronecker`
-- **Declarations:** `18` theorems/lemmas, `2` definitions/inductives (`21` reachable kernel constants)
+- **Declarations:** `21` theorems/lemmas, `2` definitions/inductives (`27` reachable kernel constants)
 ```lean
 def ideleAbs.{u_1} {E : Type u_1} [Field E] [NumberField E] : (𝔸 E)ˣ →* ℝ -- L37
 def finIdeleAbs.{u_1} {E : Type u_1} [Field E] [NumberField E] : (𝔸f E)ˣ →* ℝ -- L53
+theorem card_selfAdjoint.{u_1} {k : Type u_1} [Field k] [StarRing k] [Finite k] {i : k} (a : i * i = -1) (h : star i ≠ i) : Nat.card ↥(selfAdjoint k) ^ 2 = Nat.card k ∧ Nat.card ↥(selfAdjoint k) % 4 = 3 -- L22
+theorem StablyUnram.exists_sq_eq_q_of_inert.{u_1} {E : Type u_1} [Field E] [NumberField E] [NumberField.IsCMField E] [StablyUnram E] {w : FinPlace E} (h : star w = w) : ∃ r, r ^ 2 = w.q ∧ r % 4 = 3 -- L26
 theorem isSplit_of_q_prime.{u_1} {E : Type u_1} [Field E] [NumberField E] [NumberField.IsCMField E] [StablyUnram E] {w : FinPlace E} (h : Nat.Prime w.q) : w.IsSplit -- L31
+theorem ideleAbs_nonneg_and_ne_zero.{u_1} {E : Type u_1} [Field E] [NumberField E] {x : (𝔸 E)ˣ} : 0 ≤ ideleAbs x ∧ ideleAbs x ≠ 0 -- L38
 theorem ideleAbs_pos.{u_1} {E : Type u_1} [Field E] [NumberField E] {x : (𝔸 E)ˣ} : 0 < ideleAbs x -- L39
 theorem ideleAbs_eq_prod_of_v_eq_one.{u_1} {E : Type u_1} [Field E] [NumberField E] {x : (𝔸 E)ˣ} : (∀ (w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)), Valued.v ((↑x).2 w) = 1) → ideleAbs x = ∏ w, ‖(↑x).1 w‖ ^ 2 -- L40
-theorem continuous_ideleAbs.{u_1} {E : Type u_1} [Field E] [NumberField E] : Continuous ⇑ideleAbs -- L41
-theorem ideleAbs_toAdele.{u_1} {E : Type u_1} [Field E] [NumberField E] [NumberField.IsTotallyComplex E] [PlaceEmbedding E] (x : Eˣ) : ideleAbs ((Units.map ↑toAdele) x) = 1 -- L42
-theorem ideleAbs_star.{u_1} {E : Type u_1} [Field E] [NumberField E] {x : (𝔸 E)ˣ} [NumberField.IsCMField E] : ideleAbs (star x) = ideleAbs x -- L43
--- ... (+12 additional declarations in src/Lib/Adelic/Adeles/AdelicModulus.lean)
+-- ... (+15 additional declarations in src/Lib/Adelic/Adeles/AdelicModulus.lean)
 ```
 
 ### `Lib.Adelic.Adeles.CoprimeValuation` (`src/Lib/Adelic/Adeles/CoprimeValuation.lean`)
 - **Imports (1):** `Lib.General.LinearAlgebra.Base`
-- **Declarations:** `36` theorems/lemmas, `25` definitions/inductives (`79` reachable kernel constants)
+- **Declarations:** `38` theorems/lemmas, `25` definitions/inductives (`83` reachable kernel constants)
 ```lean
 inductive PlaceEmbedding.{u_1} (E : Type u_1) [Field E] : Type u_1 -- L4
 def PlaceEmbedding.Φ.{u_1} {E : Type u_1} {inst✝ : Field E} [self : PlaceEmbedding E] : NumberField.InfinitePlace E → E →+* ℂ -- L5
@@ -128,7 +128,7 @@ theorem PlaceEmbedding.mk_Φ.{u_1} {E : Type u_1} {inst✝ : Field E} [self : Pl
 theorem CMType.toIsCMField.{u_1} {E : Type u_1} {inst✝ : Field E} [self : CMType E] : NumberField.IsCMField E -- L10
 theorem CMType.toNumberField.{u_1} {E : Type u_1} {inst✝ : Field E} [self : CMType E] : NumberField E -- L10
 theorem toAdele_apply_snd.{u_1} {E : Type u_1} [Field E] [NumberField E] [PlaceEmbedding E] (x : E) : (toAdele x).2 = (algebraMap E (𝔸f E)) x -- L15
--- ... (+53 additional declarations in src/Lib/Adelic/Adeles/CoprimeValuation.lean)
+-- ... (+55 additional declarations in src/Lib/Adelic/Adeles/CoprimeValuation.lean)
 ```
 
 ### `Lib.Adelic.Adeles.ExtensionByZero` (`src/Lib/Adelic/Adeles/ExtensionByZero.lean`)
@@ -146,7 +146,7 @@ theorem adeleOfLocal_evalPlaces {E : Type} [Field E] [NumberField E] (P : Finset
 
 ### `Lib.Adelic.Adeles.FinitePlaceDensity` (`src/Lib/Adelic/Adeles/FinitePlaceDensity.lean`)
 - **Imports (3):** `Lib.Adelic.Adeles.ExtensionByZero`, `Lib.DiscreteSeries.Bruhat.BigCell`, `Lib.SiegelWeil.Mass.TorusMajorant`
-- **Declarations:** `36` theorems/lemmas, `9` definitions/inductives (`60` reachable kernel constants)
+- **Declarations:** `37` theorems/lemmas, `9` definitions/inductives (`61` reachable kernel constants)
 ```lean
 def integralOff {E : Type} [Field E] [NumberField E] (S : Finset (FinPlace E)) : Subring (𝔸f E) -- L9
 def ratToPlaces {E : Type} [Field E] [NumberField E] (S : Finset (FinPlace E)) : E →+* LocProd S -- L10
@@ -156,27 +156,27 @@ theorem mem_integralOff {E : Type} [Field E] [NumberField E] (S : Finset (FinPla
 theorem isOpen_integralOff {E : Type} [Field E] [NumberField E] (S : Finset (FinPlace E)) : IsOpen ↑(integralOff S) -- L13
 theorem adeleOfLocal_mem_integralOff {E : Type} [Field E] [NumberField E] (S : Finset (FinPlace E)) (x : LocProd S) : (adeleOfLocal S) x ∈ integralOff S -- L15
 theorem adeleOfLocal_evalPlaces_mul {E : Type} [Field E] [NumberField E] (S : Finset (FinPlace E)) (a : LocProd S) (b : 𝔸f E) : (adeleOfLocal S) ((evalPlaces S) b * a) = b * (adeleOfLocal S) a -- L16
--- ... (+37 additional declarations in src/Lib/Adelic/Adeles/FinitePlaceDensity.lean)
+-- ... (+38 additional declarations in src/Lib/Adelic/Adeles/FinitePlaceDensity.lean)
 ```
 
 ### `Lib.Adelic.Adeles.IdeleHilbert90` (`src/Lib/Adelic/Adeles/IdeleHilbert90.lean`)
 - **Imports (1):** `Lib.GaloisRep.Hilbert90.TameDescent`
-- **Declarations:** `14` theorems/lemmas, `5` definitions/inductives (`26` reachable kernel constants)
+- **Declarations:** `18` theorems/lemmas, `5` definitions/inductives (`33` reachable kernel constants)
 ```lean
 def letterMinor.{u_1, u_2, u_3, u_4} {Φ : Type u_1} {l : Type u_2} {n : Type u_3} {n' : Type u_4} [Fintype l] (τ : Φ) (i : l → n') (j : l → n) : MvPolynomial (Φ × n' × n) ℂ -- L5
 def trivialHecke (q m : ℕ) (X : ℂ) : ℂ -- L7
 def heckePolyCoeff.{u_1, u_2} {n : Type u_1} {k : Type u_2} [Field k] (X : ℂ) (U : Submodule k (n → k)) : ℂ -- L8
 def adeleAlgebra.{u_1, u_2} {K : Type u_1} {L : Type u_2} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L] : Algebra (𝔸f K) (𝔸f L) -- L31
+theorem letterMinor_ne_zero.{u_1, u_2, u_3, u_4} {Φ : Type u_4} {l : Type u_1} {n : Type u_3} {n' : Type u_2} [Fintype l] (τ : Φ) (i : l → n') (j : l → n) (hi : Function.Injective i) (hc : Function.Injective j) : letterMinor τ i j ≠ 0 -- L6
 theorem q_binomial_submodule.{u_1, u_2} (n : Type u_1) (k : Type u_2) [Finite n] [Field k] [Finite k] (W : Submodule k (n → k)) (X : ℂ) : ∑ U with U ≤ W, heckePolyCoeff X U = trivialHecke (Nat.card k) (Module.finrank k (SubmoduleElem W)) X -- L9
-theorem adeleMap_adeleMap.{u_1, u_2, u_3} {K : Type u_2} {L : Type u_1} {M : Type u_3} [Field K] [NumberField K] [Field L] [Field M] [NumberField M] (g : L →+* M) (f : K →+* L) [NumberField L] (x : 𝔸f K) : (adeleMap g) ((adeleMap f) x) = (adeleMap (g.comp f)) x -- L20
-theorem adeleMap_id.{u_1} {K : Type u_1} [Field K] [NumberField K] (x : 𝔸f K) : (adeleMap (RingHom.id K)) x = x -- L21
-theorem FinPlace.comap_surjective.{u_1, u_2} {K : Type u_2} {L : Type u_1} [Field K] [Field L] (f : K →+* L) : Function.Surjective (FinPlace.comap f) -- L23
--- ... (+11 additional declarations in src/Lib/Adelic/Adeles/IdeleHilbert90.lean)
+theorem exists_ideal_pow_eq_span_singleton.{u_1} {F : Type u_1} [Field F] [NumberField F] (I : Ideal (NumberField.RingOfIntegers F)) : ∃ n, n ≠ 0 ∧ ∃ y, I ^ n = Ideal.span {y} -- L11
+theorem exists_pow_eq_span_inv_lt.{u_1} {K : Type u_1} [Field K] [NumberField K] {w : Ideal (NumberField.RingOfIntegers K)} {r : ℝ} (h : 1 < Ideal.absNorm w) (r0 : 0 < r) : ∃ a, (∃ k, w ^ k = Ideal.span {a}) ∧ ¬IsUnit a ∧ ∀ (σ : K →+* ℂ), ‖σ ↑a‖⁻¹ < r -- L12
+-- ... (+15 additional declarations in src/Lib/Adelic/Adeles/IdeleHilbert90.lean)
 ```
 
 ### `Lib.Adelic.Adeles.LocalComponents` (`src/Lib/Adelic/Adeles/LocalComponents.lean`)
 - **Imports (1):** `Lib.Adelic.Unitary.SpaceDefs`
-- **Declarations:** `31` theorems/lemmas, `4` definitions/inductives (`36` reachable kernel constants)
+- **Declarations:** `34` theorems/lemmas, `4` definitions/inductives (`56` reachable kernel constants)
 ```lean
 def Set.conjClosure.{u_1} {E : Type u_1} [Field E] [NumberField E] [NumberField.IsCMField E] (S : Set (FinPlace E)) : Set (FinPlace E) -- L12
 def Set.IsConjDisjoint.{u_1} {E : Type u_1} [Field E] [NumberField E] [NumberField.IsCMField E] (S : Set (FinPlace E)) : Prop -- L14
@@ -186,7 +186,7 @@ theorem exists_congruenceGL_subset.{u_1, u_2} {E : Type u_1} [Field E] [NumberFi
 theorem map_evalAt_cutGL.{u_1, u_2} {E : Type u_1} [Field E] [NumberField E] {n : Type u_2} [Fintype n] (w : FinPlace E) (S : Set (FinPlace E)) [Decidable (w ∈ S)] (g : GL n (𝔸f E)) : (Matrix.GeneralLinearGroup.map (evalAt w)) ((cutGL ⋯) g) = if w ∈ S then (Matrix.GeneralLinearGroup.map (evalAt w)) g else 1 -- L7
 theorem mem_intGL_Ô.{u_1, u_2} {E : Type u_1} [Field E] [NumberField E] {n : Type u_2} [Fintype n] {g : GL n (𝔸f E)} : g ∈ intGL n (Ô E) ↔ ∀ (w : FinPlace E), (Matrix.GeneralLinearGroup.map (evalAt w)) g ∈ Kw n w -- L8
 theorem isOpen_Kw.{u_1, u_2} {E : Type u_1} [Field E] [NumberField E] {n : Type u_2} [Fintype n] (w : FinPlace E) : (Kw n w).IsOpen -- L9
--- ... (+27 additional declarations in src/Lib/Adelic/Adeles/LocalComponents.lean)
+-- ... (+30 additional declarations in src/Lib/Adelic/Adeles/LocalComponents.lean)
 ```
 
 ### `Lib.Adelic.Adeles.MatrixApprox` (`src/Lib/Adelic/Adeles/MatrixApprox.lean`)
@@ -216,17 +216,17 @@ theorem IsDualFamily.sum_le_of_fourier.{u_1} {E : Type u_1} [Field E] [NumberFie
 
 ### `Lib.Adelic.Adeles.RationalPoints` (`src/Lib/Adelic/Adeles/RationalPoints.lean`)
 - **Imports (2):** `Lib.Adelic.Unitary.SpaceDefs`, `Lib.General.Analysis.FundamentalDomain`
-- **Declarations:** `29` theorems/lemmas, `6` definitions/inductives (`46` reachable kernel constants)
+- **Declarations:** `31` theorems/lemmas, `6` definitions/inductives (`48` reachable kernel constants)
 ```lean
 def ratAdeles.{u_1} (E : Type u_1) [Field E] [PlaceEmbedding E] [NumberField E] : AddSubgroup (𝔸 E) -- L8
 def ratVectors.{u_1, u_4} (E : Type u_1) [Field E] [PlaceEmbedding E] [NumberField E] (n : Type u_4) : AddSubgroup (n → 𝔸 E) -- L9
 def ratMatrices.{u_1, u_2, u_3} (E : Type u_1) [Field E] [PlaceEmbedding E] [NumberField E] (m : Type u_2) (n : Type u_3) : AddSubgroup (Matrix m n (𝔸 E)) -- L10
 def HasFundDomain.{u_4, u_5} {B : Type u_4} {I : Type u_5} [AddCommGroup B] [AddCommGroup I] [TopologicalSpace B] (f : I →+ B) (C : Set B) [MeasureTheory.MeasureSpace B] : Prop -- L11
 theorem Φ_eq_or.{u_1} {E : Type u_1} [Field E] [PlaceEmbedding E] (φ : E →+* ℂ) : Φ (NumberField.InfinitePlace.mk φ) = φ ∨ star (Φ (NumberField.InfinitePlace.mk φ)) = φ -- L6
-theorem IsCovolOneLattice.toIsProbabilityMeasure.{u_4} {B : Type u_4} {inst✝ : AddCommGroup B} {inst✝¹ : TopologicalSpace B} {inst✝² : MeasureTheory.MeasureSpace B} {Λ : AddSubgroup B} [self : IsCovolOneLattice Λ] : MeasureTheory.IsProbabilityMeasure (Λ.qms MeasureTheory.volume) -- L12
-theorem IsCovolOneLattice.exists_compact_cover.{u_4} {B : Type u_4} {inst✝ : AddCommGroup B} {inst✝¹ : TopologicalSpace B} {inst✝² : MeasureTheory.MeasureSpace B} (Λ : AddSubgroup B) [self : IsCovolOneLattice Λ] : Λ.Cocpt -- L12
 theorem IsCovolOneLattice.toCompactSpace.{u_4} {B : Type u_4} {inst✝ : AddCommGroup B} {inst✝¹ : TopologicalSpace B} {inst✝² : MeasureTheory.MeasureSpace B} {Λ : AddSubgroup B} [self : IsCovolOneLattice Λ] : CompactSpace (B ⧸ Λ) -- L12
--- ... (+27 additional declarations in src/Lib/Adelic/Adeles/RationalPoints.lean)
+theorem IsCovolOneLattice.exists_compact_cover.{u_4} {B : Type u_4} {inst✝ : AddCommGroup B} {inst✝¹ : TopologicalSpace B} {inst✝² : MeasureTheory.MeasureSpace B} (Λ : AddSubgroup B) [self : IsCovolOneLattice Λ] : Λ.Cocpt -- L12
+theorem IsCovolOneLattice.toDiscreteTopology.{u_4} {B : Type u_4} {inst✝ : AddCommGroup B} {inst✝¹ : TopologicalSpace B} {inst✝² : MeasureTheory.MeasureSpace B} {Λ : AddSubgroup B} [self : IsCovolOneLattice Λ] : DiscreteTopology ↥Λ -- L12
+-- ... (+29 additional declarations in src/Lib/Adelic/Adeles/RationalPoints.lean)
 ```
 
 ### `Lib.Adelic.Cartan.ProjectiveModules` (`src/Lib/Adelic/Cartan/ProjectiveModules.lean`)
@@ -245,7 +245,7 @@ theorem DiscreteModule.exists_permModule_isHigmanProjective (R : Type) {G : Type
 
 ### `Lib.Adelic.CuspForms.AlgebraicForms` (`src/Lib/Adelic/CuspForms/AlgebraicForms.lean`)
 - **Imports (2):** `Lib.Adelic.CuspForms.WeightParameter`, `Lib.Weil.Unramified.SphericalHecke`
-- **Declarations:** `11` theorems/lemmas, `2` definitions/inductives (`14` reachable kernel constants)
+- **Declarations:** `11` theorems/lemmas, `2` definitions/inductives (`16` reachable kernel constants)
 ```lean
 def Space.toAlgForm {E n : Type} [Field E] [CMType E] [Fintype n] {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e : NumberField.InfinitePlace E → ℤ} {l : NumberField.InfinitePlace E → n → ℤ} {s : n → ℤˣ} (V : Space E n s) [i : V.IsStd] (h : IsHCParam κ e l) : V.Form (typeKernel l s) ≃ₗ[ℂ] SubmoduleElem (AlgForm n κ e) -- L19
 def Space.algFormEquiv {E n : Type} [Field E] [CMType E] [Fintype n] {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e : NumberField.InfinitePlace E → ℤ} {l : NumberField.InfinitePlace E → n → ℤ} {s : n → ℤˣ} (V : Space E n s) [i : V.IsStd] (h : IsHCParam κ e l) (K : Subgroup (Gf E n)) : SubmoduleElem (levelSpace (algFormRep κ e) K) ≃ₗ[ℂ] SubmoduleElem (levelSpace (V.formRep (typeKernel l s)) K) -- L23
@@ -275,7 +275,7 @@ theorem hasHeckePolyAt_of_mem_eigenformsAt {E n : Type} [Field E] [CMType E] [Fi
 
 ### `Lib.Adelic.CuspForms.ClassReps` (`src/Lib/Adelic/CuspForms/ClassReps.lean`)
 - **Imports (2):** `Lib.Adelic.Landherr.WeakApprox`, `Lib.GLn.SchurModule.WeightRepBasic`
-- **Declarations:** `14` theorems/lemmas, `4` definitions/inductives (`20` reachable kernel constants)
+- **Declarations:** `14` theorems/lemmas, `4` definitions/inductives (`21` reachable kernel constants)
 ```lean
 def GaugeLe {E n : Type} [Field E] [CMType E] [Fintype n] {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e : NumberField.InfinitePlace E → ℤ} {p : ℕ} [Fact (Nat.Prime p)] (d : Gf E n) [ι : PadicPlace p] (c : ℝ) (φ : SubmoduleElem (AlgForm n κ e)) : Prop -- L15
 def embValRing {p : ℕ} [Fact (Nat.Prime p)] [ι : PadicPlace p] : ValuationSubring ℂ -- L16
@@ -290,7 +290,7 @@ theorem weylGauge_mul {E n : Type} [Field E] [CMType E] [Fintype n] {κ : Number
 
 ### `Lib.Adelic.CuspForms.CuspStep` (`src/Lib/Adelic/CuspForms/CuspStep.lean`)
 - **Imports (2):** `Lib.Adelic.CuspForms.Petersson`, `Lib.Weil.MixedModel.AdaptedSplitting`
-- **Declarations:** `4` theorems/lemmas, `2` definitions/inductives (`14` reachable kernel constants)
+- **Declarations:** `4` theorems/lemmas, `2` definitions/inductives (`15` reachable kernel constants)
 ```lean
 def Reduction.IsIntBounded.{u_1, u_2} {n : Type u_1} [Fintype n] {E : Type u_2} [Field E] [CMType E] (r' : ℝ) (a' : Matrix n n (𝔸 E)) : Prop -- L16
 def cuspConst (E n : Type) [Field E] [CMType E] [Fintype n] (N : ℕ) : ℝ -- L21
@@ -317,7 +317,7 @@ theorem levelSpace_smoothFormRep_apply.{u_1, u_2, u_3} {G : Type u_1} {Γ : Type
 
 ### `Lib.Adelic.CuspForms.LevelForms` (`src/Lib/Adelic/CuspForms/LevelForms.lean`)
 - **Imports (5):** `Lib.Adelic.CuspForms.ClassReps`, `Lib.Adelic.CuspForms.SmoothFormPairing`, `Lib.DiscreteSeries.FlenstedJensen.TailBounds`, `Lib.General.LinearAlgebra.BlockMatrices`, `Lib.Weil.Unramified.UniformiserScalar`
-- **Declarations:** `41` theorems/lemmas, `26` definitions/inductives (`87` reachable kernel constants)
+- **Declarations:** `42` theorems/lemmas, `26` definitions/inductives (`93` reachable kernel constants)
 ```lean
 def mixedWeight.{u_1, u_2} {Φ : Type u_1} (n : Type u_2) [Fintype n] (kp km : Φ → ℕ → ℕ) (τ : Φ) (i : ℕ) : ℕ -- L11
 inductive PolyRep.MixedCartanEmbedding {Φ : Type} (n : Type) [Fintype Φ] [Fintype n] (kp km l : Φ → ℕ → ℕ) : Type -- L12
@@ -327,7 +327,7 @@ theorem PolyRep.MixedCartanEmbedding.hasLeftInv {Φ n : Type} [Fintype Φ] [Fint
 theorem PolyRep.MixedCartanEmbedding.gram_eq {Φ n : Type} [Fintype Φ] [Fintype n] {kp km l : Φ → ℕ → ℕ} (self : PolyRep.MixedCartanEmbedding n kp km l) : self.matrix.transpose * Matrix.kroneckerMap (fun x1 x2 ↦ x1 * x2) (weylGram (fun x ↦ n) kp) (weylGram (fun x ↦ n) km) * self.matrix = weylGram (fun x ↦ n) l -- L15
 theorem PolyRep.MixedCartanEmbedding.top {Φ n : Type} [Fintype Φ] [Fintype n] {kp km l : Φ → ℕ → ℕ} (self : PolyRep.MixedCartanEmbedding n kp km l) (R : Type) [Field R] [CharZero R] : let v := fun {κ} p ↦ weylEval (fun x ↦ n) κ (permArray fun x a ↦ p ((Fintype.equivFin n) a)); (self.matrix.map Int.cast).mulVec (v Fin.val) = (Matrix.vecMulVec (v fun x ↦ ↑x.rev) (v Fin.val)).vec -- L16
 theorem PolyRep.MixedCartanEmbedding.intertwines {Φ n : Type} [Fintype Φ] [Fintype n] {kp km l : Φ → ℕ → ℕ} (self : PolyRep.MixedCartanEmbedding n kp km l) {R : Type} [Field R] [CharZero R] (g : Φ → GL n R) (v : WeylIndexFam (fun x ↦ n) l → R) : (self.matrix.map Int.cast).mulVec (((weylRep l fun x ↦ -↑(∑ i ∈ Finset.Ico 1 (Fintype.card n), km x i)) g).mulVec v) = (Matrix.kroneckerMap (fun x1 x2 ↦ x1 * x2) (schur kp fun x ↦ ↑(g x)) (schur km fun τ ↦ (↑(g τ)⁻¹).tr... -- L19
--- ... (+59 additional declarations in src/Lib/Adelic/CuspForms/LevelForms.lean)
+-- ... (+60 additional declarations in src/Lib/Adelic/CuspForms/LevelForms.lean)
 ```
 
 ### `Lib.Adelic.CuspForms.Petersson` (`src/Lib/Adelic/CuspForms/Petersson.lean`)
@@ -345,7 +345,7 @@ theorem Space.inner_formRep {E n : Type} [Field E] [CMType E] [Fintype n] {s : n
 
 ### `Lib.Adelic.CuspForms.RealConvolution` (`src/Lib/Adelic/CuspForms/RealConvolution.lean`)
 - **Imports (3):** `Lib.Adelic.Reduction.Defs`, `Lib.Adelic.Transference.MassBasic`, `Lib.DiscreteSeries.Rigidity.KernelFixes`
-- **Declarations:** `27` theorems/lemmas, `3` definitions/inductives (`39` reachable kernel constants)
+- **Declarations:** `27` theorems/lemmas, `3` definitions/inductives (`40` reachable kernel constants)
 ```lean
 def Space.rapidFunctions {E n : Type} [Field E] [CMType E] [Fintype n] {s : n → ℤˣ} {V : Space E n s} : Subrepresentation (finRightRep E s) -- L33
 def bumpProduct.{u_1} {E : Type u_1} {n : Type} [Field E] [CMType E] [Fintype n] {s : n → ℤˣ} (α : NumberField.InfinitePlace E → SubmoduleElem (Bumps s)) : CompactlySupportedContinuousMap (GInf E s) ℂ -- L72
@@ -372,21 +372,22 @@ theorem Space.exists_kernel_form {E n : Type} [Field E] [CMType E] [Fintype n] {
 
 ### `Lib.Adelic.CuspForms.SmoothFormPairing` (`src/Lib/Adelic/CuspForms/SmoothFormPairing.lean`)
 - **Imports (3):** `Lib.Adelic.CuspForms.RealConvolution`, `Lib.GLn.SchurModule.WeightRepBasic`, `Lib.Weil.Unramified.SphericalHecke`
-- **Declarations:** `5` theorems/lemmas, `3` definitions/inductives (`10` reachable kernel constants)
+- **Declarations:** `6` theorems/lemmas, `3` definitions/inductives (`11` reachable kernel constants)
 ```lean
 def Space.forms {E n : Type} [Field E] [CMType E] [Fintype n] (V : Space E n 1) (κ : Weight E) : Submodule ℂ (Gf E n → WeylIndex n κ.1 → ℂ) -- L12
 def Space.formTranslation {E n : Type} [Field E] [CMType E] [Fintype n] (V : Space E n 1) (κ : Weight E) : Representation ℂ (Gf E n) ↥(V.forms κ) -- L13
 def smoothPairing {E n : Type} [Field E] [CMType E] [Fintype n] {V : Space E n 1} {κ : Weight E} {σ : ℂ →+* ℂ} (B : (WeylIndex n κ.1 → ℂ) →ₛₗ[σ] (WeylIndex n κ.1 → ℂ) →ₗ[ℂ] ℂ) (hB : ∀ (γ : ↥(U V.J)) (v v' : WeylIndex n κ.1 → ℂ), (B (((Space.weightRep κ.1 κ.2 V) γ) v)) (((Space.weightRep κ.1 κ.2 V) γ) v') = (B v) v') : SubmoduleElem (V.forms κ) →ₛₗ[σ] SubmoduleElem (V.forms κ) →ₗ[ℂ] ℂ -- L17
 theorem sub_one_mem_span_iff_atPlace {E n : Type} [Field E] [NumberField E] [NumberField.IsCMField E] [Fintype n] {a : NumberField.RingOfIntegers E} {g : Gf E n} {i j : n} (hg : g ∈ Kf E n) : (↑↑g - 1) i j ∈ ↥(Ô E) ∙ (algebraMap (NumberField.RingOfIntegers E) (𝔸f E)) a ↔ ∀ (u : FinPlace E), a ∈ u.asIdeal → Valued.v ((↑((Gf.atPlace u) g) - 1) i j) ≤ (IsDedekindDomain.HeightOneSpectrum.intValuation u) a -- L7
 theorem inf_supportedOn_le_principalLevel {E n : Type} [Field E] [NumberField E] [NumberField.IsCMField E] [Fintype n] {a : NumberField.RingOfIntegers E} {S : Set (FinPlace E)} (h : ∀ w ∈ S, a ∉ w.asIdeal ∧ a ∉ (star w).asIdeal) : Kf E n ⊓ Gf.supportedOn n S ≤ principalLevel n a -- L8
+theorem block_embFin {n n' : Type} [Fintype n] [Fintype n'] {E : Type} [Field E] [CMType E] (ε : n ⊕ Unit ≃ n') (γ : ↥(U (stdSpace E n).J)) : (U.block ε) ((stdSpace E n).embFin γ, 1) = stdEmbFin ((U.block ε) (γ, 1)) -- L10
 theorem Space.formTranslation_apply_apply_coe {E n : Type} [Field E] [CMType E] [Fintype n] (V : Space E n 1) (κ : Weight E) (g : Gf E n) (c : ↥(V.forms κ)) : ↑(((V.formTranslation κ) g) c) = ((rightRegular ℂ (Gf E n) (WeylIndex n κ.1 → ℂ)) g) ↑c -- L13
 theorem pairing_mem_smoothInvariants {E n : Type} [Field E] [CMType E] [Fintype n] {V : Space E n 1} {κ : Weight E} {σ : ℂ →+* ℂ} {B : (WeylIndex n κ.1 → ℂ) →ₛₗ[σ] (WeylIndex n κ.1 → ℂ) →ₗ[ℂ] ℂ} (hB : ∀ (γ : ↥(U V.J)) (v v' : WeylIndex n κ.1 → ℂ), (B (((Space.weightRep κ.1 κ.2 V) γ) v)) (((Space.weightRep κ.1 κ.2 V) γ) v') = (B v) v') (φ ψ : SubmoduleElem (V.forms κ)) : (fun g ↦ (B (↑φ g)) (↑ψ g)) ∈ smoothInvariants V.Γf -- L15
-theorem smoothPairing_formTranslation {E n : Type} [Field E] [CMType E] [Fintype n] {V : Space E n 1} {κ : Weight E} {σ : ℂ →+* ℂ} {B : (WeylIndex n κ.1 → ℂ) →ₛₗ[σ] (WeylIndex n κ.1 → ℂ) →ₗ[ℂ] ℂ} (hB : ∀ (γ : ↥(U V.J)) (v v' : WeylIndex n κ.1 → ℂ), (B (((Space.weightRep κ.1 κ.2 V) γ) v)) (((Space.weightRep κ.1 κ.2 V) γ) v') = (B v) v') (a : Gf E n) (φ φ' : ↥(V.forms κ)) : ((smoothPairing B hB) (((V.formTranslation κ) a) φ)) (((V.formTranslation κ) a) φ') = ((sm... -- L18
+-- ... (+1 additional declarations in src/Lib/Adelic/CuspForms/SmoothFormPairing.lean)
 ```
 
 ### `Lib.Adelic.CuspForms.WeightParameter` (`src/Lib/Adelic/CuspForms/WeightParameter.lean`)
 - **Imports (2):** `Lib.Adelic.CuspForms.Petersson`, `Lib.GLn.SchurModule.SchurOrthogonality`
-- **Declarations:** `9` theorems/lemmas, `0` definitions/inductives (`12` reachable kernel constants)
+- **Declarations:** `9` theorems/lemmas, `0` definitions/inductives (`13` reachable kernel constants)
 ```lean
 theorem hcParameter_strictAnti {Φ : Type} [Fintype Φ] {κ : Φ → ℕ → ℕ} {e : Φ → ℤ} {N : ℕ} {w : Φ} : StrictAnti (hcParameter κ e N w) -- L6
 theorem isHCParam_hcParameter {Φ : Type} [Fintype Φ] (n : Type) [Fintype n] (κ : Φ → ℕ → ℕ) (e : Φ → ℤ) : IsHCParam κ e fun w i ↦ hcParameter κ e (Fintype.card n) w ↑((Fintype.equivFin n) i) -- L7
@@ -399,23 +400,24 @@ theorem IsHCParam.hasGap {Φ n : Type} [Fintype Φ] [Fintype n] {κ : Φ → ℕ
 
 ### `Lib.Adelic.Hecke.ClassMean` (`src/Lib/Adelic/Hecke/ClassMean.lean`)
 - **Imports (1):** `Lib.General.Measure.SubgroupIntegral`
-- **Declarations:** `21` theorems/lemmas, `5` definitions/inductives (`29` reachable kernel constants)
+- **Declarations:** `23` theorems/lemmas, `5` definitions/inductives (`31` reachable kernel constants)
 ```lean
 def rightStab.{u_1, u_2} {G : Type u_1} {W : Type u_2} [Group G] (f : G → W) : Subgroup G -- L5
 def classIntegral.{u_1, u_2} {G : Type u_1} {W : Type u_2} [Group G] (Γ K : Subgroup G) [AddCommGroup W] [_root_.Module ℚ W] (f : G → W) : W -- L9
 inductive HasFiniteType.{u_1} {G : Type u_1} [Group G] (Γ K : Subgroup G) [TopologicalSpace G] : Prop -- L10
 def smoothInvariants.{u_1, u_2} {G : Type u_1} {W : Type u_2} [Group G] (Γ : Subgroup G) [TopologicalSpace G] : Set (G → W) -- L20
+theorem mem_rightStab.{u_1, u_2} {G : Type u_1} {W : Type u_2} [Group G] {f : G → W} {k : G} : k ∈ rightStab f ↔ ∀ (g : G), f (g * k) = f g -- L7
 theorem HasFiniteType.finite_classes.{u_1} {G : Type u_1} {inst✝ : Group G} {Γ K : Subgroup G} {inst✝¹ : TopologicalSpace G} [self : HasFiniteType Γ K] : Finite (DoubleCoset.Quotient ↑Γ ↑K) -- L11
 theorem HasFiniteType.finite_aut.{u_1} {G : Type u_1} {inst✝ : Group G} {Γ K : Subgroup G} {inst✝¹ : TopologicalSpace G} [self : HasFiniteType Γ K] (g : G) : Finite ↥(classAut Γ K g) -- L12
 theorem HasFiniteType.isOpen.{u_1} {G : Type u_1} {inst✝ : Group G} (Γ : Subgroup G) {K : Subgroup G} {inst✝¹ : TopologicalSpace G} [self : HasFiniteType Γ K] : IsOpen ↑K -- L13
-theorem HasFiniteType.isCompact.{u_1} {G : Type u_1} {inst✝ : Group G} (Γ : Subgroup G) {K : Subgroup G} {inst✝¹ : TopologicalSpace G} [self : HasFiniteType Γ K] : IsCompact ↑K -- L14
--- ... (+18 additional declarations in src/Lib/Adelic/Hecke/ClassMean.lean)
+-- ... (+20 additional declarations in src/Lib/Adelic/Hecke/ClassMean.lean)
 ```
 
 ### `Lib.Adelic.Hecke.ClassSumBounds` (`src/Lib/Adelic/Hecke/ClassSumBounds.lean`)
 - **Imports (6):** `Lib.CM.FormalGroup.FormalHeight`, `Lib.ClassField.HeckeCharacter.LevelModulus`, `Lib.Cohomology.Etale.TestRings`, `Lib.LocalGL.Green.LabelIdempotents`, `Lib.SiegelWeil.Formula.ZeroTermHeight`, `Lib.Weil.Construction.FockThetaFunctions`
-- **Declarations:** `1` theorems/lemmas, `0` definitions/inductives (`1` reachable kernel constants)
+- **Declarations:** `2` theorems/lemmas, `0` definitions/inductives (`2` reachable kernel constants)
 ```lean
+theorem weylGauge_classSum_le_one.{u_1} {E V : Type} [Field E] [CMType E] [Fintype V] {p : ℕ} [Fact (Nat.Prime p)] {κ : NumberField.InfinitePlace E → ℕ → ℕ} {G : Type u_1} [Group G] [TopologicalSpace G] {Γ K : Subgroup G} [HasFiniteType Γ K] {f : G → WeylIndex V κ → ℂ} (g : Gf E V) {e : NumberField.InfinitePlace E → ℤ} {A : ℕ} [PadicPlace p] (hA : ∀ (x : G), Nat.card ↥(classAut Γ K x) ∣ A) {c : ℂ} (h : ∀ (x : G), weylGauge κ e g (c • f x) ≤ 1) : weylGauge κ e g... -- L9
 theorem sqrt_weylNormSq_classSum_le.{u_1} {E V : Type} [Field E] [CMType E] [Fintype V] {κ : NumberField.InfinitePlace E → ℕ → ℕ} {G : Type u_1} [Group G] [TopologicalSpace G] {Γ K : Subgroup G} [HasFiniteType Γ K] {B : ℝ} {f : G → WeylIndex V κ → ℂ} (σ : ℂ ≃+* ℂ) (h : ∀ (x : G), √(weylNormSq (⇑σ ∘ f x)) ≤ B) : √(weylNormSq (⇑σ ∘ classSum Γ K f)) ≤ ↑(Nat.card (DoubleCosets Γ K)) * B -- L10
 ```
 
@@ -441,7 +443,7 @@ theorem Space.weak_approximation.{u_1, u_2} {E : Type u_1} {n : Type u_2} [Field
 
 ### `Lib.Adelic.QuotientMeasure.PeriodicMean` (`src/Lib/Adelic/QuotientMeasure/PeriodicMean.lean`)
 - **Imports (2):** `Lib.DiscreteSeries.CuspKernel.CircleMean`, `Lib.Weil.Construction.SubmoduleNormedSpace`
-- **Declarations:** `9` theorems/lemmas, `3` definitions/inductives (`16` reachable kernel constants)
+- **Declarations:** `9` theorems/lemmas, `3` definitions/inductives (`17` reachable kernel constants)
 ```lean
 def IsContPeriodic.{u_1} {B : Type u_1} [AddCommGroup B] [TopologicalSpace B] (B₀ : AddSubgroup B) (F : B → ℂ) : Prop -- L4
 def IsDualFamily.quotMeasurableSpace.{u_1} {B : Type u_1} [AddCommGroup B] [TopologicalSpace B] (B₀ : AddSubgroup B) : MeasurableSpace (B ⧸ B₀) -- L5
@@ -456,21 +458,21 @@ theorem IsContPeriodic.continuous_out.{u_1} {B : Type u_1} [AddCommGroup B] [Top
 
 ### `Lib.Adelic.QuotientMeasure.Unimodular` (`src/Lib/Adelic/QuotientMeasure/Unimodular.lean`)
 - **Imports (2):** `Lib.DiscreteSeries.CuspKernel.CircleMean`, `Lib.General.Measure.SubgroupIntegral`
-- **Declarations:** `37` theorems/lemmas, `1` definitions/inductives (`62` reachable kernel constants)
+- **Declarations:** `38` theorems/lemmas, `1` definitions/inductives (`64` reachable kernel constants)
 ```lean
 def cosetProdEquiv.{u_1} {G : Type u_1} [Group G] (N : Subgroup G) : (G ⧸ N) × ↥N ≃ G -- L72
-theorem identDistrib_addOrbitMeasure_of_unfold.{u_1, u_2, u_3, u_4, u_5} {H : Type u_1} {X : Type u_2} {Y : Type u_5} [MeasurableSpace H] [MeasurableSpace X] [MeasurableSpace Y] {F : X → Y} [VAdd H X] [MeasurableVAdd₂ H X] {ν : MeasureTheory.Measure H} {μ : MeasureTheory.Measure X} {Z : Type u_3} {L : Type u_4} [MeasurableSpace Z] [MeasurableSpace L] {ρ : MeasureTheory.Measure L} [MeasureTheory.SFinite ρ] [c : HasAddCutoff ν X] {σ : L → H} (s : MeasureTheory.Me... -- L7
 theorem identDistrib_orbitMeasure_of_unfold.{u_1, u_2, u_3, u_4, u_5} {H : Type u_1} {X : Type u_2} {Y : Type u_5} [MeasurableSpace H] [MeasurableSpace X] [MeasurableSpace Y] {F : X → Y} [SMul H X] [MeasurableSMul₂ H X] {ν : MeasureTheory.Measure H} {μ : MeasureTheory.Measure X} {Z : Type u_3} {L : Type u_4} [MeasurableSpace Z] [MeasurableSpace L] {ρ : MeasureTheory.Measure L} [MeasureTheory.SFinite ρ] [c : HasCutoff ν X] {σ : L → H} (s : MeasureTheory.MeasureP... -- L7
+theorem identDistrib_addOrbitMeasure_of_unfold.{u_1, u_2, u_3, u_4, u_5} {H : Type u_1} {X : Type u_2} {Y : Type u_5} [MeasurableSpace H] [MeasurableSpace X] [MeasurableSpace Y] {F : X → Y} [VAdd H X] [MeasurableVAdd₂ H X] {ν : MeasureTheory.Measure H} {μ : MeasureTheory.Measure X} {Z : Type u_3} {L : Type u_4} [MeasurableSpace Z] [MeasurableSpace L] {ρ : MeasureTheory.Measure L} [MeasureTheory.SFinite ρ] [c : HasAddCutoff ν X] {σ : L → H} (s : MeasureTheory.Me... -- L7
 theorem measurePreserving_smul_prod.{u_1, u_2} {H : Type u_1} {X : Type u_2} [MeasurableSpace H] [MeasurableSpace X] [Group H] [MulAction H X] [MeasurableInv H] [MeasurableSMul₂ H X] {ν : MeasureTheory.Measure H} [MeasureTheory.SFinite ν] {μ : MeasureTheory.Measure X} [MeasureTheory.SFinite μ] [MeasureTheory.SMulInvariantMeasure H X μ] {β : X → ENNReal} (m : Measurable β) : MeasureTheory.MeasurePreserving (fun p ↦ p.2 • p.1) ((μ.withDensity β).prod ν) (μ.withDe... -- L13
 theorem measurePreserving_vadd_sum.{u_1, u_2} {H : Type u_1} {X : Type u_2} [MeasurableSpace H] [MeasurableSpace X] [AddGroup H] [AddAction H X] [MeasurableNeg H] [MeasurableVAdd₂ H X] {ν : MeasureTheory.Measure H} [MeasureTheory.SFinite ν] {μ : MeasureTheory.Measure X} [MeasureTheory.SFinite μ] [MeasureTheory.VAddInvariantMeasure H X μ] {β : X → ENNReal} (m : Measurable β) : MeasureTheory.MeasurePreserving (fun p ↦ p.2 +ᵥ p.1) ((μ.withDensity β).prod ν) (μ.wit... -- L13
 theorem IsCutoff.measurePreserving.{u_1, u_2} {H : Type u_1} {X : Type u_2} [MeasurableSpace H] [MeasurableSpace X] [Group H] [MulAction H X] [MeasurableInv H] [MeasurableSMul₂ H X] {ν : MeasureTheory.Measure H} [MeasureTheory.SFinite ν] {μ : MeasureTheory.Measure X} [MeasureTheory.SFinite μ] [MeasureTheory.SMulInvariantMeasure H X μ] {β : X → ENNReal} [ν.IsInvInvariant] : IsCutoff ν β → MeasureTheory.MeasurePreserving (fun p ↦ p.2 • p.1) ((μ.withDensity β).pro... -- L17
 theorem IsAddCutoff.measurePreserving.{u_1, u_2} {H : Type u_1} {X : Type u_2} [MeasurableSpace H] [MeasurableSpace X] [AddGroup H] [AddAction H X] [MeasurableNeg H] [MeasurableVAdd₂ H X] {ν : MeasureTheory.Measure H} [MeasureTheory.SFinite ν] {μ : MeasureTheory.Measure X} [MeasureTheory.SFinite μ] [MeasureTheory.VAddInvariantMeasure H X μ] {β : X → ENNReal} [ν.IsNegInvariant] : IsAddCutoff ν β → MeasureTheory.MeasurePreserving (fun p ↦ p.2 +ᵥ p.1) ((μ.withDens... -- L17
--- ... (+31 additional declarations in src/Lib/Adelic/QuotientMeasure/Unimodular.lean)
+-- ... (+32 additional declarations in src/Lib/Adelic/QuotientMeasure/Unimodular.lean)
 ```
 
 ### `Lib.Adelic.Reduction.Defs` (`src/Lib/Adelic/Reduction/Defs.lean`)
 - **Imports (2):** `Lib.Adelic.Reduction.MahlerForms`, `Lib.DiscreteSeries.FlenstedJensen.RepresentationDefs`
-- **Declarations:** `19` theorems/lemmas, `13` definitions/inductives (`59` reachable kernel constants)
+- **Declarations:** `19` theorems/lemmas, `13` definitions/inductives (`60` reachable kernel constants)
 ```lean
 def Space.quotMeasure {E n : Type} [Field E] [CMType E] [Fintype n] {s : n → ℤˣ} (V : Space E n s) : MeasureTheory.Measure (G E s) -- L10
 def typeKernel {E n : Type} [Field E] [CMType E] [Fintype n] (l : NumberField.InfinitePlace E → n → ℤ) (s : n → ℤˣ) (x : GInf E s) : ℂ -- L62
@@ -509,7 +511,7 @@ theorem exists_finite_gram.{u_1, u_2} {E : Type u_1} [Field E] [CMType E] {n : T
 
 ### `Lib.Adelic.Transference.MassBasic` (`src/Lib/Adelic/Transference/MassBasic.lean`)
 - **Imports (3):** `Lib.Adelic.Adeles.AdditiveCharBasic`, `Lib.Adelic.Reduction.FirstMinimum`, `Lib.Adelic.Reduction.MahlerForms`
-- **Declarations:** `14` theorems/lemmas, `1` definitions/inductives (`29` reachable kernel constants)
+- **Declarations:** `14` theorems/lemmas, `1` definitions/inductives (`30` reachable kernel constants)
 ```lean
 def Space.shortBasisConst.{u_3, u_4} (E : Type u_3) (n : Type u_4) [Field E] [NumberField E] [Fintype n] (N : ℕ) : ℕ -- L37
 theorem Space.exists_norm_sub_archCoords_le.{u_1, u_2} {E : Type u_1} {n : Type u_2} [Field E] [CMType E] [Fintype n] {s : n → ℤˣ} (V : Space E n s) {d : NumberField.RingOfIntegers E} (hd : d ≠ 0) (h : d ∈ differentIdeal ℤ (NumberField.RingOfIntegers E)) (u : EuclideanSpace ℂ (NumberField.InfinitePlace E × n)) : ∃ a ∈ V.baseLattice, ‖u - V.archCoords ((2 / ↑d) • a)‖ ≤ (2 * (↑(numInfPlaces E) * ↑(Fintype.card n))) ^ 2 / V.firstMinimum -- L9
@@ -523,7 +525,7 @@ theorem Space.exists_isCompact_of_bounded_frame.{u_1, u_2} {E : Type u_1} {n : T
 
 ### `Lib.Adelic.Unitary.CongruenceLevel` (`src/Lib/Adelic/Unitary/CongruenceLevel.lean`)
 - **Imports (3):** `Lib.Adelic.Adeles.LocalComponents`, `Lib.Adelic.Hecke.ClassMean`, `Lib.General.LinearAlgebra.ColumnLattices`
-- **Declarations:** `56` theorems/lemmas, `19` definitions/inductives (`96` reachable kernel constants)
+- **Declarations:** `60` theorems/lemmas, `19` definitions/inductives (`102` reachable kernel constants)
 ```lean
 inductive IsSmoothRep.{u_1, u_2} {G : Type u_1} {V : Type u_2} [Group G] [AddCommGroup V] [_root_.Module ℂ V] [TopologicalSpace G] (ρ : Representation ℂ G V) : Prop -- L8
 def IsUnitary.{u_1, u_2} {G : Type u_1} {V : Type u_2} [Group G] [AddCommGroup V] [_root_.Module ℂ V] (ρ : Representation ℂ G V) (B : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ) : Prop -- L9
@@ -533,12 +535,12 @@ theorem IsSmoothRep.eventually_fixed.{u_1, u_2} {G : Type u_1} {V : Type u_2} {i
 theorem apply_compactMean.{u_1, u_2} {G : Type u_1} {V : Type u_2} [Group G] [AddCommGroup V] [_root_.Module ℂ V] {ρ : Representation ℂ G V} {H : Subgroup G} [TopologicalSpace G] [IsTopologicalGroup G] [IsSmoothRep ρ] [CompactSpace ↥H] {h : G} (hh : h ∈ H) (x : V) : (ρ h) ((compactMean ρ H) x) = (compactMean ρ H) x -- L18
 theorem compactMean_apply.{u_1, u_2} {G : Type u_1} {V : Type u_2} [Group G] [AddCommGroup V] [_root_.Module ℂ V] {ρ : Representation ℂ G V} {H : Subgroup G} [TopologicalSpace G] [IsTopologicalGroup G] [IsSmoothRep ρ] [CompactSpace ↥H] {h : G} (hh : h ∈ H) (x : V) : (compactMean ρ H) ((ρ h) x) = (compactMean ρ H) x -- L19
 theorem map_compactMean_of_const.{u_1, u_2, u_3} {G : Type u_1} {V : Type u_3} {W : Type u_2} [Group G] [AddCommGroup V] [_root_.Module ℂ V] [AddCommGroup W] [_root_.Module ℂ W] {ρ : Representation ℂ G V} {H : Subgroup G} {x : V} [TopologicalSpace G] [IsTopologicalGroup G] [IsSmoothRep ρ] [CompactSpace ↥H] {σ : ℂ →+* ℂ} (φ : V →ₛₗ[σ] W) {c : W} (h : ∀ h ∈ H, φ ((ρ h) x) = c) : φ ((compactMean ρ H) x) = c -- L20
--- ... (+67 additional declarations in src/Lib/Adelic/Unitary/CongruenceLevel.lean)
+-- ... (+71 additional declarations in src/Lib/Adelic/Unitary/CongruenceLevel.lean)
 ```
 
 ### `Lib.Adelic.Unitary.SpaceBasic` (`src/Lib/Adelic/Unitary/SpaceBasic.lean`)
 - **Imports (2):** `Lib.Adelic.Witt.SpaceOperations`, `Lib.GaloisRep.BaseChange.OrbitClassSum`
-- **Declarations:** `30` theorems/lemmas, `10` definitions/inductives (`46` reachable kernel constants)
+- **Declarations:** `31` theorems/lemmas, `10` definitions/inductives (`48` reachable kernel constants)
 ```lean
 def dilationGroup.{u_1, u_2, u_3} {n : Type u_3} [Fintype n] {R : Type u_1} [CommRing R] [StarRing R] {m : Type u_2} (A : Matrix n m R) {J : Matrix n n R} : Subgroup (↥(U J) × Rˣ) -- L21
 def Space.archCoords.{u_1, u_2} {n : Type u_1} [Fintype n] {E : Type u_2} [Field E] [CMType E] {s : n → ℤˣ} (V : Space E n s) : (n → E) →+ EuclideanSpace ℂ (NumberField.InfinitePlace E × n) -- L23
@@ -548,12 +550,12 @@ theorem lintegral_encard_rat_points.{u_1, u_2} {E : Type u_1} [Field E] [CMType 
 theorem minkowski_first.{u_1, u_2} {E : Type u_1} [Field E] [CMType E] {n : Type u_2} [Fintype n] (y : GL n (𝔸 E)) : ENNReal.ofReal (ideleAbs (Matrix.GeneralLinearGroup.det y)) ≤ ENNReal.ofReal (((2 * NumberField.rootDiscr E) ^ numInfPlaces E) ^ Fintype.card n) * ↑{ξ | ∀ (i : n), (↑y⁻¹).mulVec (⇑toAdele ∘ ξ) i ∈ Metric.ball 0 1 ×ˢ ↑(Ô E)}.encard -- L12
 theorem exists_ne_zero_inv_mulVec_mem.{u_1, u_2} {E : Type u_1} [Field E] [CMType E] {n : Type u_2} [Fintype n] (y : GL n (𝔸 E)) (h : ((2 * NumberField.rootDiscr E) ^ numInfPlaces E) ^ Fintype.card n < ideleAbs (Matrix.GeneralLinearGroup.det y)) : ∃ ξ, (∀ (i : n), (↑y⁻¹).mulVec (⇑toAdele ∘ ξ) i ∈ Metric.ball 0 1 ×ˢ ↑(Ô E)) ∧ ξ ≠ 0 -- L19
 theorem G.isClosedEmbedding_mat.{u_1, u_2} {E : Type u_1} [Field E] [NumberField E] [NumberField.IsCMField E] {n : Type u_2} [Fintype n] {s : n → ℤˣ} : Topology.IsClosedEmbedding G.mat -- L30
--- ... (+32 additional declarations in src/Lib/Adelic/Unitary/SpaceBasic.lean)
+-- ... (+33 additional declarations in src/Lib/Adelic/Unitary/SpaceBasic.lean)
 ```
 
 ### `Lib.Adelic.Unitary.SpaceDefs` (`src/Lib/Adelic/Unitary/SpaceDefs.lean`)
 - **Imports (3):** `Lib.Adelic.Adeles.AdditiveCharDefs`, `Lib.General.LinearAlgebra.ValuedMatrix`, `Lib.General.Measure.SubgroupIntegral`
-- **Declarations:** `28` theorems/lemmas, `37` definitions/inductives (`94` reachable kernel constants)
+- **Declarations:** `30` theorems/lemmas, `37` definitions/inductives (`96` reachable kernel constants)
 ```lean
 def evalInf.{u_1} {E : Type u_1} [Field E] [NumberField E] (v : NumberField.InfinitePlace E) : 𝔸 E →+* ℂ -- L9
 def locGL.{u_1, u_2} {E : Type u_1} [Field E] [NumberField E] {n : Type u_2} [Fintype n] (w : FinPlace E) : GL n (LocField w) →* GL n (𝔸f E) -- L11
@@ -563,7 +565,7 @@ theorem matrix_ext_evalAt.{u_1, u_3, u_4} {E : Type u_1} [Field E] [NumberField 
 theorem evalInf_apply.{u_1} {E : Type u_1} [Field E] [NumberField E] (v : NumberField.InfinitePlace E) (x : (NumberField.InfinitePlace E → ℂ) × 𝔸f E) : (evalInf v) x = x.1 v -- L9
 theorem matrix_ext_𝔸.{u_1, u_3, u_4} {E : Type u_1} [Field E] [NumberField E] {m : Type u_3} {n : Type u_4} {M N : Matrix m n (𝔸 E)} (h₁ : ∀ (w : NumberField.InfinitePlace E), M.map ⇑(evalInf w) = N.map ⇑(evalInf w)) (h₂ : M.map ⇑(RingHom.snd (NumberField.InfinitePlace E → ℂ) (𝔸f E)) = N.map ⇑(RingHom.snd (NumberField.InfinitePlace E → ℂ) (𝔸f E))) : M = N -- L10
 theorem evalAt_locGL.{u_1, u_2} {E : Type u_1} [Field E] [NumberField E] {n : Type u_2} [Fintype n] (w : FinPlace E) (g : GL n (LocField w)) : (Matrix.GeneralLinearGroup.map (evalAt w)) ((locGL w) g) = g -- L12
--- ... (+57 additional declarations in src/Lib/Adelic/Unitary/SpaceDefs.lean)
+-- ... (+59 additional declarations in src/Lib/Adelic/Unitary/SpaceDefs.lean)
 ```
 
 ### `Lib.Adelic.Unitary.SpaceGram` (`src/Lib/Adelic/Unitary/SpaceGram.lean`)
@@ -581,7 +583,7 @@ theorem Space.map_J.{u_1, u_2} {E : Type u_1} [Field E] [CMType E] {n : Type u_2
 
 ### `Lib.Adelic.Witt.FrameAction` (`src/Lib/Adelic/Witt/FrameAction.lean`)
 - **Imports (1):** `Lib.General.LinearAlgebra.ColumnLattices`
-- **Declarations:** `22` theorems/lemmas, `4` definitions/inductives (`37` reachable kernel constants)
+- **Declarations:** `23` theorems/lemmas, `4` definitions/inductives (`38` reachable kernel constants)
 ```lean
 def HasLeftInv.{u_1, u_2, u_3} {R : Type u_1} {n : Type u_2} {k : Type u_3} [CommRing R] [Fintype n] (X : Matrix n k R) : Prop -- L7
 def colSpan.{u_1, u_2, u_3} {R : Type u_1} {n : Type u_2} {k : Type u_3} [CommRing R] (X : Matrix n k R) [Fintype k] : Submodule R (n → R) -- L8
@@ -591,7 +593,7 @@ theorem star_form.{u_1, u_2} {R : Type u_1} {n : Type u_2} [CommRing R] [Fintype
 theorem transvectionGL_mem_intGL.{u_1, u_2} {A : Type u_2} {n : Type u_1} [CommRing A] {R : Subring A} [Fintype n] {i j : n} {a : A} (h : i ≠ j) : a ∈ R → transvectionGL h a ∈ intGL n R -- L20
 theorem isValuationPair_top.{u_1} {A : Type u_1} [CommRing A] [IsDomain A] [ValuationRing A] : IsValuationPair ⊤ -- L22
 theorem IsValuationPair.hermite.{u_1, u_2, u_3} {A : Type u_3} {n : Type u_1} {k : Type u_2} [CommRing A] {R : Subring A} [Fintype n] [Fintype k] (val : IsValuationPair R) (ι : k ↪ n) (y : Matrix n k A) (wt : k → ℕ := 0) : ∃ U ∈ intGL n R, ∃ D, D.BlockTriangular wt ∧ y = (↑U).submatrix id ⇑ι * D ∧ (↑U⁻¹).submatrix (⇑ι) id * y = D -- L25
--- ... (+18 additional declarations in src/Lib/Adelic/Witt/FrameAction.lean)
+-- ... (+19 additional declarations in src/Lib/Adelic/Witt/FrameAction.lean)
 ```
 
 ### `Lib.Adelic.Witt.SpaceOperations` (`src/Lib/Adelic/Witt/SpaceOperations.lean`)
@@ -613,7 +615,7 @@ theorem witt_Ô.{u_1, u_2, u_3} {E : Type u_1} {n : Type u_2} {k : Type u_3} [Fi
 
 ### `Lib.Analytic.Landau.PolarLandau` (`src/Lib/Analytic/Landau/PolarLandau.lean`)
 - **Imports (1):** `Lib.General.NumberTheory.QuadFieldSplitting`
-- **Declarations:** `10` theorems/lemmas, `1` definitions/inductives (`14` reachable kernel constants)
+- **Declarations:** `10` theorems/lemmas, `1` definitions/inductives (`15` reachable kernel constants)
 ```lean
 def IsPolar (E : ℝ → ℝ) (r : ℂ → ℂ) : Prop -- L12
 theorem quadTwist_apply {N : ℕ} (χ : DirichletCharacter ℂ N) (d : ℕ) [Fact (Nat.Prime d)] (n : ℤ) : (quadTwist χ d) ↑n = χ ↑n * ↑(legendreSym d n) -- L5
@@ -627,7 +629,7 @@ theorem entireL_ne_zero {N : ℕ} (χ : DirichletCharacter ℂ N) [NeZero N] {s 
 
 ### `Lib.Analytic.QuadraticTwist.ZeroFreeTwist` (`src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean`)
 - **Imports (2):** `Lib.Analytic.Landau.PolarLandau`, `Lib.General.NumberTheory.ZeroSymmetry`
-- **Declarations:** `26` theorems/lemmas, `4` definitions/inductives (`47` reachable kernel constants)
+- **Declarations:** `27` theorems/lemmas, `4` definitions/inductives (`49` reachable kernel constants)
 ```lean
 def gaussianMonomial (j : Fin 2) (x : ℝ) : ℝ -- L46
 def gaussianTheta (j : Fin 2) (c : ℕ → ℂ) (t : ℝ) : ℂ -- L47
@@ -637,14 +639,14 @@ theorem entireL.fun_cases_unfolding {N : ℕ} [NeZero N] (χ : DirichletCharacte
 theorem norm_gaussSum_of_isPrimitive {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} (hχ : χ.IsPrimitive) : ‖gaussSum χ ZMod.stdAddChar‖ = √↑q -- L8
 theorem polya_vinogradov {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} (h : χ ≠ 1) (X : ℕ) : ‖∑ v ∈ Finset.Ioc 0 X, χ ↑v‖ ≤ 2 * √↑q * (1 + Real.log ↑q) -- L12
 theorem mellin_differentiableOn_and_bounded {D : ℝ} {f : ℝ → ℂ} (b : ∀ {t : ℝ}, 0 < t → ‖f t‖ ≤ D * Real.exp (-t)) (m : MeasureTheory.AEStronglyMeasurable f MeasureTheory.volume := by fun_prop (disch := simp) [gaussianTheta, gaussianMonomial]) : DifferentiableOn ℂ (mellin f) {z | 0 < z.re} ∧ ∃ G, ∀ (z : ℂ), z.re ∈ Set.Icc 2⁻¹ 2 → ‖mellin f z‖ ≤ G -- L51
--- ... (+22 additional declarations in src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean)
+-- ... (+23 additional declarations in src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean)
 ```
 
 ## Lib.CM
 
 ### `Lib.CM.FormalGroup.FormalHeight` (`src/Lib/CM/FormalGroup/FormalHeight.lean`)
 - **Imports (2):** `Lib.CM.Genus.QuadraticZeta`, `Lib.CM.LocalHeight.EulerAdditionFormula`
-- **Declarations:** `10` theorems/lemmas, `1` definitions/inductives (`19` reachable kernel constants)
+- **Declarations:** `10` theorems/lemmas, `1` definitions/inductives (`20` reachable kernel constants)
 ```lean
 def CMLattice.galConjugate {d : ℕ} (C : CMLattice d) [PrimeSevenModEight d] (σ : Gal(ℂ/↥(QuadField d))) : CMLattice d -- L46
 theorem conj_isogeny_mem_lattice {d d' : ℕ} {C D : CMLattice d} {a : ℂ} [PrimeSevenModEight d] (σ : Gal(ℂ/↥(QuadField d))) {C' D' : CMLattice d'} {N : ℕ} (h : C'.a₁ = σ C.a₁) (k : D'.a₁ = σ D.a₁) (ha : C.IsIsogeny D.periodPair a N) : (∀ l ∈ C'.Λ, σ a * l ∈ D'.Λ) ∧ (σ a * C'.t ∈ D'.Λ → a * C.t ∈ D.Λ) ∧ ∀ [PrimeSevenModEight d'], a ≠ 0 → C'.IsIsogeny D'.periodPair (σ a) N → (PowerSeries.rescale (σ a)) (thetaQuotient D σ.toRingEquiv D') = thetaQuotient C σ.toRingE... -- L9
@@ -667,7 +669,7 @@ theorem QuadField.eulerProd_one_eq_zeta_mul {d : ℕ} [PrimeSevenModEight d] {s 
 
 ### `Lib.CM.LocalHeight.EulerAdditionFormula` (`src/Lib/CM/LocalHeight/EulerAdditionFormula.lean`)
 - **Imports (2):** `Lib.CM.LocalHeight.IsogenyIntegrality`, `Lib.ClassField.Places.UnramifiedCharacters`
-- **Declarations:** `8` theorems/lemmas, `2` definitions/inductives (`14` reachable kernel constants)
+- **Declarations:** `8` theorems/lemmas, `2` definitions/inductives (`15` reachable kernel constants)
 ```lean
 def normPairClosure {p : ℕ} [hp : Fact (Nat.Prime p)] [PadicPlace p] (d : ℕ) : Set (ℂ_[p] × ℂ_[p]) -- L71
 def CMLattice.multiPhiRing {d : ℕ} {C : CMLattice d} {p : ℕ} [Fact (Nat.Prime p)] [PadicPlace p] {I X : Type} [Fintype I] [Fintype X] (μ : I → X → ℂ_[p]) : Subring (MvPowerSeries X ℂ_[p]) -- L137
@@ -682,7 +684,7 @@ theorem CMLattice.exists_log_theta {p d : ℕ} [Fact (Nat.Prime p)] [PrimeSevenM
 
 ### `Lib.CM.LocalHeight.IsogenyIntegrality` (`src/Lib/CM/LocalHeight/IsogenyIntegrality.lean`)
 - **Imports (2):** `Lib.General.Algebra.AdicRingHomExt`, `Lib.General.Algebra.JetChainRule`
-- **Declarations:** `43` theorems/lemmas, `6` definitions/inductives (`63` reachable kernel constants)
+- **Declarations:** `43` theorems/lemmas, `6` definitions/inductives (`65` reachable kernel constants)
 ```lean
 def expSubst.{u_1} {p : ℕ} [hp : Fact (Nat.Prime p)] {σ : Type u_1} (a : MvPowerSeries σ ℂ_[p]) : MvPowerSeries σ ℂ_[p] -- L6
 def CMLattice.naiveHeight {d : ℕ} (C : CMLattice d) {p : ℕ} [Fact (Nat.Prime p)] [PadicPlace p] (w : ℂ) : ℝ -- L89
@@ -707,7 +709,7 @@ theorem Space.semilinear_intertwines_weil {E : Type} [Field E] [CMType E] [WeilD
 
 ### `Lib.CM.Sigma.PadicSeriesDefs` (`src/Lib/CM/Sigma/PadicSeriesDefs.lean`)
 - **Imports (3):** `Lib.CM.Sigma.SigmaFunction`, `Lib.General.NumberTheory.QuadFieldSplitting`, `Lib.Shimura.ComplexTheta.CanonicalMultiplier`
-- **Declarations:** `63` theorems/lemmas, `24` definitions/inductives (`163` reachable kernel constants)
+- **Declarations:** `66` theorems/lemmas, `24` definitions/inductives (`172` reachable kernel constants)
 ```lean
 def taylorAtZero (f : ℂ → ℂ) : PowerSeries ℂ -- L31
 def taylorVia.{u_1} {K : Type u_1} [Semiring K] (ι : ℂ →+* K) (f : ℂ → ℂ) : PowerSeries K -- L32
@@ -717,34 +719,34 @@ theorem PeriodPair.exists_weierstrassP_eq_of_cubic (L : PeriodPair) (x y : ℂ) 
 theorem analyticAt_℘ (L : PeriodPair) {z : ℂ} (hz : z ∉ L.lattice) : AnalyticAt ℂ L.weierstrassP z -- L17
 theorem analyticAt_℘' (L : PeriodPair) {z : ℂ} (hz : z ∉ L.lattice) : AnalyticAt ℂ L.derivWeierstrassP z -- L18
 theorem sigma_two_mul (L : PeriodPair) {z : ℂ} (hz : z ∉ L.lattice) : L.σ (2 * z) = -L.derivWeierstrassP z * L.σ z ^ 4 -- L19
--- ... (+79 additional declarations in src/Lib/CM/Sigma/PadicSeriesDefs.lean)
+-- ... (+82 additional declarations in src/Lib/CM/Sigma/PadicSeriesDefs.lean)
 ```
 
 ### `Lib.CM.Sigma.SigmaFunction` (`src/Lib/CM/Sigma/SigmaFunction.lean`)
 - **Imports (2):** `Lib.General.LinearAlgebra.HuaIntegral`, `Lib.Shimura.ComplexTheta.ThetaDimension`
-- **Declarations:** `16` theorems/lemmas, `5` definitions/inductives (`26` reachable kernel constants)
+- **Declarations:** `19` theorems/lemmas, `5` definitions/inductives (`36` reachable kernel constants)
 ```lean
 def PeriodPair.area (L : PeriodPair) : ℝ -- L17
 def PeriodPair.hermitianForm (L : PeriodPair) : LatticeForm L.lattice -- L18
 def PeriodPair.IsIsogeny (L M : PeriodPair) (a : ℂ) (N : ℕ) : Prop -- L19
 def sigmaSign (L : PeriodPair) (w : ℂ) : ℂ -- L22
+theorem IsAppellHumbert.exists_apply_ne_zero {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} [IsFullRankLattice L] {B : LatticeForm L} {χ : V → ℂ} (hB : IsAppellHumbert B χ) [IsPosRiemann B] (z : V) (n : ℕ) : n > 1 → ∃ f ∈ thetaSpace (χ ^ n) (n • B), f z ≠ 0 -- L7
 theorem area_pos (L : PeriodPair) : 0 < L.area -- L20
 theorem hermitianForm_apply (L : PeriodPair) (l z : ℂ) : (L.hermitianForm l) z = ↑Real.pi / ↑L.area * (z * (starRingEnd ℂ) l) -- L23
 theorem riemannForm_hermitianForm (L : PeriodPair) (u v : ℂ) : ((riemannForm L.hermitianForm) u) v = ((starRingEnd ℂ) u * v).im / L.area -- L25
-theorem exists_riemannForm_periods_eq_sign (L : PeriodPair) : ∃ k ∈ [1, -1], ((riemannForm L.hermitianForm) L.ω₁) L.ω₂ = ↑k -- L27
--- ... (+13 additional declarations in src/Lib/CM/Sigma/SigmaFunction.lean)
+-- ... (+16 additional declarations in src/Lib/CM/Sigma/SigmaFunction.lean)
 ```
 
 ## Lib.ClassField
 
 ### `Lib.ClassField.Chebotarev.FrobeniusFilter` (`src/Lib/ClassField/Chebotarev/FrobeniusFilter.lean`)
 - **Imports (2):** `Lib.ClassField.Global.NormTheorems`, `Lib.GaloisRep.Pseudocharacter.FibreSum`
-- **Declarations:** `8` theorems/lemmas, `6` definitions/inductives (`21` reachable kernel constants)
+- **Declarations:** `8` theorems/lemmas, `6` definitions/inductives (`24` reachable kernel constants)
 ```lean
 inductive FrobeniusDatum (E : Type) [Field E] [EmbeddedNumberField E] : Type -- L19
 def FrobeniusDatum.valRing {E : Type} [Field E] [EmbeddedNumberField E] (self : FrobeniusDatum E) : ClosurePlace -- L20
-def FrobeniusDatum.w {E : Type} [Field E] [EmbeddedNumberField E] (self : FrobeniusDatum E) : FinPlace E -- L20
 def FrobeniusDatum.frob {E : Type} [Field E] [EmbeddedNumberField E] (self : FrobeniusDatum E) : Gal(Ω/E) -- L20
+def FrobeniusDatum.w {E : Type} [Field E] [EmbeddedNumberField E] (self : FrobeniusDatum E) : FinPlace E -- L20
 theorem chebotarev {K : Type} [Field K] [NumberField K] [Algebra K Ω] {W : Set Gal(Ω/K)} (hW : IsOpen W) (h : W.Nonempty) {S : Set (FinPlace K)} (hS : S.Finite) : ∃ v ∉ S, Nat.Prime v.q ∧ ∃ A, IsPlaceOver A v ∧ ∃ σ ∈ W, IsFrob A v.q σ ∧ ∀ (τ : Gal(Ω/K)), IsFrob A v.q τ → τ ∈ W -- L4
 theorem FrobeniusDatum.prime_q {E : Type} [Field E] [EmbeddedNumberField E] (self : FrobeniusDatum E) : Nat.Prime self.w.q -- L20
 theorem FrobeniusDatum.isPlaceOver {E : Type} [Field E] [EmbeddedNumberField E] (self : FrobeniusDatum E) : IsPlaceOver self.valRing self.w -- L20
@@ -754,7 +756,7 @@ theorem FrobeniusDatum.isFrob {E : Type} [Field E] [EmbeddedNumberField E] (self
 
 ### `Lib.ClassField.GaloisCohomology.CupProduct` (`src/Lib/ClassField/GaloisCohomology/CupProduct.lean`)
 - **Imports (1):** `Lib.ClassField.GaloisCohomology.DiscreteUnits`
-- **Declarations:** `2` theorems/lemmas, `4` definitions/inductives (`12` reachable kernel constants)
+- **Declarations:** `2` theorems/lemmas, `6` definitions/inductives (`14` reachable kernel constants)
 ```lean
 def unitsModule (Γ : Type) [Group Γ] [TopologicalSpace Γ] {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] [MulSemiringAction Γ Ω] [IsProGalois Γ K Ω] : DiscreteModule ℤ Γ -- L7
 def pairingAnnihilator {A B C : Type} [AddCommGroup A] [AddCommGroup B] [AddCommGroup C] (b : A →+ B →+ C) (L : AddSubgroup A) : AddSubgroup B -- L12
@@ -762,26 +764,27 @@ def cupProduct {R R' S Γ : Type} [CommRing R] [CommRing R'] [CommRing S] [Group
 def DiscreteModule.cartierDual {R Γ : Type} [CommRing R] [Group Γ] [TopologicalSpace Γ] {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] [MulSemiringAction Γ Ω] [IsProGalois Γ K Ω] (M : DiscreteModule R Γ) [Finite M.V] : DiscreteModule ℤ Γ -- L35
 theorem card_pairingAnnihilator_mul_card {A B C : Type} [AddCommGroup A] [AddCommGroup B] [AddCommGroup C] (b : A →+ B →+ C) (e : QZ ≃+ C) (L : AddSubgroup A) : Nat.card ↥(pairingAnnihilator b L) * Nat.card ↥L = Nat.card B * Nat.card ↥(b.ker ⊓ L) -- L16
 theorem cupProduct_flip {R R' S Γ : Type} [CommRing R] [CommRing R'] [CommRing S] [Group Γ] [TopologicalSpace Γ] {W : DiscreteModule S Γ} {M : DiscreteModule R Γ} {N : DiscreteModule R' Γ} (b : M.V →+ N.V →+ W.V) (e : ∀ (g : Γ) (x : M.V) (y : N.V), (b ((M.ρ g) x)) ((N.ρ g) y) = (W.ρ g) ((b x) y)) (x : SubmoduleElem (Z1 M.ρ)) (y : SubmoduleElem (Z1 N.ρ)) : ((cupProduct W N M b.flip ⋯) y) x = -((cupProduct W M N b e) x) y -- L30
+-- ... (+2 additional declarations in src/Lib/ClassField/GaloisCohomology/CupProduct.lean)
 ```
 
 ### `Lib.ClassField.GaloisCohomology.CyclicClass` (`src/Lib/ClassField/GaloisCohomology/CyclicClass.lean`)
 - **Imports (1):** `Lib.General.LinearAlgebra.Base`
-- **Declarations:** `27` theorems/lemmas, `29` definitions/inductives (`73` reachable kernel constants)
+- **Declarations:** `27` theorems/lemmas, `29` definitions/inductives (`78` reachable kernel constants)
 ```lean
 def Ω : Type -- L5
 def ClosurePlace : Type -- L7
 def IsComplexConj.{u_1} {Γ : Type u_1} [SMul Γ Ω] (c : Γ) : Prop -- L8
 def DiscreteUnits.{u_4} (Ω : outParam (Type u_4)) [Field Ω] : Type u_4 -- L10
 theorem IsProGalois.toTotallyDisconnectedSpace.{u_2, u_3, u_4} {Γ : Type u_2} {K : outParam (Type u_3)} {Ω : outParam (Type u_4)} {inst✝ : Group Γ} {inst✝¹ : Field K} {inst✝² : Field Ω} {inst✝³ : Algebra K Ω} {inst✝⁴ : MulSemiringAction Γ Ω} {inst✝⁵ : TopologicalSpace Γ} [self : IsProGalois Γ K Ω] : TotallyDisconnectedSpace Γ -- L13
-theorem IsProGalois.toIsGalois.{u_2, u_3, u_4} (Γ : Type u_2) {K : outParam (Type u_3)} {Ω : outParam (Type u_4)} {inst✝ : Group Γ} {inst✝¹ : Field K} {inst✝² : Field Ω} {inst✝³ : Algebra K Ω} {inst✝⁴ : MulSemiringAction Γ Ω} {inst✝⁵ : TopologicalSpace Γ} [self : IsProGalois Γ K Ω] : IsGalois K Ω -- L13
 theorem IsProGalois.toIsTopologicalGroup.{u_2, u_3, u_4} {Γ : Type u_2} {K : outParam (Type u_3)} {Ω : outParam (Type u_4)} {inst✝ : Group Γ} {inst✝¹ : Field K} {inst✝² : Field Ω} {inst✝³ : Algebra K Ω} {inst✝⁴ : MulSemiringAction Γ Ω} {inst✝⁵ : TopologicalSpace Γ} [self : IsProGalois Γ K Ω] : IsTopologicalGroup Γ -- L13
+theorem IsProGalois.toIsGalois.{u_2, u_3, u_4} (Γ : Type u_2) {K : outParam (Type u_3)} {Ω : outParam (Type u_4)} {inst✝ : Group Γ} {inst✝¹ : Field K} {inst✝² : Field Ω} {inst✝³ : Algebra K Ω} {inst✝⁴ : MulSemiringAction Γ Ω} {inst✝⁵ : TopologicalSpace Γ} [self : IsProGalois Γ K Ω] : IsGalois K Ω -- L13
 theorem IsProGalois.toIsGaloisGroup.{u_2, u_3, u_4} {Γ : Type u_2} {K : outParam (Type u_3)} {Ω : outParam (Type u_4)} {inst✝ : Group Γ} {inst✝¹ : Field K} {inst✝² : Field Ω} {inst✝³ : Algebra K Ω} {inst✝⁴ : MulSemiringAction Γ Ω} {inst✝⁵ : TopologicalSpace Γ} [self : IsProGalois Γ K Ω] : IsGaloisGroup Γ K Ω -- L13
 -- ... (+48 additional declarations in src/Lib/ClassField/GaloisCohomology/CyclicClass.lean)
 ```
 
 ### `Lib.ClassField.GaloisCohomology.CyclicNorm` (`src/Lib/ClassField/GaloisCohomology/CyclicNorm.lean`)
 - **Imports (2):** `Lib.ClassField.GaloisCohomology.SylowReduction`, `Lib.ClassField.GreenbergWiles.ExtendCharacter`
-- **Declarations:** `6` theorems/lemmas, `0` definitions/inductives (`11` reachable kernel constants)
+- **Declarations:** `6` theorems/lemmas, `0` definitions/inductives (`12` reachable kernel constants)
 ```lean
 theorem cokerKerIndex_local_units {Γ L Ω : Type} [Group Γ] [TopologicalSpace Γ] [Field L] [Field Ω] [Algebra L Ω] [MulSemiringAction Γ Ω] {A : ValuationSubring Ω} (h : IsLocalGalois Γ L A) (l : ℕ) [NeZero l] {Y : Type} [AddCommGroup Y] (y : Y ≃+ Additive Lˣ) : cokerKerIndex ↑l ≠ 0 ∧ cokerKerIndex ↑l = ↑l * ↑(Nat.card (↥(valRingBelow L A) ⧸ Ideal.span {↑l})) -- L8
 theorem tate_index_formula_norm {K L : Type} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L] (l : ℕ) (hL : Module.finrank K L = l) [Fact (Nat.Prime l)] (U : Subgroup Lˣ) (V : Subgroup Kˣ) (hV : V = Subgroup.comap (Units.map ↑(algebraMap K L)) U) (hU : ∀ (g : Gal(L/K)), ∀ y ∈ U, g • y ∈ U) (h : ∀ (z : Lˣ), (∀ (g : Gal(L/K)), g • z / z ∈ U) → ∃ x, (Units.map ↑(algebraMap K L)) x / z ∈ U) (iV : cokerKerIndex ↑l ≠ 0) : ↑((Subgroup.map (Unit... -- L53
@@ -793,22 +796,22 @@ theorem cyclicClass_eq_zero_iff_norm {Γ K Ω L : Type} [Group Γ] [TopologicalS
 
 ### `Lib.ClassField.GaloisCohomology.DiscreteUnits` (`src/Lib/ClassField/GaloisCohomology/DiscreteUnits.lean`)
 - **Imports (2):** `Lib.ClassField.Places.ProfiniteGalois`, `Lib.General.Groups.RatModInt`
-- **Declarations:** `13` theorems/lemmas, `24` definitions/inductives (`39` reachable kernel constants)
+- **Declarations:** `16` theorems/lemmas, `25` definitions/inductives (`43` reachable kernel constants)
 ```lean
 inductive DiscreteModule (R Γ : Type) [CommRing R] [Group Γ] [TopologicalSpace Γ] : Type 1 -- L19
 def DiscreteModule.V {R Γ : Type} [CommRing R] [Group Γ] [TopologicalSpace Γ] (self : DiscreteModule R Γ) : Type -- L20
 def DiscreteModule.addCommGroup {R Γ : Type} [CommRing R] [Group Γ] [TopologicalSpace Γ] (self : DiscreteModule R Γ) : AddCommGroup self.V -- L21
 def DiscreteModule.moduleR {R Γ : Type} [CommRing R] [Group Γ] [TopologicalSpace Γ] (self : DiscreteModule R Γ) : _root_.Module R self.V -- L22
+theorem exists_primitive_relation.{u_1, u_2} {ℓ r k : ℕ} {Y : Type u_1} {ι : Type u_2} [Fact (Nat.Prime ℓ)] [AddCommGroup Y] [Fintype ι] (p : Y →+ ι → ZMod (ℓ ^ r)) (t : Fin k → ι) (hr : 0 < r) (h : Nat.card (SubmoduleElem (Submodule.torsionBy ℕ Y ℓ)) * ℓ ^ (k + 1) ≤ ℓ ^ Fintype.card ι) : Finite Y → ∃ n, (∀ (x : Y), p x ⬝ᵥ n = 0) ∧ (∀ (j : Fin k), n (t j) = 0) ∧ ∃ i, IsUnit (n i) -- L5
 theorem DiscreteModule.discrete {R Γ : Type} [CommRing R] [Group Γ] [TopologicalSpace Γ] (self : DiscreteModule R Γ) : DiscreteTopology self.V -- L24
 theorem DiscreteModule.continuous {R Γ : Type} [CommRing R] [Group Γ] [TopologicalSpace Γ] (self : DiscreteModule R Γ) : Continuous (Function.uncurry fun x1 x2 ↦ (self.ρ x1) x2) -- L26
 theorem DiscreteModule.IsShortExact.restrictAlong {R Γ : Type} [CommRing R] [Group Γ] [TopologicalSpace Γ] {M N P : DiscreteModule R Γ} {G : Type} [Group G] [TopologicalSpace G] {ι : M.Hom N} {π : N.Hom P} (φ : G →ₜ* Γ) : DiscreteModule.IsShortExact ι π → DiscreteModule.IsShortExact { toLinearMap := ι.toLinearMap, isIntertwining' := ⋯ } { toLinearMap := π.toLinearMap, isIntertwining' := ⋯ } -- L46
-theorem DiscreteModule.isShortExact_submodule {R Γ : Type} [CommRing R] [Group Γ] [TopologicalSpace Γ] (A : DiscreteModule R Γ) (W : Submodule R A.V) (h : ∀ (g : Γ), W ≤ Submodule.comap (A.ρ g) W) : DiscreteModule.IsShortExact { toLinearMap := W.subtype, isIntertwining' := ⋯ } { toLinearMap := W.mkQ, isIntertwining' := ⋯ } -- L48
--- ... (+29 additional declarations in src/Lib/ClassField/GaloisCohomology/DiscreteUnits.lean)
+-- ... (+33 additional declarations in src/Lib/ClassField/GaloisCohomology/DiscreteUnits.lean)
 ```
 
 ### `Lib.ClassField.GaloisCohomology.SylowReduction` (`src/Lib/ClassField/GaloisCohomology/SylowReduction.lean`)
 - **Imports (2):** `Lib.ClassField.GaloisCohomology.CupProduct`, `Lib.ClassField.Places.UnramifiedCharacters`
-- **Declarations:** `17` theorems/lemmas, `4` definitions/inductives (`27` reachable kernel constants)
+- **Declarations:** `17` theorems/lemmas, `5` definitions/inductives (`28` reachable kernel constants)
 ```lean
 def QZChar.comap.{u_1} {Γ : Type} {H : Type u_1} [Group Γ] [TopologicalSpace Γ] [Group H] [TopologicalSpace H] (φ : H →ₜ* Γ) : SubmoduleElem (QZChar Γ) →+ SubmoduleElem (QZChar H) -- L9
 def DiscreteModule.shapiroZ1 {R Γ : Type} [CommRing R] [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] {M : DiscreteModule R Γ} [CompactSpace Γ] (U : OpenSubgroup Γ) : SubmoduleElem (Z1 (M.funModule ↑U).ρ) →+ SubmoduleElem (Z1 (M.restrictTo ↑U).ρ) -- L16
@@ -818,7 +821,7 @@ theorem QZChar.exists_ker_eq_of_isCyclic {Γ : Type} [Group Γ] [TopologicalSpac
 theorem DiscreteModule.funModule_apply_one {R Γ : Type} [CommRing R] [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] {M : DiscreteModule R Γ} [CompactSpace Γ] (U : OpenSubgroup Γ) (u : ↥↑U) (F : (M.funModule ↑U).V) : ((M.funModule ↑U).ρ ↑u) F ⟦1⟧ = ((M.restrictTo ↑U).ρ u) (F ⟦1⟧) -- L14
 theorem DiscreteModule.exists_coset_section {Γ : Type} [Group Γ] [TopologicalSpace Γ] (U : OpenSubgroup Γ) : ∃ s, (∀ g ∈ ↑U, s ↑g = 1) ∧ (∀ (x : Γ ⧸ ↑U), (s x)⁻¹ • x = ⟦1⟧) ∧ ∀ (x : Γ ⧸ ↑U) (g : Γ), (s x)⁻¹ * g * s (g⁻¹ • x) ∈ ↑U -- L20
 theorem DiscreteModule.shapiro_H0 {R Γ : Type} [CommRing R] [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] {M : DiscreteModule R Γ} [CompactSpace Γ] (U : OpenSubgroup Γ) (F : SubmoduleElem (M.funModule ↑U).H0) : ∃ y, (fun x ↦ (M.ρ (Quotient.out x)) ↑y) = ↑F -- L23
--- ... (+13 additional declarations in src/Lib/ClassField/GaloisCohomology/SylowReduction.lean)
+-- ... (+14 additional declarations in src/Lib/ClassField/GaloisCohomology/SylowReduction.lean)
 ```
 
 ### `Lib.ClassField.GaloisCohomology.TameCocycles` (`src/Lib/ClassField/GaloisCohomology/TameCocycles.lean`)
@@ -848,7 +851,7 @@ theorem IsPlaceOver.split_completely.{u_1} {Γ K : Type} [Group Γ] [Topological
 
 ### `Lib.ClassField.Global.Avatars` (`src/Lib/ClassField/Global/Avatars.lean`)
 - **Imports (1):** `Lib.ClassField.Chebotarev.FrobeniusFilter`
-- **Declarations:** `13` theorems/lemmas, `2` definitions/inductives (`21` reachable kernel constants)
+- **Declarations:** `13` theorems/lemmas, `2` definitions/inductives (`22` reachable kernel constants)
 ```lean
 def idelesPowAt {K : Type} [Field K] [NumberField K] (S : Set (FinPlace K)) (n' : ℕ) : Subgroup (𝔸f K)ˣ -- L9
 def AlgHeckeChar.avatar {K' : Type} [Field K'] [EmbeddedNumberField K'] {p : ℕ} [Fact (Nat.Prime p)] [PadicIso p] [NumberField.IsTotallyComplex K'] : AlgHeckeChar K' →* Gal(Ω/K') →* (PadicAlgCl p)ˣ -- L197
@@ -899,7 +902,7 @@ theorem Tate.index_formula {B C : Type} [AddCommGroup B] [AddCommGroup C] (s : B
 
 ### `Lib.ClassField.GreenbergWiles.SelmerMembership` (`src/Lib/ClassField/GreenbergWiles/SelmerMembership.lean`)
 - **Imports (1):** `Lib.Cyclotomic.Stickelberger.GaussSums`
-- **Declarations:** `27` theorems/lemmas, `12` definitions/inductives (`79` reachable kernel constants)
+- **Declarations:** `27` theorems/lemmas, `12` definitions/inductives (`87` reachable kernel constants)
 ```lean
 def IsTameGeneratorFor {G K : Type} [Group G] [TopologicalSpace G] [Field K] [EmbeddedNumberField K] [MulSemiringAction G Ω] [IsProGalois G K Ω] (m : ℕ) [NeZero m] (A : ClosurePlace) (γ : G) : Prop -- L6
 def PlaceAboveS (N : ℕ) : Type -- L11
@@ -924,7 +927,7 @@ theorem QZChar.abelianLift_symmetrise {E : Type} [Field E] [NumberField E] [Alge
 
 ### `Lib.ClassField.HeckeCharacter.CharacterDefs` (`src/Lib/ClassField/HeckeCharacter/CharacterDefs.lean`)
 - **Imports (1):** `Lib.ClassField.HeckeL.EulerProduct`
-- **Declarations:** `3` theorems/lemmas, `8` definitions/inductives (`13` reachable kernel constants)
+- **Declarations:** `3` theorems/lemmas, `8` definitions/inductives (`14` reachable kernel constants)
 ```lean
 def charsTrivialOnRat.{u_1, u_2} (E : Type u_1) [Field E] [CMType E] (G : Type u_2) [Monoid G] [TopologicalSpace G] (f : G → 𝔸 E) : Subgroup (G →ₜ* Circle) -- L6
 def HeckeChar.{u_1} (E : Type u_1) [Field E] [CMType E] : Type u_1 -- L8
@@ -938,7 +941,7 @@ theorem AutChar.HasWeight.apply_eq.{u_1} {E : Type u_1} {inst✝ : Field E} {ins
 
 ### `Lib.ClassField.HeckeCharacter.CharacterLevels` (`src/Lib/ClassField/HeckeCharacter/CharacterLevels.lean`)
 - **Imports (2):** `Lib.ClassField.HeckeCharacter.CharacterDefs`, `Lib.ClassField.Places.AdeleNorm`
-- **Declarations:** `4` theorems/lemmas, `3` definitions/inductives (`9` reachable kernel constants)
+- **Declarations:** `4` theorems/lemmas, `3` definitions/inductives (`10` reachable kernel constants)
 ```lean
 def rationalU1.{u_1} {E : Type u_1} [Field E] [CMType E] : Subgroup ↥(unitary (𝔸 E)) -- L7
 def integralU1.{u_1} {E : Type u_1} [Field E] [NumberField E] [NumberField.IsCMField E] (S : Finset (FinPlace E)) : Subgroup ↥(unitary (𝔸 E)) -- L8
@@ -951,7 +954,7 @@ theorem finite_u1_classGroup.{u_1} {E : Type u_1} [Field E] [CMType E] (S : Fins
 
 ### `Lib.ClassField.HeckeCharacter.LevelModulus` (`src/Lib/ClassField/HeckeCharacter/LevelModulus.lean`)
 - **Imports (3):** `Lib.Adelic.CuspForms.LevelForms`, `Lib.Weil.CompactLift.BranchingPeriod`, `Lib.Weil.DualPair.ThetaIntegralLaws`
-- **Declarations:** `15` theorems/lemmas, `7` definitions/inductives (`26` reachable kernel constants)
+- **Declarations:** `15` theorems/lemmas, `7` definitions/inductives (`29` reachable kernel constants)
 ```lean
 def liftMod {E n : Type} [Field E] [NumberField E] [NumberField.IsCMField E] [Fintype n] {𝔪 : Modulus E} (g : GL n 𝔪.ResRing) : ↥(Kf E n) -- L17
 def Modulus.levelOfSubgroup {E n : Type} [Field E] [NumberField E] [NumberField.IsCMField E] [Fintype n] (𝔪 : Modulus E) (H : Subgroup (GL n 𝔪.ResRing)) : Subgroup (Gf E n) -- L21
@@ -966,12 +969,12 @@ theorem Modulus.principalLevel_le_levelOfSubgroup {E n : Type} [Field E] [Number
 
 ### `Lib.ClassField.HeckeCharacter.LocalCharacters` (`src/Lib/ClassField/HeckeCharacter/LocalCharacters.lean`)
 - **Imports (5):** `Lib.Adelic.Adeles.ExtensionByZero`, `Lib.ClassField.HeckeL.AutCharLFunction`, `Lib.General.LinearAlgebra.PartnerAlgebra`, `Lib.SiegelWeil.SingularForms.AdaptedHom`, `Lib.Weil.DualPair.PairReal`
-- **Declarations:** `46` theorems/lemmas, `29` definitions/inductives (`88` reachable kernel constants)
+- **Declarations:** `46` theorems/lemmas, `29` definitions/inductives (`92` reachable kernel constants)
 ```lean
 def stdColDatum {F : Type} [SemilocalField F] {b n : Type} [Fintype b] [Fintype n] (χ : MulChar F ℂ) (s : Matrix b n F) (y : Matrix n b F) : ℂ -- L15
 def stdRowDatum {F : Type} [SemilocalField F] {a b n : Type} [Fintype n] (e : b ⊕ a ≃ n) (χ : MulChar F ℂ) (s : Matrix b n F) (x : Matrix a n F) : ℂ -- L16
 inductive IntegralFrame.{u_1} (F : Type u_1) [SemilocalField F] (m n p : Type) [Fintype m] [Fintype n] [Fintype p] : Type u_1 -- L32
-def IntegralFrame.K'.{u_1} {F : Type u_1} [SemilocalField F] {m n p : Type} [Fintype m] [Fintype n] [Fintype p] (self : IntegralFrame F m n p) : Matrix p m F -- L33
+def IntegralFrame.I.{u_1} {F : Type u_1} [SemilocalField F] {m n p : Type} [Fintype m] [Fintype n] [Fintype p] (self : IntegralFrame F m n p) : Matrix m n F -- L33
 theorem TameLocalChar.invOnUnits_unif_mul_add {F : Type} [SemilocalField F] {χ : MulChar F ℂ} [h : TameLocalChar χ] {s : F} (hs : s ∈ SemilocalField.O) (x : F) : invOnUnits χ (↑SemilocalField.ϖ * s + x) = invOnUnits χ x -- L9
 theorem TameLocalChar.norm_eq_one {F : Type} [SemilocalField F] {χ : MulChar F ℂ} [h : TameLocalChar χ] {t : F} (u : IsIntegralUnit t) : ‖χ t‖ = 1 -- L10
 theorem TameLocalChar.isLocallyConstant_invOnUnits {F : Type} [SemilocalField F] {χ : MulChar F ℂ} [h : TameLocalChar χ] : IsLocallyConstant (invOnUnits χ) -- L11
@@ -981,9 +984,9 @@ theorem invOnUnits_mul {F : Type} [V : SemilocalField F] {χ : MulChar F ℂ} {x
 
 ### `Lib.ClassField.HeckeCharacter.SplittingCharExists` (`src/Lib/ClassField/HeckeCharacter/SplittingCharExists.lean`)
 - **Imports (1):** `Lib.ClassField.Global.CMNorms`
-- **Declarations:** `1` theorems/lemmas, `0` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `1` theorems/lemmas, `0` definitions/inductives (`3` reachable kernel constants)
 ```lean
-lemma nonempty_splittingChar {E:Type} [Field E] [CMType E] [StablyUnram E] (hE:∀ y,IsOfFinOrder y→ ∃ δ : (𝓞 E)ˣ,∏ w, Φ w (δ : E)=1∧y*star (δ : E) = δ):Nonempty (SplittingChar E) -- L3
+theorem nonempty_splittingChar {E : Type} [Field E] [CMType E] [StablyUnram E] (hE : ∀ (y : E), IsOfFinOrder y → ∃ δ, ∏ w, (Φ w) ((algebraMap (NumberField.RingOfIntegers E) E) ↑δ) = 1 ∧ y * star ((algebraMap (NumberField.RingOfIntegers E) E) ↑δ) = (algebraMap (NumberField.RingOfIntegers E) E) ↑δ) : Nonempty (SplittingChar E) -- L3
 ```
 
 ### `Lib.ClassField.HeckeCharacter.SplittingCharOnU1` (`src/Lib/ClassField/HeckeCharacter/SplittingCharOnU1.lean`)
@@ -1047,7 +1050,7 @@ theorem ideleModule_principal_eq_one.{u_1} {K : Type u_1} [Field K] [NumberField
 
 ### `Lib.ClassField.Local.ArtinMapAtPlace` (`src/Lib/ClassField/Local/ArtinMapAtPlace.lean`)
 - **Imports (5):** `Lib.Adelic.Cartan.ProjectiveModules`, `Lib.ClassField.GaloisCohomology.CyclicNorm`, `Lib.ClassField.Places.AdeleNorm`, `Lib.ClassField.Places.DecompositionLocal`, `Lib.ClassField.Places.TameInertia`
-- **Declarations:** `35` theorems/lemmas, `2` definitions/inductives (`60` reachable kernel constants)
+- **Declarations:** `38` theorems/lemmas, `2` definitions/inductives (`67` reachable kernel constants)
 ```lean
 def inertiaAbove {K : Type} [Field K] [Algebra K Ω] (S : Set (FinPlace K)) : Set Gal(Ω/K) -- L184
 def IsPlaceOver.tameGenerator {K : Type} [Field K] [NumberField K] {w : FinPlace K} [Algebra K Ω] {A : ClosurePlace} (h : IsPlaceOver A w) [IsGalois K Ω] : ↥(inertiaGroup Gal(Ω/K) A) -- L320
@@ -1057,46 +1060,46 @@ theorem IsLocalGalois.pairMapH2_classOfInv {Γ k Ω : Type} [Group Γ] [Topologi
 theorem resH2_classOfInv {Γ k Ω : Type} [Group Γ] [TopologicalSpace Γ] [Field k] [Field Ω] [Algebra k Ω] [MulSemiringAction Γ Ω] (V : OpenSubgroup Γ) {A : ValuationSubring Ω} [L : IsLocalGalois Γ k A] {r : QZ} : ((unitsModule Γ).resH2 ↑V) ((classOfInv Γ k A) r) = (classOfInv (↥↑V) (↥(fixedFieldOf ↑V)) A) ((↑V).index • r) -- L60
 theorem IsLocalGalois.resH2_classOfInv_eq_zero {Γ k Ω : Type} [Group Γ] [TopologicalSpace Γ] [Field k] [Field Ω] [Algebra k Ω] [MulSemiringAction Γ Ω] (V : OpenSubgroup Γ) {A : ValuationSubring Ω} [L : IsLocalGalois Γ k A] {r : QZ} (h : (↑V).index • r = 0) : ((unitsModule Γ).resH2 ↑V) ((classOfInv Γ k A) r) = 0 -- L64
 theorem IsLocalGalois.classOfInv_bijective {Γ k Ω : Type} [Group Γ] [TopologicalSpace Γ] [Field k] [Field Ω] [Algebra k Ω] [MulSemiringAction Γ Ω] {A : ValuationSubring Ω} [L : IsLocalGalois Γ k A] : Function.Bijective ⇑(classOfInv Γ k A) -- L65
--- ... (+29 additional declarations in src/Lib/ClassField/Local/ArtinMapAtPlace.lean)
+-- ... (+32 additional declarations in src/Lib/ClassField/Local/ArtinMapAtPlace.lean)
 ```
 
 ### `Lib.ClassField.LocalDuality.CrystallineDuality` (`src/Lib/ClassField/LocalDuality/CrystallineDuality.lean`)
 - **Imports (3):** `Lib.CM.FormalGroup.FormalHeight`, `Lib.PadicHodge.BlochKato.BlochKato`, `Lib.Weil.Construction.FockThetaFunctions`
-- **Declarations:** `3` theorems/lemmas, `0` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `3` theorems/lemmas, `0` definitions/inductives (`10` reachable kernel constants)
 ```lean
-lemma exists_perfect_pairing:∃ f:Dual _ R,Bijective ((restrictScalarsₗ ℤ_[ℓ] R L R ℤ_[ℓ]).compr₂ f) -- L9
-lemma IsPotCrys.index_mul_index_dual m:(pPowMultiples (crysCocycles L.ρ) m).index*(pPowMultiples (crysCocycles L'.ρ) m).index=((ℓ ^ m)^finrank ℤ_[ℓ] L)^(2 + 𝒥.toGp.range.index) -- L23
-lemma IsPotCrys.relIndex_dvd_of_orthogonal [IsTopologicalGroup Γ] {m} {V:DiscreteModule ℤ_[ℓ] Γ} [Finite V] {q:L→+ V} (l:IsLinearMap ℤ_[ℓ] q) (e₀:∀ g x,q (L.ρ g x)=V.ρ g (q x)) (o:Surjective q) (k:q.ker=pPowMultiples L m) {H S:AddSubgroup (Γ→ _)} (hZ:((crysCocycles L.ρ).toAddSubgroup.map (q.compLeft Γ)).carrier∪S⊆Z1 V.ρ) (hH:∀ s∈((crysCocycles L.ρ).toAddSubgroup.map (q.compLeft Γ)).carrier∪S,∃ a,q∘a=s∧∀ c∈H,(fun x... -- L31
+theorem exists_perfect_pairing {ℓ : ℕ} [ThePrime ℓ] {R Γ : Type} [CommRing R] [PadicIntegerRing R ℓ] [Group Γ] {L : Lift.GalLattice R Γ} : ∃ f, Function.Bijective ⇑((LinearMap.restrictScalarsₗ ℤ_[ℓ] R L.Carrier R ℤ_[ℓ]).compr₂ f) -- L9
+theorem IsPotCrys.index_mul_index_dual {ℓ : ℕ} [ThePrime ℓ] {R Γ : Type} [CommRing R] [PadicIntegerRing R ℓ] [Group Γ] {L L' : Lift.GalLattice R Γ} [𝒥 : OverGp Γ ℓ] (h : IsPotCrys L.ρ) (h' : IsPotCrys L'.ρ) (b : L'.Carrier ≃ₗ[ℤ_[ℓ]] Module.Dual ℤ_[ℓ] L.Carrier) (hb : ∀ (g : Γ) (x : L'.Carrier) (y : L.Carrier), (b ((L'.ρ g) x)) ((L.ρ g) y) = χ g • (b x) y) (m : ℕ) : (pPowMultiples (SubmoduleElem (crysCocycles L.ρ)) m).index * (pPowMultiples (SubmoduleElem (crysC... -- L23
+theorem IsPotCrys.relIndex_dvd_of_orthogonal {ℓ : ℕ} [ThePrime ℓ] {R Γ : Type} [CommRing R] [PadicIntegerRing R ℓ] [Group Γ] [TopologicalSpace Γ] {L L' : Lift.GalLattice R Γ} [𝒥 : OverGp Γ ℓ] (hj : Topology.IsOpenEmbedding ⇑toGp) (h : IsPotCrys L.ρ) (h' : IsPotCrys L'.ρ) (b : L'.Carrier ≃ₗ[ℤ_[ℓ]] Module.Dual ℤ_[ℓ] L.Carrier) (hb : ∀ (g : Γ) (x : L'.Carrier) (y : L.Carrier), (b ((L'.ρ g) x)) ((L.ρ g) y) = χ g • (b x) y) [IsTopologicalGroup Γ] {m : ℕ} {V : Discre... -- L31
 ```
 
 ### `Lib.ClassField.Places.AdeleNorm` (`src/Lib/ClassField/Places/AdeleNorm.lean`)
 - **Imports (3):** `Lib.Adelic.Adeles.IdeleHilbert90`, `Lib.Adelic.Adeles.RationalPoints`, `Lib.General.Groups.ArtinDefs`
-- **Declarations:** `17` theorems/lemmas, `2` definitions/inductives (`23` reachable kernel constants)
+- **Declarations:** `19` theorems/lemmas, `2` definitions/inductives (`25` reachable kernel constants)
 ```lean
 def adeleNorm.{u_1, u_2} (K' : Type u_1) (L : Type u_2) [Field K'] [NumberField K'] [Field L] [NumberField L] [Algebra K' L] : 𝔸f L →* 𝔸f K' -- L69
 def localNorm.{u_1, u_2} (K' : Type u_1) {L : Type u_2} [Field K'] [NumberField K'] [Field L] [NumberField L] [Algebra K' L] (w : FinPlace L) : (LocField w)ˣ →* (LocField (FinPlace.below K' w))ˣ -- L78
+theorem fractionalIdeal_count_ext.{u_1} {K : Type u_1} [Field K] [NumberField K] {I J : (FractionalIdeal (nonZeroDivisors (NumberField.RingOfIntegers K)) K)ˣ} (h : ∀ (v : FinPlace K), FractionalIdeal.count K v ↑I = FractionalIdeal.count K v ↑J) : I = J -- L10
+theorem fractionalIdeal_count_ext_iff.{u_1} {K : Type u_1} [Field K] [NumberField K] {I J : (FractionalIdeal (nonZeroDivisors (NumberField.RingOfIntegers K)) K)ˣ} : I = J ↔ ∀ (v : FinPlace K), FractionalIdeal.count K v ↑I = FractionalIdeal.count K v ↑J -- L10
 theorem exists_idele_divisor_hom.{u_1} {K : Type u_1} [Field K] [NumberField K] : ∃ d, (∀ (a : (𝔸f K)ˣ) (w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)), Valued.v (↑a w) ≤ 1 ↔ 0 ≤ FractionalIdeal.count K w ↑(d a)) ∧ d.ker = idelesUnitOff ∅ ∧ (∀ (v : FinPlace K), d ((locIdele v) (uniformizer v)) = (FractionalIdeal.mk0 K) ⟨v.asIdeal, ⋯⟩) ∧ ∀ (x : Kˣ), d (principalIdele x) = (toPrincipalIdeal (NumberField.RingOfIntegers K) K) x -- L12
 theorem exists_idele_classGroup_hom.{u_1} {K : Type u_1} [Field K] [NumberField K] : ∃ c, c.ker = principalIdele.range ⊔ idelesUnitOff ∅ -- L26
 theorem pow_classNumber_mem_principal_sup.{u_1} {K : Type u_1} [Field K] [NumberField K] (a : (𝔸f K)ˣ) : a ^ NumberField.classNumber K ∈ principalIdele.range ⊔ idelesUnitOff ∅ -- L28
 theorem exists_valuation_eq_of_mem_sup.{u_1} {K : Type u_1} [Field K] [NumberField K] {S : Set (FinPlace K)} {a : (𝔸f K)ˣ} : a ∈ principalIdele.range ⊔ idelesUnitOff S → ∃ x, ∀ w ∉ S, (IsDedekindDomain.HeightOneSpectrum.valuation K w) ↑x = Valued.v (↑a w) -- L30
-theorem exists_sup_idelesUnitOff_eq_top.{u_1} {K : Type u_1} [Field K] [NumberField K] {R : Set (FinPlace K)} (hR : R.Finite) (R' : Set (FinPlace K) := ∅) (h : R'.Finite := by simp) : ∃ S, S.Finite ∧ R ⊆ S ∧ (∀ v ∈ R', v ∈ S → v ∈ R) ∧ principalIdele.range ⊔ idelesUnitOff S = ⊤ -- L32
-theorem finiteIndex_idele_subgroup_of_isOpen.{u_1} {K : Type u_1} [Field K] [NumberField K] (H : Subgroup (𝔸f K)ˣ) (h : H.IsOpen) (h' : ∀ (x : Kˣ), IsTotallyPositive ↑x → principalIdele x ∈ H) : H.FiniteIndex -- L39
--- ... (+11 additional declarations in src/Lib/ClassField/Places/AdeleNorm.lean)
+-- ... (+13 additional declarations in src/Lib/ClassField/Places/AdeleNorm.lean)
 ```
 
 ### `Lib.ClassField.Places.Conjugation` (`src/Lib/ClassField/Places/Conjugation.lean`)
 - **Imports (2):** `Lib.ClassField.Global.Avatars`, `Lib.ClassField.Places.SelmerDefs`
-- **Declarations:** `10` theorems/lemmas, `2` definitions/inductives (`17` reachable kernel constants)
+- **Declarations:** `12` theorems/lemmas, `2` definitions/inductives (`21` reachable kernel constants)
 ```lean
 def idOrConjInv {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E] (b : Bool) (g : Gal(Ω/E)) : Gal(Ω/E) -- L7
 def conjPlace (A : ClosurePlace) : ValuationSubring Ω -- L16
+theorem star_mem_placesDividing {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E] {v : FinPlace E} {T : ℕ} : star v ∈ placesDividing E T ↔ v ∈ placesDividing E T -- L5
 theorem conjGal_conjGal {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E] (g : Gal(Ω/E)) : conjGal (conjGal g) = g -- L8
 theorem cmConj_conjGal_smul {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E] (g : Gal(Ω/E)) (x : Ω) : cmConj.toRingEquiv.toRingHom (conjGal g • x) = g • cmConj.toRingEquiv.toRingHom x -- L9
 theorem continuous_conjGal {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E] : Continuous ⇑conjGal -- L10
 theorem cycChar_conjGal {ℓ : ℕ} [ThePrime ℓ] {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E] (g : Gal(Ω/E)) : (cycChar Ω ℓ) (conjGal g) = (cycChar Ω ℓ) g -- L11
 theorem artinMap_star {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E] (g : Gal(Ω/E)) {x : (𝔸f E)ˣ} (h : (artinMap Gal(Ω/E)) x = ↑g) : (artinMap Gal(Ω/E)) (star x) = ↑(conjGal g) -- L12
-theorem conjPlace_conjPlace {A : ClosurePlace} : conjPlace (conjPlace A) = A -- L18
--- ... (+4 additional declarations in src/Lib/ClassField/Places/Conjugation.lean)
+-- ... (+6 additional declarations in src/Lib/ClassField/Places/Conjugation.lean)
 ```
 
 ### `Lib.ClassField.Places.CyclotomicCharacter` (`src/Lib/ClassField/Places/CyclotomicCharacter.lean`)
@@ -1131,11 +1134,12 @@ theorem IsPadicAt.comap_eq.{u_1} {K : Type u_1} [Field K] [EmbeddedNumberField K
 
 ### `Lib.ClassField.Places.FrobeniusOnRoots` (`src/Lib/ClassField/Places/FrobeniusOnRoots.lean`)
 - **Imports (1):** `Lib.ClassField.Places.PadicDecomposition`
-- **Declarations:** `3` theorems/lemmas, `0` definitions/inductives (`3` reachable kernel constants)
+- **Declarations:** `4` theorems/lemmas, `0` definitions/inductives (`6` reachable kernel constants)
 ```lean
 theorem isUniformiser_ell {ℓ : ℕ} [Fact (Nat.Prime ℓ)] : IsUniformiser (intQpBar ℓ) ↑(Units.mk0 ↑ℓ ⋯) -- L3
 theorem valuation_natCast_eq_one {ℓ : ℕ} [Fact (Nat.Prime ℓ)] {M : ℕ} : ¬ℓ ∣ M → (intQpBar ℓ).valuation ↑M = 1 -- L4
 theorem apply_eq_pow_of_isFrob {ℓ : ℕ} [Fact (Nat.Prime ℓ)] {φ : Gp ℓ} {q M : ℕ} {z : PadicAlgCl ℓ} (hφ : IsFrob (intQpBar ℓ) q φ) (hM : ¬ℓ ∣ M) : z ^ M = 1 → φ z = z ^ q -- L5
+theorem exists_apply_eq_pow {ℓ : ℕ} [Fact (Nat.Prime ℓ)] {M : ℕ} {z : PadicAlgCl ℓ} (hM : ¬ℓ ∣ M) (hz : z ^ M = 1) (g : Gp ℓ) : ∃ n, g z = z ^ ℓ ^ n -- L6
 ```
 
 ### `Lib.ClassField.Places.LocalDefs` (`src/Lib/ClassField/Places/LocalDefs.lean`)
@@ -1151,17 +1155,17 @@ def QZChar.toHom.{u_1} {Γ : Type u_1} [Group Γ] [TopologicalSpace Γ] (χ : Su
 
 ### `Lib.ClassField.Places.PadicDecomposition` (`src/Lib/ClassField/Places/PadicDecomposition.lean`)
 - **Imports (2):** `Lib.ClassField.Places.UnramifiedCharacters`, `Lib.PadicHodge.PeriodRings.CpIntegers`
-- **Declarations:** `11` theorems/lemmas, `2` definitions/inductives (`18` reachable kernel constants)
+- **Declarations:** `12` theorems/lemmas, `2` definitions/inductives (`19` reachable kernel constants)
 ```lean
 def IsCompletionGroup.{u_1, u_2} {p : ℕ} [Fact (Nat.Prime p)] {K : Type u_1} [Field K] {Γ : Type u_2} [Group Γ] [TopologicalSpace Γ] (e : K →+* PadicAlgCl p) (j : Γ →* Gp p) : Prop -- L29
 def InducesPlace.{u_1, u_2} {p : ℕ} [Fact (Nat.Prime p)] {Γ : Type u_1} [Group Γ] [TopologicalSpace Γ] [MulSemiringAction Γ Ω] (K : Type u_2) [Field K] [Algebra K Ω] (A : ClosurePlace) (e : Ω →+* PadicAlgCl p) (j : ↥(decompGroup Γ A) →* Gp p) : Prop -- L33
+theorem norm_pow_sub_one_le_norm_sub_one.{u_1} {F : Type u_1} [NormedField F] [IsUltrametricDist F] {ζ : F} (h : ‖ζ‖ ≤ 1) (a : ℕ) : ‖ζ ^ a - 1‖ ≤ ‖ζ - 1‖ -- L5
 theorem norm_zeta_sub_one_pow.{u_1} {F : Type u_1} [NormedField F] [IsUltrametricDist F] {ζ : F} {p : ℕ} [Fact (Nat.Prime p)] {m : ℕ} (h : IsPrimitiveRoot ζ (p ^ (m + 1))) : ‖ζ - 1‖ ^ (p ^ (m + 1)).totient = ‖↑p‖ -- L6
 theorem pow_le_norm_aeval.{u_1, u_2} {K : Type u_1} {L : Type u_2} [Field K] [IsAlgClosed K] [NormedField L] [Algebra K L] (f : Polynomial K) (x : L) {r : ℝ} (hr : 0 ≤ r) (h : ∀ w ∈ f.roots, r ≤ ‖x - (algebraMap K L) w‖) : ‖(algebraMap K L) f.leadingCoeff‖ * r ^ f.natDegree ≤ ‖(Polynomial.aeval x) f‖ -- L7
 theorem ax_exists_near_fixed {p : ℕ} [Fact (Nat.Prime p)] (J : Subgroup (Gp p)) {x : ℂ_[p]} (hx : ∀ g ∈ J, g • x = x) : x ∈ closure (UniformSpace.Completion.coe' '' ↑(IntermediateField.fixedField J)) -- L8
 theorem exists_algebraic_of_fixed_near_one {p : ℕ} [Fact (Nat.Prime p)] {x : ℂ_[p]} (hx : ∀ᶠ (g : Gp p) in nhds 1, g • x = x) : ∃ y, x = ↑y -- L21
 theorem valuation_comap_intQpBar_lt_one {p : ℕ} [Fact (Nat.Prime p)] (ι : Ω →+* PadicAlgCl p) : ((intQpBar p).comap ι).valuation ↑p < 1 -- L24
-theorem residueCard_padic {p : ℕ} [Fact (Nat.Prime p)] : residueCard ℚ_[p] (intQpBar p) = p -- L25
--- ... (+5 additional declarations in src/Lib/ClassField/Places/PadicDecomposition.lean)
+-- ... (+6 additional declarations in src/Lib/ClassField/Places/PadicDecomposition.lean)
 ```
 
 ### `Lib.ClassField.Places.ProfiniteGalois` (`src/Lib/ClassField/Places/ProfiniteGalois.lean`)
@@ -1208,7 +1212,7 @@ theorem IsLocalGalois.vPowI.{u_1, u_2, u_3} {Γ : Type u_2} {k : Type u_3} {Ω :
 
 ### `Lib.ClassField.Places.UnramifiedCharacters` (`src/Lib/ClassField/Places/UnramifiedCharacters.lean`)
 - **Imports (3):** `Lib.ClassField.Places.CyclotomicCharacter`, `Lib.General.Algebra.AdicRingHomExt`, `Lib.General.Groups.ArtinDefs`
-- **Declarations:** `48` theorems/lemmas, `6` definitions/inductives (`72` reachable kernel constants)
+- **Declarations:** `48` theorems/lemmas, `6` definitions/inductives (`73` reachable kernel constants)
 ```lean
 def centrePrime.{u_1, u_2} {Ω : Type u_1} [Field Ω] (K : Type u_2) [Field K] [Algebra K Ω] (A : ValuationSubring Ω) : Ideal (NumberField.RingOfIntegers K) -- L9
 def placeOfEmb.{u_1, u_2} {E : Type u_1} [Field E] [NumberField E] {p : ℕ} [Fact (Nat.Prime p)] {F : Type u_2} [NormedField F] [IsUltrametricDist F] [PadicField F p] (σ : E →+* F) : FinPlace E -- L126
@@ -1225,244 +1229,248 @@ theorem IsPlaceOver.ofLe.{u_1, u_2} {K : Type u_1} {Ω : Type u_2} [Field K] [Fi
 
 ### `Lib.Cohomology.Duality.Contraction` (`src/Lib/Cohomology/Duality/Contraction.lean`)
 - **Imports (2):** `Lib.Cohomology.Etale.ConnectedComponents`, `Lib.Cohomology.Hodge.HodgeSite`
-- **Declarations:** `35` theorems/lemmas, `34` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `44` theorems/lemmas, `37` definitions/inductives (`95` reachable kernel constants)
 ```lean
-abbrev pointFunctor C [Category C] -- L9
-def tensorPoint (ρ : freeAb (pointFunctor C) ⟶ K) : 𝟭 _ ⟶ abTensor.flip K where app _ -- L10
-def lerayHirsch S:(I→₀ TotalH S G)→ₗ[ℤ] TotalH (Φ S) F -- L21
-abbrev IsLerayHirschBasis S -- L22
-lemma exists_tensor_class [HasFlatValues N] [HasFlatValues K] ξ : ∃ h:∀ D [Category D] φ S,H _ (abTensor.flip (φ ⋙ K) S) 2,∀ D [Category D] φ S,(∀ S' y,TotalH.comp (TotalH.map (abTensor.flip (φ ⋙ N)) y) (h D φ S').toTotalH = .comp (h D φ S).toTotalH (TotalH.map _ y))∧(∀ [HasFlatValues S],(h D φ S).toTotalH=TotalH.map (abTensor S) (.map (restrictAlong φ) (.of _ 2 ξ)))∧∀ E [Category E] (ψ : E ⥤ D),TotalH.map (restri... -- L11
-lemma lerayHirsch_single i x:lerayHirsch θ S (.single i x) = .comp (.map Φ x) (θ i).toTotalH -- L23
-lemma lerayHirsch_naturality {A' C'} [Category A'] [Category C'] {Φ'} [@IsExactFunctor A' C' _ _ Φ'] {G' T F' θ'} (r:TotalH S G→+ TotalH T G') {r':_→+ TotalH _ F'} (h:∀ i x,mapThenComp Φ' (DirectSum.of _ (d i) (θ' i)) (r x)=r' (mapThenComp Φ (θ i).toTotalH x)) w:lerayHirsch θ' T (w.mapRange r r.map_zero)=r' (lerayHirsch θ S w) -- L24
-lemma lerayHirsch_mapRange_comp {ξ ζ} (k:TotalH.map Φ ξ = ζ) w:lerayHirsch θ S' (w.mapRange _ (TotalH.comp ξ).map_zero) = .comp ζ (lerayHirsch θ S w) -- L25
--- ... (+61 additional declarations in src/Lib/Cohomology/Duality/Contraction.lean)
+def pointFunctor.{u_1, u_2} (C : Type u_1) [CategoryTheory.Category.{u_2, u_1} C] : CategoryTheory.Functor C (Type 1) -- L9
+def tensorPoint {C : Type 1} [CategoryTheory.Category.{0, 1} C] {K : AbFunctor C} (ρ : freeAb.obj (pointFunctor C) ⟶ K) : CategoryTheory.Functor.id (AbFunctor C) ⟶ abTensor.flip.obj K -- L10
+def lerayHirsch.{u_1} {A C : Type 1} [CategoryTheory.Category.{0, 1} A] [CategoryTheory.Category.{0, 1} C] {Φ : CategoryTheory.Functor (CategoryTheory.Functor A Ab) (AbFunctor C)} [IsExactFunctor Φ] {G : CategoryTheory.Functor A Ab} {F : AbFunctor C} {I : Type u_1} {d : I → ℕ} (θ : (i : I) → H (Φ.obj G) F (d i)) (S : AbFunctor A) : (I →₀ TotalH S G) →ₗ[ℤ] TotalH (Φ.obj S) F -- L21
+def IsLerayHirschBasis.{u_1} {A C : Type 1} [CategoryTheory.Category.{0, 1} A] [CategoryTheory.Category.{0, 1} C] {Φ : CategoryTheory.Functor (CategoryTheory.Functor A Ab) (AbFunctor C)} [IsExactFunctor Φ] {G : CategoryTheory.Functor A Ab} {F : AbFunctor C} {I : Type u_1} {d : I → ℕ} (θ : (i : I) → H (Φ.obj G) F (d i)) (S : AbFunctor A) : Prop -- L22
+theorem exists_tensor_class {C : Type 1} [CategoryTheory.Category.{0, 1} C] {N K : AbFunctor C} [HasFlatValues N] [HasFlatValues K] (ξ : H N K 2) : ∃ h, ∀ (D : Type 1) [inst : CategoryTheory.Category.{0, 1} D] (φ : CategoryTheory.Functor D C) (S : AbFunctor D), (∀ (S' : AbFunctor D) (y : TotalH S S'), (TotalH.comp ((TotalH.map (abTensor.flip.obj (φ.comp N))) y)) (CategoryTheory.Abelian.Ext.toTotalH (h D φ S')) = (TotalH.comp (CategoryTheory.Abelian.Ext.toTotalH... -- L11
+theorem lerayHirsch_single.{u_1} {A C : Type 1} [CategoryTheory.Category.{0, 1} A] [CategoryTheory.Category.{0, 1} C] {Φ : CategoryTheory.Functor (CategoryTheory.Functor A Ab) (AbFunctor C)} [IsExactFunctor Φ] {G : CategoryTheory.Functor A Ab} {S : AbFunctor A} {F : AbFunctor C} {I : Type u_1} {d : I → ℕ} (θ : (i : I) → H (Φ.obj G) F (d i)) (i : I) (x : TotalH S G) : ((lerayHirsch θ S) fun₀ | i => x) = (TotalH.comp ((TotalH.map Φ) x)) (CategoryTheory.Abelian.Ex... -- L23
+theorem lerayHirsch_naturality.{u_1} {A C : Type 1} [CategoryTheory.Category.{0, 1} A] [CategoryTheory.Category.{0, 1} C] {Φ : CategoryTheory.Functor (CategoryTheory.Functor A Ab) (AbFunctor C)} [IsExactFunctor Φ] {G : CategoryTheory.Functor A Ab} {S : AbFunctor A} {F : AbFunctor C} {I : Type u_1} {d : I → ℕ} (θ : (i : I) → H (Φ.obj G) F (d i)) {A' C' : Type 1} [CategoryTheory.Category.{0, 1} A'] [CategoryTheory.Category.{0, 1} C'] {Φ' : CategoryTheory.Functor ... -- L24
+theorem lerayHirsch_mapRange_comp.{u_1} {A C : Type 1} [CategoryTheory.Category.{0, 1} A] [CategoryTheory.Category.{0, 1} C] {Φ : CategoryTheory.Functor (CategoryTheory.Functor A Ab) (AbFunctor C)} [IsExactFunctor Φ] {G : CategoryTheory.Functor A Ab} {S S' : AbFunctor A} {F : AbFunctor C} {I : Type u_1} {d : I → ℕ} (θ : (i : I) → H (Φ.obj G) F (d i)) {ξ : TotalH S' S} {ζ : TotalH (Φ.obj S') (Φ.obj S)} (k : (TotalH.map Φ) ξ = ζ) (w : I →₀ TotalH S G) : (lerayHir... -- L25
+-- ... (+73 additional declarations in src/Lib/Cohomology/Duality/Contraction.lean)
 ```
 
 ### `Lib.Cohomology.Etale.BijectiveComparisons` (`src/Lib/Cohomology/Etale/BijectiveComparisons.lean`)
 - **Imports (2):** `Lib.Cohomology.Hodge.WitnessCocycles`, `Lib.General.Algebra.TangentNakayama`
-- **Declarations:** `51` theorems/lemmas, `15` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `62` theorems/lemmas, `21` definitions/inductives (`96` reachable kernel constants)
 ```lean
-structure LongExactSeq.{u} -- L4
-structure LongExactSeq.Hom (L L':LongExactSeq) (a:∀ n,L.A n→+ L'.A n) (b:∀ n,L.B n→+ L'.B n) (c:∀ n,L.C n→+ L'.C n) -- L12
-abbrev LongExactSeq.rotate (L:LongExactSeq) -- L16
-def BijectiveUpTo -- L22
-lemma LongExactSeq.Hom.rotate {L L' a b c} (h:Hom L L' a b c):L.rotate.Hom L'.rotate (·.casesOn 0 c) a b -- L18
-lemma forall_bijective_iff_bijectiveUpTo:AllBijective f↔∀ r,BijectiveUpTo f r -- L23
-lemma BijectiveUpTo.congr {g a b} (ha:AllBijective a) (hb:AllBijective b) (w:∀ n x,b n (f n x)=g n (a n x)):BijectiveUpTo f r↔@BijectiveUpTo A' B' g r -- L25
-lemma Comparison.bijective_iff_of_comm_sq {A B A' B' f f' g g'} (w:∀ x,f' (g x)=g' (f x)) (h:Bijective g) (h':Bijective g') : @Bijective A B f↔@Bijective A' B' f' -- L27
--- ... (+58 additional declarations in src/Lib/Cohomology/Etale/BijectiveComparisons.lean)
+inductive LongExactSeq.{u} : Type (u + 1) -- L4
+def LongExactSeq.B.{u} (self : LongExactSeq) : ℕ → Ab -- L5
+def LongExactSeq.f.{u} (self : LongExactSeq) (n : ℕ) : ↑(self.A n) →+ ↑(self.B n) -- L5
+def LongExactSeq.A.{u} (self : LongExactSeq) : ℕ → Ab -- L5
+theorem LongExactSeq.injective_f.{u} (self : LongExactSeq) : Function.Injective ⇑(self.f 0) -- L8
+theorem LongExactSeq.exact_f_g.{u} (self : LongExactSeq) (n : ℕ) : Function.Exact ⇑(self.f n) ⇑(self.g n) -- L9
+theorem LongExactSeq.exact_g_delta.{u} (self : LongExactSeq) (n : ℕ) : Function.Exact ⇑(self.g n) ⇑(self.δ n) -- L10
+theorem LongExactSeq.exact_delta_f.{u} (self : LongExactSeq) (n : ℕ) : Function.Exact ⇑(self.δ n) ⇑(self.f (n + 1)) -- L11
+-- ... (+75 additional declarations in src/Lib/Cohomology/Etale/BijectiveComparisons.lean)
 ```
 
 ### `Lib.Cohomology.Etale.ClosedClasses` (`src/Lib/Cohomology/Etale/ClosedClasses.lean`)
 - **Imports (2):** `Lib.Cohomology.Etale.BijectiveComparisons`, `Lib.General.Geometry.LocalTerms`
-- **Declarations:** `21` theorems/lemmas, `1` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `20` theorems/lemmas, `1` definitions/inductives (`32` reachable kernel constants)
 ```lean
-abbrev eKM:Subfunctor (reprBy A) -- L34
-lemma mono_of_app_injective:(∀ A,Function.Injective (g A))→ Mono g -- L6
-lemma mvSE:∃ w,ShortExact ⟨lift (freeAb.map ((U ⊓ V).homOfLe inf_le_left)) (-freeAb.map (homOfLe inf_le_right)),desc (freeAb.map (homOfLe le_sup_left)) (freeAb.map (homOfLe le_sup_right)),w⟩ -- L7
-lemma isCohomEquiv_iff_range [hg:Mono g]:range g=U→ (IsCohomEquiv F (freeAb.map g)↔IsCohomEquiv F (freeAb.map U.ι)) -- L10
-lemma isCohomEquiv (h:IsCohomDense F U):IsCohomEquiv F (freeAb.map U.ι) -- L13
-lemma preimage (h:IsCohomDense F U) p : @IsCohomDense C _ E F (U.preimage p) -- L14
-lemma of_top_le (h : ⊤≤ U:=by tauto):IsCohomDense F U -- L15
--- ... (+15 additional declarations in src/Lib/Cohomology/Etale/ClosedClasses.lean)
+def eKM {C : Type 1} [CategoryTheory.Category.{0, 1} C] {ι : CategoryTheory.Functor C CommRingCat} {A : C} (e : ↑(ι.obj A)) : CategoryTheory.Subfunctor (reprBy A) -- L34
+theorem mono_of_app_injective.{u_1, u_2} {C : Type u_2} [CategoryTheory.Category.{u_1, u_2} C] {Y E : CategoryTheory.Functor C (Type 1)} {g : E ⟶ Y} : (∀ (A : C), Function.Injective ⇑(CategoryTheory.ConcreteCategory.hom (g.app A))) → CategoryTheory.Mono g -- L6
+theorem mvSE.{u_1, u_2} {C : Type u_1} [CategoryTheory.Category.{u_2, u_1} C] {Y : CategoryTheory.Functor C (Type 1)} {U V : CategoryTheory.Subfunctor Y} : ∃ (w : CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.biprod.lift (freeAb.map (CategoryTheory.Subfunctor.homOfLe ⋯)) (-freeAb.map (CategoryTheory.Subfunctor.homOfLe ⋯))) (CategoryTheory.Limits.biprod.desc (freeAb.map (CategoryTheory.Subfunctor.homOfLe ⋯)) (freeAb.map (CategoryTheory.Subfunctor.hom... -- L7
+theorem isCohomEquiv_iff_range {C : Type 1} [CategoryTheory.Category.{0, 1} C] {F : AbFunctor C} {Y E : CategoryTheory.Functor C (Type 1)} {U : CategoryTheory.Subfunctor Y} {g : E ⟶ Y} [hg : CategoryTheory.Mono g] : CategoryTheory.Subfunctor.range g = U → (IsCohomEquiv F (freeAb.map g) ↔ IsCohomEquiv F (freeAb.map U.ι)) -- L10
+theorem IsCohomDense.isCohomEquiv {C : Type 1} [CategoryTheory.Category.{0, 1} C] {F : AbFunctor C} {Y : CategoryTheory.Functor C (Type 1)} {U : CategoryTheory.Subfunctor Y} (h : IsCohomDense F U) : IsCohomEquiv F (freeAb.map U.ι) -- L13
+theorem IsCohomDense.preimage {C : Type 1} [CategoryTheory.Category.{0, 1} C] {F : AbFunctor C} {Y E : CategoryTheory.Functor C (Type 1)} {U : CategoryTheory.Subfunctor Y} (h : IsCohomDense F U) (p : E ⟶ Y) : IsCohomDense F (U.preimage p) -- L14
+theorem IsCohomDense.of_top_le {C : Type 1} [CategoryTheory.Category.{0, 1} C] {F : AbFunctor C} {Y : CategoryTheory.Functor C (Type 1)} {U : CategoryTheory.Subfunctor Y} (h : ⊤ ≤ U := by tauto) : IsCohomDense F U -- L15
+-- ... (+14 additional declarations in src/Lib/Cohomology/Etale/ClosedClasses.lean)
 ```
 
 ### `Lib.Cohomology.Etale.ConnectedComponents` (`src/Lib/Cohomology/Etale/ConnectedComponents.lean`)
 - **Imports (3):** `Lib.Cohomology.Etale.ClosedClasses`, `Lib.Cohomology.Etale.TestRings`, `Lib.PadicHodge.PeriodRings.ThetaKernel`
-- **Declarations:** `59` theorems/lemmas, `56` definitions/inductives (`1` reachable kernel constants)
+- **Declarations:** `71` theorems/lemmas, `59` definitions/inductives (`178` reachable kernel constants)
 ```lean
-def pdIdeal : Ideal S -- L18
-abbrev pdQuotientMk -- L20
-abbrev pdQuotientMap -- L21
-structure IsCompleteTorsionFree [ThePrime p] -- L22
-lemma IsAICLocal.multivariate_hensel {A} [CommRing A] [IsAICLocal A] {ι} [Fintype.{0} ι] {p : ι→ _} (hp:∀ i m,(p i).coeff m∈maximalIdeal A):∃ x : ι→ A,∀ i,x i=aeval x (p i) -- L7
-lemma pdIdeal_le_comap : pdIdeal B ≤ comap f (pdIdeal k) -- L19
-lemma isCompleteTorsionFree_completion (h : IsSMulRegular B p) : IsCompleteTorsionFree (PadicCompletion B p) -- L32
-lemma exists_compatible_roots [h : IsAIC S] x : ∃ χ : ℚ →+ Additive Sˣ, χ 1 = x -- L89
--- ... (+107 additional declarations in src/Lib/Cohomology/Etale/ConnectedComponents.lean)
+def pdIdeal (S : Type) [CommRing S] : Ideal S -- L18
+def pdQuotientMk (S : Type) [CommRing S] : S →+* S ⧸ pdIdeal S -- L20
+def pdQuotientMap {B k : Type} [CommRing B] [CommRing k] (f : B →+* k) : B ⧸ pdIdeal B →+* k ⧸ pdIdeal k -- L21
+inductive IsCompleteTorsionFree {p : ℕ} (S : Type) [CommRing S] [ThePrime p] : Prop -- L22
+theorem IsAICLocal.multivariate_hensel.{u_1} {A : Type u_1} [CommRing A] [IsAICLocal A] {ι : Type} [Fintype ι] {p : ι → MvPolynomial ι A} (hp : ∀ (i : ι) (m : ι →₀ ℕ), (p i).coeff m ∈ IsLocalRing.maximalIdeal A) : ∃ x, ∀ (i : ι), x i = (MvPolynomial.aeval x) (p i) -- L7
+theorem pdIdeal_le_comap {B k : Type} [CommRing B] [CommRing k] (f : B →+* k) : pdIdeal B ≤ Ideal.comap f (pdIdeal k) -- L19
+theorem IsCompleteTorsionFree.regular {p : ℕ} {S : Type} [CommRing S] [ThePrime p] (self : IsCompleteTorsionFree S) : IsSMulRegular S p -- L23
+theorem IsCompleteTorsionFree.complete {p : ℕ} {S : Type} [CommRing S] [ThePrime p] (self : IsCompleteTorsionFree S) : IsAdicComplete (Ideal.span {↑p}) S -- L23
+-- ... (+122 additional declarations in src/Lib/Cohomology/Etale/ConnectedComponents.lean)
 ```
 
 ### `Lib.Cohomology.Etale.Functoriality` (`src/Lib/Cohomology/Etale/Functoriality.lean`)
 - **Imports (1):** `Lib.General.LinearAlgebra.Base`
-- **Declarations:** `19` theorems/lemmas, `45` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `24` theorems/lemmas, `48` definitions/inductives (`80` reachable kernel constants)
 ```lean
-abbrev AbFunctor -- L8
-def cech m -- L10
-def cech.proj m (j:Fin (m+1)):cech p m ⟶ E where app _ -- L11
-def sigma -- L12
-lemma IsLocallyEverything.whisker {ι U} (h : @IsLocallyEverything C _ Y ι U):IsLocallyEverything (φ ⋙ ι) (U.whisker φ) -- L47
-lemma Cancels.mono {m v v'} (h : @Cancels I V _ m v) (H : FactorsThrough v' v) : @Cancels I V' _ m v' -- L53
-lemma H.smul_eq_push [CoeffAction R F] (r:R) x:r•x=push N (CoeffAction.act r:End F).asHom n x -- L63
-lemma H.dimInd {P:∀ {F n},H N F n→ Prop} (h₀:∀ F f, @P F 0 (mk₀ f)) (h:∀ S (hS:ShortExact S) n x, @P _ n x→ P (x.comp hS.extClass rfl)):P x -- L66
--- ... (+56 additional declarations in src/Lib/Cohomology/Etale/Functoriality.lean)
+def AbFunctor (C : Type 1) [CategoryTheory.Category.{0, 1} C] : Type 2 -- L8
+def cech.{v_1, u_1} {D : Type u_1} [CategoryTheory.Category.{v_1, u_1} D] {Y E : CategoryTheory.Functor D (Type 1)} (p : E ⟶ Y) (m : ℕ) : CategoryTheory.Functor D (Type 1) -- L10
+def cech.proj.{v_1, u_1} {D : Type u_1} [CategoryTheory.Category.{v_1, u_1} D] {Y E : CategoryTheory.Functor D (Type 1)} (p : E ⟶ Y) (m : ℕ) (j : Fin (m + 1)) : cech p m ⟶ E -- L11
+def sigma {C : Type 1} [CategoryTheory.Category.{0, 1} C] {J : Type 1} (X : J → CategoryTheory.Functor C (Type 1)) : CategoryTheory.Functor C (Type 1) -- L12
+theorem HasPartitions.exists_quotient {C : Type 1} [CategoryTheory.Category.{0, 1} C] {ι : CategoryTheory.Functor C CommRingCat} {F : AbFunctor C} (self : HasPartitions ι F) (A : C) (e : ↑(ι.obj A)) : IsIdempotentElem e → e ≠ 1 → ∃ B π, IsIdemQuotient ι e π -- L43
+theorem HasPartitions.bijective_prod {C : Type 1} [CategoryTheory.Category.{0, 1} C] {ι : CategoryTheory.Functor C CommRingCat} {F : AbFunctor C} (self : HasPartitions ι F) {A B₁ B₂ : C} (π₁ : A ⟶ B₁) (π₂ : A ⟶ B₂) : (Function.Bijective fun x ↦ ((CategoryTheory.ConcreteCategory.hom (ι.map π₁)) x, (CategoryTheory.ConcreteCategory.hom (ι.map π₂)) x)) → Function.Bijective fun x ↦ ((CategoryTheory.ConcreteCategory.hom (F.map π₁)) x, (CategoryTheory.ConcreteCategory... -- L44
+theorem IsLocallyEverything.whisker {C C' : Type 1} [CategoryTheory.Category.{0, 1} C] [CategoryTheory.Category.{0, 1} C'] {Y : CategoryTheory.Functor C (Type 1)} (φ : CategoryTheory.Functor C' C) {ι : CategoryTheory.Functor C CommRingCat} {U : CategoryTheory.Subfunctor Y} (h : IsLocallyEverything ι U) : IsLocallyEverything (φ.comp ι) (U.whisker φ) -- L47
+theorem Cancels.mono.{u_3, u_4, u_5} {I : Type u_3} {V : Type u_4} {V' : Type u_5} [Fintype I] {m : I → ℤ} {v : I → V} {v' : I → V'} (h : Cancels m v) (H : Function.FactorsThrough v' v) : Cancels m v' -- L53
+-- ... (+64 additional declarations in src/Lib/Cohomology/Etale/Functoriality.lean)
 ```
 
 ### `Lib.Cohomology.Etale.RelativeChains` (`src/Lib/Cohomology/Etale/RelativeChains.lean`)
 - **Imports (2):** `Lib.Cohomology.Etale.ClosedClasses`, `Lib.Cohomology.Hodge.CupProduct`
-- **Declarations:** `14` theorems/lemmas, `5` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `14` theorems/lemmas, `5` definitions/inductives (`26` reachable kernel constants)
 ```lean
-def relationLocus -- L6
-def freeAb.prod X Y:freeAb (X⊗Y:C ⥤ _) ⟶ abTensor (freeAb X) (freeAb Y) -- L20
-def zSec N : @Subfunctor C _ (N ⋙ forget Ab) -- L23
-def locallyZero (F N:AbFunctor C) A:AddSubgroup (N A) -- L24
-lemma relationLocus_sum_eq_zero:freeAb.map (relationLocus c f).ι ≫ ∑ i,c i•freeAb.map (f i)=0 -- L7
-lemma H.sum_map_eq_zero_of_relationLocus (h : IsCohomEquiv F (freeAb.map (relationLocus c f).ι)) x : ∑ i,c i•map F (freeAb.map (f i)) n x=0 -- L8
-lemma relFreeAb.shortExact:∃ w,ShortExact ⟨freeAb.map U.ι, π U,w⟩ -- L13
-lemma relFreeAb.isCohomEquiv_iff_subsingleton:IsCohomEquiv F (freeAb.map U.ι)↔∀ n,Subsingleton (H (relFreeAb U) F n) -- L14
+def relationLocus.{u_1, u_2, u_3} {C : Type u_1} [CategoryTheory.Category.{u_2, u_1} C] {Y W : CategoryTheory.Functor C (Type 1)} {ι : Type u_3} [Fintype ι] (c : ι → ℤ) (f : ι → (W ⟶ Y)) : CategoryTheory.Subfunctor W -- L6
+def freeAb.prod {C : Type 1} [CategoryTheory.Category.{0, 1} C] (X Y : CategoryTheory.Functor C (Type 1)) : freeAb.obj (CategoryTheory.MonoidalCategoryStruct.tensorObj X Y) ⟶ (abTensor.obj (freeAb.obj X)).obj (freeAb.obj Y) -- L20
+def zSec.{u_1} {C : Type 1} [CategoryTheory.Category.{0, 1} C] (N : CategoryTheory.Functor C Ab) : CategoryTheory.Subfunctor (N.comp (CategoryTheory.forget Ab)) -- L23
+def locallyZero {C : Type 1} [CategoryTheory.Category.{0, 1} C] (F N : AbFunctor C) (A : C) : AddSubgroup ↑(N.obj A) -- L24
+theorem relationLocus_sum_eq_zero.{u_1, u_2, u_3} {C : Type u_1} [CategoryTheory.Category.{u_2, u_1} C] {Y W : CategoryTheory.Functor C (Type 1)} {ι : Type u_3} [Fintype ι] (c : ι → ℤ) (f : ι → (W ⟶ Y)) : CategoryTheory.CategoryStruct.comp (freeAb.map (relationLocus c f).ι) (∑ i, c i • freeAb.map (f i)) = 0 -- L7
+theorem H.sum_map_eq_zero_of_relationLocus.{u_1} {C : Type 1} [CategoryTheory.Category.{0, 1} C] {Y W : CategoryTheory.Functor C (Type 1)} {F : AbFunctor C} {n : ℕ} {ι : Type u_1} [Fintype ι] (c : ι → ℤ) (f : ι → (W ⟶ Y)) (h : IsCohomEquiv F (freeAb.map (relationLocus c f).ι)) (x : H (freeAb.obj Y) F n) : ∑ i, c i • (H.map F (freeAb.map (f i)) n) x = 0 -- L8
+theorem relFreeAb.shortExact {C : Type 1} [CategoryTheory.Category.{0, 1} C] {V : CategoryTheory.Functor C (Type 1)} (U : CategoryTheory.Subfunctor V) : ∃ (w : CategoryTheory.CategoryStruct.comp (freeAb.map U.ι) (relFreeAb.π U) = 0), { X₁ := freeAb.obj U.toFunctor, X₂ := freeAb.obj V, X₃ := relFreeAb U, f := freeAb.map U.ι, g := relFreeAb.π U, zero := w }.ShortExact -- L13
+theorem relFreeAb.isCohomEquiv_iff_subsingleton {C : Type 1} [CategoryTheory.Category.{0, 1} C] {V : CategoryTheory.Functor C (Type 1)} {F : AbFunctor C} (U : CategoryTheory.Subfunctor V) : IsCohomEquiv F (freeAb.map U.ι) ↔ ∀ (n : ℕ), Subsingleton (H (relFreeAb U) F n) -- L14
 -- ... (+11 additional declarations in src/Lib/Cohomology/Etale/RelativeChains.lean)
 ```
 
 ### `Lib.Cohomology.Etale.TestRings` (`src/Lib/Cohomology/Etale/TestRings.lean`)
 - **Imports (2):** `Lib.Cohomology.Etale.Functoriality`, `Lib.General.Algebra.AdicRingHomExt`
-- **Declarations:** `4` theorems/lemmas, `1` definitions/inductives (`7` reachable kernel constants)
+- **Declarations:** `18` theorems/lemmas, `16` definitions/inductives (`42` reachable kernel constants)
 ```lean
 inductive IsAICLocal.{u_1} (A : Type u_1) [CommRing A] : Prop -- L6
-theorem IsAICLocal.toIsAIC.{u_1} {A : Type u_1} {inst✝ : CommRing A} [self : IsAICLocal A] : IsAIC A -- L6
+inductive IsTest.{u_1} (A : Type u_1) [CommRing A] : Prop -- L7
+def TestRing : Type 1 -- L9
+def testIncl : CategoryTheory.Functor TestRing CommRingCat -- L10
+theorem IsAICLocal.isUnit_or_isUnit_of_add_one.{u_1} {A : Type u_1} {inst✝ : CommRing A} [self : IsAICLocal A] {a b : A} (h : a + b = 1) : IsUnit a ∨ IsUnit b -- L6
 theorem IsAICLocal.toIsLocalRing.{u_1} {A : Type u_1} [CommRing A] [self : IsAICLocal A] : IsLocalRing A -- L6
 theorem IsAICLocal.toIsDomain.{u_1} {A : Type u_1} {inst✝ : CommRing A} [self : IsAICLocal A] : IsDomain A -- L6
-theorem IsAICLocal.isUnit_or_isUnit_of_add_one.{u_1} {A : Type u_1} {inst✝ : CommRing A} [self : IsAICLocal A] {a b : A} (h : a + b = 1) : IsUnit a ∨ IsUnit b -- L6
+theorem IsAICLocal.toIsAIC.{u_1} {A : Type u_1} {inst✝ : CommRing A} [self : IsAICLocal A] : IsAIC A -- L6
+-- ... (+26 additional declarations in src/Lib/Cohomology/Etale/TestRings.lean)
 ```
 
 ### `Lib.Cohomology.Hodge.CupProduct` (`src/Lib/Cohomology/Hodge/CupProduct.lean`)
 - **Imports (1):** `Lib.Cohomology.Etale.BijectiveComparisons`
-- **Declarations:** `35` theorems/lemmas, `14` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `36` theorems/lemmas, `15` definitions/inductives (`60` reachable kernel constants)
 ```lean
-abbrev abTensorMap {A B A' B':Ab} (f:A ⟶ A') (g:B ⟶ B') -- L7
-def abTensor:AbFunctor C ⥤ AbFunctor C ⥤ AbFunctor C -- L8
-class HasFlatValues (F:AbFunctor C) -- L10
-def H.add (x y:H N F a) -- L17
-lemma addCommGrp_tensor_hom_ext {A B X:Ab} {f g : .of (A⊗[ℤ] B) ⟶ X} (h:∀ a b,f (a⊗ₜ b)=g (a⊗ₜ b)):f=g -- L6
-lemma abTensor_hom_ext {f g:abTensor F G ⟶ G'} (h:∀ c a b,f c (a⊗ₜ b)=g c (a⊗ₜ b):=by tauto):f=g -- L9
-lemma TotalH.comp_of x y h:comp (of (H M N) a x) (of (H N F) b y) = .of _ n (x.comp y h) -- L21
-lemma map_map Θ [@IsExactFunctor _ A _ _ Θ] (x:TotalH N F):map Θ (map Φ x)=map (Φ ⋙ Θ) x -- L25
--- ... (+41 additional declarations in src/Lib/Cohomology/Hodge/CupProduct.lean)
+def abTensorMap.{u_1, u_2} {A : Ab} {B : Ab} {A' : Ab} {B' : Ab} (f : A ⟶ A') (g : B ⟶ B') : ↧(TensorProduct ℤ ↑A ↑B) ⟶ ↧(TensorProduct ℤ ↑A' ↑B') -- L7
+def abTensor {C : Type 1} [CategoryTheory.Category.{0, 1} C] : CategoryTheory.Functor (AbFunctor C) (CategoryTheory.Functor (AbFunctor C) (AbFunctor C)) -- L8
+inductive HasFlatValues {C : Type 1} [CategoryTheory.Category.{0, 1} C] (F : AbFunctor C) : Prop -- L10
+def H.add {C : Type 1} [CategoryTheory.Category.{0, 1} C] {N F : AbFunctor C} {a : ℕ} (x y : H N F a) : H N F a -- L17
+theorem addCommGrp_tensor_hom_ext.{u_1, u_2} {A : Ab} {B : Ab} {X : Ab} {f : ↧(TensorProduct ℤ ↑A ↑B) ⟶ X} {g : ↧(TensorProduct ℤ ↑A ↑B) ⟶ X} (h : ∀ (a : ↑A) (b : ↑B), (CategoryTheory.ConcreteCategory.hom f) (a ⊗ₜ[ℤ] b) = (CategoryTheory.ConcreteCategory.hom g) (a ⊗ₜ[ℤ] b)) : f = g -- L6
+theorem abTensor_hom_ext {C : Type 1} [CategoryTheory.Category.{0, 1} C] {F G G' : AbFunctor C} {f g : (abTensor.obj F).obj G ⟶ G'} (h : ∀ (c : C) (a : ↑((F, G).1.obj c)) (b : ↑((F, G).2.obj c)), (CategoryTheory.ConcreteCategory.hom (f.app c)) (a ⊗ₜ[ℤ] b) = (CategoryTheory.ConcreteCategory.hom (g.app c)) (a ⊗ₜ[ℤ] b) := by tauto) : f = g -- L9
+theorem HasFlatValues.flat {C : Type 1} {inst✝ : CategoryTheory.Category.{0, 1} C} {F : AbFunctor C} [self : HasFlatValues F] (c : C) : Module.Flat ℤ ↑(F.obj c) -- L10
+theorem TotalH.comp_of {C : Type 1} [CategoryTheory.Category.{0, 1} C] {M N F : AbFunctor C} {a b n : ℕ} (x : H M N a) (y : H N F b) (h : a + b = n) : (TotalH.comp ((DirectSum.of (H M N) a) x)) ((DirectSum.of (H N F) b) y) = (DirectSum.of (H M F) n) (CategoryTheory.Abelian.Ext.comp x y h) -- L21
+-- ... (+43 additional declarations in src/Lib/Cohomology/Hodge/CupProduct.lean)
 ```
 
 ### `Lib.Cohomology.Hodge.HodgeSite` (`src/Lib/Cohomology/Hodge/HodgeSite.lean`)
 - **Imports (2):** `Lib.Cohomology.Etale.RelativeChains`, `Lib.General.Geometry.OpenSubfunctors`
-- **Declarations:** `29` theorems/lemmas, `30` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `36` theorems/lemmas, `31` definitions/inductives (`101` reachable kernel constants)
 ```lean
-abbrev relFreeAb.restrict:relFreeAb (U.preimage A.ι) ⟶ relFreeAb (U.preimage B.ι) -- L7
-def relFreeAb.prod W:relFreeAb (U.preimage (fst _ X) ⊔ preimage W (snd ..)) ⟶ abTensor (relFreeAb U) (relFreeAb W) -- L11
-abbrev CommAlg.toAway (g:A) -- L18
-abbrev polyEval -- L21
-lemma relFreeAb.exists_glued_class {r F d} S (hS:InfClosed S) (h:∀ A∈S,∀ n < d,Subsingleton (H (relFreeAb (U.preimage A.ι)) F n)) (W:Fin r→ _) (hW:∀ i,W i∈S) (hd:IsCohomDense F (iSup W ⊔ U)) (x:∀ _,_) (hx:∀ i j, .map F (restrict U inf_le_left) d (x i)=H.map F (restrict U inf_le_right) d (x j)):∃ y,∀ i, .map F (map (W i).ι le_rfl) d y=x i -- L10
-lemma CommAlg.exists_toAway_comp_iff g (φ : A ⟶ B):(∃ χ,toAway g ≫ χ = φ)↔IsUnit (φ g) -- L19
-lemma EtaleChart.point_mem_locus:a.point∈a.locus _ -- L20
-lemma etale_polyEval_iff [FiniteType k R]:(polyEval x).Etale↔∀ ⦃A B⦄ (π : B ⟶ A),IsSquareZero π→ ∀ ζ (b:_→ B),(∀ i, π (b i) = ζ (x i))→ ∃! s,s ≫ π = ζ∧∀ i,s (x i)=b i -- L25
--- ... (+51 additional declarations in src/Lib/Cohomology/Hodge/HodgeSite.lean)
+def relFreeAb.restrict {C : Type 1} [CategoryTheory.Category.{0, 1} C] {V : CategoryTheory.Functor C (Type 1)} (U : CategoryTheory.Subfunctor V) {A B : CategoryTheory.Subfunctor V} (h : A ≤ B) : relFreeAb (U.preimage A.ι) ⟶ relFreeAb (U.preimage B.ι) -- L7
+def relFreeAb.prod {C : Type 1} [CategoryTheory.Category.{0, 1} C] {V X : CategoryTheory.Functor C (Type 1)} (U : CategoryTheory.Subfunctor V) (W : CategoryTheory.Subfunctor X) : relFreeAb (U.preimage (CategoryTheory.SemiCartesianMonoidalCategory.fst V X) ⊔ W.preimage (CategoryTheory.SemiCartesianMonoidalCategory.snd V X)) ⟶ (abTensor.obj (relFreeAb U)).obj (relFreeAb W) -- L11
+def CommAlg.toAway {k : Type} [CommRing k] {A : CommAlg k} (g : ↑A) : ↧↑A ⟶ ↧(Localization.Away g) -- L18
+def polyEval {k : Type} [CommRing k] {R : CommAlg k} {d : ℕ} (x : Fin d → ↑R) : MvPolynomial (Fin d) k →+* ↑R -- L21
+theorem relFreeAb.exists_glued_class {C : Type 1} [CategoryTheory.Category.{0, 1} C] {V : CategoryTheory.Functor C (Type 1)} (U : CategoryTheory.Subfunctor V) {r : ℕ} {F : AbFunctor C} {d : ℕ} (S : Set (CategoryTheory.Subfunctor V)) (hS : InfClosed S) (h : ∀ A ∈ S, ∀ n < d, Subsingleton (H (relFreeAb (U.preimage A.ι)) F n)) (W : Fin r → CategoryTheory.Subfunctor V) (hW : ∀ (i : Fin r), W i ∈ S) (hd : IsCohomDense F (iSup W ⊔ U)) (x : (x : Fin r) → H (relFreeAb ... -- L10
+theorem CommAlg.exists_toAway_comp_iff {k : Type} [CommRing k] {A B : CommAlg k} (g : ↑A) (φ : A ⟶ B) : (∃ χ, CategoryTheory.CategoryStruct.comp (CommAlg.toAway g) χ = φ) ↔ IsUnit ((CategoryTheory.ConcreteCategory.hom φ) g) -- L19
+theorem EtaleChart.point_mem_locus {k : Type} [CommRing k] {X : CategoryTheory.Functor (CommAlg k) (Type 1)} {d : ℕ} (a : EtaleChart d X) : a.point ∈ a.locus.obj a.R -- L20
+theorem etale_polyEval_iff {k : Type} [CommRing k] {R : CommAlg k} {d : ℕ} {x : Fin d → ↑R} [IsNoetherianRing k] [Algebra.FiniteType k ↑R] : (polyEval x).Etale ↔ ∀ ⦃A B : CommAlg k⦄ (π : B ⟶ A), IsSquareZero π → ∀ (ζ : R ⟶ A) (b : Fin d → ↑B), (∀ (i : Fin d), (CategoryTheory.ConcreteCategory.hom π) (b i) = (CategoryTheory.ConcreteCategory.hom ζ) (x i)) → ∃! s, CategoryTheory.CategoryStruct.comp s π = ζ ∧ ∀ (i : Fin d), (CategoryTheory.ConcreteCategory.hom s) (x... -- L25
+-- ... (+59 additional declarations in src/Lib/Cohomology/Hodge/HodgeSite.lean)
 ```
 
 ### `Lib.Cohomology.Hodge.WitnessCocycles` (`src/Lib/Cohomology/Hodge/WitnessCocycles.lean`)
 - **Imports (1):** `Lib.Cohomology.Etale.Functoriality`
-- **Declarations:** `12` theorems/lemmas, `16` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `11` theorems/lemmas, `15` definitions/inductives (`35` reachable kernel constants)
 ```lean
-def freeAb.desc (s:∀ A,_→ F A) (h:∀ A B f y,s B (Y.map f y)=F.map f (s A y)) : freeAb Y ⟶ F -- L6
-abbrev freeAb.homEquiv -- L12
-def homReprEquiv F:(freeAb (reprBy A) ⟶ F)≃+ F A -- L13
-def abCoker:C ⥤ Ab -- L18
-lemma freeAb.desc_of s h A y : @desc C _ F Y s h A (of y)=s A y -- L8
-lemma freeAb.hom_ext {z z':freeAb Y ⟶ F} (h:∀ A y,z A (of y)=z' A (of y):=by tauto) : z=z' -- L9
-lemma freeAb.map_of {E} (u:E ⟶ Y) A y:freeAb.map u A (of y)=of (u A y) -- L11
-lemma sum_app_apply {ι A x} [Fintype ι] {g : ι→ (N ⟶ F)}:(∑ i,g i) A x=∑ i,g i A x -- L16
--- ... (+20 additional declarations in src/Lib/Cohomology/Hodge/WitnessCocycles.lean)
+def freeAb.desc.{u_1, u_2} {C : Type u_1} [CategoryTheory.Category.{u_2, u_1} C] {F : CategoryTheory.Functor C Ab} {Y : CategoryTheory.Functor C (Type 1)} (s : (A : C) → (fun X ↦ X) (Y.obj A) → ↑(F.obj A)) (h : ∀ (A B : C) (f : A ⟶ B) (y : (fun X ↦ X) (Y.obj A)), s B ((CategoryTheory.ConcreteCategory.hom (Y.map f)) y) = (CategoryTheory.ConcreteCategory.hom (F.map f)) (s A y)) : freeAb.obj Y ⟶ F -- L6
+def freeAb.homEquiv.{u_1, u_2, u_3} {C : Type u_1} [CategoryTheory.Category.{u_2, u_1} C] (X : CategoryTheory.Functor C (Type u_3)) (Y : CategoryTheory.Functor C AddCommGrpCat) : (((CategoryTheory.Functor.whiskeringRight C (Type u_3) AddCommGrpCat).obj AddCommGrpCat.free).obj X ⟶ Y) ≃ (X ⟶ ((CategoryTheory.Functor.whiskeringRight C AddCommGrpCat (Type u_3)).obj (CategoryTheory.forget AddCommGrpCat)).obj Y) -- L12
+def homReprEquiv {C : Type 1} [CategoryTheory.Category.{0, 1} C] (A : C) (F : CategoryTheory.Functor C Ab) : (freeAb.obj (reprBy A) ⟶ F) ≃+ ↑(F.obj A) -- L13
+def abCoker.{u_1, u_2, u_3} {C : Type u_1} [CategoryTheory.Category.{u_2, u_1} C] {M N : CategoryTheory.Functor C Ab} (α : M ⟶ N) : CategoryTheory.Functor C Ab -- L18
+theorem freeAb.desc_of.{u_1, u_2} {C : Type u_2} [CategoryTheory.Category.{u_1, u_2} C] {F : CategoryTheory.Functor C Ab} {Y : CategoryTheory.Functor C (Type 1)} (s : (A : C) → (fun X ↦ X) (Y.obj A) → ↑(F.obj A)) (h : ∀ (A B : C) (f : A ⟶ B) (y : (fun X ↦ X) (Y.obj A)), s B ((CategoryTheory.ConcreteCategory.hom (Y.map f)) y) = (CategoryTheory.ConcreteCategory.hom (F.map f)) (s A y)) (A : C) (y : Y.obj A) : (CategoryTheory.ConcreteCategory.hom ((freeAb.desc s h)... -- L8
+theorem freeAb.hom_ext.{u_1, u_2} {C : Type u_1} [CategoryTheory.Category.{u_2, u_1} C] {F : CategoryTheory.Functor C Ab} {Y : CategoryTheory.Functor C (Type 1)} {z z' : freeAb.obj Y ⟶ F} (h : ∀ (A : C) (y : Y.obj A), (CategoryTheory.ConcreteCategory.hom (z.app A)) (FreeAbelianGroup.of y) = (CategoryTheory.ConcreteCategory.hom (z'.app A)) (FreeAbelianGroup.of y) := by tauto) : z = z' -- L9
+theorem sum_app_apply.{u_1, u_2, u_3, u_4} {C : Type u_4} [CategoryTheory.Category.{u_3, u_4} C] {F N : CategoryTheory.Functor C Ab} {ι : Type u_1} {A : C} {x : ↑(N.obj A)} [Fintype ι] {g : ι → (N ⟶ F)} : (CategoryTheory.ConcreteCategory.hom ((∑ i, g i).app A)) x = ∑ i, (CategoryTheory.ConcreteCategory.hom ((g i).app A)) x -- L16
+theorem exact_of_app.{u_1, u_2, u_3} {C : Type u_3} [CategoryTheory.Category.{u_2, u_3} C] {F M N : CategoryTheory.Functor C Ab} {α : M ⟶ N} {g : N ⟶ F} (h : ∀ (A : C), Function.Exact ⇑(CategoryTheory.ConcreteCategory.hom (α.app A)) ⇑(CategoryTheory.ConcreteCategory.hom (g.app A))) : ∃ (w : CategoryTheory.CategoryStruct.comp α g = 0), { X₁ := M, X₂ := N, X₃ := F, f := α, g := g, zero := w }.Exact -- L26
+-- ... (+18 additional declarations in src/Lib/Cohomology/Hodge/WitnessCocycles.lean)
 ```
 
 ### `Lib.Cohomology.PointClass.GaloisRep` (`src/Lib/Cohomology/PointClass/GaloisRep.lean`)
 - **Imports (3):** `Lib.General.Geometry.Lefschetz`, `Lib.PadicComparison.HodgeTate.HodgeTateVectors`, `Lib.Shimura.Eigenspace.EigenQuotient`
-- **Declarations:** `38` theorems/lemmas, `18` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `37` theorems/lemmas, `18` definitions/inductives (`127` reachable kernel constants)
 ```lean
-def someUnitLocus (f : ι→ c.baseAlg):Subfunctor (reprBy c) -- L8
-def jouanolouRel:Subfunctor (V⊗.mk (·.baseAlg) (·.1) ⋙ affineSpace k d) -- L109
-def detCochain -- L114
-def detCocycle -- L118
-lemma depth_vanishing (H:ℕ→ _→ ModuleCat k) {I l} (hI:∀ n M x,I≤ (torsionOf k (H n M) x).radical) (hδ : ∀ n (M:ModuleCat k) (r:k),IsSMulRegular M r→ (∀ m < n,Subsingleton (H m (.of k (QuotSMulTop r M))))→ IsSMulRegular (H n M) r) (hl:ofList l≤ I) (hn:n < l.length) (M:ModuleCat k) (h:IsWeaklyRegular M l):Subsingleton (H n M) -- L9
-lemma DepthVanishing.subsingleton_of_isWeaklyRegular l (hl:ofList l≤ span (.range f)) (hn:n < l.length) (h:IsWeaklyRegular c.baseAlg l) : Subsingleton (H (relFreeAb (someUnitLocus f)) hodgeCoeff n) -- L15
-lemma isCohomEquiv_someUnitLocus (h:span (.range f) = ⊤):IsCohomEquiv hodgeCoeff (freeAb.map (someUnitLocus f).ι) -- L42
-lemma hodge_vanishing_along_diagonal {x:_→ c.baseAlg} (hx:(polyEval x).Etale) (hn:n < d):Subsingleton (H (relFreeAb (someUnitLocus (x∘castAdd d - x∘natAdd d))) hodgeCoeff n) -- L44
--- ... (+48 additional declarations in src/Lib/Cohomology/PointClass/GaloisRep.lean)
+def someUnitLocus {k ι : Type} [CommRing k] {c : HodgeTest k} (f : ι → ↑c.baseAlg) : CategoryTheory.Subfunctor (reprBy c) -- L8
+def jouanolouRel {k : Type} [Field k] {d : ℕ} {V : CategoryTheory.Functor (HodgeTest k) (Type 1)} (f : V ⟶ HodgeTest.sqZeroExt.comp (affineSpace k d)) : CategoryTheory.Subfunctor (CategoryTheory.MonoidalCategoryStruct.tensorObj V ({ obj := fun x ↦ x.baseAlg, map := fun {X Y} x ↦ x.fst, map_id := ⋯, map_comp := ⋯ }.comp (affineSpace k d))) -- L109
+def detCochain {k : Type} [Field k] {d : ℕ} {V : CategoryTheory.Functor (HodgeTest k) (Type 1)} {R : CategoryTheory.Subfunctor (CategoryTheory.MonoidalCategoryStruct.tensorObj V ({ obj := fun x ↦ x.baseAlg, map := fun {X Y} x ↦ x.fst, map_id := ⋯, map_comp := ⋯ }.comp (affineSpace k d)))} (ω : freeAb.obj V ⟶ hodgeCoeff) : freeAb.obj (witnessed R d) ⟶ hodgeCoeff -- L114
+def detCocycle {k : Type} [Field k] {d : ℕ} {V : CategoryTheory.Functor (HodgeTest k) (Type 1)} (f : V ⟶ HodgeTest.sqZeroExt.comp (affineSpace k d)) (ω : freeAb.obj V ⟶ hodgeCoeff) : abCoker (witnessed.boundary (jouanolouRel f) d) ⟶ hodgeCoeff -- L118
+theorem depth_vanishing.{u_1, u_2} {k : Type} [CommRing k] {n : ℕ} (H : ℕ → ModuleCat k → ModuleCat k) {I : Ideal k} {l : List k} (hI : ∀ (n : ℕ) (M : ModuleCat k) (x : ↑(H n M)), I ≤ (Ideal.torsionOf k (↑(H n M)) x).radical) (hδ : ∀ (n : ℕ) (M : ModuleCat k) (r : k), IsSMulRegular (↑M) r → (∀ m < n, Subsingleton ↑(H m ↧(QuotSMulTop r ↑M))) → IsSMulRegular (↑(H n M)) r) (hl : Ideal.ofList l ≤ I) (hn : n < l.length) (M : ModuleCat k) (h : RingTheory.Sequence.IsW... -- L9
+theorem DepthVanishing.subsingleton_of_isWeaklyRegular {k ι : Type} [CommRing k] {c : HodgeTest k} {n : ℕ} [Fintype ι] {f : ι → ↑c.baseAlg} (l : List ↑c.baseAlg) (hl : Ideal.ofList l ≤ Ideal.span (Set.range f)) (hn : n < l.length) (h : RingTheory.Sequence.IsWeaklyRegular (↑c.baseAlg) l) : Subsingleton (H (relFreeAb (someUnitLocus f)) hodgeCoeff n) -- L15
+theorem isCohomEquiv_someUnitLocus {k ι : Type} [CommRing k] {c : HodgeTest k} [Fintype ι] {f : ι → ↑c.baseAlg} (h : Ideal.span (Set.range f) = ⊤) : IsCohomEquiv hodgeCoeff (freeAb.map (someUnitLocus f).ι) -- L42
+theorem hodge_vanishing_along_diagonal {k : Type} [CommRing k] {c : HodgeTest k} {n d : ℕ} {x : Fin (d + d) → ↑c.baseAlg} (hx : (polyEval x).Etale) (hn : n < d) : Subsingleton (H (relFreeAb (someUnitLocus (x ∘ Fin.castAdd d - x ∘ Fin.natAdd d))) hodgeCoeff n) -- L44
+-- ... (+47 additional declarations in src/Lib/Cohomology/PointClass/GaloisRep.lean)
 ```
 
 ### `Lib.Cohomology.ProjectiveLine.LineChernClass` (`src/Lib/Cohomology/ProjectiveLine/LineChernClass.lean`)
 - **Imports (1):** `Lib.Cohomology.Duality.Contraction`
-- **Declarations:** `24` theorems/lemmas, `25` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `24` theorems/lemmas, `25` definitions/inductives (`60` reachable kernel constants)
 ```lean
-abbrev kummerSeq -- L8
-abbrev tateModule -- L9
-def cyclotomicRootSystem:{χ : Multiplicative ℚ→* Aˣ // χ (.ofAdd 1)=1∧(cyclotomic ℓ A).IsRoot (χ (.ofAdd (1 / ℓ)))} -- L19
-def tateGen:freeAb (pointFunctor C) ⟶ tateModule g -- L24
-lemma shortExact_kummerSeq (g:C ⥤ TestOver A):(kummerSeq g).ShortExact -- L17
-lemma isCohomEquiv_tateGen (hS:∀ c (x:S' c), ℓ•x=0) (hF:HasZariskiDescent (ringOf g) F) : IsCohomEquiv F (tensorPoint (tateGen g) S') -- L28
-lemma TorsionCoeff.tateGen_comp_tateAction y:pullbackAlong (tensorPoint (tateGen g) S') (.comp (.map _ y) K.tateAction.toTotalH)=y -- L54
-lemma TorsionCoeff.tateAction_comm:mapThenComp (restrictAlong φ) T K.tateAction.toTotalH = .comp (.map _ T) M'.tateAction.toTotalH -- L57
+def kummerSeq {C : Type 1} [CategoryTheory.Category.{0, 1} C] {A : Type} [CommRing A] (g : CategoryTheory.Functor C (TestOver A)) : CategoryTheory.ShortComplex (AbFunctor C) -- L8
+def tateModule {C : Type 1} [CategoryTheory.Category.{0, 1} C] {A : Type} [CommRing A] (g : CategoryTheory.Functor C (TestOver A)) : AbFunctor C -- L9
+def cyclotomicRootSystem {ℓ : ℕ} {A : Type} [CommRing A] [u : InvertsPrime A ℓ] : { χ // χ (Multiplicative.ofAdd 1) = 1 ∧ (Polynomial.cyclotomic ℓ A).IsRoot ↑(χ (Multiplicative.ofAdd (1 / ↑ℓ))) } -- L19
+def tateGen {C : Type 1} [CategoryTheory.Category.{0, 1} C] {ℓ : ℕ} {A : Type} [CommRing A] (g : CategoryTheory.Functor C (TestOver A)) [u : InvertsPrime A ℓ] : freeAb.obj (pointFunctor C) ⟶ tateModule g -- L24
+theorem shortExact_kummerSeq {C : Type 1} [CategoryTheory.Category.{0, 1} C] {A : Type} [CommRing A] (g : CategoryTheory.Functor C (TestOver A)) : (kummerSeq g).ShortExact -- L17
+theorem isCohomEquiv_tateGen {C : Type 1} [CategoryTheory.Category.{0, 1} C] {ℓ : ℕ} {A : Type} [CommRing A] {g : CategoryTheory.Functor C (TestOver A)} [u : InvertsPrime A ℓ] {S' F : AbFunctor C} (hS : ∀ (c : C) (x : ↑(S'.obj c)), ℓ • x = 0) (hF : HasZariskiDescent (ringOf g) F) : IsCohomEquiv F ((tensorPoint (tateGen g)).app S') -- L28
+theorem TorsionCoeff.tateGen_comp_tateAction {C : Type 1} [CategoryTheory.Category.{0, 1} C] {ℓ : ℕ} {A : Type} [CommRing A] {g : CategoryTheory.Functor C (TestOver A)} [u : InvertsPrime A ℓ] {S' : AbFunctor C} (K : TorsionCoeff g) (y : TotalH S' K.F) : (TotalH.pullbackAlong ((tensorPoint (tateGen g)).app S')) ((TotalH.comp ((TotalH.map (abTensor.flip.obj (tateModule g))) y)) (CategoryTheory.Abelian.Ext.toTotalH K.tateAction)) = y -- L54
+theorem TorsionCoeff.tateAction_comm {C : Type 1} [CategoryTheory.Category.{0, 1} C] {ℓ : ℕ} {A : Type} [CommRing A] {g : CategoryTheory.Functor C (TestOver A)} [u : InvertsPrime A ℓ] {C' : Type 1} [CategoryTheory.Category.{0, 1} C'] (K : TorsionCoeff g) (φ : CategoryTheory.Functor C' C) (M' : TorsionCoeff (φ.comp g)) (T : TotalH (φ.comp K.F) M'.F) : (TotalH.mapThenComp (restrictAlong φ) T) (CategoryTheory.Abelian.Ext.toTotalH K.tateAction) = (TotalH.comp ((Tot... -- L57
 -- ... (+41 additional declarations in src/Lib/Cohomology/ProjectiveLine/LineChernClass.lean)
 ```
 
 ### `Lib.Cohomology.ProjectiveLine.NormalizationPullback` (`src/Lib/Cohomology/ProjectiveLine/NormalizationPullback.lean`)
 - **Imports (3):** `Lib.General.Geometry.ProperAtlas`, `Lib.PadicComparison.Duality.IntegrationOverLine`, `Lib.PadicComparison.Primitive.TiltedTheory`
-- **Declarations:** `69` theorems/lemmas, `36` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `71` theorems/lemmas, `36` definitions/inductives (`163` reachable kernel constants)
 ```lean
-def residueTest (c:TestOver A) (P:PrimeSpectrum c.1):Under c -- L76
-def IsDetectedAtPoints F -- L79
-def IdealFamily.pullToTests : IdealFamily (ringOf (testOfPoint A X)) -- L82
-noncomputable def IdealFamily.ofMaximalIdeal {A} [CommRing A] [IsLocalRing A]:IdealFamily (ringOf (𝟭 (TestOver A))) -- L110
-lemma HV.map_eq_zero_of_factors {Λ X Z v v' x w} (e:w ≫ v=v') : @map Λ W X v n x=0→ @map _ Z _ v' n x=0 -- L9
-lemma IsProperOver.injective_map_residue {A} [CommRing A] [IsAICLocal A] [PreValuationRing A] {a}:(⇑(map ⟨ZMod ℓ⟩ (baseChangeTransition s (ofHom (residue A)) (a:=a) rfl) n)).Injective -- L12
-lemma IsProperOver.isCohomEquiv_field_extension {a b} {φ : S ⟶ T} (e:a ≫ φ = b) (hS:IsField S) (hT:IsField T) (iS:IsAIC S) (iT:IsAIC T) : Components ⟨ZMod ℓ⟩ (baseChangeTransition s _ e) -- L16
-lemma IsProperOver.isOpen_zero_set_and_eq_zero (T : TestRing) {a x}:let z -- L32
--- ... (+97 additional declarations in src/Lib/Cohomology/ProjectiveLine/NormalizationPullback.lean)
+def residueTest {A : Type} [CommRing A] (c : TestOver A) (P : PrimeSpectrum ↑c.obj) : CategoryTheory.Under c -- L76
+def IsDetectedAtPoints {A : Type} [CommRing A] {D : Type 1} [CategoryTheory.Category.{0, 1} D] (g : CategoryTheory.Functor D (TestOver A)) (F : AbFunctor D) : Prop -- L79
+def IdealFamily.pullToTests {A : Type} [CommRing A] {X : CategoryTheory.Functor CommRingCat (Type 1)} (I : IdealFamily (elementsProj (CategoryTheory.MonoidalCategoryStruct.tensorObj X (reprBy ↧A)))) : IdealFamily (ringOf (testOfPoint A X)) -- L82
+def IdealFamily.ofMaximalIdeal {A : Type} [CommRing A] [IsLocalRing A] : IdealFamily (ringOf (CategoryTheory.Functor.id (TestOver A))) -- L110
+theorem HV.map_eq_zero_of_factors {n : ℕ} {W : CategoryTheory.Functor CommRingCat (Type 1)} {Λ : Ab} {X Z : PointFunctor} {v : W ⟶ X} {v' : Z ⟶ X} {x : H (freeAb.obj (testIncl.comp X)) (locConstCoeff Λ) n} {w : Z ⟶ W} (e : CategoryTheory.CategoryStruct.comp w v = v') : (HV.map Λ v n) x = 0 → (HV.map Λ v' n) x = 0 -- L9
+theorem IsProperOver.injective_map_residue {ℓ n : ℕ} {W : CategoryTheory.Functor CommRingCat (Type 1)} [ThePrime ℓ] {R : CommRingCat} {s : W ⟶ reprBy R} (h : IsProperOver s) (u : IsUnit ↑ℓ) {A : Type} [CommRing A] [IsAICLocal A] [PreValuationRing A] {a : R ⟶ ↧A} : Function.Injective ⇑(HV.map { carrier := ZMod ℓ, str := instAddCommGroupOfIsSimpleAddGroupOfIsNilpotent } (baseChangeTransition s (CommRingCat.ofHom (IsLocalRing.residue A)) ⋯) n) -- L12
+theorem IsProperOver.isCohomEquiv_field_extension {ℓ : ℕ} {W : CategoryTheory.Functor CommRingCat (Type 1)} [ThePrime ℓ] {R S T : CommRingCat} {s : W ⟶ reprBy R} (h : IsProperOver s) (u : IsUnit ↑ℓ) {a : R ⟶ S} {b : R ⟶ T} {φ : S ⟶ T} (e : CategoryTheory.CategoryStruct.comp a φ = b) (hS : IsField ↑S) (hT : IsField ↑T) (iS : IsAIC ↑S) (iT : IsAIC ↑T) : Components { carrier := ZMod ℓ, str := instAddCommGroupOfIsSimpleAddGroupOfIsNilpotent } (baseChangeTransition ... -- L16
+theorem IsProperOver.isOpen_zero_set_and_eq_zero {ℓ n : ℕ} {W : CategoryTheory.Functor CommRingCat (Type 1)} [ThePrime ℓ] {R : CommRingCat} {s : W ⟶ reprBy R} (h : IsProperOver s) (u : IsUnit ↑ℓ) (T : TestRing) {a : R ⟶ ↧↑T.obj} {x : H (freeAb.obj (testIncl.comp (baseChangeOf s a))) (locConstCoeff { carrier := ZMod ℓ, str := instAddCommGroupOfIsSimpleAddGroupOfIsNilpotent }) n} : have z := {P | (HV.map { carrier := ZMod ℓ, str := instAddCommGroupOfIsSimpleAddGr... -- L32
+-- ... (+99 additional declarations in src/Lib/Cohomology/ProjectiveLine/NormalizationPullback.lean)
 ```
 
 ### `Lib.Cohomology.ProperBaseChange.ProperBaseChange` (`src/Lib/Cohomology/ProperBaseChange/ProperBaseChange.lean`)
 - **Imports (1):** `Lib.Cohomology.ProperBaseChange.ValuativeDensity`
-- **Declarations:** `13` theorems/lemmas, `3` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `12` theorems/lemmas, `3` definitions/inductives (`52` reachable kernel constants)
 ```lean
-def aicSubrings -- L169
-abbrev aicSubrings.extendedIdeal (B:aicSubrings γ) -- L170
-def aicSubrings.quotientFunctor:aicSubrings γ ⥤ CommRingCat -- L171
-lemma raP y : @IsRelAffine (reprBy T) Z (pointMap y) -- L7
-lemma of_isPullback {V W b v q p u} (hb : @IsProperOver W T b) (H : @IsPullback _ _ V Z Y W q v u p) (ht:IsProperOver (p ≫ b)) ψ (w:u ≫ b=s ≫ reprMap ψ):IsProperOver (q ≫ s) -- L9
-lemma baseChange φ : IsProperOver (fibreProd.snd s (@reprMap _ _ D T φ)) -- L17
-lemma hasCohomDenseImage_of_surjective (h' : @IsProperOver Y D (c ≫ s)) (H : ∀ k [Field k] [IsAlgClosed k],(⇑(c ⟨k⟩)).Surjective) : HasCohomDenseImage Λ c -- L18
-lemma exists_placeSpace_cover:∃ P ξ z,HasCohomDenseImage Λ (@placeSpaceMap Z D P s ξ z) -- L20
--- ... (+8 additional declarations in src/Lib/Cohomology/ProperBaseChange/ProperBaseChange.lean)
+def aicSubrings.{u_1} {K : Type} [Field K] {D : CommRingCat} (γ : ↑D →+* K) : Set (Subring K) -- L169
+def aicSubrings.extendedIdeal.{u_1} {K : Type} [Field K] {D : CommRingCat} (J : Ideal ↑D) (γ : ↑D →+* K) (B : ↑(aicSubrings γ)) : Ideal ↥↑B -- L170
+def aicSubrings.quotientFunctor.{u_1} {K : Type} [Field K] {D : CommRingCat} (J : Ideal ↑D) (γ : ↑D →+* K) : CategoryTheory.Functor (↑(aicSubrings γ)) CommRingCat -- L171
+theorem IsProperOver.raP {Z : CategoryTheory.Functor CommRingCat (Type 1)} {D T : CommRingCat} {s : Z ⟶ reprBy D} (h : IsProperOver s) (y : Z.obj T) : IsRelAffine (pointMap y) -- L7
+theorem IsProperOver.of_isPullback {Y Z : CategoryTheory.Functor CommRingCat (Type 1)} {D T : CommRingCat} {s : Z ⟶ reprBy D} (h : IsProperOver s) {V W : CategoryTheory.Functor CommRingCat (Type 1)} {b : W ⟶ reprBy T} {v : V ⟶ Y} {q : V ⟶ Z} {p : Y ⟶ W} {u : Z ⟶ W} (hb : IsProperOver b) (H : CategoryTheory.IsPullback q v u p) (ht : IsProperOver (CategoryTheory.CategoryStruct.comp p b)) (ψ : T ⟶ D) (w : CategoryTheory.CategoryStruct.comp u b = CategoryTheory.Cat... -- L9
+theorem IsProperOver.baseChange {Z : CategoryTheory.Functor CommRingCat (Type 1)} {D T : CommRingCat} {s : Z ⟶ reprBy D} (h : IsProperOver s) (φ : D ⟶ T) : IsProperOver (fibreProd.snd s (reprMap φ)) -- L17
+theorem IsProperOver.hasCohomDenseImage_of_surjective {Y Z : CategoryTheory.Functor CommRingCat (Type 1)} {D : CommRingCat} {s : Z ⟶ reprBy D} {Λ : Ab} {c : Y ⟶ Z} (h : IsProperOver s) (h' : IsProperOver (CategoryTheory.CategoryStruct.comp c s)) (H : ∀ (k : Type) [inst : Field k] [IsAlgClosed k], Function.Surjective ⇑(CategoryTheory.ConcreteCategory.hom (c.app ↧k))) : HasCohomDenseImage Λ c -- L18
+theorem IsProperOver.exists_placeSpace_cover {Z : CategoryTheory.Functor CommRingCat (Type 1)} {D : CommRingCat} {s : Z ⟶ reprBy D} {Λ : Ab} (h : IsProperOver s) : ∃ P ξ z, HasCohomDenseImage Λ (ResiduePlace.placeSpaceMap z) -- L20
+-- ... (+7 additional declarations in src/Lib/Cohomology/ProperBaseChange/ProperBaseChange.lean)
 ```
 
 ### `Lib.Cohomology.ProperBaseChange.ValuativeDensity` (`src/Lib/Cohomology/ProperBaseChange/ValuativeDensity.lean`)
 - **Imports (1):** `Lib.Cohomology.Etale.ConnectedComponents`
-- **Declarations:** `33` theorems/lemmas, `30` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `40` theorems/lemmas, `33` definitions/inductives (`117` reachable kernel constants)
 ```lean
-structure IsProperOver (s:Z ⟶ reprBy D) -- L7
-structure ResiduePlace -- L15
-abbrev prodValRing -- L20
-abbrev projRing:prodValRing α ⟶ of j.valSubring -- L22
-lemma IsProperOver.ext_of_jointly_injective (h:IsProperOver s) {J} {K:J→ _} (π : ∀ j,C ⟶ K j) (hπ : ∀ c,(∀ j, π j c=0)→ c=0) {x y} (e:∀ j,Z.map (π j) x=Z.map (π j) y):x=y -- L11
-lemma IsProperOver.injective_map_valuationSubring (h:IsProperOver s) (U:ValuationSubring F):(Z.map (ofHom U.subtype) ·).Injective -- L13
-lemma isCoprime_denominator_numerator:IsCoprime (f (denominator t)) (f (numerator t)) -- L28
-lemma mem_fractionGraph {c}:(t,c)∈fractionGraph f↔f (numerator t)=f (denominator t)*c -- L39
--- ... (+55 additional declarations in src/Lib/Cohomology/ProperBaseChange/ValuativeDensity.lean)
+inductive IsProperOver {Z : CategoryTheory.Functor CommRingCat (Type 1)} {D : CommRingCat} (s : Z ⟶ reprBy D) : Prop -- L7
+inductive ResiduePlace {D P : CommRingCat} (α : D ⟶ P) : Type -- L15
+def ResiduePlace.prime {D P : CommRingCat} {α : D ⟶ P} (self : ResiduePlace α) : PrimeSpectrum ↑P -- L16
+def ResiduePlace.valSubring {D P : CommRingCat} {α : D ⟶ P} (self : ResiduePlace α) : ValuationSubring self.prime.asIdeal.ResidueField -- L17
+theorem IsProperOver.diagonal_closed {Z : CategoryTheory.Functor CommRingCat (Type 1)} {D : CommRingCat} {s : Z ⟶ reprBy D} (self : IsProperOver s) (C : CommRingCat) (x y : Z.obj C) : ∃ I, ∀ (C' : CommRingCat) (f : C ⟶ C'), (CategoryTheory.ConcreteCategory.hom (Z.map f)) x = (CategoryTheory.ConcreteCategory.hom (Z.map f)) y ↔ I ≤ RingHom.ker (CommRingCat.Hom.hom f) -- L8
+theorem IsProperOver.valuative_cover {Z : CategoryTheory.Functor CommRingCat (Type 1)} {D : CommRingCat} {s : Z ⟶ reprBy D} (self : IsProperOver s) : ∃ T a, ∀ {K : Type} [inst : Field K] [IsAlgClosed K] (O : ValuationSubring K) (z : Z.obj ↧K), (∀ (d : ↑D), (CategoryTheory.ConcreteCategory.hom (baseRingMap s z)) d ∈ O) → ∃ u, (CategoryTheory.ConcreteCategory.hom (Z.map (CategoryTheory.CategoryStruct.comp u (CommRingCat.ofHom O.subtype)))) a = z -- L9
+theorem IsProperOver.ext_of_jointly_injective.{u_1} {Z : CategoryTheory.Functor CommRingCat (Type 1)} {D C : CommRingCat} {s : Z ⟶ reprBy D} (h : IsProperOver s) {J : Sort u_1} {K : J → CommRingCat} (π : (j : J) → C ⟶ K j) (hπ : ∀ (c : ↑C), (∀ (j : J), (CategoryTheory.ConcreteCategory.hom (π j)) c = 0) → c = 0) {x y : (fun X ↦ X) (Z.obj C)} (e : ∀ (j : J), (CategoryTheory.ConcreteCategory.hom (Z.map (π j))) x = (CategoryTheory.ConcreteCategory.hom (Z.map (π j))... -- L11
+theorem IsProperOver.injective_map_valuationSubring {Z : CategoryTheory.Functor CommRingCat (Type 1)} {D : CommRingCat} {s : Z ⟶ reprBy D} {F : Type} [Field F] (h : IsProperOver s) (U : ValuationSubring F) : Function.Injective fun x ↦ (CategoryTheory.ConcreteCategory.hom (Z.map (CommRingCat.ofHom U.subtype))) x -- L13
+-- ... (+65 additional declarations in src/Lib/Cohomology/ProperBaseChange/ValuativeDensity.lean)
 ```
 
 ### `Lib.Cohomology.SmoothBaseChange.SmoothBaseChange` (`src/Lib/Cohomology/SmoothBaseChange/SmoothBaseChange.lean`)
 - **Imports (2):** `Lib.ClassField.Places.DecompositionLocal`, `Lib.Cohomology.ProjectiveLine.NormalizationPullback`
-- **Declarations:** `11` theorems/lemmas, `8` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `12` theorems/lemmas, `8` definitions/inductives (`33` reachable kernel constants)
 ```lean
-abbrev ellAdicCoeff -- L8
-def ellAdicPull n {M N} -- L9
-def geomPoints : Over (Spec R) ⥤ PointFunctor -- L12
-def ellAdicCohom n -- L13
-lemma ellAdicPull.comp {M N K} α β x : @ellAdicPull ℓ _ n M N α (@ellAdicPull ℓ _ n N K β x)=ellAdicPull n (α ≫ β) x -- L11
-lemma ellAdicCohom.map_galoisAction {X Y} (f:X ⟶ Y) (g : Γ) x:(ellAdicCohom R Ω n).map f.op ((galoisAction ..) g x)=(galoisAction ..) g ((ellAdicCohom ..).map f.op x) -- L15
-lemma exists_ellAdicCoeff_modShortExact_pow k:∃ q:ellAdicCoeff ⟶ locConstCoeff ⟨TruncatedWittVector ℓ k (ZMod ℓ)⟩,ModShortExact ↑(ℓ ^ k) q -- L16
-lemma ellMod:∃ q:ellAdicCoeff ⟶ locConstCoeff ⟨ZMod ℓ⟩,ModShortExact ↑ℓ q∧∀ N n,IsDerivedComplete (ℓ : ℤ_[ℓ]) (H N ellAdicCoeff n) -- L18
--- ... (+11 additional declarations in src/Lib/Cohomology/SmoothBaseChange/SmoothBaseChange.lean)
+def ellAdicCoeff {ℓ : ℕ} [ThePrime ℓ] : AbFunctor TestRing -- L8
+def ellAdicPull {ℓ : ℕ} [ThePrime ℓ] (n : ℕ) {M N : AbFunctor TestRing} : (M ⟶ N) →+ TensorProduct ℤ_[ℓ] ℚ_[ℓ] (H N ellAdicCoeff n) →ₗ[ℚ_[ℓ]] TensorProduct ℤ_[ℓ] ℚ_[ℓ] (H M ellAdicCoeff n) -- L9
+def geomPoints (R : CommRingCat) (Ω : Type) [CommRing Ω] [Algebra (↑R) Ω] : CategoryTheory.Functor (CategoryTheory.Over (AlgebraicGeometry.Spec R)) PointFunctor -- L12
+def ellAdicCohom {ℓ : ℕ} [ThePrime ℓ] (R : CommRingCat) (Ω : Type) [CommRing Ω] [Algebra (↑R) Ω] (n : ℕ) : CategoryTheory.Functor (CategoryTheory.Over (AlgebraicGeometry.Spec R))ᵒᵖ (ModuleCat ℚ_[ℓ]) -- L13
+theorem ellAdicPull.comp {ℓ : ℕ} [ThePrime ℓ] {n : ℕ} {M N K : AbFunctor TestRing} (α : M ⟶ N) (β : N ⟶ K) (x : TensorProduct ℤ_[ℓ] ℚ_[ℓ] (H K ellAdicCoeff n)) : ((ellAdicPull n) α) (((ellAdicPull n) β) x) = ((ellAdicPull n) (CategoryTheory.CategoryStruct.comp α β)) x -- L11
+theorem ellAdicCohom.map_galoisAction.{u_1} {ℓ : ℕ} [ThePrime ℓ] {n : ℕ} (R : CommRingCat) (Ω : Type) [CommRing Ω] [Algebra (↑R) Ω] (Γ : Type u_1) [Group Γ] [MulSemiringAction Γ Ω] [SMulCommClass Γ (↑R) Ω] {X Y : CategoryTheory.Over (AlgebraicGeometry.Spec R)} (f : X ⟶ Y) (g : Γ) (x : ↑((ellAdicCohom R Ω n).obj (Opposite.op Y))) : (CategoryTheory.ConcreteCategory.hom ((ellAdicCohom R Ω n).map f.op)) (((ellAdicCohom.galoisAction R Ω Γ Y n) g) x) = ((ellAdicCohom... -- L15
+theorem exists_ellAdicCoeff_modShortExact_pow {ℓ : ℕ} [ThePrime ℓ] (k : ℕ) : ∃ q, ModShortExact (↑(ℓ ^ k)) q -- L16
+theorem ellMod {ℓ : ℕ} [ThePrime ℓ] : ∃ q, ModShortExact (↑ℓ) q ∧ ∀ (N : AbFunctor TestRing) (n : ℕ), IsDerivedComplete (↑ℓ) (H N ellAdicCoeff n) -- L18
+-- ... (+12 additional declarations in src/Lib/Cohomology/SmoothBaseChange/SmoothBaseChange.lean)
 ```
 
 ## Lib.Cyclotomic
 
 ### `Lib.Cyclotomic.OddSha.OddShaBound` (`src/Lib/Cyclotomic/OddSha/OddShaBound.lean`)
 - **Imports (2):** `Lib.ClassField.GaloisCohomology.TameCocycles`, `Lib.PadicHodge.Crystalline.RegularityFrobenius`
-- **Declarations:** `17` theorems/lemmas, `1` definitions/inductives (`40` reachable kernel constants)
+- **Declarations:** `17` theorems/lemmas, `1` definitions/inductives (`41` reachable kernel constants)
 ```lean
 def zeroSubgroup {O M : Type} [CommRing O] [AddCommGroup M] [_root_.Module O M] {χ : Gal(Ω/ℚ) →* Oˣ} {s : Set Gal(Ω/ℚ)} {z : Gal(Ω/ℚ) → M} (hz : z ∈ vanishingCocycles χ M s) : OpenSubgroup Gal(Ω/ℚ) -- L132
 theorem IsFrob.sub_nsmul_mem_principalUnits {B : ClosurePlace} {g : Gal(Ω/ℚ)} {u : DiscreteUnits Ω} {m a : ℕ} [NeZero m] (hg : IsFrob B a g) (hu : (ValuationSubring.valuation B) ↑(Additive.toMul (m • u)) = 1) : (galUnitsRep g) u - a • u ∈ principalUnits B -- L8
@@ -1530,39 +1538,40 @@ theorem exists_besselU_mul_toBesselH {A : Type} [CommRing A] [StarRing A] {𝔰 
 
 ### `Lib.DiscreteSeries.Bruhat.BigCell` (`src/Lib/DiscreteSeries/Bruhat/BigCell.lean`)
 - **Imports (4):** `Lib.DiscreteSeries.Bruhat.EichlerMaps`, `Lib.DiscreteSeries.Bruhat.FloorGroups`, `Lib.General.Measure.HaarModulus`, `Lib.General.Measure.SubgroupIntegral`
-- **Declarations:** `118` theorems/lemmas, `33` definitions/inductives (`194` reachable kernel constants)
+- **Declarations:** `120` theorems/lemmas, `33` definitions/inductives (`197` reachable kernel constants)
 ```lean
-inductive TraceOne.{u_1} (A : Type u_1) [CommRing A] [StarRing A] : Type u_1 -- L6
 def TraceOne.τ.{u_1} {A : Type u_1} {inst✝ : CommRing A} {inst✝¹ : StarRing A} [self : TraceOne A] : A -- L6
+inductive TraceOne.{u_1} (A : Type u_1) [CommRing A] [StarRing A] : Type u_1 -- L6
 def Place.toTraceOne {A : Type} {inst✝ : CommRing A} {inst✝¹ : StarRing A} {inst✝² : TopologicalSpace A} {inst✝³ : MeasureTheory.MeasureSpace A} [self : Place A] : TraceOne A -- L10
 inductive Place (A : Type) [CommRing A] [StarRing A] [TopologicalSpace A] [MeasureTheory.MeasureSpace A] : Type -- L10
 theorem ascConv.induct_unfolding {A : Type} [CommRing A] [StarRing A] {𝔰 : Shape} [MeasureTheory.MeasureSpace A] {T : 𝔰.Form A} (σ : ℕ → MeasureTheory.Measure ↥T.G) (motive : ℕ → MeasureTheory.Measure ↥T.G → Prop) (case1 : motive 0 (MeasureTheory.Measure.dirac 1)) (case2 : ∀ (j : ℕ), motive j (ascConv σ j) → motive j.succ ((ascConv σ j).mconv (σ j))) (x✝ : ℕ) : motive x✝ (ascConv σ x✝)
 theorem Place.heisenbergMeasure.fun_cases_unfolding {A : Type} [CommRing A] [StarRing A] {𝔰 : Shape} [TopologicalSpace A] [MeasureTheory.MeasureSpace A] [P : Place A] {T : 𝔰.Form A} [H : IsHermUnit T.splitGram] (l : ℕ) (motive : MeasureTheory.Measure ↥(U T.splitGram) → Prop) (case1 : ∀ (h : l < 𝔰.ϱ), motive (MeasureTheory.Measure.map (TraceOne.heisenbergElem ⟨l, h⟩) (MeasureTheory.volume.prod Place.skewMeasure))) (case2 : ¬l < 𝔰.ϱ → motive (MeasureTheory.Measur...
 theorem descConv.induct_unfolding {A : Type} [CommRing A] [StarRing A] {𝔰 : Shape} [MeasureTheory.MeasureSpace A] {T : 𝔰.Form A} (σ : ℕ → MeasureTheory.Measure ↥T.G) (motive : ℕ → ℕ → MeasureTheory.Measure ↥T.G → Prop) (case1 : ∀ (x : ℕ), motive x 0 (MeasureTheory.Measure.dirac 1)) (case2 : ∀ (a i : ℕ), motive (a + 1) i (descConv σ (a + 1) i) → motive a i.succ ((descConv σ (a + 1) i).mconv (σ a))) (x✝ x✝¹ : ℕ) : motive x✝ x✝¹ (descConv σ x✝ x✝¹)
 theorem TraceOne.tau_add_star.{u_1} {A : Type u_1} {inst✝ : CommRing A} {inst✝¹ : StarRing A} [self : TraceOne A] : TraceOne.τ + star TraceOne.τ = 1 -- L6
--- ... (+143 additional declarations in src/Lib/DiscreteSeries/Bruhat/BigCell.lean)
+-- ... (+145 additional declarations in src/Lib/DiscreteSeries/Bruhat/BigCell.lean)
 ```
 
 ### `Lib.DiscreteSeries.Bruhat.ComplexFloorMeasure` (`src/Lib/DiscreteSeries/Bruhat/ComplexFloorMeasure.lean`)
 - **Imports (1):** `Lib.DiscreteSeries.Bessel.RealMeasures`
-- **Declarations:** `9` theorems/lemmas, `6` definitions/inductives (`18` reachable kernel constants)
+- **Declarations:** `13` theorems/lemmas, `6` definitions/inductives (`26` reachable kernel constants)
 ```lean
 def complexPlace : Place ℂ -- L8
 def complexBasis (𝔰 : Shape) : HyperbolicBasis { i // i ≠ 𝔰.k₀ } (𝔰.middleGram 1) 0 -- L16
 def cellChart (𝔰 : Shape) (l : ℕ) (c : ℂ) : ↥𝔰.G₁ -- L25
 def cellDensity (𝔰 : Shape) (l : ℕ) (c : ℂ) : ENNReal -- L27
+theorem Set.indicator.fun_cases_unfolding.{u_1, u_3} {α : Type u_1} {M : Type u_3} [Zero M] (s : Set α) (f : α → M) (x : α) (motive : M → Prop) (case1 : x ∈ s → motive (f x)) (case2 : x ∉ s → motive 0) : motive (s.indicator f x)
 theorem eum {κ : Type} [Fintype κ] (ω : κ → ℂ) {v : κ → ℂ} (h : star ω ⬝ᵥ ω = star v ⬝ᵥ v) : ∃ u, (↑↑u).mulVec ω = v -- L6
-theorem cellChart_mem {𝔰 : Shape} {l : ℕ} {c : ℂ} : cellChart 𝔰 l c ∈ GT l -- L30
-theorem embedH_mem_floorGroup {𝔰 : Shape} (k : ↥(U 1)) : embedH k ∈ GT 𝔰.ϱ -- L31
-theorem measurable_cellChart {𝔰 : Shape} {l : ℕ} : Measurable (cellChart 𝔰 l) -- L32
--- ... (+7 additional declarations in src/Lib/DiscreteSeries/Bruhat/ComplexFloorMeasure.lean)
+theorem complexPlace_skewMeasure : Place.skewMeasure = MeasureTheory.Measure.map (fun r ↦ ⟨↑r * Complex.I, ⋯⟩) MeasureTheory.volume -- L8
+theorem measurePreserving_normSq_sphereDensity {κ : Type} [Fintype κ] [Nonempty κ] : MeasureTheory.MeasurePreserving (fun ω ↦ ‖star ω ⬝ᵥ ω‖) MeasureTheory.volume ((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r ↦ ENNReal.ofReal (sphereDensity (Fintype.card κ) r / 2)) -- L17
+-- ... (+11 additional declarations in src/Lib/DiscreteSeries/Bruhat/ComplexFloorMeasure.lean)
 ```
 
 ### `Lib.DiscreteSeries.Bruhat.EichlerMaps` (`src/Lib/DiscreteSeries/Bruhat/EichlerMaps.lean`)
 - **Imports (1):** `Lib.Adelic.Witt.FrameAction`
-- **Declarations:** `5` theorems/lemmas, `1` definitions/inductives (`7` reachable kernel constants)
+- **Declarations:** `6` theorems/lemmas, `1` definitions/inductives (`8` reachable kernel constants)
 ```lean
 def eichlerMap.{u_1, u_2} {A : Type u_1} [CommRing A] [StarRing A] {n : Type u_2} [Fintype n] (J : Matrix n n A) (x u : n → A) (ς : A) : Matrix n n A -- L4
+theorem eichlerMap_mulVec.{u_1, u_2} {A : Type u_1} [CommRing A] [StarRing A] {n : Type u_2} [Fintype n] {J : Matrix n n A} {x u : n → A} {ς : A} (v : n → A) : (eichlerMap J x u ς).mulVec v = v + (star u ⬝ᵥ J.mulVec v) • x - (star x ⬝ᵥ J.mulVec v) • (u + ς • x) -- L7
 theorem exists_unitary_eq_eichlerMap.{u_1, u_2} {A : Type u_1} [CommRing A] [StarRing A] {n : Type u_2} [Fintype n] {J : Matrix n n A} {x u : n → A} {ς : A} : J.conjTranspose = J → star x ⬝ᵥ J.mulVec x = 0 → star u ⬝ᵥ J.mulVec x = 0 → ς + star ς = star u ⬝ᵥ J.mulVec u → ∃ e, ↑↑e = eichlerMap J x u ς -- L8
 theorem Filling.leadingMinor_frameGram_besselU_mul.{u_1} {A : Type u_1} [CommRing A] [StarRing A] {𝔰 : Shape} {T : 𝔰.Form A} {γ : ↥T.G} {u u' : ↥T.G} (hu : u ∈ besselU) (hu' : u' ∈ besselU) (l : Fin (𝔰.ϱ + 1 + 1)) : leadingMinor (T.frameGram ↑↑(u⁻¹ * γ * u')) l = leadingMinor (T.frameGram ↑↑γ) l -- L10
 theorem Filling.frameGram_eq_frameImage.{u_1} {A : Type u_1} [CommRing A] [StarRing A] {𝔰 : Shape} {T : 𝔰.Form A} (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A) : T.frameGram γ = (frameImage 1).conjTranspose * (T.splitGram * frameImage γ) -- L15
@@ -1572,22 +1581,22 @@ theorem exists_mulVec_eq_single_det.{u_1} {A : Type u_1} [CommRing A] {𝔰 : Sh
 
 ### `Lib.DiscreteSeries.Bruhat.FloorGroups` (`src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean`)
 - **Imports (1):** `Lib.Adelic.Witt.FrameAction`
-- **Declarations:** `42` theorems/lemmas, `10` definitions/inductives (`63` reachable kernel constants)
+- **Declarations:** `46` theorems/lemmas, `10` definitions/inductives (`68` reachable kernel constants)
 ```lean
 def floorOf {𝔰 : Shape} : 𝔰.BesselIndex → ℕ -- L5
 def oppositeIndex {𝔰 : Shape} : 𝔰.BesselIndex → 𝔰.BesselIndex -- L6
 def orbitPoint {A : Type} [CommRing A] [StarRing A] {𝔰 : Shape} {T : 𝔰.Form A} (b : Fin (𝔰.ϱ + 1)) (g : ↥T.G) : 𝔰.BesselIndex → A -- L8
 def weylOn {A : Type} [CommRing A] [StarRing A] {𝔰 : Shape} {T : 𝔰.Form A} (P : ℕ → Prop) (p : ℕ → A) : ↥T.G -- L14
+theorem floorOf_level_cases {𝔰 : Shape} (i : 𝔰.BesselIndex) : (floorOf i = FI.level i ∨ FI.level i + floorOf i = 2 * 𝔰.ϱ) ∧ floorOf i < 𝔰.ϱ ∨ FI.level i = 𝔰.ϱ ∧ 𝔰.ϱ ≤ floorOf i ∧ floorOf i ≤ 𝔰.n -- L9
+theorem oppositeIndex_spec {𝔰 : Shape} (i : 𝔰.BesselIndex) : oppositeIndex (oppositeIndex i) = i ∧ floorOf (oppositeIndex i) = floorOf i ∧ FI.level (oppositeIndex i) + FI.level i = 2 * 𝔰.ϱ -- L11
 theorem splitGram_eq_ite_oppositeIndex {A : Type} [CommRing A] {𝔰 : Shape} {T : 𝔰.Form A} (i j : 𝔰.BesselIndex) : floorOf i < 𝔰.ϱ ∨ floorOf j < 𝔰.ϱ → T.splitGram i j = if oppositeIndex i = j then 1 else 0 -- L13
 theorem inverse_star_unit {A : Type} [CommRing A] [StarRing A] (u : Aˣ) : Ring.inverse (star ↑u) = star ↑u⁻¹ -- L17
-theorem mem_floorGroup {A : Type} [CommRing A] [StarRing A] {𝔰 : Shape} {T : 𝔰.Form A} {l : ℕ} {g : ↥T.G} : g ∈ GT l ↔ ∀ (i j : 𝔰.BesselIndex), floorOf j < l → ↑↑g i j = 1 i j -- L25
-theorem floorGroup_apply {A : Type} [CommRing A] [StarRing A] {𝔰 : Shape} {T : 𝔰.Form A} {l : ℕ} {g : ↥T.G} (h : g ∈ GT l) (i j : 𝔰.BesselIndex) (e : floorOf i < l ∧ floorOf i < 𝔰.ϱ ∨ floorOf j < l) : ↑↑g i j = 1 i j -- L26
--- ... (+44 additional declarations in src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean)
+-- ... (+48 additional declarations in src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean)
 ```
 
 ### `Lib.DiscreteSeries.Character.FormalDegree` (`src/Lib/DiscreteSeries/Character/FormalDegree.lean`)
 - **Imports (1):** `Lib.GLn.SchurModule.SchurOrthogonality`
-- **Declarations:** `32` theorems/lemmas, `12` definitions/inductives (`75` reachable kernel constants)
+- **Declarations:** `33` theorems/lemmas, `12` definitions/inductives (`77` reachable kernel constants)
 ```lean
 def Orbital.tE {n : Type} [Fintype n] (x : n → Circle) : AddMonoidAlgebra ℂ (n → ℤ) →ₐ[ℂ] ℂ -- L7
 def Orbital.oppositePairs {n : Type} [Fintype n] (ε : n → ℤˣ) : Finset (n × n) -- L8
@@ -1597,7 +1606,7 @@ theorem Orbital.rLM {n : Type} [Fintype n] {ε : n → ℤˣ} (l : HCParam ε) (
 theorem Orbital.tRN {n : Type} [Fintype n] {ε : n → ℤˣ} (l : HCParam ε) (r : ℤˣ → ℤˣ → Prop) [DecidableRel r] {x : n → Circle} : Function.Injective x → (Orbital.tE x) (l.rP r) ≠ 0 -- L19
 theorem Orbital.aAp {n : Type} [Fintype n] {ε : n → ℤˣ} {ν : n → ℤ} (γ : n → ℤ) : (Orbital.alternant ε ν).coeff γ = ∑ w, if ε ∘ ⇑w = ε ∧ ν ∘ ⇑w = γ then ↑↑(Equiv.Perm.sign w) else 0 -- L20
 theorem Orbital.tAl {n : Type} [Fintype n] {ε : n → ℤˣ} {ν : n → ℤ} (x : n → Circle) : (Orbital.tE x) (Orbital.alternant ε ν) = (Matrix.of fun a b ↦ if ε a = ε b then ↑(x a) ^ ν b else 0).det -- L21
--- ... (+36 additional declarations in src/Lib/DiscreteSeries/Character/FormalDegree.lean)
+-- ... (+37 additional declarations in src/Lib/DiscreteSeries/Character/FormalDegree.lean)
 ```
 
 ### `Lib.DiscreteSeries.CuspKernel.BesselSchurBound` (`src/Lib/DiscreteSeries/CuspKernel/BesselSchurBound.lean`)
@@ -1632,7 +1641,7 @@ theorem IsBoundedMeasurable.integrable_mul_comp.{u_1, u_2} {Z : Type u_1} {W : T
 
 ### `Lib.DiscreteSeries.CuspKernel.SchurOrthogonality` (`src/Lib/DiscreteSeries/CuspKernel/SchurOrthogonality.lean`)
 - **Imports (4):** `Lib.DiscreteSeries.FlenstedJensen.FlenstedJensenInvariance`, `Lib.DiscreteSeries.Haar.RegularRepL2`, `Lib.DiscreteSeries.Rigidity.AnalyticVectors`, `Lib.General.LinearAlgebra.SmoothMatrices`
-- **Declarations:** `47` theorems/lemmas, `10` definitions/inductives (`91` reachable kernel constants)
+- **Declarations:** `49` theorems/lemmas, `10` definitions/inductives (`94` reachable kernel constants)
 ```lean
 def lowerMask {n : Type} [Fintype n] (ε : n → ℤˣ) (o : n → ℤ) : Matrix n n ℂ →L[ℂ] Matrix n n ℂ -- L11
 def lowerLiePart {n : Type} [Fintype n] (ε ε' : n → ℤˣ) (o : n → ℤ) (c : ℂ := 2⁻¹) : Matrix n n ℂ →L[ℝ] Matrix n n ℂ -- L12
@@ -1642,25 +1651,25 @@ theorem lowerLiePart_mem_unitaryLie {n : Type} [Fintype n] (ε ε' : n → ℤˣ
 theorem exists_borel_chart {n : Type} [Fintype n] (ε : n → ℤˣ) (o : n → ℤ) (L : Matrix n n ℂ →L[ℝ] Matrix n n ℂ) {E : Matrix n n ℂ → Matrix n n ℂ} (hE : HasStrictFDerivAt E (ContinuousLinearMap.id ℝ (Matrix n n ℂ)) 0) (m : ∀ (Z : Matrix n n ℂ), E (L Z) ∈ blockDiagAlg ε ∧ (lowerMask ε o) (L Z) = (lowerMask ε o) Z) (z : E 0 = 1 := by simp) : ∃ ψ, (HasFDerivAt ψ (ContinuousLinearMap.id ℝ (Matrix n n ℂ)) 1 ∧ ψ 1 = 0) ∧ ∀ᶠ (y : Matrix n n ℂ) in nhds 1, y ∈ blockDiag... -- L15
 theorem hFR.{u_1, u_2} {X : Type u_2} [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X] {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : E → X) (D : E → E →L[ℂ] X) (hD : Continuous D) (h : ∀ (Y : E) (t : ℝ), HasDerivAt (fun t ↦ f (t • Y)) ((D (t • Y)) Y) t) : HasFDerivAt f (D 0) 0 -- L22
 theorem continuous_weightMinors.{u_1} {n : Type} [Fintype n] {X : Type u_1} {w : n → ℤ} [TopologicalSpace X] {f : X → Matrix n n ℂ} (hf : Continuous f) (h : ∀ (a : X), (f a).det ≠ 0) : Continuous fun x ↦ weightMinors w (f x) -- L23
--- ... (+49 additional declarations in src/Lib/DiscreteSeries/CuspKernel/SchurOrthogonality.lean)
+-- ... (+51 additional declarations in src/Lib/DiscreteSeries/CuspKernel/SchurOrthogonality.lean)
 ```
 
 ### `Lib.DiscreteSeries.FlenstedJensen.FlenstedJensenInvariance` (`src/Lib/DiscreteSeries/FlenstedJensen/FlenstedJensenInvariance.lean`)
 - **Imports (2):** `Lib.DiscreteSeries.Holomorphic.MinorEquivariance`, `Lib.DiscreteSeries.Rigidity.CasimirBound`
-- **Declarations:** `9` theorems/lemmas, `0` definitions/inductives (`18` reachable kernel constants)
+- **Declarations:** `10` theorems/lemmas, `0` definitions/inductives (`19` reachable kernel constants)
 ```lean
+theorem twoRho_lt_twoRho {n : Type} [Fintype n] {l : n → ℤ} {a b : n} (o : l a < l b) : twoRho l ⊤ a < twoRho l ⊤ b -- L6
 theorem aMI {n : Type} [Fintype n] {s : Matrix n n ℂ} (h : s.det ≠ 0) : AnalyticAt ℂ (fun x ↦ x⁻¹) s -- L7
 theorem fBE {n : Type} [Fintype n] (ε : n → ℤˣ) {s v : Matrix n n ℂ} {f : Matrix n n ℂ → ℂ} {o w : n → ℤ} {D : Matrix n n ℂ →L[ℂ] ℂ} {i j : n} (hf : HasFDerivAt f D s) (hY : o j ≤ o i) (m : ε i = ε j) (c : Matrix n n ℂ → Matrix n n ℂ) (h : ∀ᶠ (x : Matrix n n ℂ) in nhds s, ∀ b ∈ blockDiagAlg ε, IsBorelMatrix (-o) b → x = c b → f x = diagChar w b * f s) (e : ∀ (t : ℂ), s + t • v = c (1 + t • Matrix.single i j 1) := by simp [mul_add, add_mul, -smul_single]) : D v ... -- L8
 theorem iAF {n : Type} [Fintype n] {ε : n → ℤˣ} (g : ↥(USign ε)) (l : HCParam ε) {a : Matrix n n ℂ → Matrix n n ℂ} (h : AnalyticAt ℂ a ↑↑g) (e : a ↑↑g = (blockDiagPart ε) ↑↑g) : IsAnalyticFamily (fun x k ↦ weightMinors l.lowestKType (a x * ↑↑↑k) * (starRingEnd ℂ) (weightMinors l.lowestKType ↑↑↑k) / weightMinors (-paramAddRho l) ((↑↑↑k).conjTranspose * ((a x)⁻¹ * x) * ↑↑↑k)) ↑↑g -- L12
 theorem HCParam.aDC {n : Type} [Fintype n] {ε : n → ℤˣ} {l : HCParam ε} (g : ↥(USign ε)) : AnalyticAt ℂ l.dsCoeff ↑↑g -- L14
 theorem HCParam.HasGap.paramAddRho_lt_iff {n : Type} [Fintype n] {ε : n → ℤˣ} {l : HCParam ε} {h : ℝ} (hg : l.HasGap h) {i j : n} : paramAddRho l i < paramAddRho l j ↔ l i < l j -- L17
-theorem HCParam.HasGap.iKN {n : Type} [Fintype n] {ε : n → ℤˣ} {l : HCParam ε} {h : ℝ} (hg : l.HasGap h) : IsKDominant 1 l (-paramAddRho l) -- L18
--- ... (+3 additional declarations in src/Lib/DiscreteSeries/FlenstedJensen/FlenstedJensenInvariance.lean)
+-- ... (+4 additional declarations in src/Lib/DiscreteSeries/FlenstedJensen/FlenstedJensenInvariance.lean)
 ```
 
 ### `Lib.DiscreteSeries.FlenstedJensen.RepresentationDefs` (`src/Lib/DiscreteSeries/FlenstedJensen/RepresentationDefs.lean`)
 - **Imports (2):** `Lib.DiscreteSeries.Haar.UnitaryNorm`, `Lib.General.LinearAlgebra.PartialDerivComm`
-- **Declarations:** `42` theorems/lemmas, `57` definitions/inductives (`113` reachable kernel constants)
+- **Declarations:** `43` theorems/lemmas, `57` definitions/inductives (`117` reachable kernel constants)
 ```lean
 def DifferentiableAtU.{u_1} {n : Type} [Fintype n] {J : Matrix n n ℂ} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V] (Φ : V → ↥(U J)) (p : V) : Prop -- L22
 def logDerivU.{u_1} {n : Type} [Fintype n] {J : Matrix n n ℂ} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V] (Φ : V → ↥(U J)) (p : V) : V →ₗ[ℝ] Matrix n n ℂ -- L23
@@ -1670,7 +1679,7 @@ theorem det_mulLeft_mulRight_real.{u_1, u_2} {n : Type u_2} [Fintype n] {m : Typ
 theorem exists_U_coe_eq.{u_1} {n : Type u_1} [Fintype n] {J x : Matrix n n ℂ} [IsHermInvolution J] : x.conjTranspose * J * x = J → ∃ g, ↑↑g = x -- L7
 theorem isClosedEmbedding_U.{u_1} {n : Type u_1} [Fintype n] {J : Matrix n n ℂ} [IsHermInvolution J] : Topology.IsClosedEmbedding fun x ↦ ↑↑x -- L8
 theorem continuous_U_iff_matrix.{u_1, u_2} {n : Type u_2} [Fintype n] {J : Matrix n n ℂ} [IsHermInvolution J] {X : Type u_1} [TopologicalSpace X] {f : X → ↥(U J)} : Continuous f ↔ Continuous fun x ↦ ↑↑(f x) -- L9
--- ... (+91 additional declarations in src/Lib/DiscreteSeries/FlenstedJensen/RepresentationDefs.lean)
+-- ... (+92 additional declarations in src/Lib/DiscreteSeries/FlenstedJensen/RepresentationDefs.lean)
 ```
 
 ### `Lib.DiscreteSeries.FlenstedJensen.TailBounds` (`src/Lib/DiscreteSeries/FlenstedJensen/TailBounds.lean`)
@@ -1685,7 +1694,7 @@ theorem integral_tail_le {n : Type} [Fintype n] {ε : n → ℤˣ} {l : HCParam 
 
 ### `Lib.DiscreteSeries.Haar.HaarMass` (`src/Lib/DiscreteSeries/Haar/HaarMass.lean`)
 - **Imports (2):** `Lib.Adelic.QuotientMeasure.Unimodular`, `Lib.DiscreteSeries.FlenstedJensen.RepresentationDefs`
-- **Declarations:** `26` theorems/lemmas, `7` definitions/inductives (`54` reachable kernel constants)
+- **Declarations:** `29` theorems/lemmas, `7` definitions/inductives (`58` reachable kernel constants)
 ```lean
 def SmoothMat.{u_1} (n : Type) [Fintype n] (E : Type u_1) [NormedAddCommGroup E] [NormedSpace ℂ E] : Submodule ℂ (Matrix n n ℂ → E) -- L137
 def SmoothU.{u_1} {n : Type} [Fintype n] (ε : n → ℤˣ) (E : Type u_1) [NormedAddCommGroup E] [NormedSpace ℂ E] : Submodule ℂ (↥(USign ε) → E) -- L145
@@ -1695,7 +1704,7 @@ theorem integral_orbitMeasure_iwasawa.{u_1, u_2, u_3} {G : Type u_1} {M : Type u
 theorem exists_integral_quotMeasure_push.{u_1, u_2, u_3} {G : Type u_1} {H : Type u_2} {V : Type u_3} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G] [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [LocallyCompactSpace H] [SecondCountableTopology H] [T2Space H] [MeasurableSpace H] [BorelSpace H] [NormedAddCommGroup V] [NormedSpace ℝ V] [MeasurableSpace... -- L57
 theorem integral_quotMeasure_stages.{u_1, u_2, u_3, u_4} {G : Type u_2} {H : Type u_3} {V : Type u_4} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G] [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [LocallyCompactSpace H] [SecondCountableTopology H] [T2Space H] [MeasurableSpace H] [BorelSpace H] [NormedAddCommGroup V] [NormedSpace ℝ V] [MeasurableSpace... -- L63
 theorem exists_integral_stages_eq_mul.{u_1, u_2, u_3} {G : Type u_3} {H : Type u_2} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G] [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [LocallyCompactSpace H] [SecondCountableTopology H] [T2Space H] [MeasurableSpace H] [BorelSpace H] (Λ : Subgroup H) [DiscreteTopology ↥Λ] (μ : MeasureTheory.Measure G) [μ.IsH... -- L65
--- ... (+25 additional declarations in src/Lib/DiscreteSeries/Haar/HaarMass.lean)
+-- ... (+28 additional declarations in src/Lib/DiscreteSeries/Haar/HaarMass.lean)
 ```
 
 ### `Lib.DiscreteSeries.Haar.RegularRepL2` (`src/Lib/DiscreteSeries/Haar/RegularRepL2.lean`)
@@ -1729,7 +1738,7 @@ theorem IsHermInvolution.mem_unitary.{u_1} {n : Type u_1} [Fintype n] {J : Matri
 
 ### `Lib.DiscreteSeries.Holomorphic.MinorEquivariance` (`src/Lib/DiscreteSeries/Holomorphic/MinorEquivariance.lean`)
 - **Imports (1):** `Lib.General.LinearAlgebra.ExpSurjective`
-- **Declarations:** `4` theorems/lemmas, `0` definitions/inductives (`5` reachable kernel constants)
+- **Declarations:** `4` theorems/lemmas, `0` definitions/inductives (`6` reachable kernel constants)
 ```lean
 theorem IsHolOfWeight.sum.{u_1} {n : Type} [Fintype n] {ε : n → ℤˣ} {o : n → ℤ} {Φ : Type} [Fintype Φ] {u : Φ → n → ℤ} {ι : Type u_1} {T : Finset ι} {f : ι → (Φ → ↥(USign ε)) → ℂ} (c : ι → ℂ) (h : ∀ (i : ι), IsHolOfWeight ε o u (f i)) : IsHolOfWeight ε o u fun x ↦ ∑ i ∈ T, c i * f i x -- L4
 theorem IsHolOfWeight.mul {n : Type} [Fintype n] {ε : n → ℤˣ} {o : n → ℤ} {Φ : Type} [Fintype Φ] {u v : Φ → n → ℤ} {F G : (Φ → ↥(USign ε)) → ℂ} (ho : Function.Injective o) : IsHolOfWeight ε o u F → IsHolOfWeight ε o v G → IsHolOfWeight ε o (u + v) (F * G) -- L6
@@ -1746,7 +1755,7 @@ theorem exists_near_max {E n : Type} [Field E] [CMType E] [Fintype n] {s : n →
 
 ### `Lib.DiscreteSeries.Rigidity.AnalyticVectors` (`src/Lib/DiscreteSeries/Rigidity/AnalyticVectors.lean`)
 - **Imports (2):** `Lib.DiscreteSeries.Rigidity.CasimirBound`, `Lib.General.LinearAlgebra.ExpSurjective`
-- **Declarations:** `11` theorems/lemmas, `1` definitions/inductives (`22` reachable kernel constants)
+- **Declarations:** `11` theorems/lemmas, `1` definitions/inductives (`24` reachable kernel constants)
 ```lean
 def KInv.{u_1, u_2} {n : Type} [Fintype n] {H : Type u_1} {I : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Fintype I] (ε : n → ℤˣ) (ρ : GlModule n H) (J : I → Module.End ℂ H) : Prop -- L7
 theorem KInv.mul_E.{u_1, u_2} {n : Type} [Fintype n] {H : Type u_1} {I : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Fintype I] {ε : n → ℤˣ} {l : HCParam ε} {ρ : GlModule n H} {J : I → Module.End ℂ H} (h : IsUnitaryCasimirGe l ρ) : KInv ε ρ J → KInv ε ρ fun x ↦ match x with | (p, q, i) => J i * ρ.E q p -- L9
@@ -1760,7 +1769,7 @@ theorem HCParam.IsKHighest.coeffMap_eq_zero.{u_1} {n : Type} [Fintype n] {H : Ty
 
 ### `Lib.DiscreteSeries.Rigidity.CasimirBound` (`src/Lib/DiscreteSeries/Rigidity/CasimirBound.lean`)
 - **Imports (2):** `Lib.DiscreteSeries.FlenstedJensen.RepresentationDefs`, `Lib.General.LinearAlgebra.CommonEigenvectors`
-- **Declarations:** `31` theorems/lemmas, `7` definitions/inductives (`47` reachable kernel constants)
+- **Declarations:** `31` theorems/lemmas, `7` definitions/inductives (`53` reachable kernel constants)
 ```lean
 def IsUnitaryCasimirGe.{u_1} {n : Type} [Fintype n] {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {ε : n → ℤˣ} (l : HCParam ε) (ρ : GlModule n H) : Prop -- L7
 def HCParam.casimirKValue {n : Type} [Fintype n] {ε : n → ℤˣ} (l ν : HCParam ε) : ℤ -- L8
@@ -1789,7 +1798,7 @@ theorem map_integratedRep.{u_1, u_2} {n : Type} [Fintype n] {ε : n → ℤˣ} {
 
 ### `Lib.DiscreteSeries.Theta.JointHarmonicExists` (`src/Lib/DiscreteSeries/Theta/JointHarmonicExists.lean`)
 - **Imports (3):** `Lib.DiscreteSeries.FlenstedJensen.FlenstedJensenInvariance`, `Lib.DiscreteSeries.Theta.OscillatorDefs`, `Lib.GLn.SchurModule.Nabla`
-- **Declarations:** `20` theorems/lemmas, `3` definitions/inductives (`32` reachable kernel constants)
+- **Declarations:** `25` theorems/lemmas, `3` definitions/inductives (`42` reachable kernel constants)
 ```lean
 def Fischer.pDeg.{u_1} {ι : Type u_1} (j : ℤ) : Submodule ℂ (MvPolynomial ι ℂ) -- L18
 def Fischer.pInD {ι : Type} (j : ℤ) (G : Submodule ℂ (MvPolynomial ι ℂ)) : Submodule ℂ (MvPolynomial ι ℂ) -- L22
@@ -1797,9 +1806,9 @@ inductive IsLayering.{u_1} {L : Type u_1} [Fintype L] {I : L → Type} [(t : L) 
 theorem IsMatch.swap {R C ι : Type} [Fintype R] [Fintype C] {ε : R → ℤˣ} {ε' : C → ℤˣ} {T : FockDualPair ε ε' ι} {l' : HCParam ε'} {l : HCParam ε} : IsMatch T l l' → IsMatch T.swap l' l -- L10
 theorem IsJointHarmonic.swap {R C ι : Type} [Fintype R] [Fintype C] {ε : R → ℤˣ} {ε' : C → ℤˣ} {T : FockDualPair ε ε' ι} {l' : HCParam ε'} {l : HCParam ε} {P : MvPolynomial ι ℂ} (h : IsJointHarmonic T l l' P) : IsJointHarmonic T.swap l' l P -- L11
 theorem Fischer.oEpS {R C ι : Type} [Fintype R] [Fintype C] {ε : R → ℤˣ} {ε' : C → ℤˣ} {T : FockDualPair ε ε' ι} {a b : R} {P : MvPolynomial ι ℂ} (q : ε a = ε b) : (T.oscRows.E a b) P = T.polR P a b 1 - T.polR P b a (-1) + (if a = b then ↑(T.vacuumWeight (ε a)) else 0) • P -- L14
+theorem Fischer.inner_X_mul {ι : Type} {b : ι} {P Q : MvPolynomial ι ℂ} : inner ℂ (MvPolynomial.X b * P) Q = inner ℂ P ((MvPolynomial.pderiv b) Q) ∧ inner ℂ P (MvPolynomial.X b * Q) = inner ℂ ((MvPolynomial.pderiv b) P) Q -- L17
 theorem Fischer.gMP.{u_1} {ι : Type u_1} {a : ι} {η : ι → ℤˣ} {i j : ℤ} {b : ι} {P : MvPolynomial ι ℂ} : P ∈ Fischer.pDeg j → j + ↑(η a) ≤ i + ↑(η b) → (glOp η a b) P ∈ Fischer.pDeg i -- L20
-theorem Fischer.ezP {ι : Type} {N : Submodule ℂ (MvPolynomial ι ℂ)} {j : ℤ} {P : MvPolynomial ι ℂ} (h : P ∈ Fischer.pInD j N) : P ∈ N → P = 0 -- L23
--- ... (+15 additional declarations in src/Lib/DiscreteSeries/Theta/JointHarmonicExists.lean)
+-- ... (+20 additional declarations in src/Lib/DiscreteSeries/Theta/JointHarmonicExists.lean)
 ```
 
 ### `Lib.DiscreteSeries.Theta.LocalThetaCorrespondence` (`src/Lib/DiscreteSeries/Theta/LocalThetaCorrespondence.lean`)
@@ -1815,7 +1824,7 @@ theorem OscillatorPair.exists_bump_integratedRep_eq {R C I : Type} [Fintype R] [
 
 ### `Lib.DiscreteSeries.Theta.OscillatorDefs` (`src/Lib/DiscreteSeries/Theta/OscillatorDefs.lean`)
 - **Imports (1):** `Lib.DiscreteSeries.FlenstedJensen.RepresentationDefs`
-- **Declarations:** `8` theorems/lemmas, `23` definitions/inductives (`35` reachable kernel constants)
+- **Declarations:** `9` theorems/lemmas, `23` definitions/inductives (`38` reachable kernel constants)
 ```lean
 def pairSign {R C : Type} (σ : ℤˣ) (ε : R → ℤˣ) (ε' : C → ℤˣ) (i : R × C) : ℤˣ -- L7
 inductive FockDualPair.{u_1} {R C : Type} (ε : R → ℤˣ) (ε' : C → ℤˣ) (ι : Sort u_1) : Sort (max 1 u_1) -- L8
@@ -1825,24 +1834,24 @@ theorem canonical_commutation {R : Type} (η : R → ℤˣ) (a b : R) (P : MvPol
 theorem FockDualPair.sw2 {R C ι : Type} {ε : R → ℤˣ} {ε' : C → ℤˣ} (T : FockDualPair ε ε' ι) : T.swap.swap = T -- L14
 theorem FockDualPair.swap_oscRows_E {R C ι : Type} [Fintype R] [Fintype C] {ε : R → ℤˣ} {ε' : C → ℤˣ} (T : FockDualPair ε ε' ι) (a b : C) : T.swap.oscRows.E a b = (if ε' a = ε' b then 1 else ↑↑T.σ) • -∑ r, lowerOp T.η (T.varEquiv (r, a)) * raiseOp T.η (T.varEquiv (r, b)) + if a = b then ↑T.γ' else 0 -- L36
 theorem IsMatch.gap {R C ι : Type} [Fintype R] [Fintype C] {ε : R → ℤˣ} {ε' : C → ℤˣ} {T : FockDualPair ε ε' ι} {l : HCParam ε} {l' : HCParam ε'} (self : IsMatch T l l') : l.HasGap (500 * (↑(Fintype.card R) + ↑(Fintype.card C)) ^ 3) -- L40
--- ... (+23 additional declarations in src/Lib/DiscreteSeries/Theta/OscillatorDefs.lean)
+-- ... (+24 additional declarations in src/Lib/DiscreteSeries/Theta/OscillatorDefs.lean)
 ```
 
 ## Lib.GLn
 
 ### `Lib.GLn.Branching.BranchingVector` (`src/Lib/GLn/Branching/BranchingVector.lean`)
 - **Imports (4):** `Lib.Adelic.Witt.FrameAction`, `Lib.GLn.SchurModule.RationalRep`, `Lib.General.LinearAlgebra.ExpSurjective`, `Lib.General.LinearAlgebra.SubmersionZero`
-- **Declarations:** `45` theorems/lemmas, `4` definitions/inductives (`54` reachable kernel constants)
+- **Declarations:** `57` theorems/lemmas, `7` definitions/inductives (`79` reachable kernel constants)
 ```lean
 def PolyRep.squarePart.{u_1} {Φ : Type} {R : Type u_1} {n : Φ → Type} [(τ : Φ) → Fintype (n τ)] (e : (τ : Φ) → n τ ≃ Fin (rankAt n τ)) (y : ((τ : Φ) × n τ) × ℕ → R) (τ : Φ) : Matrix (n τ) (n τ) R -- L57
 def PolyRep.blockScalar.{u_1} {Φ : Type} {R : Type u_1} [CommRing R] {n n' : Φ → Type} (ι : (τ : Φ) → n τ ⊕ Unit ≃ n' τ) (g : (τ : Φ) → Matrix (n τ) (n τ) R) (s : Φ → R) (τ : Φ) : Matrix (n' τ) (n' τ) R -- L66
 def weylNormSq {Φ : Type} [Fintype Φ] {n : Φ → Type} [(τ : Φ) → Fintype (n τ)] {κ : Φ → ℕ → ℕ} (ξ : WeylIndexFam n κ → ℂ) : ℝ -- L108
-def SpansBranchingMaps {Φ : Type} [Fintype Φ] {n N : Φ → Type} [(τ : Φ) → Fintype (n τ)] [(τ : Φ) → Fintype (N τ)] (ι : (τ : Φ) → n τ ⊕ Unit ≃ N τ) {κ κ₀ : Φ → ℕ → ℕ} (e₀ e : Φ → ℤ) (A : Matrix (WeylIndexFam n κ₀) (WeylIndexFam N κ) ℂ) : Prop -- L197
+def PolyRep.comulMatrix {Φ : Type} (R : Type) [CommRing R] [Fintype Φ] (n : Φ → Type) [(τ : Φ) → Fintype (n τ)] (κ κ' : Φ → ℕ → ℕ) : Matrix (WeylIndexFam n κ × WeylIndexFam n κ') (WeylIndexFam n (κ + κ')) R -- L126
 theorem tableau_col_injective {Φ : Type} [Fintype Φ] {n : Φ → Type} {κ : Φ → ℕ → ℕ} [(τ : Φ) → Fintype (n τ)] (i : WeylIndexFam n κ) (τ : Φ) (h : Fin (rankAt n τ)) (j : Fin (κ τ ↑h)) : Function.Injective (↑(i τ) h j) -- L10
 theorem sum_tableauWeight {Φ : Type} {n : Φ → Type} {κ : Φ → ℕ → ℕ} [(τ : Φ) → Fintype (n τ)] (i : WeylIndexFam n κ) (τ : Φ) : ∑ a, tableauWeight i τ a = ∑ h ∈ Finset.range (rankAt n τ), h * κ τ h -- L13
 theorem sum_tableauWeight_le {Φ : Type} [Fintype Φ] {n : Φ → Type} {κ : Φ → ℕ → ℕ} [(τ : Φ) → Fintype (n τ)] (i : WeylIndexFam n κ) (τ : Φ) (A : Finset (n τ)) : ∑ x ∈ A, tableauWeight i τ x ≤ ∑ x ∈ Finset.range A.card, (diagramWeight (rankAt n) κ) (τ, x) ∧ (∑ x ∈ Finset.range A.card, (diagramWeight (rankAt n) κ) (τ, x) ≤ ∑ x ∈ A, tableauWeight i τ x → ∀ (h : Fin (rankAt n τ)) (j : Fin (κ τ ↑h)) (s : Fin ↑h), ↑h ≤ A.card → ↑(i τ) h j s ∈ A) -- L14
 theorem PolyRep.eRS {Φ R : Type} [CommRing R] {n n' : Φ → Type} [(τ : Φ) → Fintype (n τ)] (z : (x : Φ) → Matrix (n' x) (n x) R) (y : ((τ : Φ) × n τ) × ℕ → R) (f : MatrixPoly ((τ : Φ) × n' τ) R) : (MvPolynomial.eval y) ((rowSubst z) f) = (MvPolynomial.eval fun x ↦ ∑ a, z x.1.fst x.1.snd a * y (⟨x.1.fst, a⟩, x.2)) f -- L19
--- ... (+41 additional declarations in src/Lib/GLn/Branching/BranchingVector.lean)
+-- ... (+56 additional declarations in src/Lib/GLn/Branching/BranchingVector.lean)
 ```
 
 ### `Lib.GLn.Dual.DualWeights` (`src/Lib/GLn/Dual/DualWeights.lean`)
@@ -1854,7 +1863,7 @@ theorem exists_dual_pairing_of_isHCParam {E n : Type} [Field E] [CMType E] [Fint
 
 ### `Lib.GLn.SchurModule.Nabla` (`src/Lib/GLn/SchurModule/Nabla.lean`)
 - **Imports (1):** `Lib.General.Algebra.ZerosCostDegree`
-- **Declarations:** `14` theorems/lemmas, `0` definitions/inductives (`19` reachable kernel constants)
+- **Declarations:** `16` theorems/lemmas, `0` definitions/inductives (`21` reachable kernel constants)
 ```lean
 theorem mem_nabla {Φ m R : Type} {l : Φ × ℕ →₀ ℕ} [CommRing R] {c : m → Φ} {f : MatrixPoly m R} : f ∈ nabla R c l ↔ ∀ (S : Type) [inst : CommRing S] [inst_1 : Algebra R S] (b : Φ × ℕ × ℕ → S) (y : m × ℕ → S), (MvPolynomial.aeval (borelMul c b y)) f = (l.prod fun p k ↦ b (p.1, p.2, p.2) ^ k) * (MvPolynomial.aeval y) f -- L5
 theorem minor_mem_nabla {Φ m R : Type} [CommRing R] {c : m → Φ} {h : ℕ} {τ : Φ} {I : Fin h → m} (hI : ∀ (s : Fin h), c (I s) = τ) : minor R I ∈ nabla R c (∑ i ∈ Finset.range h, fun₀ | (τ, i) => 1) -- L7
@@ -1862,22 +1871,22 @@ theorem rowSubst_mem_nabla {Φ R : Type} {l : Φ × ℕ →₀ ℕ} [CommRing R]
 theorem rowSubst_rowSubst {Φ R : Type} [CommRing R] {n n' n'' : Φ → Type} [(τ : Φ) → Fintype (n τ)] [(τ : Φ) → Fintype (n' τ)] (z : (τ : Φ) → Matrix (n' τ) (n τ) R) (z' : (x : Φ) → Matrix (n'' x) (n' x) R) (f : MatrixPoly ((τ : Φ) × n'' τ) R) : (rowSubst z) ((rowSubst z') f) = (rowSubst fun τ ↦ z' τ * z τ) f -- L10
 theorem rowSubst_one {Φ R : Type} [CommRing R] {n : Φ → Type} [(τ : Φ) → Fintype (n τ)] (f : MatrixPoly (Sigma n) R) : (rowSubst fun x ↦ 1) f = f -- L11
 theorem fPC {σ R : Type} [CommRing R] (p q : MvPolynomial σ R) : ((fockPairing R) p) q = ((fockPairing R) q) p -- L12
--- ... (+8 additional declarations in src/Lib/GLn/SchurModule/Nabla.lean)
+-- ... (+10 additional declarations in src/Lib/GLn/SchurModule/Nabla.lean)
 ```
 
 ### `Lib.GLn.SchurModule.RationalRep` (`src/Lib/GLn/SchurModule/RationalRep.lean`)
 - **Imports (1):** `Lib.GLn.SchurModule.Nabla`
-- **Declarations:** `30` theorems/lemmas, `4` definitions/inductives (`38` reachable kernel constants)
+- **Declarations:** `39` theorems/lemmas, `8` definitions/inductives (`60` reachable kernel constants)
 ```lean
-def PolyRep.cWt {Φ J : Type} [Fintype J] (τ : J → Φ) (h : J → ℕ) : Φ × ℕ →₀ ℕ -- L18
-def PolyRep.CTab {Φ J m : Type} (c : m → Φ) (τ : J → Φ) (h : J → ℕ) : Type -- L19
-def PolyRep.mPrd {Φ J m : Type} [Fintype J] {c : m → Φ} {τ : J → Φ} {h : J → ℕ} (S : Type) [CommRing S] (I : PolyRep.CTab c τ h) : MatrixPoly m S -- L21
-def weylRep {Φ R : Type} [CommRing R] [Fintype Φ] {n : Φ → Type} [(τ : Φ) → Fintype (n τ)] (κ : Φ → ℕ → ℕ) (e : Φ → ℤ) : ((τ : Φ) → GL (n τ) R) →* Matrix (WeylIndexFam n κ) (WeylIndexFam n κ) R -- L147
-theorem PolyRep.dWcW {Φ : Type} [Fintype Φ] (N : Φ → ℕ) (κ : Φ → ℕ → ℕ) : diagramWeight N κ = PolyRep.cWt (fun x ↦ x.fst) fun x ↦ ↑x.snd.fst -- L23
-theorem PolyRep.mPN {Φ J m R : Type} [CommRing R] [Fintype J] {c : m → Φ} {τ : J → Φ} {h : J → ℕ} (I : PolyRep.CTab c τ h) : PolyRep.mPrd R I ∈ nabla R c (PolyRep.cWt τ h) -- L24
-theorem PolyRep.exMB {Φ J m : Type} [Fintype m] [Fintype J] (c : m → Φ) (τ : J → Φ) (h : J → ℕ) : ∃ ι x I, (∀ (R : Type) [inst : CommRing R], (LinearIndependent R fun i ↦ PolyRep.mPrd R (I i)) ∧ nabla R c (PolyRep.cWt τ h) ≤ Submodule.span R (Set.range fun i ↦ PolyRep.mPrd R (I i))) ∧ ∀ [Subsingleton Φ] (t : Φ) (N : ℕ) (e : Fin N ≃ m) (x_1 : m → ℂ), (∑ i, ∏ j, ∏ s, x_1 ↑(I i j s)) * PolyRep.alternant (x_1 ∘ ⇑e) 0 = PolyRep.alternant (x_1 ∘ ⇑e) fun x ↦ (PolyRep.... -- L70
-theorem prod_tableauPoly_mem_nabla {Φ R : Type} [CommRing R] [Fintype Φ] {n' : Φ → Type} {κ : Φ → ℕ → ℕ} {M : Φ → ℕ} {T : (τ : Φ) → Tableau (n' τ) (M τ) (κ τ)} : ∏ τ, tableauPoly R (Sigma.mk τ) (T τ) ∈ nabla R Sigma.fst (diagramWeight M κ) -- L95
--- ... (+26 additional declarations in src/Lib/GLn/SchurModule/RationalRep.lean)
+def PolyRep.columnOrder : MonomialOrder ℕ -- L8
+def PolyRep.HasLeadingTerm {R : Type} [CommRing R] (F : MvPolynomial ℕ R) (γ : ℕ →₀ ℕ) (G : R) : Prop -- L10
+def PolyRep.rExp {m R : Type} [CommRing R] (x : m) : MatrixPoly m R ≃ₐ[R] MvPolynomial ℕ (MatrixPoly { a // a ≠ x } R) -- L16
+def PolyRep.iLac (l : ℕ →₀ ℕ) : Finset (ℕ →₀ ℕ) -- L17
+theorem PolyRep.cOLt {γ : ℕ →₀ ℕ} (i : ℕ) (δ : ℕ →₀ ℕ) : (∀ j > i, γ j = δ j) → γ i < δ i → PolyRep.columnOrder.toSyn γ < PolyRep.columnOrder.toSyn δ -- L9
+theorem PolyRep.HasLeadingTerm.mul {R : Type} [CommRing R] {γ : ℕ →₀ ℕ} {a : R} {F F' : MvPolynomial ℕ R} {γ' : ℕ →₀ ℕ} {a' : R} : PolyRep.HasLeadingTerm F γ a → PolyRep.HasLeadingTerm F' γ' a' → PolyRep.HasLeadingTerm (F * F') (γ + γ') (a * a') -- L11
+theorem PolyRep.HasLeadingTerm.of_monomial {R : Type} [CommRing R] {γ : ℕ →₀ ℕ} {a : R} : PolyRep.HasLeadingTerm ((MvPolynomial.monomial γ) a) γ a -- L12
+theorem PolyRep.HasLeadingTerm.prod {R ι : Type} [CommRing R] {F : ι → MvPolynomial ℕ R} {δ : ι → ℕ →₀ ℕ} {G : ι → R} {t : Finset ι} (h : ∀ (i : ι), PolyRep.HasLeadingTerm (F i) (δ i) (G i)) : PolyRep.HasLeadingTerm (t.prod F) (t.sum δ) (t.prod G) -- L13
+-- ... (+39 additional declarations in src/Lib/GLn/SchurModule/RationalRep.lean)
 ```
 
 ### `Lib.GLn.SchurModule.SchurOrthogonality` (`src/Lib/GLn/SchurModule/SchurOrthogonality.lean`)
@@ -1942,7 +1951,7 @@ theorem hasHeckePolyAt_iff {E n : Type} [Field E] [CMType E] [Fintype n] {V : Sp
 
 ### `Lib.GaloisRep.BaseChange.BaseChangePlaces` (`src/Lib/GaloisRep/BaseChange/BaseChangePlaces.lean`)
 - **Imports (2):** `Lib.ClassField.Places.AdeleNorm`, `Lib.GaloisRep.BaseChange.OrbitClassSum`
-- **Declarations:** `25` theorems/lemmas, `9` definitions/inductives (`38` reachable kernel constants)
+- **Declarations:** `26` theorems/lemmas, `9` definitions/inductives (`39` reachable kernel constants)
 ```lean
 inductive IsStep {E : Type} (E' : Type) [Field E] [NumberField E] [NumberField.IsCMField E] [Field E'] [Algebra E E'] (μ : outParam ((𝔸f E)ˣ →* ℂˣ)) : Prop -- L22
 def CMOver.toCMType.{u_2, u_3} (K : Type u_2) {L : Type u_3} {inst✝ : Field K} {inst✝¹ : Field L} {inst✝² : Algebra K L} {inst✝³ : PlaceEmbedding K} [self : CMOver K L] : CMType L -- L27
@@ -1952,7 +1961,7 @@ theorem s08_z7.{u_1, u_2} (E : Type u_1) {L : Type u_2} [Field E] [NumberField.I
 theorem adjoinRoot_cm_presentation.{u_1} {E : Type u_1} [Field E] [NumberField E] [NumberField.IsCMField E] {P : Polynomial E} [h : Fact (Irreducible P)] (hm : P.Monic) (ν : ℚ) (hν : ∀ (σ : E →+* ℂ), ∀ r ∈ (Polynomial.map σ P).roots, r * star r = ↑ν) {ε : Polynomial (𝔸f E) →ₐ[𝔸f E] 𝔸f (AdjoinRoot P)} (hε : ε = Polynomial.aeval ((algebraMap (AdjoinRoot P) (𝔸f (AdjoinRoot P))) (AdjoinRoot.root P))) {j : E →+* 𝔸f E} (hj : j = algebraMap E (𝔸f E)) : ∃ (x : NumberFi... -- L11
 theorem IsStep.toNumberField (E : Type) {E' : Type} {inst✝ : Field E} {inst✝¹ : NumberField E} {inst✝² : NumberField.IsCMField E} {inst✝³ : Field E'} {inst✝⁴ : Algebra E E'} {μ : outParam ((𝔸f E)ˣ →* ℂˣ)} [self : IsStep E' μ] : NumberField E' -- L22
 theorem IsStep.toIsCMField {E E' : Type} {inst✝ : Field E} {inst✝¹ : NumberField E} {inst✝² : NumberField.IsCMField E} {inst✝³ : Field E'} {inst✝⁴ : Algebra E E'} {μ : outParam ((𝔸f E)ˣ →* ℂˣ)} [self : IsStep E' μ] : NumberField.IsCMField E' -- L22
--- ... (+26 additional declarations in src/Lib/GaloisRep/BaseChange/BaseChangePlaces.lean)
+-- ... (+27 additional declarations in src/Lib/GaloisRep/BaseChange/BaseChangePlaces.lean)
 ```
 
 ### `Lib.GaloisRep.BaseChange.OrbitClassSum` (`src/Lib/GaloisRep/BaseChange/OrbitClassSum.lean`)
@@ -1970,10 +1979,12 @@ theorem classSum_card_orbit.{u_1, u_2, u_3} (G : Type u_1) (H : Type u_2) {X : T
 
 ### `Lib.GaloisRep.BaseChange.ParahoricColumns` (`src/Lib/GaloisRep/BaseChange/ParahoricColumns.lean`)
 - **Imports (1):** `Lib.LocalGL.Iwahori.HeckeCounts`
-- **Declarations:** `3` theorems/lemmas, `0` definitions/inductives (`6` reachable kernel constants)
+- **Declarations:** `5` theorems/lemmas, `0` definitions/inductives (`9` reachable kernel constants)
 ```lean
+theorem map_mem_proIwahori_iff_of_isometry.{u_1} {F : Type u_1} {N : ℕ} [Field F] [Valued F (WithZero (Multiplicative ℤ))] {σ : F →+* F} (hv : ∀ (x : F), Valued.v (σ x) = Valued.v x) {g : GL (Fin N) F} : (Matrix.GeneralLinearGroup.map σ) g ∈ proIwahori ↔ g ∈ proIwahori -- L7
 theorem exists_coboundary_proIwahori.{u_1} {F : Type u_1} [Field F] [Valued F (WithZero (Multiplicative ℤ))] {σ : F →+* F} (hv : ∀ (x : F), Valued.v (σ x) = Valued.v x) {N p : ℕ} (hσ : σ ^ p = 1) {c : F} (vc : Valued.v c ≤ 1) (hc : ∑ i ∈ Finset.range p, (σ ^ i) c = 1) {s : GL (Fin N) F} (hs : s ∈ proIwahori) (e : twistedNorm (⇑(Matrix.GeneralLinearGroup.map σ)) p s = 1) : ∃ t ∈ proIwahori, s * (Matrix.GeneralLinearGroup.map σ) t = t -- L11
 theorem proIwahori_doubleCoset_match.{u_1, u_2} {F : Type u_1} [Field F] [Valued F (WithZero (Multiplicative ℤ))] {σ : F →+* F} (hv : ∀ (x : F), Valued.v (σ x) = Valued.v x) {N p : ℕ} {F' : Type u_2} [Field F'] [Valued F' (WithZero (Multiplicative ℤ))] [CompactSpace ↥(Valued.integer F')] [CompactSpace ↥(Valued.integer F)] (hσ : σ ^ p = 1) (hp : 0 < p) (cont : Continuous ⇑σ) {ι : F' →+* F} (fix : ∀ (x : F), σ x = x → x ∈ ι.range) (he : (Valuation.comap ι Valued.... -- L14
+theorem exists_v_entry_eq_one_of_mem_intGL.{u_1} {F : Type u_1} [Field F] [Valued F (WithZero (Multiplicative ℤ))] {N : ℕ} {k : GL (Fin N) F} (hk : k ∈ intGL (Fin N) (Valued.integer F)) (m : Fin N) : ∃ r, Valued.v (↑k⁻¹ m r) = 1 ∧ Valued.v (↑k r m) = 1 -- L41
 theorem exists_line_orbit_sums.{u_1, u_2} {F : Type u_2} [Field F] [Valued F (WithZero (Multiplicative ℤ))] {N : ℕ} {m : Fin N} [CompactSpace ↥(Valued.integer F)] {ρ : Rep.{u_1, 0, u_2} ℂ (GL (Fin N) F)} [IsSmoothRep ρ.ρ] {x : ↑ρ} {φ : ↑ρ →ₗ[ℂ] ℂ} (hx : ∀ p ∈ blockParahoric (min ↑m), (∀ (r : Fin N), r ≠ m → Valued.v (↑p r m) < 1) → (ρ.ρ p) x = x) (hφ : ∀ k ∈ blockParahoric (min N), ∀ (z : ↑ρ), φ ((ρ.ρ k) z) = φ z) : have q := ↑(Nat.card (Valued.ResidueField F))... -- L48
 ```
 
@@ -2004,7 +2015,7 @@ theorem j2 {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [Nonempty 
 
 ### `Lib.GaloisRep.Hilbert90.TameDescent` (`src/Lib/GaloisRep/Hilbert90/TameDescent.lean`)
 - **Imports (2):** `Lib.Adelic.Adeles.AdeleIdempotent`, `Lib.General.LinearAlgebra.ValuedMatrix`
-- **Declarations:** `17` theorems/lemmas, `0` definitions/inductives (`25` reachable kernel constants)
+- **Declarations:** `17` theorems/lemmas, `0` definitions/inductives (`26` reachable kernel constants)
 ```lean
 theorem fixed_sum.{u_1} {p : ℕ} {M : Type u_1} [AddCommMonoid M] (τ : M →+ M) (a : ℕ → M) (hp : a p = a 0) (ha : ∀ (i : ℕ), a (i + 1) = τ (a i) := by simp [↓iterate_succ']) : τ ((Finset.range p).sum a) = (Finset.range p).sum a -- L6
 theorem s08_j3.{u_1} {p : ℕ} {M : Type u_1} [CommMonoid M] (τ : M →* M) (a : ℕ → M) (hp : a p = a 0) (ha : ∀ (i : ℕ), a (i + 1) = τ (a i) := by simp [↓iterate_succ']) : τ ((Finset.range p).prod a) = (Finset.range p).prod a -- L6
@@ -2044,22 +2055,22 @@ theorem hecke_eq_frob_on_parahoricEigenspace {ℓ : ℕ} [ThePrime ℓ] [PadicIs
 
 ### `Lib.GaloisRep.Main.AvatarCompatibility` (`src/Lib/GaloisRep/Main/AvatarCompatibility.lean`)
 - **Imports (7):** `Lib.ClassField.Grunwald.Grunwald`, `Lib.Cohomology.PointClass.GaloisRep`, `Lib.GaloisRep.BaseChange.BaseChangeEigenchar`, `Lib.PadicHodge.Characters.LocalCharacters`, `Lib.Shimura.IntegralModel.ModelExistence`, `Lib.Shimura.Transfer.PELDataExistence`, `Lib.Weil.DualPair.PairSumNegation`
-- **Declarations:** `11` theorems/lemmas, `4` definitions/inductives (`31` reachable kernel constants)
+- **Declarations:** `12` theorems/lemmas, `5` definitions/inductives (`40` reachable kernel constants)
 ```lean
+def q6 {N R : Type} [Fintype N] [CommRing R] (y : Matrix N N R) (m : ℕ) (a : Fin m → N × N) : R -- L15
 def AlgHeckeChar.baseChange {E K₀ : Type} [Field E] [EmbeddedNumberField E] [Field K₀] [NumberField K₀] [Algebra K₀ E] (ω : AlgHeckeChar K₀) : AlgHeckeChar E -- L67
 def IsTameExponent {E : Type} [Field E] [EmbeddedNumberField E] (w : FinPlace E) (A : ClosurePlace) {K : Type} [Field K] [Algebra (ResField w) K] (T : MulChar K ℂ) (f : ℕ) (s : Gal(Ω/E)) (a : ℕ) : Prop -- L218
 def IsLabelledAt {E : Type} [Field E] [EmbeddedNumberField E] {w : FinPlace E} {K : Type} [Field K] [Algebra (ResField w) K] {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] (A : ClosurePlace) (T : MulChar K ℂ) (f : ℕ) (P : Gal(Ω/E) → Polynomial (PadicAlgCl ℓ) → Prop) (c : Polynomial (ResField w)) : Prop -- L221
-def QZChar.w1 {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E] (χ : SubmoduleElem (QZChar Gal(Ω/E))) : IntermediateField E Ω -- L249
+theorem FreeInts.q8 {k N : Type} [NormedField k] [Fintype N] {m n : ℕ} {e : Fin n → ℤ} {c : N → Fin n} (he : FreeInts e) (hc : Function.Surjective c) {x : GL N k} (hm : m ≤ n + 1) (h : ∀ (a : Fin m → N × N), q6 (Matrix.diagonal (LaurentPolynomial.T ∘ e ∘ c) * (↑x).map ⇑LaurentPolynomial.C) m a = 0) : n < m ∧ ∀ {a b : N}, c a = c b → a ≠ b → ↑x⁻¹ a b = 0 ∧ ↑x⁻¹ a a = ↑x⁻¹ b b -- L17
 theorem continuous_cycCharIn.{u_1} {E : Type u_1} {ℓ : ℕ} [Field E] [EmbeddedNumberField E] [ThePrime ℓ] : Continuous ⇑(cycCharIn (PadicAlgCl ℓ) Ω ℓ) -- L73
 theorem w0.{u_1} {E : Type} [Field E] [EmbeddedNumberField E] (w : FinPlace E) {R : Type u_1} [Field R] (g : NumberField.RingOfIntegers E →+* R) (h : w.asIdeal ≤ RingHom.ker g) : ∃ j, ∀ (x : NumberField.RingOfIntegers E), j ((algebraMap (NumberField.RingOfIntegers E) (ResField w)) x) = g x -- L217
 theorem IsTameExponent.pow_apply_charName {E : Type} [Field E] [EmbeddedNumberField E] {w : FinPlace E} {A : ClosurePlace} {K : Type} [Field K] [Algebra (ResField w) K] (T : MulChar K ℂ) {f : ℕ} {s : Gal(Ω/E)} {a : ℕ} [IsFaithfulMulChar K T] {d : s ∈ decompGroup Gal(Ω/E) A} (h : IsTameExponent w A T f s a) {u : (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w)ˣ} (hu : Valued.v ↑u = 1) (b : (localArtin Gal(Ω/E) A w) u = ⟦⟨s, d⟩⟧) (χ : MulChar (ResField w) ... -- L223
-theorem IsLabel.root_pow_eq_one {E : Type} [Field E] [EmbeddedNumberField E] {w : FinPlace E} {K : Type} [Field K] [Algebra (ResField w) K] {c : Polynomial (ResField w)} {r : ℕ} (h : IsLabel r c) {x : K} (hx : (Polynomial.aeval x) c = 0) : x ^ (w.q ^ r.factorial - 1) = 1 ∧ ∃ d ∈ Set.Icc 1 r, x ^ (w.q ^ d - 1) = 1 -- L228
--- ... (+7 additional declarations in src/Lib/GaloisRep/Main/AvatarCompatibility.lean)
+-- ... (+9 additional declarations in src/Lib/GaloisRep/Main/AvatarCompatibility.lean)
 ```
 
 ### `Lib.GaloisRep.Main.LocalEmbedding` (`src/Lib/GaloisRep/Main/LocalEmbedding.lean`)
 - **Imports (3):** `Lib.ClassField.Places.PadicDecomposition`, `Lib.PadicHodge.Crystalline.Defs`, `Lib.Weil.Unramified.SphericalHecke`
-- **Declarations:** `4` theorems/lemmas, `11` definitions/inductives (`18` reachable kernel constants)
+- **Declarations:** `4` theorems/lemmas, `12` definitions/inductives (`19` reachable kernel constants)
 ```lean
 def GalRep (ℓ : ℕ) [ThePrime ℓ] (E m : Type) [Fintype m] [Field E] [Algebra E Ω] : Type -- L5
 def PadicPlaceEmbedding.toOverGp {E : Type} {inst✝ : Field E} {inst✝¹ : Algebra E Ω} {A : ClosurePlace} {ℓ : outParam ℕ} {inst✝² : ThePrime ℓ} [self : PadicPlaceEmbedding E A ℓ] : OverGp (↥(decompGroup Gal(Ω/E) A)) ℓ -- L6
@@ -2069,7 +2080,7 @@ theorem PadicPlaceEmbedding.inducesPlace {E : Type} {inst✝ : Field E} {inst✝
 theorem PadicPlaceEmbedding.isFrob_iff {ℓ : ℕ} [ThePrime ℓ] {E : Type} [Field E] [Algebra E Ω] {A : ClosurePlace} [h : PadicPlaceEmbedding E A ℓ] {q : ℕ} {s : ↥(decompGroup Gal(Ω/E) A)} : IsFrob (intQpBar ℓ) q (toGp s) ↔ IsFrob A q ↑s -- L18
 theorem PadicPlaceEmbedding.isWeilPair_zero_iff {ℓ : ℕ} [ThePrime ℓ] {E : Type} [Field E] [Algebra E Ω] {A : ClosurePlace} [h : PadicPlaceEmbedding E A ℓ] {s : ↥(decompGroup Gal(Ω/E) A)} : IsWeilPair (toGp s) 0 ↔ s ∈ inertiaGroup (↥(decompGroup Gal(Ω/E) A)) A -- L21
 theorem PadicPlaceEmbedding.cyclotomicGp_eq_cycChar {ℓ : ℕ} [ThePrime ℓ] {E : Type} [Field E] [Algebra E Ω] {A : ClosurePlace} [h : PadicPlaceEmbedding E A ℓ] (g : ↥(decompGroup Gal(Ω/E) A)) : cyclotomicGp (toGp g) = (cycChar Ω ℓ) ↑g -- L22
--- ... (+7 additional declarations in src/Lib/GaloisRep/Main/LocalEmbedding.lean)
+-- ... (+8 additional declarations in src/Lib/GaloisRep/Main/LocalEmbedding.lean)
 ```
 
 ### `Lib.GaloisRep.Main.SphericalAllRanks` (`src/Lib/GaloisRep/Main/SphericalAllRanks.lean`)
@@ -2084,18 +2095,19 @@ theorem Attached.v7 {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E n : Type} [Fiel
 
 ### `Lib.GaloisRep.Main.SplitPlaceCount` (`src/Lib/GaloisRep/Main/SplitPlaceCount.lean`)
 - **Imports (4):** `Lib.ClassField.Chebotarev.FrobeniusFilter`, `Lib.GaloisRep.BaseChange.BaseChangeLevel`, `Lib.GaloisRep.Main.LocalEmbedding`, `Lib.Shimura.HeckeTower.WildType`
-- **Declarations:** `3` theorems/lemmas, `2` definitions/inductives (`5` reachable kernel constants)
+- **Declarations:** `4` theorems/lemmas, `2` definitions/inductives (`6` reachable kernel constants)
 ```lean
 def Attached {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E n : Type} [Field E] [NumberField E] [Algebra E Ω] [Fintype n] (P : FinPlace E → Polynomial ℂ) {H : Type} [Group H] [TopologicalSpace H] (ρ : H →* GL n (PadicAlgCl ℓ)) (j : H → Gal(Ω/E) := by exact id) : Prop -- L7
 def SphericalCompat {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] (E n : Type) [Field E] [CMType E] [Algebra E Ω] [Fintype n] (N : ℕ) (w : FinPlace E) : Prop -- L10
 theorem isRoot_of_isRoot_charpoly.{u_1, u_2} {n : Type u_2} [Fintype n] {K : Type u_1} [Field K] {M : Matrix n n K} {P : Polynomial K} {x : K} (h : (Polynomial.aeval M) P = 0) : M.charpoly.IsRoot x → P.IsRoot x -- L11
 theorem IsSplitPrimeToDisc.star_ne {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] {d : ℕ} [HasQuadSubfield d E] {w : FinPlace E} (h : IsSplitPrimeToDisc (FinPlace.below (↥(QuadField d)) w)) : w.IsSplit -- L16
 theorem eventually_notMem_star_notMem {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] (ℓ : ℕ) [NeZero ℓ] (S : Finset (FinPlace E)) : ∀ᶠ (w : FinPlace E) in Filter.cofinite, w ∉ S ∧ star w ∉ S ∧ ↑ℓ ∉ w.asIdeal -- L17
+theorem IsSplitPrimeToDisc.exists_place_above_ne {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] {d : ℕ} [HasQuadSubfield d E] [U : StablyUnram E] {u : FinPlace ↥(QuadField d)} (h : IsSplitPrimeToDisc u) (a b : FinPlace E) : ∃ v, FinPlace.below (↥(QuadField d)) v = u ∧ v ≠ a ∧ star v ≠ a ∧ v ≠ b ∧ star v ≠ b -- L18
 ```
 
 ### `Lib.GaloisRep.Pseudocharacter.FibreSum` (`src/Lib/GaloisRep/Pseudocharacter/FibreSum.lean`)
 - **Imports (1):** `Lib.General.LinearAlgebra.CommonEigenvectors`
-- **Declarations:** `17` theorems/lemmas, `5` definitions/inductives (`29` reachable kernel constants)
+- **Declarations:** `26` theorems/lemmas, `8` definitions/inductives (`43` reachable kernel constants)
 ```lean
 def blockDiagonalAlgHom.{u_1, u_2} {R : Type u_1} {o : Type u_2} {m : o → Type} [CommRing R] [DecidableEq o] [Fintype o] [(i : o) → Fintype (m i)] : ((i : o) → Matrix (m i) (m i) R) →ₐ[R] Matrix ((i : o) × m i) ((i : o) × m i) R -- L8
 def n1 {k : Type} [Field k] {m : ℕ} {d : Fin m → ℕ} [∀ (i : Fin m), NeZero (d i)] (i : Fin m) (a b : Fin (d i) := 0) : m9✝ k d -- L9
@@ -2105,34 +2117,39 @@ theorem blockDiagonalAlgHom_apply.{u_1, u_2} {R : Type u_1} {o : Type u_2} {m : 
 theorem n3 {k : Type} [Field k] {m : ℕ} {d : Fin m → ℕ} [∀ (i : Fin m), NeZero (d i)] : ∑ i, ∑ a, n1 i a a = 1 -- L10
 theorem n4 {k n : Type} [Field k] [Fintype n] {p : Matrix n n k} [CharZero k] [IsAlgClosed k] (e : IsIdempotentElem p) : p.trace = ↑p.rank ∧ (p = 0 ↔ p.trace = 0) -- L12
 theorem n5 {k B : Type} [Field k] {m : ℕ} {d : Fin m → ℕ} [∀ (i : Fin m), NeZero (d i)] [Ring B] [Algebra k B] (f : m9✝ k d →ₐ[k] B) (i : Fin m) : IsIdempotentElem (f (n1 i)) -- L16
--- ... (+14 additional declarations in src/Lib/GaloisRep/Pseudocharacter/FibreSum.lean)
+-- ... (+26 additional declarations in src/Lib/GaloisRep/Pseudocharacter/FibreSum.lean)
 ```
 
 ### `Lib.GaloisRep.WeightCongruence.WeightCongruence` (`src/Lib/GaloisRep/WeightCongruence/WeightCongruence.lean`)
 - **Imports (2):** `Lib.Adelic.CuspForms.ClassReps`, `Lib.GaloisRep.Main.SplitPlaceCount`
-- **Declarations:** `4` theorems/lemmas, `0` definitions/inductives (`6` reachable kernel constants)
+- **Declarations:** `11` theorems/lemmas, `3` definitions/inductives (`23` reachable kernel constants)
 ```lean
+def k8 {E n : Type} [Field E] [CMType E] [Fintype n] {l : ℕ} [Fact (Nat.Prime l)] [PadicIso l] : Gf E n →ₜ* NumberField.InfinitePlace E → GL n (PadicAlgCl l) -- L54
+def s08_k9 {E n : Type} [Field E] [CMType E] [Fintype n] {l : ℕ} [Fact (Nat.Prime l)] [PadicIso l] (κ κ' : Weight E) (M : Matrix (WeylIndex n κ.1) (WeylIndexFam (fun a ↦ n) κ'.1) (PadicAlgCl l)) : (Gf E n → WeylIndexFam (fun a ↦ n) κ'.1 → ℂ) →ₛₗ[↑ιℓ] Gf E n × WeylIndex n κ.1 → PadicAlgCl l -- L55
+def p5 {E : Type} [Field E] [CMType E] {l : ℕ} [Fact (Nat.Prime l)] [PadicIso l] (w : FinPlace E) (v : NumberField.InfinitePlace E) : Prop -- L78
+theorem k8_toFun {E n : Type} [Field E] [CMType E] [Fintype n] {l : ℕ} [Fact (Nat.Prime l)] [PadicIso l] (x : Gf E n) (i : NumberField.InfinitePlace E) : k8 x i = (Matrix.GeneralLinearGroup.map ⋯.choose) ((Gf.atPlace (placeOfEmb (weightEmbedding (↑ιℓ) i))) x) -- L54
+theorem p4 {E n : Type} [Field E] [CMType E] [Fintype n] {l : ℕ} [Fact (Nat.Prime l)] [PadicIso l] {κ : Weight E} {f : Gf E n → WeylIndex n κ.1 → ℂ} (hf : f ∈ (stdSpace E n).forms κ) : ∃ L, Module.Finite ℚ_[l] ↥L ∧ ∀ (g : Gf E n) (i : WeylIndex n κ.1), ιℓ (f g i) ∈ L -- L61
 theorem norm_eq_one_of_continuous.{u_1} {ℓ : ℕ} [ThePrime ℓ] {H : Type u_1} [Group H] [TopologicalSpace H] [CompactSpace H] {ψ : H →* (PadicAlgCl ℓ)ˣ} (h : Continuous ⇑ψ) (g : H) : ‖↑(ψ g)‖ = 1 -- L69
 theorem norm_coeff_le_of_mul_monic {ℓ : ℕ} [ThePrime ℓ] {D R : Polynomial (PadicAlgCl ℓ)} {η : ℝ} (hR : R.Monic) (h : ∀ (i : ℕ), ‖(D * R).coeff i‖ ≤ η) (i : ℕ) : ‖D.coeff i‖ ≤ η -- L71
 theorem Attached.tendsto_charpoly_coeff {ℓ : ℕ} [ThePrime ℓ] {E n H : Type} [Field E] [EmbeddedNumberField E] [Fintype n] [Group H] [TopologicalSpace H] {P : FinPlace E → Polynomial ℂ} {j : H → Gal(Ω/E)} {ρ : H →* GL n (PadicAlgCl ℓ)} [PadicIso ℓ] (h : Attached P ρ j) (x : H) (i : ℕ) : Filter.Tendsto (fun x ↦ ιℓ ((P x.w).coeff i)) (mostFrobeniiAt E (j x)) (nhds ((↑(ρ x)).charpoly.coeff i)) -- L72
-theorem Attached.trace_eq {ℓ : ℕ} [ThePrime ℓ] {E n H : Type} [Field E] [EmbeddedNumberField E] [Fintype n] [Group H] [TopologicalSpace H] {P : FinPlace E → Polynomial ℂ} {j : H → Gal(Ω/E)} {ρ : H →* GL n (PadicAlgCl ℓ)} [PadicIso ℓ] {G : Type} [Group G] [TopologicalSpace G] {j' : G → Gal(Ω/E)} {σ : G →* GL n (PadicAlgCl ℓ)} (h : Attached P ρ j) (h' : Attached P σ j') (x : H) {y : G} (e : j x = j' y) : (↑(ρ x)).trace = (↑(σ y)).trace -- L75
+-- ... (+6 additional declarations in src/Lib/GaloisRep/WeightCongruence/WeightCongruence.lean)
 ```
 
 ## Lib.General
 
 ### `Lib.General.Algebra.AdicRingHomExt` (`src/Lib/General/Algebra/AdicRingHomExt.lean`)
 - **Imports (1):** `Lib.General.LinearAlgebra.Base`
-- **Declarations:** `20` theorems/lemmas, `9` definitions/inductives (`39` reachable kernel constants)
+- **Declarations:** `22` theorems/lemmas, `10` definitions/inductives (`44` reachable kernel constants)
 ```lean
+def frobPow.{u_1} {p : ℕ} {B : Type u_1} [Fact (Nat.Prime p)] [CommRing B] (h : ↑p = 0) (f : ℕ) : B →+* B -- L3
 inductive IsAIC.{u_1} (A : Type u_1) [CommRing A] : Prop -- L4
 inductive ThePrime (p : outParam ℕ) : Prop -- L26
-inductive PadicField.{u_1} (F : Type u_1) (p : outParam ℕ) [Fact (Nat.Prime p)] [NormedField F] : Type u_1 -- L27
 def PadicField.toNormedAlgebra.{u_1} {F : Type u_1} {p : outParam ℕ} {inst✝ : Fact (Nat.Prime p)} {inst✝¹ : NormedField F} [self : PadicField F p] : NormedAlgebra ℚ_[p] F -- L27
+theorem frobPow_apply.{u_1} {p : ℕ} {B : Type u_1} [Fact (Nat.Prime p)] [CommRing B] (h : ↑p = 0) (f : ℕ) : ⇑(frobPow h f) = ⇑(powMonoidHom (p ^ f)) -- L3
 theorem IsAIC.exists_root.{u_1} {A : Type u_1} {inst✝ : CommRing A} [self : IsAIC A] (P : Polynomial A) : P.Monic → 0 < P.natDegree → ∃ x, P.IsRoot x -- L4
 theorem IsAIC.isAlgClosed.{u_1} {K : Type u_1} [Field K] (h : IsAIC K) : IsAlgClosed K -- L8
 theorem IsAIC.exists_eval₂_eq_zero.{u_1, u_2} {A : Type u_2} {B : Type u_1} [CommRing A] [CommRing B] [h : IsAIC A] {P : Polynomial B} (f : B →+* A) (hP : P.Monic) : 0 < P.natDegree → ∃ x, Polynomial.eval₂ f x P = 0 -- L9
-theorem IsAIC.of_isIntegrallyClosedIn.{u_1, u_2} {B : Type u_2} [CommRing B] (A : Type u_1) [CommRing A] [h : IsAIC A] [Algebra B A] [i : IsIntegrallyClosedIn B A] : IsAIC B -- L10
--- ... (+21 additional declarations in src/Lib/General/Algebra/AdicRingHomExt.lean)
+-- ... (+24 additional declarations in src/Lib/General/Algebra/AdicRingHomExt.lean)
 ```
 
 ### `Lib.General.Algebra.BlockFittingBound` (`src/Lib/General/Algebra/BlockFittingBound.lean`)
@@ -2144,7 +2161,7 @@ theorem exists_rows_addVal_det_le {O ι A d : Type} [CommRing O] [DVR O] [Fintyp
 
 ### `Lib.General.Algebra.DepthBounds` (`src/Lib/General/Algebra/DepthBounds.lean`)
 - **Imports (1):** `Lib.General.Algebra.JetChainRule`
-- **Declarations:** `6` theorems/lemmas, `2` definitions/inductives (`10` reachable kernel constants)
+- **Declarations:** `6` theorems/lemmas, `2` definitions/inductives (`11` reachable kernel constants)
 ```lean
 def IsCarriedBy {p : ℕ} [Fact (Nat.Prime p)] {X : Type} (N : (X →₀ ℕ) → NNReal) (k : ℕ) (H : MvPowerSeries X ℂ_[p]) : Prop -- L7
 def IsLowestTerm {X R : Type} [CommRing R] (w : X → ℕ) (f : MvPowerSeries X R) (m : X →₀ ℕ) (c : R) : Prop -- L16
@@ -2158,7 +2175,7 @@ theorem g5 {p : ℕ} [Fact (Nat.Prime p)] {X : Type} {a : ℂ_[p]} (c : X → �
 
 ### `Lib.General.Algebra.FittingDuality` (`src/Lib/General/Algebra/FittingDuality.lean`)
 - **Imports (1):** `Lib.Adelic.Witt.FrameAction`
-- **Declarations:** `31` theorems/lemmas, `12` definitions/inductives (`49` reachable kernel constants)
+- **Declarations:** `39` theorems/lemmas, `12` definitions/inductives (`62` reachable kernel constants)
 ```lean
 inductive DVR.{u_11} (O : Type u_11) [CommRing O] : Prop -- L8
 def QuotSpan.{u_1} {O : Type u_1} [CommRing O] (a : O) : Type u_1 -- L9
@@ -2168,7 +2185,7 @@ theorem DVR.toIsDomain.{u_11} {O : Type u_11} {inst✝ : CommRing O} [self : DVR
 theorem DVR.not_a_field'.{u_11} {O : Type u_11} {inst✝ : CommRing O} [self : DVR O] : IsLocalRing.maximalIdeal O ≠ ⊥ -- L8
 theorem DVR.toIsDiscreteValuationRing.{u_11} {O : Type u_11} [CommRing O] [self : DVR O] : IsDiscreteValuationRing O -- L8
 theorem DVR.toIsPrincipalIdealRing.{u_11} {O : Type u_11} {inst✝ : CommRing O} [self : DVR O] : IsPrincipalIdealRing O -- L8
--- ... (+35 additional declarations in src/Lib/General/Algebra/FittingDuality.lean)
+-- ... (+43 additional declarations in src/Lib/General/Algebra/FittingDuality.lean)
 ```
 
 ### `Lib.General.Algebra.GeneralisedIndex` (`src/Lib/General/Algebra/GeneralisedIndex.lean`)
@@ -2197,7 +2214,7 @@ theorem jet_subst_linearSeries {ι κ R : Type} [CommRing R] [Fintype ι] [Finty
 
 ### `Lib.General.Algebra.LatticeComplement` (`src/Lib/General/Algebra/LatticeComplement.lean`)
 - **Imports (2):** `Lib.Adelic.Witt.SpaceOperations`, `Lib.General.LinearAlgebra.ExpSurjective`
-- **Declarations:** `11` theorems/lemmas, `2` definitions/inductives (`16` reachable kernel constants)
+- **Declarations:** `11` theorems/lemmas, `2` definitions/inductives (`17` reachable kernel constants)
 ```lean
 def U.inl.{u_1, u_2} {n : Type u_1} {m : Type u_2} [Fintype n] [Fintype m] (ε : n → ℤˣ) (η : m → ℤˣ) : ↥(U (signMatrix ε)) →* ↥(U (signMatrix (Sum.elim ε η))) -- L4
 def maxCompact.{u_1} (E : Type u_1) {n : Type} [Field E] [NumberField E] [NumberField.IsCMField E] [Fintype n] (s : n → ℤˣ) : Subgroup (G E s) -- L6
@@ -2212,14 +2229,14 @@ theorem Filling.submoduleIndex_dvd_of_le.{u_1} {A : Type u_1} [CommRing A] {R : 
 
 ### `Lib.General.Algebra.TangentNakayama` (`src/Lib/General/Algebra/TangentNakayama.lean`)
 - **Imports (1):** `Lib.General.Analysis.ZpowSum`
-- **Declarations:** `1` theorems/lemmas, `0` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `1` theorems/lemmas, `0` definitions/inductives (`1` reachable kernel constants)
 ```lean
-lemma exists_mem_colon_of_tangent {V S k} [CommRing V] [CommRing S] [Algebra V S] [FiniteType V S] [Field k] [Algebra V k] {x:S→ₐ[V] V} {o} (e:(ofId V k).comp x=o) {I} (hI:I≤ ker x) (h:∀ w:S→ₐ[V] k[ε],(∀ s,(w s).fst=o s)→ I≤ ker w→ ∀ s,(w s).snd=0):∃ b∈I.colon (ker x),o b≠0 -- L3
+theorem exists_mem_colon_of_tangent.{u_1, u_2, u_3} {V : Type u_1} {S : Type u_2} {k : Type u_3} [CommRing V] [CommRing S] [Algebra V S] [Algebra.FiniteType V S] [Field k] [Algebra V k] {x : S →ₐ[V] V} {o : S →ₐ[V] k} (e : (Algebra.ofId V k).comp x = o) {I : Ideal S} (hI : I ≤ RingHom.ker x) (h : ∀ (w : S →ₐ[V] DualNumber k), (∀ (s : S), TrivSqZeroExt.fst (w s) = o s) → I ≤ RingHom.ker w → ∀ (s : S), TrivSqZeroExt.snd (w s) = 0) : ∃ b ∈ Submodule.colon I ↑(Ring... -- L3
 ```
 
 ### `Lib.General.Algebra.ZerosCostDegree` (`src/Lib/General/Algebra/ZerosCostDegree.lean`)
 - **Imports (1):** `Lib.General.LinearAlgebra.ColumnLattices`
-- **Declarations:** `17` theorems/lemmas, `40` definitions/inductives (`60` reachable kernel constants)
+- **Declarations:** `17` theorems/lemmas, `40` definitions/inductives (`61` reachable kernel constants)
 ```lean
 def borelMul {Φ m R : Type} [CommRing R] (c : m → Φ) (b : Φ × ℕ × ℕ → R) (y : m × ℕ → R) (x : m × ℕ) : R -- L5
 def diagramWeight {Φ : Type} [Fintype Φ] (N : Φ → ℕ) (κ : Φ → ℕ → ℕ) : Φ × ℕ →₀ ℕ -- L6
@@ -2234,7 +2251,7 @@ theorem jet_mul_X {σ R : Type} [CommRing R] (f : MvPolynomial σ R) (i : σ) (F
 
 ### `Lib.General.Analysis.FundamentalDomain` (`src/Lib/General/Analysis/FundamentalDomain.lean`)
 - **Imports (2):** `Lib.Adelic.QuotientMeasure.PeriodicMean`, `Lib.Adelic.QuotientMeasure.Unimodular`
-- **Declarations:** `16` theorems/lemmas, `1` definitions/inductives (`22` reachable kernel constants)
+- **Declarations:** `16` theorems/lemmas, `1` definitions/inductives (`23` reachable kernel constants)
 ```lean
 inductive IsDualFamily.{u_1, u_2} {B : Type u_1} {I : outParam (Type u_2)} [AddCommGroup B] [TopologicalSpace B] [AddCommGroup I] (B₀ : AddSubgroup B) (χ : outParam (I → B → ℂ)) : Prop -- L5
 theorem IsDualFamily.periodic.{u_1, u_2} {B : Type u_1} {I : outParam (Type u_2)} {inst✝ : AddCommGroup B} {inst✝¹ : TopologicalSpace B} {inst✝² : AddCommGroup I} {B₀ : AddSubgroup B} {χ : outParam (I → B → ℂ)} [self : IsDualFamily B₀ χ] (i : I) : IsContPeriodic B₀ (χ i) -- L6
@@ -2248,7 +2265,7 @@ theorem stone_weierstrass_span.{u_1} {K : Type u_1} [TopologicalSpace K] [Compac
 
 ### `Lib.General.Analysis.HolomorphicIntegral` (`src/Lib/General/Analysis/HolomorphicIntegral.lean`)
 - **Imports (1):** `Lib.General.Analysis.OstrowskiTaussky`
-- **Declarations:** `9` theorems/lemmas, `1` definitions/inductives (`15` reachable kernel constants)
+- **Declarations:** `9` theorems/lemmas, `1` definitions/inductives (`16` reachable kernel constants)
 ```lean
 def IsAnalyticFamily.{u_1, u_2} {E : Type u_1} {K : Type u_2} [NormedAddCommGroup E] [NormedSpace ℂ E] [TopologicalSpace K] [CompactSpace K] (f : E → K → ℂ) (a : E) : Prop -- L5
 theorem strongIntegral_eval.{u_1} {K : Type u_1} [TopologicalSpace K] [CompactSpace K] {x✝ : MeasurableSpace K} [BorelSpace K] (μ : MeasureTheory.Measure K) [MeasureTheory.IsFiniteMeasure μ] (f : C(K, ℂ)) : (strongIntegral μ (ContinuousMap.evalCLM ℂ)) f = ∫ (k : K), f k ∂μ -- L4
@@ -2262,22 +2279,22 @@ theorem hasFDerivAt_mvPolynomial_eval.{u_1} {ι : Type u_1} [Fintype ι] (P : Mv
 
 ### `Lib.General.Analysis.OstrowskiTaussky` (`src/Lib/General/Analysis/OstrowskiTaussky.lean`)
 - **Imports (1):** `Lib.General.LinearAlgebra.Base`
-- **Declarations:** `10` theorems/lemmas, `3` definitions/inductives (`14` reachable kernel constants)
+- **Declarations:** `12` theorems/lemmas, `5` definitions/inductives (`19` reachable kernel constants)
 ```lean
-def AddSubgroup.IsOpen.{u_1} {G : Type u_1} [AddGroup G] [TopologicalSpace G] (U : AddSubgroup G) : Prop -- L17
+def genericSchur {a : ℕ} (l : Fin a → ℕ) : MvPolynomial (Fin a) ℤ -- L11
+def rootCoeffEval {a : ℕ} {R : Type} [CommRing R] (s : Multiset R) : MvPolynomial (Fin a) ℤ →ₐ[ℤ] R -- L12
 def Subgroup.IsOpen.{u_1} {G : Type u_1} [Group G] [TopologicalSpace G] (U : Subgroup G) : Prop -- L17
-def strongIntegral.{u_1, u_2, u_3} {Y : Type u_1} {X : Type u_2} {Z : Type u_3} [MeasurableSpace Y] [NormedAddCommGroup X] [NormedSpace ℂ X] [NormedAddCommGroup Z] [NormedSpace ℂ Z] (μ : MeasureTheory.Measure Y) (F : Y → X →L[ℂ] Z) : X →L[ℂ] Z -- L21
+def AddSubgroup.IsOpen.{u_1} {G : Type u_1} [AddGroup G] [TopologicalSpace G] (U : AddSubgroup G) : Prop -- L17
 theorem le_totient_mul_log {n : ℕ} (h : 0 < n) : ↑n ≤ ↑n.totient * (2 * Real.log ↑n + 1) -- L3
+theorem rootCoeffEval_map {a : ℕ} {R S : Type} [CommRing R] [CommRing S] (s : Multiset R) (f : R →+* S) (q : MvPolynomial (Fin a) ℤ) : (rootCoeffEval (Multiset.map (⇑f) s)) q = f ((rootCoeffEval s) q) -- L13
+theorem rootCoeffEval_genericSchur_mul_det {a : ℕ} (l : Fin a → ℕ) {R : Type} [CommRing R] (r : Fin a → R) [IsDomain R] : (rootCoeffEval (Multiset.map r Finset.univ.val)) (genericSchur l) * (Matrix.vandermonde r).det = (Matrix.of fun x1 x2 ↦ r x1 ^ l x2).det -- L14
 theorem IsCompact.eventually_forall_mem.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] {K : Set Y} {x₀ : X} (hK : IsCompact K) (f : X → Y → Z) (W : Set Z) (h : ∀ y ∈ K, W ∈ nhds (f x₀ y)) (hf : Continuous (Function.uncurry f) := by fun_prop) : ∀ᶠ (x : X) in nhds x₀, ∀ y ∈ K, f x y ∈ W -- L18
-theorem Ideal.mk_span_eq_iff_dvd_sub.{u_1} {R : Type u_1} [CommRing R] {a x y : R} : (Ideal.Quotient.mk (Ideal.span {a})) x = (Ideal.Quotient.mk (Ideal.span {a})) y ↔ a ∣ x - y -- L19
-theorem rep_apply_apply.{u_2, u_4} {X : Type u_2} [NormedAddCommGroup X] [NormedSpace ℂ X] {G : Type u_4} [Monoid G] (ρ : G →* X →L[ℂ] X) (g h : G) (v : X) : (ρ g) ((ρ h) v) = (ρ (g * h)) v -- L22
-theorem HasDerivAt.map_clm.{u_2, u_3} {X : Type u_2} {Z : Type u_3} [NormedAddCommGroup X] [NormedSpace ℂ X] [NormedAddCommGroup Z] [NormedSpace ℂ Z] {f : ℝ → X} {f' : X} {t : ℝ} (h : HasDerivAt f f' t) (L : X →L[ℂ] Z) : HasDerivAt (fun x ↦ L (f x)) (L f') t -- L23
--- ... (+5 additional declarations in src/Lib/General/Analysis/OstrowskiTaussky.lean)
+-- ... (+9 additional declarations in src/Lib/General/Analysis/OstrowskiTaussky.lean)
 ```
 
 ### `Lib.General.Analysis.ZpowSum` (`src/Lib/General/Analysis/ZpowSum.lean`)
 - **Imports (1):** `Lib.General.LinearAlgebra.Base`
-- **Declarations:** `8` theorems/lemmas, `1` definitions/inductives (`10` reachable kernel constants)
+- **Declarations:** `9` theorems/lemmas, `1` definitions/inductives (`12` reachable kernel constants)
 ```lean
 def numInfPlaces.{u_1} (K : Type u_1) [Field K] [NumberField K] : ℕ -- L11
 theorem differentIdeal_eq_span_of_dvd.{u_1, u_2, u_3} {L : Type u_3} [Field L] [NumberField L] (K : Type u_1) {A : Type u_2} [Field K] [NumberField K] [Algebra K L] [CommRing A] [IsDedekindDomain A] [Algebra A K] [IsFractionRing A K] [Algebra A (NumberField.RingOfIntegers L)] [Module.IsTorsionFree A (NumberField.RingOfIntegers L)] [Module.Finite A (NumberField.RingOfIntegers L)] [CharZero A] [Algebra A L] [IsScalarTower A K L] [IsScalarTower A (NumberField.Ring... -- L5
@@ -2286,116 +2303,127 @@ theorem finrank_eq_two_mul_card_infinitePlace.{u_1} (K : Type u_1) [Field K] [Nu
 theorem rootDiscr_pos.{u_1} (K : Type u_1) [Field K] [NumberField K] : 0 < NumberField.rootDiscr K -- L13
 theorem abs_discr_eq_rootDiscr_pow.{u_1} (K : Type u_1) [Field K] [NumberField K] [NumberField.IsTotallyComplex K] : |↑(NumberField.discr K)| = (NumberField.rootDiscr K ^ numInfPlaces K) ^ 2 -- L14
 theorem dvd_differentIdeal_of_mem_sq.{u_1} {L : Type u_1} [Field L] [NumberField L] {P : Ideal (NumberField.RingOfIntegers L)} {p : ℕ} [Fact (Nat.Prime p)] (h : ↑p ∈ P ^ 2) : P ∣ differentIdeal ℤ (NumberField.RingOfIntegers L) -- L15
--- ... (+2 additional declarations in src/Lib/General/Analysis/ZpowSum.lean)
+-- ... (+3 additional declarations in src/Lib/General/Analysis/ZpowSum.lean)
 ```
 
 ### `Lib.General.Combinatorics.Average` (`src/Lib/General/Combinatorics/Average.lean`)
 - **Imports (1):** `Lib.General.Analysis.OstrowskiTaussky`
-- **Declarations:** `8` theorems/lemmas, `6` definitions/inductives (`15` reachable kernel constants)
+- **Declarations:** `12` theorems/lemmas, `6` definitions/inductives (`20` reachable kernel constants)
 ```lean
 def finMean.{u_1} {G : Type u_1} (f : G → ℂ) : ℂ -- L24
 def classInner.{u_1} {G : Type u_1} (f h : G → ℂ) : ℂ -- L25
 def groupAlgElem.{u_1} {G : Type u_1} [Finite G] (f : G → ℂ) : MonoidAlgebra ℂ G -- L26
 def IsChar.{u_1} {G : Type u_1} [Group G] (f : G → ℂ) : Prop -- L27
+theorem sum_lagrange_smul_rootCoeffEval {a : ℕ} {K : Type} [Field K] (l : Fin a → ℕ) (r : Fin a ↪ K) : ∑ i, (Polynomial.aeval (Polynomial.X * Polynomial.C (r i))) (Lagrange.basis Finset.univ (⇑r) i) • (rootCoeffEval (Multiset.map (fun k ↦ (if k = i then Polynomial.X else 1) * Polynomial.C (r k)) Finset.univ.val)) (genericSchur l) = Polynomial.C ((rootCoeffEval (Multiset.map (⇑r) Finset.univ.val)) (genericSchur l)) * ∑ j, Polynomial.X ^ l j -- L5
+theorem algebraicIndependent_emb.{u_1, u_2} {ι : Type u_2} {E : Type u_1} [Field E] [NumberField E] : AlgebraicIndependent ℂ fun p α ↦ p.2 ↑(2 * α p.1) -- L12
+theorem map_prod_rootCoeffEval_eq_zero.{u_1, u_2, u_3, u_4, u_5} {a : ℕ} {ι : Type u_2} {S : Type u_3} {K : Type u_4} {R : Type} [Fintype ι] [Fintype S] [Field K] [CommRing R] [Algebra K R] {A : Type u_1} {q : S → MvPolynomial (Fin a) ℤ} (hι : ∀ (σ : S), (q σ).totalDegree ≤ Fintype.card ι) {c : ι × S → A → K} (hc : AlgebraicIndependent K c) {J : Type u_5} {x : J → S → Multiset R} (hx : ∀ (j : J) (σ : S), (x j σ).card = a) (L : (J → R) →ₗ[K] K) (h : ∀ (α : A), (... -- L13
 theorem coeff_groupAlgElem.{u_1} {G : Type u_1} [Finite G] (f : G → ℂ) : (groupAlgElem f).coeff = Finsupp.equivFunOnFinite.symm f -- L26
-theorem finMean_eq.{u_1} {α : Type u_1} {f : α → ℂ} [Fintype α] : finMean f = (∑ x, f x) / ↑(Fintype.card α) -- L32
-theorem finMean_const_mul.{u_1} {α : Type u_1} [Finite α] {f : α → ℂ} (c : ℂ) : (finMean fun x ↦ c * f x) = c * finMean f -- L33
-theorem finMean_sum.{u_1, u_2} {α : Type u_2} {ι : Type u_1} [Finite α] (s : Finset ι) (f : ι → α → ℂ) : (finMean fun x ↦ ∑ i ∈ s, f i x) = ∑ i ∈ s, finMean (f i) -- L34
--- ... (+6 additional declarations in src/Lib/General/Combinatorics/Average.lean)
+-- ... (+10 additional declarations in src/Lib/General/Combinatorics/Average.lean)
 ```
 
 ### `Lib.General.Geometry.ConstantFunctions` (`src/Lib/General/Geometry/ConstantFunctions.lean`)
 - **Imports (2):** `Lib.General.Algebra.TangentNakayama`, `Lib.Shimura.AbelianScheme.KernelRing`
-- **Declarations:** `4` theorems/lemmas, `1` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `4` theorems/lemmas, `1` definitions/inductives (`9` reachable kernel constants)
 ```lean
-def HasConstFunctions {X S:Scheme} (s:X ⟶ S) -- L14
-lemma le_ker_iff_factors {S B} [CommRing S] [CommRing B] {I} {γ : S→+* B} : I≤ ker γ↔∃ l,l ≫ specMap (mk I)=specMap γ -- L4
-lemma exists_ideal_le_ker_iff_factors {S} [CommRing S] {X Z} i [@IsClosedImmersion.{0} Z X i] a:∃ I,(LocallyOfFinitePresentation i→ I.FG)∧∀ ⦃B⦄ [CommRing B] (γ : S→+* B),I≤ ker γ↔∃ l,l ≫ i=map (ofHom γ) ≫ a -- L5
-lemma exists_hom_of_rel {S} {A B W:Over S} [AddObj A] [AddObj B] [AddObj W] (f:W ⟶ B) [IsAdditive f] (R:∀ {T},(T ⟶ W)→ (T ⟶ A)→ _) (nat:∀ {T' T x y} a, @R T x y→ @R T' (a ≫ x) (a ≫ y)) (sub:∀ {T x y x' y'}, @R T x y→ R x' y'→ R (x - x') (y - y')) (ker:∀ {T} x, @R T x 0→ x ≫ f=0) P (hP:P∈AlgebraicGeometry.Scheme.fpqcPrecoverage A.left) (h:∀ Z g, @P Z g→ ∃ x,R x ((Over.mk (g ≫ _)).homMk g)):∃ F,IsAdditive F∧∀ T x y,... -- L9
-lemma hasConstFunctions_of_isPullback {k} [Field k] {A} [@IsAbelianScheme (Spec ⟨k⟩) A] [IsIntegral A.1] {X C p s q} (H:IsPullback p s A.hom (Y:=Spec C) q) : @HasConstFunctions X _ s -- L15
+def HasConstFunctions {X S : AlgebraicGeometry.Scheme} (s : X ⟶ S) : Prop -- L14
+theorem le_ker_iff_factors {S B : Type} [CommRing S] [CommRing B] {I : Ideal S} {γ : S →+* B} : I ≤ RingHom.ker γ ↔ ∃ l, CategoryTheory.CategoryStruct.comp l (specMap (Ideal.Quotient.mk I)) = specMap γ -- L4
+theorem exists_ideal_le_ker_iff_factors {S : Type} [CommRing S] {X Z : AlgebraicGeometry.Scheme} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (a : AlgebraicGeometry.Spec ↧S ⟶ X) : ∃ I, (AlgebraicGeometry.LocallyOfFinitePresentation i → I.FG) ∧ ∀ ⦃B : Type⦄ [inst : CommRing B] (γ : S →+* B), I ≤ RingHom.ker γ ↔ ∃ l, CategoryTheory.CategoryStruct.comp l i = CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Spec.map (CommRingCat.ofHom γ)) a -- L5
+theorem exists_hom_of_rel {S : AlgebraicGeometry.Scheme} {A B W : CategoryTheory.Over S} [AddObj A] [AddObj B] [AddObj W] (f : W ⟶ B) [IsAdditive f] (R : {T : CategoryTheory.Over S} → (T ⟶ W) → (T ⟶ A) → Prop) (nat : ∀ {T' T : CategoryTheory.Over S} {x : T ⟶ W} {y : T ⟶ A} (a : T' ⟶ T), R x y → R (CategoryTheory.CategoryStruct.comp a x) (CategoryTheory.CategoryStruct.comp a y)) (sub : ∀ {T : CategoryTheory.Over S} {x : T ⟶ W} {y : T ⟶ A} {x' : T ⟶ W} {y' : T ⟶ ... -- L9
+theorem hasConstFunctions_of_isPullback {k : Type} [Field k] {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧k)} [IsAbelianScheme A] [AlgebraicGeometry.IsIntegral A.left] {X : AlgebraicGeometry.Scheme} {C : CommRingCat} {p : X ⟶ A.left} {s : X ⟶ AlgebraicGeometry.Spec C} {q : AlgebraicGeometry.Spec C ⟶ AlgebraicGeometry.Spec ↧k} (H : CategoryTheory.IsPullback p s A.hom q) : HasConstFunctions s -- L15
 ```
 
 ### `Lib.General.Geometry.Lefschetz` (`src/Lib/General/Geometry/Lefschetz.lean`)
 - **Imports (2):** `Lib.Shimura.Deformation.DrinfeldLifting`, `Lib.Shimura.TraceFormula.MarkedEqDefinite`
-- **Declarations:** `8` theorems/lemmas, `4` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `11` theorems/lemmas, `7` definitions/inductives (`39` reachable kernel constants)
 ```lean
-structure ReducedClosure -- L81
-def ReducedClosure.proj j -- L91
-def IsNullHecke ν h (b:heckeAlgebra n ℂ 𝔑) -- L187
-def OccursInWeight a ν (θ : SafePlace 𝔑→ ℕ→ ℂ) h -- L188
-lemma smooth_of_immersion {d X R b u k} {φ : (Fin d→ ℂ)→ _} {V:ValuationSubring ℂ} {a} [Field k] {ϑ : V→+* k} [IsLocalHom ϑ] (s:X ⟶ Spec R) [LocallyOfFiniteType s] [IsDomain R] [IsIntegrallyClosed R] (h:IsHolImmersionAt φ b) (ha:specMap V.subtype ≫ a = φ b) (hs:∀ w, φ w ≫ s=Spec.map u) (hi:(⇑u).Injective) (hg:∀ᶠ w in nhds b, φ b (closedPoint ℂ) ⤳ φ w (closedPoint ℂ)) (H:∀ (M:ModuleCat k) τ,let t:=specMap ϑ ≫ a;sqZ... -- L8
-lemma ReducedClosure.point_comp_proj a j:C.point a ≫ C.proj j = F j a -- L92
-lemma ReducedClosure.hom_ext {T} {f g:T ⟶ _} (h:∀ j,f ≫ C.proj j=g ≫ C.proj j):f=g -- L96
-lemma ReducedClosure.exists_lift (σ : A→ _) (f:∀ _,_ ⟶ _) (h:∀ a j,C'.point a ≫ f j=F j (σ a)):∃ g,(∀ j,g ≫ C.proj j=f j)∧∀ a,C'.point a ≫ g=C.point (σ a) -- L97
--- ... (+4 additional declarations in src/Lib/General/Geometry/Lefschetz.lean)
+inductive ReducedClosure {S : AlgebraicGeometry.Scheme} {b : AlgebraicGeometry.Spec ↧ℂ ⟶ S} {J A : Type} [Finite J] {Z : J → CategoryTheory.Over S} (F : (j : J) → A → (CategoryTheory.Over.mk b ⟶ Z j)) : Type 1 -- L81
+def ReducedClosure.W {S : AlgebraicGeometry.Scheme} {b : AlgebraicGeometry.Spec ↧ℂ ⟶ S} {J A : Type} [Finite J] {Z : J → CategoryTheory.Over S} {F : (j : J) → A → (CategoryTheory.Over.mk b ⟶ Z j)} (self : ReducedClosure F) : CategoryTheory.Over S -- L82
+def ReducedClosure.incl {S : AlgebraicGeometry.Scheme} {b : AlgebraicGeometry.Spec ↧ℂ ⟶ S} {J A : Type} [Finite J] {Z : J → CategoryTheory.Over S} {F : (j : J) → A → (CategoryTheory.Over.mk b ⟶ Z j)} (self : ReducedClosure F) : self.W ⟶ ∏ᶜ Z -- L83
+def ReducedClosure.point {S : AlgebraicGeometry.Scheme} {b : AlgebraicGeometry.Spec ↧ℂ ⟶ S} {J A : Type} [Finite J] {Z : J → CategoryTheory.Over S} {F : (j : J) → A → (CategoryTheory.Over.mk b ⟶ Z j)} (self : ReducedClosure F) (_a : A) : CategoryTheory.Over.mk b ⟶ self.W -- L84
+theorem smooth_of_immersion {d : ℕ} {X : AlgebraicGeometry.Scheme} {R : CommRingCat} {b : Fin d → ℂ} {u : R ⟶ ↧ℂ} {k : Type} {φ : (Fin d → ℂ) → (AlgebraicGeometry.Spec ↧ℂ ⟶ X)} {V : ValuationSubring ℂ} {a : AlgebraicGeometry.Spec ↧↥V ⟶ X} [Field k] {ϑ : ↥V →+* k} [IsLocalHom ϑ] (s : X ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.LocallyOfFiniteType s] [IsDomain ↑R] [IsIntegrallyClosed ↑R] (h : IsHolImmersionAt φ b) (ha : CategoryTheory.CategoryStruct.comp (sp... -- L8
+theorem ReducedClosure.point_incl {S : AlgebraicGeometry.Scheme} {b : AlgebraicGeometry.Spec ↧ℂ ⟶ S} {J A : Type} [Finite J] {Z : J → CategoryTheory.Over S} {F : (j : J) → A → (CategoryTheory.Over.mk b ⟶ Z j)} (self : ReducedClosure F) (a : A) : CategoryTheory.CategoryStruct.comp (self.point a) self.incl = CategoryTheory.Limits.Pi.lift fun x ↦ F x a -- L85
+theorem ReducedClosure.isClosedImmersion {S : AlgebraicGeometry.Scheme} {b : AlgebraicGeometry.Spec ↧ℂ ⟶ S} {J A : Type} [Finite J] {Z : J → CategoryTheory.Over S} {F : (j : J) → A → (CategoryTheory.Over.mk b ⟶ Z j)} (self : ReducedClosure F) : AlgebraicGeometry.IsClosedImmersion (CategoryTheory.Over.Hom.left self.incl) -- L86
+theorem ReducedClosure.isSeparatingFamily {S : AlgebraicGeometry.Scheme} {b : AlgebraicGeometry.Spec ↧ℂ ⟶ S} {J A : Type} [Finite J] {Z : J → CategoryTheory.Over S} {F : (j : J) → A → (CategoryTheory.Over.mk b ⟶ Z j)} (self : ReducedClosure F) : IsSeparatingFamily fun x ↦ CategoryTheory.Over.Hom.left (self.point x) -- L87
+-- ... (+10 additional declarations in src/Lib/General/Geometry/Lefschetz.lean)
 ```
 
 ### `Lib.General.Geometry.LocalTerms` (`src/Lib/General/Geometry/LocalTerms.lean`)
 - **Imports (1):** `Lib.Cohomology.Etale.Functoriality`
-- **Declarations:** `2` theorems/lemmas, `14` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `4` theorems/lemmas, `14` definitions/inductives (`22` reachable kernel constants)
 ```lean
-def moduleCoeff -- L4
-abbrev CommAlg k [CommRing k] -- L6
-abbrev CommAlg.homOfRingHom {A T:CommAlg k} f e -- L7
-def restrictAlg:CommAlg k' ⥤ CommAlg k -- L9
-lemma eq_C_of_toLaurent_eq {k : Type} [CommRing k] (P Q : k[X]) (h : toLaurent P=invert Q.toLaurent) : ∃ c,(P,Q)=(.C c, .C c) -- L13
-lemma fst_surjective_and_kerIdeal_sq:(@fst k M).Surjective∧kerIdeal k M^2 = ⊥ -- L15
+def moduleCoeff {k : Type} [CommRing k] {C : Type 1} [CategoryTheory.Category.{0, 1} C] (F : CategoryTheory.Functor C (ModuleCat k)) : AbFunctor C -- L4
+def CommAlg (k : Type) [CommRing k] : Type 1 -- L6
+def CommAlg.homOfRingHom {k : Type} [CommRing k] {A T : CommAlg k} (f : ↑A →+* ↑T) (e : ∀ (r : k), (↑↑f).toFun ((algebraMap k ↑A) r) = (algebraMap k ↑T) r) : A ⟶ T -- L7
+def restrictAlg (k : Type) [CommRing k] (k' : Type) [CommRing k'] [Algebra k k'] : CategoryTheory.Functor (CommAlg k') (CommAlg k) -- L9
+theorem fst_surjective_and_kerIdeal_sq {k M : Type} [CommRing k] [AddCommGroup M] [_root_.Module k M] [_root_.Module kᵐᵒᵖ M] [IsCentralScalar k M] : Function.Surjective TrivSqZeroExt.fst ∧ TrivSqZeroExt.kerIdeal k M ^ 2 = ⊥ -- L15
+theorem IsGaloisCovering.comp_eq.{u_1} {R : CommRingCat} {Z W : CategoryTheory.Over (AlgebraicGeometry.Spec R)} {c : W ⟶ Z} {Δ : FiniteGrp.{0}} {a : ↑Δ.toGrp →* CategoryTheory.End W} (self : IsGaloisCovering c a) (δ : ↑Δ.toGrp) : CategoryTheory.CategoryStruct.comp (a δ).asHom c = c -- L24
+theorem IsGaloisCovering.onto_geometric.{u_1} {R : CommRingCat} {Z W : CategoryTheory.Over (AlgebraicGeometry.Spec R)} {c : W ⟶ Z} {Δ : FiniteGrp.{0}} {a : ↑Δ.toGrp →* CategoryTheory.End W} (self : IsGaloisCovering c a) : AlgebraicGeometry.Surjective (CategoryTheory.Over.Hom.left c) -- L25
+theorem IsGaloisCovering.torsor.{u_1} {R : CommRingCat} {Z W : CategoryTheory.Over (AlgebraicGeometry.Spec R)} {c : W ⟶ Z} {Δ : FiniteGrp.{0}} {a : ↑Δ.toGrp →* CategoryTheory.End W} (self : IsGaloisCovering c a) (k : Type u_1) [Field k] [CharZero k] (x y : AlgebraicGeometry.Spec ↧k ⟶ W.left) : CategoryTheory.CategoryStruct.comp x c.left = CategoryTheory.CategoryStruct.comp y c.left → ∃! g, CategoryTheory.CategoryStruct.comp x (a g).asHom.left = y -- L26
 -- ... (+10 additional declarations in src/Lib/General/Geometry/LocalTerms.lean)
 ```
 
 ### `Lib.General.Geometry.OpenSubfunctors` (`src/Lib/General/Geometry/OpenSubfunctors.lean`)
 - **Imports (2):** `Lib.Cohomology.Etale.ClosedClasses`, `Lib.Cohomology.Hodge.CupProduct`
-- **Declarations:** `15` theorems/lemmas, `17` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `23` theorems/lemmas, `24` definitions/inductives (`59` reachable kernel constants)
 ```lean
-structure HodgeTest -- L7
-def affineSpace:CommAlg k ⥤ Type 1 -- L9
-def unimodular {d}:Subfunctor (affineSpace k d) -- L11
-abbrev structureMap:of k k ⟶ A -- L12
-lemma EtaleChart.eq_comp_of_map_point_eq {ψ χ} (e:X.map χ a.point=X.map φ (X.map ψ a.point)) : χ = ψ ≫ φ -- L34
-lemma projSpace.span_eq_top_of_isUnit i:IsUnit (v i)→ span (range v) = ⊤ -- L35
-lemma map_eq_top_iff_fields:I.map φ.hom = ⊤↔∀ K (ψ : B ⟶ K),IsField K→ ¬I≤ ker (φ ≫ ψ).hom -- L36
-lemma IsOpenSub.fieldLocus_le:IsOpenSub V→ fieldLocus V≤ V -- L37
--- ... (+24 additional declarations in src/Lib/General/Geometry/OpenSubfunctors.lean)
+def HodgeTest.linearOrderIndex {k : Type} [CommRing k] (self : HodgeTest k) : LinearOrder self.Index -- L7
+def HodgeTest.fintypeIndex {k : Type} [CommRing k] (self : HodgeTest k) : Fintype self.Index -- L7
+inductive HodgeTest (k : Type) [CommRing k] : Type 1 -- L7
+def HodgeTest.Index {k : Type} [CommRing k] (self : HodgeTest k) : Type -- L7
+theorem IsSepFunctor.exists_ideal {k : Type} {inst✝ : CommRing k} {X : CategoryTheory.Functor (CommAlg k) (Type 1)} [self : IsSepFunctor X] (A : CommAlg k) (x y : X.obj A) : ∃ J, ∀ (B : CommAlg k) (φ : A ⟶ B), (CategoryTheory.ConcreteCategory.hom (X.map φ)) x = (CategoryTheory.ConcreteCategory.hom (X.map φ)) y ↔ J ≤ RingHom.ker (CommAlgCat.Hom.hom φ) -- L18
+theorem HasCoveringPoints.exists_surjective_point {C : Type 1} {inst✝ : CategoryTheory.Category.{0, 1} C} {k : Type} {inst✝¹ : CommRing k} {ι : CategoryTheory.Functor C (CommAlg k)} [self : HasCoveringPoints ι] (B : CommAlg k) {c : C} (z : (ι.comp (reprBy B)).obj c) : ∃ c' y, IsPointwiseSurjective (pointMap y) -- L21
+theorem EtaleChart.etale {k : Type} [CommRing k] {d : outParam ℕ} {X : CategoryTheory.Functor (CommAlg k) (Type 1)} (self : EtaleChart d X) : (MvPolynomial.aeval self.coordinate).Etale -- L27
+theorem EtaleChart.injective {k : Type} [CommRing k] {d : outParam ℕ} {X : CategoryTheory.Functor (CommAlg k) (Type 1)} (self : EtaleChart d X) (A : CommAlg k) : Function.Injective fun x ↦ (CategoryTheory.ConcreteCategory.hom (X.map x)) self.point -- L28
+-- ... (+39 additional declarations in src/Lib/General/Geometry/OpenSubfunctors.lean)
 ```
 
 ### `Lib.General.Geometry.ProperAtlas` (`src/Lib/General/Geometry/ProperAtlas.lean`)
 - **Imports (3):** `Lib.Cohomology.Hodge.HodgeSite`, `Lib.Cohomology.ProperBaseChange.ProperBaseChange`, `Lib.General.Geometry.ConstantFunctions`
-- **Declarations:** `5` theorems/lemmas, `0` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `6` theorems/lemmas, `0` definitions/inductives (`16` reachable kernel constants)
 ```lean
-lemma exists_finiteType_atlas [IsProper s]:∃ T a, @LocallyOfFiniteType _ X a∧∀ O,IsComparableRing (@id (carrier O))→ ∀ z,∃ u, @map T O u ≫ a=z -- L7
-lemma isProperOver_pointsToBase [IsProper s]:IsProperOver (pointsToBase s) -- L17
-lemma isOpenSub_of_landsIn {Z} (t:∀ {A}, @PointsIn k _ R _ W A→ (Spec ⟨A⟩ ⟶ Z)) (ht:∀ A B φ x, @t B (.map φ x)=specMap φ.hom ≫ @t A x) {V} U (h:∀ A x,x∈U A↔LandsIn (t x) V):IsOpenSub U -- L22
-lemma hasAtlas_algPoints d [IsProper W.hom] [h:SmoothOfRelativeDimension d (snd W.hom (specMap (algebraMap R k)))]:HasAtlas d (algPointsOf k R W) -- L26
-lemma isAffinelyCovered_algPoints {C} [Category C] {ι : C ⥤ CommAlg k} (h : ∀ c,IsComparableRing (@id (ι c))) W [IsProper W.hom] : IsAffinelyCovered ι (algPointsOf k R W) -- L40
+theorem exists_finiteType_atlas.{u_1} {X : AlgebraicGeometry.Scheme} {R : CommRingCat} (s : X ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.IsProper s] : ∃ T a, AlgebraicGeometry.LocallyOfFiniteType a ∧ ∀ (O : CommRingCat), IsComparableRing id → ∀ (z : AlgebraicGeometry.Spec O ⟶ X), ∃ u, CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Spec.map u) a = z -- L7
+theorem isProperOver_pointsToBase {X : AlgebraicGeometry.Scheme} {R : CommRingCat} (s : X ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.IsProper s] : IsProperOver (pointsToBase s) -- L17
+theorem isOpenSub_of_landsIn {k : Type} [CommRing k] {R : CommRingCat} [Algebra (↑R) k] {W : CategoryTheory.Over (AlgebraicGeometry.Spec R)} {Z : AlgebraicGeometry.Scheme} (t : {A : CommAlg k} → PointsIn W A → (AlgebraicGeometry.Spec ↧↑A ⟶ Z)) (ht : ∀ (A B : CommAlg k) (φ : A ⟶ B) (x : PointsIn W A), t (PointsIn.map φ x) = CategoryTheory.CategoryStruct.comp (specMap ↑(CommAlgCat.Hom.hom φ)) (t x)) {V : Z.Opens} (U : CategoryTheory.Subfunctor (algPointsOf k R W)... -- L22
+theorem isSepFunctor_algPoints {k : Type} [CommRing k] {R : CommRingCat} [Algebra (↑R) k] {W : CategoryTheory.Over (AlgebraicGeometry.Spec R)} [AlgebraicGeometry.IsProper W.hom] : IsSepFunctor (algPointsOf k R W) -- L25
+theorem hasAtlas_algPoints {k : Type} [CommRing k] {R : CommRingCat} [Algebra (↑R) k] {W : CategoryTheory.Over (AlgebraicGeometry.Spec R)} (d : ℕ) [AlgebraicGeometry.IsProper W.hom] [h : AlgebraicGeometry.SmoothOfRelativeDimension d (CategoryTheory.Limits.pullback.snd W.hom (specMap (algebraMap (↑R) k)))] : HasAtlas d (algPointsOf k R W) -- L26
+theorem isAffinelyCovered_algPoints {k : Type} [CommRing k] {R : CommRingCat} [Algebra (↑R) k] {C : Type 1} [CategoryTheory.Category.{0, 1} C] {ι : CategoryTheory.Functor C (CommAlg k)} (h : ∀ (c : C), IsComparableRing id) (W : CategoryTheory.Over (AlgebraicGeometry.Spec R)) [AlgebraicGeometry.IsProper W.hom] : IsAffinelyCovered ι (algPointsOf k R W) -- L40
 ```
 
 ### `Lib.General.Geometry.ReducedClosure` (`src/Lib/General/Geometry/ReducedClosure.lean`)
 - **Imports (1):** `Lib.General.LinearAlgebra.Base`
-- **Declarations:** `0` theorems/lemmas, `1` definitions/inductives (`1` reachable kernel constants)
+- **Declarations:** `19` theorems/lemmas, `20` definitions/inductives (`46` reachable kernel constants)
 ```lean
 def specMap {ι κ : Type} [CommRing ι] [CommRing κ] (φ : ι →+* κ) : AlgebraicGeometry.Spec ↧κ ⟶ AlgebraicGeometry.Spec ↧ι -- L4
+def LandsIn {X Y : AlgebraicGeometry.Scheme} (t : Y ⟶ X) (U : X.Opens) : Prop -- L5
+def PointFn (X : AlgebraicGeometry.Scheme) : Type 1 -- L6
+def PointFn.IsRegularOn {X : AlgebraicGeometry.Scheme} (f : PointFn X) (U : X.Opens) : Prop -- L11
+theorem landsIn_inf {X Y : AlgebraicGeometry.Scheme} {t : Y ⟶ X} {U' V : X.Opens} : LandsIn t (U' ⊓ V) ↔ LandsIn t U' ∧ LandsIn t V -- L7
+theorem landsIn_top {X Y : AlgebraicGeometry.Scheme} {t : Y ⟶ X} : LandsIn t ⊤ -- L8
+theorem landsIn_preimage {X Y Z : AlgebraicGeometry.Scheme} {t : Y ⟶ X} {U' : X.Opens} {s : Z ⟶ Y} : LandsIn s ((TopologicalSpace.Opens.map t.base).obj U') ↔ LandsIn (CategoryTheory.CategoryStruct.comp s t) U' -- L9
+theorem LandsIn.comp {X Y Z : AlgebraicGeometry.Scheme} {t : Y ⟶ X} {U : X.Opens} : LandsIn t U → ∀ (a : Z ⟶ Y), LandsIn (CategoryTheory.CategoryStruct.comp a t) U -- L10
+-- ... (+31 additional declarations in src/Lib/General/Geometry/ReducedClosure.lean)
 ```
 
 ### `Lib.General.Geometry.SerreSaturation` (`src/Lib/General/Geometry/SerreSaturation.lean`)
 - **Imports (2):** `Lib.Shimura.ThetaGroup.ThetaStructure`, `Lib.Shimura.ThetaNormality.NormalGeneration`
-- **Declarations:** `2` theorems/lemmas, `0` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `2` theorems/lemmas, `0` definitions/inductives (`6` reachable kernel constants)
 ```lean
-lemma eventually_mem_formSpan_of_mul_pow [CommRing F] [Algebra k F] (x : ι→ F) {r} (hr:x r=1):∀ᶠ D in atTop,∀ f,(∀ i,∃ N,f*x i^N∈formSpan k x (D+N))→ f∈formSpan k x D -- L7
-lemma eventually_span_coordSection [Field F] {A:Over (Spec ⟨F⟩)} [IsIntegral A.1] {N:LineBundle _ ι} (A':Over (Spec ⟨k⟩)) (hN:N.IsProjEmbedding A.hom) {p b} (Q:IsPullback p A'.hom A.hom b) : ∀ᶠ m in atTop,∀ h:((N.pull p).pow m).IsLinearSystem,span k (range (coordSection h)) = ⊤ -- L26
+theorem eventually_mem_formSpan_of_mul_pow.{u_1, u_2} {k : Type u_2} {F : Type u_1} {ι : Type} [CommRing k] [IsNoetherianRing k] [Finite ι] [CommRing F] [Algebra k F] (x : ι → F) {r : ι} (hr : x r = 1) : ∀ᶠ (D : ℕ) in Filter.atTop, ∀ (f : F), (∀ (i : ι), ∃ N, f * x i ^ N ∈ formSpan k x (D + N)) → f ∈ formSpan k x D -- L7
+theorem eventually_span_coordSection {k F ι : Type} [CommRing k] [IsNoetherianRing k] [Finite ι] [Field F] {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧F)} [AlgebraicGeometry.IsIntegral A.left] {N : LineBundle A.left ι} (A' : CategoryTheory.Over (AlgebraicGeometry.Spec ↧k)) (hN : N.IsProjEmbedding A.hom) {p : A'.left ⟶ A.left} {b : AlgebraicGeometry.Spec ↧k ⟶ AlgebraicGeometry.Spec ↧F} (Q : CategoryTheory.IsPullback p A'.hom A.hom b) : ∀ᶠ (m : ℕ) in Filter... -- L26
 ```
 
 ### `Lib.General.Geometry.TensorPowers` (`src/Lib/General/Geometry/TensorPowers.lean`)
 - **Imports (1):** `Lib.General.Geometry.ReducedClosure`
-- **Declarations:** `78` theorems/lemmas, `12` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `78` theorems/lemmas, `12` definitions/inductives (`114` reachable kernel constants)
 ```lean
-def Pic X -- L73
-def LineBundle.picClass:Pic X -- L74
-noncomputable def Pic.pull:Pic X→+ Pic Y -- L82
-noncomputable abbrev ProjSpace ι -- L92
-lemma LandsIn.mono {t V} : @LandsIn X Y t U→ U≤ V→ LandsIn t V -- L5
-lemma landsIn_iff_mem:LandsIn z U↔z (closedPoint B)∈U -- L6
-lemma LineBundle.exists_landsIn t:∃ i, @LandsIn Y (Spec B) t (M.opens i) -- L7
-lemma landsIn_fromSpec t : @LandsIn X Y (t ≫ hU.fromSpec) U -- L8
+def Pic (X : AlgebraicGeometry.Scheme) : Type 1 -- L73
+def LineBundle.picClass {X : AlgebraicGeometry.Scheme} {ι : Type} (K : LineBundle X ι) : Pic X -- L74
+def Pic.pull {X Y : AlgebraicGeometry.Scheme} (p : Y ⟶ X) : Pic X →+ Pic Y -- L82
+def ProjSpace (ι : Type) : AlgebraicGeometry.Scheme -- L92
+theorem LandsIn.mono {X Y : AlgebraicGeometry.Scheme} {U : X.Opens} {t : Y ⟶ X} {V : X.Opens} : LandsIn t U → U ≤ V → LandsIn t V -- L5
+theorem landsIn_iff_mem {X : AlgebraicGeometry.Scheme} {U : X.Opens} {B : CommRingCat} {z : AlgebraicGeometry.Spec B ⟶ X} [IsLocalRing ↑B] : LandsIn z U ↔ z (IsLocalRing.closedPoint ↑B) ∈ U -- L6
+theorem LineBundle.exists_landsIn {Y : AlgebraicGeometry.Scheme} {κ : Type} {B : CommRingCat} (M : LineBundle Y κ) [IsLocalRing ↑B] (t : AlgebraicGeometry.Spec B ⟶ Y) : ∃ i, LandsIn t (M.opens i) -- L7
+theorem landsIn_fromSpec {X Y : AlgebraicGeometry.Scheme} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (t : Y ⟶ AlgebraicGeometry.Spec (X.presheaf.obj (Opposite.op U))) : LandsIn (CategoryTheory.CategoryStruct.comp t hU.fromSpec) U -- L8
 -- ... (+82 additional declarations in src/Lib/General/Geometry/TensorPowers.lean)
 ```
 
@@ -2439,21 +2467,21 @@ theorem QZ.ofZMod_apply {n : ℕ} [NeZero n] (b : ZMod n) : (QZ.ofZMod n) b = QZ
 
 ### `Lib.General.Groups.ResidualIrreducibility` (`src/Lib/General/Groups/ResidualIrreducibility.lean`)
 - **Imports (2):** `Lib.ClassField.Places.SelmerDefs`, `Lib.General.NumberTheory.QuadFieldSplitting`
-- **Declarations:** `13` theorems/lemmas, `1` definitions/inductives (`16` reachable kernel constants)
+- **Declarations:** `15` theorems/lemmas, `1` definitions/inductives (`20` reachable kernel constants)
 ```lean
 def CoeffRing.normLength {ℓ : ℕ} [ThePrime ℓ] {O : CoeffRing ℓ} : ℕ∞ →+ ENNReal -- L22
+theorem apply_eq_self_of_mem_inertiaGroup {p : ℕ} [ThePrime p] {f : ℕ} [NeZero f] {g : Gp p} (h : ¬p ∣ f) (m : g ∈ inertiaGroup (Gp p) (intQpBar p)) (ζ : PadicAlgCl p) : ζ ^ f = 1 → g ζ = ζ -- L6
 theorem not_dvd_pow_sub_one {p : ℕ} [ThePrime p] {f : ℕ} [NeZero f] : ¬p ∣ p ^ f - 1 -- L8
 theorem ellVal_le_add_iff {ℓ : ℕ} [ThePrime ℓ] {x y : PadicAlgCl ℓ} {c : NNReal} (hy : ‖y‖ ≤ 1) : ellVal x ≤ ↑c + ellVal y ↔ ↑ℓ ^ (-↑c) * ‖y‖ ≤ ‖x‖ -- L10
 theorem ellVal_le_iff {ℓ : ℕ} [ThePrime ℓ] {x : PadicAlgCl ℓ} {c : NNReal} : ellVal x ≤ ↑c ↔ ↑ℓ ^ (-↑c) ≤ ‖x‖ -- L11
 theorem dvd_iff_ellVal_le {ℓ : ℕ} [ThePrime ℓ] {x y : ↥(intQpBar ℓ)} : x ∣ y ↔ ellVal ↑x ≤ ellVal ↑y -- L12
 theorem ellVal_le_ellVal {ℓ : ℕ} [ThePrime ℓ] {x y : PadicAlgCl ℓ} (h : ‖y‖ ≤ ‖x‖) : ellVal x ≤ ellVal y -- L13
-theorem ellVal_mul_le {ℓ : ℕ} [ThePrime ℓ] {x y : PadicAlgCl ℓ} : ellVal (x * y) ≤ ellVal x + ellVal y -- L14
--- ... (+7 additional declarations in src/Lib/General/Groups/ResidualIrreducibility.lean)
+-- ... (+9 additional declarations in src/Lib/General/Groups/ResidualIrreducibility.lean)
 ```
 
 ### `Lib.General.Groups.ValuationPair` (`src/Lib/General/Groups/ValuationPair.lean`)
 - **Imports (1):** `Lib.General.LinearAlgebra.Base`
-- **Declarations:** `63` theorems/lemmas, `28` definitions/inductives (`112` reachable kernel constants)
+- **Declarations:** `66` theorems/lemmas, `28` definitions/inductives (`116` reachable kernel constants)
 ```lean
 def inclMatrix.{u_1, u_2, u_5} {m : Type u_1} {n : Type u_2} (R : Type u_5) [Zero R] [One R] (u : m → n) : Matrix n m R -- L32
 def signMatrix.{u_2} {n : Type u_2} (s : n → ℤˣ) : Matrix n n ℂ -- L33
@@ -2461,14 +2489,14 @@ def diagGL.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Fintype n] [CommRing R] : (
 def transposeGL.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Fintype n] [CommRing R] (g : GL n R) : GL n R -- L40
 theorem Finite.int_weight_induction.{u_1} {ι : Type u_1} [Finite ι] (w : ι → ℤ) {P : ι → Prop} : (∀ (a : ι), (∀ (b : ι), w b < w a → P b) → P a) → ∀ (a : ι), P a -- L7
 theorem reindex_equiv.{u_1, u_2, u_3} {F : Sort u_1} {α : Type u_2} {β : Type u_3} [EquivLike F α β] (e : F) : (∀ {p : β → Prop}, (∀ (y : β), p y) ↔ ∀ (x : α), p (e x)) ∧ (∀ {p : β → Prop}, (∃ y, p y) ↔ ∃ x, p (e x)) ∧ ∀ [inst : Fintype α] [inst_1 : Fintype β] {M : Type} (f : β → M), (∀ [inst_2 : AddCommMonoid M], ∑ i, f i = ∑ i, f (e i)) ∧ ∀ [inst_2 : CommMonoid M], ∏ i, f i = ∏ i, f (e i) -- L8
+theorem entrywise.{u, u_1} {R : Type u_1} {m : Type u} : (∀ {n : Type u} {A B : Matrix m n R}, A = B ↔ ∀ (i : m) (j : n), A i j = B i j) ∧ ∀ [inst : Fintype m] [inst_1 : Semiring R], (∀ (v w : m → R), v ⬝ᵥ w = ∑ i, v i * w i) ∧ ∀ {l : Type u} (A : Matrix l m R) (i : l), (∀ (v : m → R), A.mulVec v i = ∑ j, A i j * v j) ∧ ∀ {n : Type u} (B : Matrix m n R) (k : n), (A * B) i k = ∑ j, A i j * B j k -- L9
 theorem IsCompact.preimage_val.{u_1} {X : Type u_1} [TopologicalSpace X] {s K : Set X} (k : IsCompact K) (h : IsClosed s := by infer_instance) : IsCompact (Subtype.val ⁻¹' K) -- L11
-theorem IsCompact.image_auto.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {s : Set X} (h : IsCompact s) (f : X → Y) (c : Continuous f := by fun_prop) : IsCompact (f '' s) -- L12
--- ... (+83 additional declarations in src/Lib/General/Groups/ValuationPair.lean)
+-- ... (+86 additional declarations in src/Lib/General/Groups/ValuationPair.lean)
 ```
 
 ### `Lib.General.LinearAlgebra.AdelicRingDefs` (`src/Lib/General/LinearAlgebra/AdelicRingDefs.lean`)
 - **Imports (2):** `Lib.General.Analysis.ZpowSum`, `Lib.General.LinearAlgebra.ExtendColumns`
-- **Declarations:** `20` theorems/lemmas, `11` definitions/inductives (`38` reachable kernel constants)
+- **Declarations:** `20` theorems/lemmas, `11` definitions/inductives (`40` reachable kernel constants)
 ```lean
 def intVectors.{u_3, u_4} {A : Type u_3} [CommRing A] (R' : Subring A) (n : Type u_4) : Submodule (↥R') (n → A) -- L11
 def IsIntMatrix.{u_3, u_4, u_5} {A : Type u_3} [CommRing A] (R : Subring A) {m : Type u_4} {n : Type u_5} (M : Matrix m n A) : Prop -- L12
@@ -2483,32 +2511,32 @@ theorem exists_mulVec_eq_of_annihilator.{u_1, u_2, u_3} {F : Type u_1} {ι : Typ
 
 ### `Lib.General.LinearAlgebra.Base` (`src/Lib/General/LinearAlgebra/Base.lean`)
 - **Imports (0):** _Mathlib only (leaf)_
-- **Declarations:** `24` theorems/lemmas, `2` definitions/inductives (`34` reachable kernel constants)
+- **Declarations:** `28` theorems/lemmas, `2` definitions/inductives (`38` reachable kernel constants)
 ```lean
 def IsVoid.{u_1} (α : Sort u_1) : Prop -- L2
 def SubmoduleElem.{u_1, u_2} {A : Type u_1} {M : Type u_2} [Semiring A] [AddCommMonoid M] [_root_.Module A M] (S : Submodule A M) : Type u_2 -- L13
+theorem isEmpty_iff_isVoid.{u_1} (α : Sort u_1) : IsEmpty α ↔ IsVoid α -- L3
 theorem Function.Injective.of_ker.{u_7, u_8, u_9} {F : Type u_7} {G : Type u_8} {H : Type u_9} [AddGroup G] [AddZeroClass H] [FunLike F G H] [AddMonoidHomClass F G H] (f : F) : (∀ (a : G), f a = 0 → a = 0) → Function.Injective ⇑f -- L26
 theorem Function.Bijective.of_existsUnique.{u_1, u_2} {α : Sort u_1} {β : Sort u_2} (f : α → β) : (∀ (b : β), ∃! a, f a = b) → Function.Bijective f -- L27
 theorem IsCompact.compactSpace.{u} {X : Type u} [TopologicalSpace X] {s : Set X} : IsCompact s → CompactSpace ↑s -- L28
 theorem Continuous.of_at.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y} : (∀ (x : X), ContinuousAt f x) → Continuous f -- L29
 theorem Filter.Eventually.all.{u, u_1} {α : Type u} {ι : Sort u_1} [Finite ι] {l : Filter α} {p : ι → α → Prop} : (∀ (i : ι), ∀ᶠ (x : α) in l, p i x) → ∀ᶠ (x : α) in l, ∀ (i : ι), p i x -- L30
-theorem CharP.of_eq_zero.{u_1} {R : Type u_1} [NonAssocSemiring R] [Nontrivial R] {p : ℕ} (hp : Nat.Prime p) : ↑p = 0 → CharP R p -- L31
--- ... (+18 additional declarations in src/Lib/General/LinearAlgebra/Base.lean)
+-- ... (+22 additional declarations in src/Lib/General/LinearAlgebra/Base.lean)
 ```
 
 ### `Lib.General.LinearAlgebra.BlockMatrices` (`src/Lib/General/LinearAlgebra/BlockMatrices.lean`)
 - **Imports (2):** `Lib.Weil.Construction.PairDefs`, `Lib.Weil.Unramified.SphericalHecke`
-- **Declarations:** `8` theorems/lemmas, `3` definitions/inductives (`12` reachable kernel constants)
+- **Declarations:** `9` theorems/lemmas, `3` definitions/inductives (`13` reachable kernel constants)
 ```lean
 def residueDatum.{u_2, u_3, u_5, u_7} {n : Type u_2} {n' : Type u_3} {ι : Type u_5} {E : Type u_7} [Field E] [NumberField E] (w : ι → FinPlace E) (f : ((i : ι) → Matrix n' n (ResField (w i))) → ℂ) (x : n' × n → 𝔸f E) : ℂ -- L11
 def extendGL.{u_1, u_2, u_4} {r : Type u_1} {n : Type u_2} {R : Type u_4} [CommRing R] [Fintype r] [Fintype n] (u : r ↪ n) : GL r R →* GL n R -- L12
 def rangeParabolic.{u_1, u_2, u_4} {r : Type u_1} {n : Type u_2} {R : Type u_4} [CommRing R] [Fintype n] (u : r ↪ n) : Subgroup (GL n R) -- L19
 theorem map_inclMatrix.{u_3, u_4, u_5, u_6} {n' : Type u_3} {R : Type u_4} {ι : Type u_5} [CommRing R] {r' : Type u_6} [CommRing ι] (f : R →+* ι) (u : r' → n') : (inclMatrix R u).map ⇑f = inclMatrix ι u -- L6
+theorem inclMatrix_transpose_mul.{u_1, u_2, u_3, u_4} {r : Type u_1} {n : Type u_2} {n' : Type u_3} {R : Type u_4} [CommRing R] {T : Matrix n n' R} [Fintype n] (u : r ↪ n) : (inclMatrix R ⇑u).transpose * T = T.submatrix (⇑u) id -- L8
 theorem inclMatrix_transpose_mul_self.{u_1, u_2, u_4} {r : Type u_1} {n : Type u_2} {R : Type u_4} [CommRing R] [Fintype n] (u : r ↪ n) : (inclMatrix R ⇑u).transpose * inclMatrix R ⇑u = 1 -- L10
 theorem extendGL_mul_inclMatrix.{u_1, u_2, u_4} {r : Type u_1} {n : Type u_2} {R : Type u_4} [CommRing R] [Fintype r] [Fintype n] (u : r ↪ n) (g : GL r R) : ↑((extendGL u) g) * inclMatrix R ⇑u = inclMatrix R ⇑u * ↑g -- L13
 theorem extendGL_spec.{u_1, u_2, u_4} {r : Type u_1} {n : Type u_2} {R : Type u_4} [CommRing R] [Fintype r] [Fintype n] (u : r ↪ n) (g : GL r R) : (↑((extendGL u) g)).submatrix ⇑u ⇑u = ↑g ∧ ∀ i ∉ Set.range ⇑u, ∀ (j : n), ↑((extendGL u) g) i j = 1 i j -- L14
-theorem mem_stabilizer_col_iff.{u_2, u_3, u_4} {n : Type u_2} {n' : Type u_3} {R : Type u_4} [CommRing R] {T : Matrix n n' R} [Fintype n] {x : GL n R} : x ∈ MulAction.stabilizer (GL n R) T.col ↔ ↑x * T = T -- L15
--- ... (+3 additional declarations in src/Lib/General/LinearAlgebra/BlockMatrices.lean)
+-- ... (+4 additional declarations in src/Lib/General/LinearAlgebra/BlockMatrices.lean)
 ```
 
 ### `Lib.General.LinearAlgebra.ColumnLattices` (`src/Lib/General/LinearAlgebra/ColumnLattices.lean`)
@@ -2528,21 +2556,22 @@ theorem isBiInvariant_doubleCoset.{u_1, u_2} {A : Type u_2} {G : Type u_1} [Grou
 
 ### `Lib.General.LinearAlgebra.CommonEigenvectors` (`src/Lib/General/LinearAlgebra/CommonEigenvectors.lean`)
 - **Imports (1):** `Lib.General.LinearAlgebra.SubmersionZero`
-- **Declarations:** `7` theorems/lemmas, `1` definitions/inductives (`12` reachable kernel constants)
+- **Declarations:** `10` theorems/lemmas, `2` definitions/inductives (`16` reachable kernel constants)
 ```lean
 def IsTraceNondeg {k G n : Type} [Field k] [Group G] [Fintype n] (r : G →* GL n k) : Prop -- L7
+def FreeInts {n : ℕ} (e : Fin n → ℤ) : Prop -- L8
 theorem exists_auerbach.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {U : Type u_2} {A : Type u_3} {L : Type u_4} {ι : Type u_5} [Field K] [AddCommGroup U] [_root_.Module K U] [Module.Finite K U] [Fintype ι] {x✝ : TopologicalSpace A} [CompactSpace A] [NormedField L] (b : Module.Basis ι K U) (ℓ : A → Module.Dual K U) (h : ∀ (v : U), (∀ (a : A), (ℓ a) v = 0) → v = 0) (φ : K →+* L) (hc : ∀ (v : U), Continuous fun a ↦ φ ((ℓ a) v)) : ∃ S z, (∀ (k : ι), z.coord k = ℓ (S ... -- L3
 theorem exists_ringEquiv_extend.{u_1} {L : Type} {K : Type u_1} [Field L] [IsAlgClosed L] [CommRing K] [Countable K] (e : Cardinal.mk ℂ = Cardinal.mk L) (f : K →+* ℂ) (g : K →+* L) (hf : Function.Injective ⇑f := by apply RingHom.injective) (hg : Function.Injective ⇑g := by apply RingHom.injective) : ∃ σ, ∀ (a : K), σ (f a) = g a -- L4
+theorem exists_ringHom_complex_extend.{u_1} {D : Type u_1} {K : Type} [CommRing D] [Countable D] [Field K] {f : D →+* K} {φ : D →+* ℂ} (hf : Function.Injective ⇑f) (hφ : Function.Injective ⇑φ) : Cardinal.mk K ≤ Cardinal.mk ℂ → ∃ ψ, ψ.comp f = φ -- L5
 theorem minors_eq_zero_iff.{u_1} {k n : Type} [Field k] [Fintype n] {X : Type u_1} {v : n → X → k} : (∀ (x : n → X), (Matrix.of (flip v ∘ x)).det = 0) ↔ ¬LinearIndependent k v -- L9
+theorem exists_homogenization.{u_1, u_2} {ι : Type u_1} {R : Type u_2} {N : ℕ} [CommRing R] {F : MvPolynomial ι R} (c : F.IsHomogeneous 1) (P : MvPolynomial ι R) (h : P.totalDegree ≤ N) : ∃ G, G.IsHomogeneous N ∧ ∀ {A : Type} [inst : CommRing A] [inst_1 : Algebra R A] (φ : MvPolynomial ι R →ₐ[R] A), φ F = 1 → φ G = φ P -- L10
 theorem exists_antitone_of_swap.{u_2} {α : Type u_2} {N : ℕ} [LinearOrder α] (f : Fin N → α) (P : Equiv.Perm (Fin N) → Prop) (h0 : ∃ σ, P σ) (h : ∀ (σ : Equiv.Perm (Fin N)) (i j : Fin N), i ⋖ j → f (σ i) < f (σ j) → P σ → P (σ * Equiv.swap i j)) : ∃ σ, P σ ∧ Antitone (f ∘ ⇑σ) -- L12
-theorem exists_eigenvector_of_commute.{u_1, u_2, u_3} {k : Type u_1} {W : Type u_2} {ι : Sort u_3} [Field k] [IsAlgClosed k] [AddCommGroup W] [_root_.Module k W] (φ : ι → Module.End k W) {S : Submodule k W} [Module.Finite k (SubmoduleElem S)] (hS : ∀ (m : ι), ∀ x ∈ S, (φ m) x ∈ S) (c : ∀ (m n : ι), ∀ x ∈ S, (φ m) ((φ n) x) = (φ n) ((φ m) x)) {U : Submodule k ↥S} (hU : U ≠ ⊤) : ∃ χ, ¬⨅ m, Module.End.maxGenEigenspace (LinearMap.restrict (φ m) ⋯) (χ m) ≤ U ∧ ∃ x ∈... -- L13
-theorem exists_eigenvector_of_functional'.{u_1, u_2, u_3} {k : Type u_1} {W : Type u_2} {ι : Sort u_3} [Field k] [IsAlgClosed k] [AddCommGroup W] [_root_.Module k W] (φ : ι → Module.End k W) {S : Submodule k W} [Module.Finite k (SubmoduleElem S)] (hS : ∀ (m : ι), ∀ x ∈ S, (φ m) x ∈ S) (c : ∀ (m n : ι), ∀ x ∈ S, (φ m) ((φ n) x) = (φ n) ((φ m) x)) {η : ι → k} (l : W →ₗ[k] k) (h0 : ¬S ≤ l.ker) (h : ∀ (m : ι) (x : W), l ((φ m) x) = η m * l x) : ∃ x ∈ S, x ≠ 0 ∧ ∀ (... -- L14
--- ... (+1 additional declarations in src/Lib/General/LinearAlgebra/CommonEigenvectors.lean)
+-- ... (+4 additional declarations in src/Lib/General/LinearAlgebra/CommonEigenvectors.lean)
 ```
 
 ### `Lib.General.LinearAlgebra.ExpSurjective` (`src/Lib/General/LinearAlgebra/ExpSurjective.lean`)
 - **Imports (2):** `Lib.DiscreteSeries.Haar.HaarMass`, `Lib.General.Analysis.HolomorphicIntegral`
-- **Declarations:** `39` theorems/lemmas, `1` definitions/inductives (`45` reachable kernel constants)
+- **Declarations:** `43` theorems/lemmas, `1` definitions/inductives (`49` reachable kernel constants)
 ```lean
 def diagTorusK {n : Type} [Fintype n] {ε : n → ℤˣ} (t : n → Circle) : ↥(maxCompactU ε) -- L50
 theorem neg_sum_abs_le_and_le_sum_abs {n : Type} [Fintype n] (w : n → ℤ) (i : n) : -∑ j, |w j| ≤ w i ∧ w i ≤ ∑ j, |w j| -- L7
@@ -2551,22 +2580,22 @@ theorem conj_weightMinors {n : Type} [Fintype n] {w : n → ℤ} {x : Matrix n n
 theorem weightMinors_neg {n : Type} [Fintype n] {x : Matrix n n ℂ} (hx : x.det ≠ 0) (w : n → ℤ) : weightMinors (-w) x = weightMinors w x⁻¹ -- L11
 theorem weightMinors_eq_det_zpow_mul_prod {n : Type} [Fintype n] {w : n → ℤ} {x : Matrix n n ℂ} (hx : x.det ≠ 0) (a b : ℤ) (h : ∀ (i : n), a ≤ w i ∧ w i ≤ b) : weightMinors w x = x.det ^ a * ∏ t ∈ Finset.Ioc a b, principalMinor x fun x ↦ t ≤ w x -- L12
 theorem analyticAt_weightMinors {n : Type} [Fintype n] {w : n → ℤ} {x : Matrix n n ℂ} (hx : x.det ≠ 0) : AnalyticAt ℂ (weightMinors w) x -- L13
--- ... (+33 additional declarations in src/Lib/General/LinearAlgebra/ExpSurjective.lean)
+-- ... (+37 additional declarations in src/Lib/General/LinearAlgebra/ExpSurjective.lean)
 ```
 
 ### `Lib.General.LinearAlgebra.ExtendColumns` (`src/Lib/General/LinearAlgebra/ExtendColumns.lean`)
 - **Imports (1):** `Lib.General.Groups.ValuationPair`
-- **Declarations:** `8` theorems/lemmas, `37` definitions/inductives (`48` reachable kernel constants)
+- **Declarations:** `9` theorems/lemmas, `37` definitions/inductives (`51` reachable kernel constants)
 ```lean
-def Shape.fintypeIndex (self : Shape) : Fintype self.κ -- L4
-def Shape.κ (self : Shape) : Type -- L4
 def Shape.k₀ (self : Shape) : self.κ -- L4
+def Shape.fintypeIndex (self : Shape) : Fintype self.κ -- L4
 def Shape.ϱ (self : Shape) : ℕ -- L4
+def Shape.κ (self : Shape) : Type -- L4
 theorem kroneckerPi_mul.{u_1, u_2} {R : Type u_1} [CommRing R] {S : Type u_2} [Fintype S] {a b c : S → Type} (A : (s : S) → Matrix (a s) (b s) R) [(s : S) → Fintype (b s)] (B : (s : S) → Matrix (b s) (c s) R) : (kroneckerPi fun s ↦ A s * B s) = kroneckerPi A * kroneckerPi B -- L8
 theorem kroneckerPi_one.{u_1, u_2} {R : Type u_1} [CommRing R] {S : Type u_2} [Fintype S] {a : S → Type} : (kroneckerPi fun x ↦ 1) = 1 -- L9
+theorem kroneckerPi_map.{u_1, u_2, u_3} {R : Type u_1} [CommRing R] {S : Type u_2} [Fintype S] {a b : S → Type} (A : (s : S) → Matrix (a s) (b s) R) {R' : Type u_3} [CommRing R'] (φ : R →+* R') : (kroneckerPi fun x ↦ (A x).map ⇑φ) = (kroneckerPi A).map ⇑φ -- L10
 theorem norm_wave (c : ℂ) : ‖wave c‖ = 1 -- L12
-theorem mem_agreeWithOneOn.{u_1, u_2} {R : Type u_1} [CommRing R] {n : Type u_2} [Fintype n] {r : n → n → Prop} {h : ∀ (i k j : n), r i j → r i k ∨ r k j} {x : GL n R} : x ∈ agreeWithOneOn r R h ↔ ∀ (a b : n), r a b → ↑x a b = 1 a b -- L35
--- ... (+37 additional declarations in src/Lib/General/LinearAlgebra/ExtendColumns.lean)
+-- ... (+38 additional declarations in src/Lib/General/LinearAlgebra/ExtendColumns.lean)
 ```
 
 ### `Lib.General.LinearAlgebra.FramedCoefficient` (`src/Lib/General/LinearAlgebra/FramedCoefficient.lean`)
@@ -2601,7 +2630,7 @@ theorem star_dot_self_eq_norm_sq.{u_1} {ι : Type u_1} [Fintype ι] (x : ι → 
 
 ### `Lib.General.LinearAlgebra.HuaIntegral` (`src/Lib/General/LinearAlgebra/HuaIntegral.lean`)
 - **Imports (2):** `Lib.General.Groups.ValuationPair`, `Lib.General.LinearAlgebra.HaarUnique`
-- **Declarations:** `23` theorems/lemmas, `11` definitions/inductives (`40` reachable kernel constants)
+- **Declarations:** `23` theorems/lemmas, `11` definitions/inductives (`41` reachable kernel constants)
 ```lean
 def realHeis.{u_1} {ι : Type u_1} [Fintype ι] (ε : ι → ℤˣ) : Heisenberg (ι → ℂ) -- L6
 def realVac.{u_1} {ι : Type u_1} [Fintype ι] (x : ι → ℂ) : ℂ -- L10
@@ -2616,7 +2645,7 @@ theorem HasGaussianIntegral.pi {V : Type} [MeasureTheory.MeasureSpace V] {q : V 
 
 ### `Lib.General.LinearAlgebra.PartialDerivComm` (`src/Lib/General/LinearAlgebra/PartialDerivComm.lean`)
 - **Imports (1):** `Lib.General.LinearAlgebra.Base`
-- **Declarations:** `19` theorems/lemmas, `8` definitions/inductives (`31` reachable kernel constants)
+- **Declarations:** `20` theorems/lemmas, `8` definitions/inductives (`32` reachable kernel constants)
 ```lean
 def HasLargeSplit {X : Type} (N : (X →₀ ℕ) → NNReal) (k : ℕ) (D : X →₀ ℕ) (r : ℝ) : Prop -- L12
 def rightRegular.{u_1, u_2, u_3} (A : Type u_1) (G : Type u_2) (W : Type u_3) [Group G] [CommSemiring A] [AddCommMonoid W] [_root_.Module A W] : Representation A G (G → W) -- L15
@@ -2626,12 +2655,12 @@ theorem exists_adjugate_of_charpoly_mem.{u_1, u_2, u_3, u_4} {B : Type u_1} {A :
 theorem amitsur_charpoly_mem_of_span.{u_1, u_2, u_3, u_4} {B : Type u_1} {A : Type u_3} {n : Type u_4} {Λ : Type u_2} [CommRing B] [CommRing A] [Fintype n] [Algebra B A] [Ring Λ] [Algebra B Λ] (ρ : Λ →ₐ[B] Matrix n n A) (hρ : Submodule.span B {s | ∀ (k : ℕ), (ρ s).charpoly.coeff k ∈ (algebraMap B A).range} = ⊤) (w : Λ) (k : ℕ) : (ρ w).charpoly.coeff k ∈ (algebraMap B A).range -- L5
 theorem charpoly_smul_coeff.{u_1, u_2} {A : Type u_2} {n : Type u_1} [CommRing A] [Fintype n] (a : A) (M : Matrix n n A) (k : ℕ) : (a • M).charpoly.coeff k = a ^ (Fintype.card n - k) * M.charpoly.coeff k -- L6
 theorem herm_represents_one.{u_4} {m : Type u_4} [Fintype m] {β : Matrix m m ℂ} (h : β.IsHermitian) (S : Submodule ℂ (m → ℂ)) (n : ¬∀ v ∈ S, star v ⬝ᵥ β.mulVec v ≤ 0) : ∃ v ∈ S, star v ⬝ᵥ β.mulVec v = 1 -- L11
--- ... (+19 additional declarations in src/Lib/General/LinearAlgebra/PartialDerivComm.lean)
+-- ... (+20 additional declarations in src/Lib/General/LinearAlgebra/PartialDerivComm.lean)
 ```
 
 ### `Lib.General.LinearAlgebra.PartnerAlgebra` (`src/Lib/General/LinearAlgebra/PartnerAlgebra.lean`)
 - **Imports (2):** `Lib.Adelic.Witt.SpaceOperations`, `Lib.General.Topology.LocalDefs`
-- **Declarations:** `16` theorems/lemmas, `4` definitions/inductives (`25` reachable kernel constants)
+- **Declarations:** `17` theorems/lemmas, `4` definitions/inductives (`26` reachable kernel constants)
 ```lean
 def invLastRows {R a b n : Type} [CommRing R] [Fintype n] (e : b ⊕ a ≃ n) (k : GL n R) : Matrix a n R -- L6
 def firstCols {R a b n : Type} [CommRing R] [Fintype n] (e : b ⊕ a ≃ n) (k : GL n R) : Matrix n b R -- L7
@@ -2641,7 +2670,7 @@ theorem IsPartner.supp_left {R a b n : Type} [CommRing R] [Fintype n] {O : Subri
 theorem IsPartner.apply_eq {R a b n : Type} [CommRing R] [Fintype n] {O : Subring R} {e : b ⊕ a ≃ n} {χ : MulChar R ℂ} {Φ : Matrix a n R → ℂ} {Ψ : Matrix n b R → ℂ} (self : IsPartner O e χ Φ Ψ) (k : GL n R) : k ∈ intGL n O → Φ (invLastRows e k) = χ (↑k).det * Ψ (firstCols e k) -- L8
 theorem IsPartner.supp_right {R a b n : Type} [CommRing R] [Fintype n] {O : Subring R} {e : b ⊕ a ≃ n} {χ : MulChar R ℂ} {Φ : Matrix a n R → ℂ} {Ψ : Matrix n b R → ℂ} (self : IsPartner O e χ Φ Ψ) (y : Matrix n b R) : Ψ y ≠ 0 → ∃ k ∈ intGL n O, y = firstCols e k -- L8
 theorem invFirstRows_mul_firstCols {R a b n : Type} [CommRing R] [Fintype n] (e : b ⊕ a ≃ n) (k : GL n R) : invFirstRows e k * firstCols e k = 1 -- L14
--- ... (+12 additional declarations in src/Lib/General/LinearAlgebra/PartnerAlgebra.lean)
+-- ... (+13 additional declarations in src/Lib/General/LinearAlgebra/PartnerAlgebra.lean)
 ```
 
 ### `Lib.General.LinearAlgebra.SmoothMatrices` (`src/Lib/General/LinearAlgebra/SmoothMatrices.lean`)
@@ -2668,15 +2697,15 @@ theorem norm_mulVec_le.{u_1, u_2, u_3} {K : Type u_1} {l : Type u_2} {m : Type u
 
 ### `Lib.General.LinearAlgebra.ValuedMatrix` (`src/Lib/General/LinearAlgebra/ValuedMatrix.lean`)
 - **Imports (1):** `Lib.General.Groups.ValuationPair`
-- **Declarations:** `12` theorems/lemmas, `0` definitions/inductives (`16` reachable kernel constants)
+- **Declarations:** `13` theorems/lemmas, `0` definitions/inductives (`17` reachable kernel constants)
 ```lean
 theorem star_aeval.{u_1, u_2} {R : Type u_2} [CommRing R] {A : Type u_1} [StarRing R] [Ring A] [StarRing A] [Algebra R A] [StarModule R A] (x : A) (q : Polynomial R) : star ((Polynomial.aeval x) q) = (Polynomial.aeval (star x)) (Polynomial.map (starRingEnd R) q) -- L4
 theorem map_aeval_matrix.{u_1, u_2, u_3} {R : Type u_2} {S : Type u_3} {n : Type u_1} [CommRing R] [CommRing S] [Fintype n] (ψ : R →+* S) (Y : Matrix n n R) (z : Polynomial R) : ((Polynomial.aeval Y) z).map ⇑ψ = (Polynomial.aeval (Y.map ⇑ψ)) (Polynomial.map ψ z) -- L5
 theorem twistedNorm_map_eq_prod.{u_1} {S : Type u_1} [CommRing S] {σ : S →+* S} (p : ℕ) (z : Polynomial S) : twistedNorm (Polynomial.map σ) p z = ∏ i ∈ Finset.range p, Polynomial.map (σ ^ i) z -- L6
 theorem aeval_semiconj.{u_1, u_2, u_3} {R : Type u_2} {n : Type u_3} {m : Type u_1} [CommRing R] [Fintype n] [Fintype m] {c : Matrix m n R} {x : Matrix n n R} {y : Matrix m m R} (h : c * x = y * c) (q : Polynomial R) : c * (Polynomial.aeval x) q = (Polynomial.aeval y) q * c -- L7
+theorem commute_conjTranspose_aeval.{u_1, u_2} {R : Type u_1} {n : Type u_2} [CommRing R] [Fintype n] [StarRing R] (x : Matrix n n R) [IsStarNormal x] {w z : Polynomial R} : Commute ((Polynomial.aeval x) w).conjTranspose ((Polynomial.aeval x) z) -- L8
 theorem charpoly_dvd_charpoly_aeval_comp.{u_1, u_2} {R : Type u_1} {n : Type u_2} [CommRing R] [Fintype n] {Y : Matrix n n R} (q : Polynomial R) : Y.charpoly ∣ ((Polynomial.aeval Y) q).charpoly.comp q -- L9
-theorem isUnit_aeval_iff_isCoprime.{u_1, u_2} {R : Type u_1} {n : Type u_2} [CommRing R] [Fintype n] {Y : Matrix n n R} {z : Polynomial R} : IsUnit ((Polynomial.aeval Y) z) ↔ IsCoprime Y.charpoly z -- L10
--- ... (+6 additional declarations in src/Lib/General/LinearAlgebra/ValuedMatrix.lean)
+-- ... (+7 additional declarations in src/Lib/General/LinearAlgebra/ValuedMatrix.lean)
 ```
 
 ### `Lib.General.Measure.HaarModulus` (`src/Lib/General/Measure/HaarModulus.lean`)
@@ -2709,14 +2738,17 @@ theorem setIntegral_eq_finsum.{u_1, u_2} {V : Type u_2} {X : Type u_1} [AddCommG
 
 ### `Lib.General.NumberTheory.Embeddings` (`src/Lib/General/NumberTheory/Embeddings.lean`)
 - **Imports (1):** `Lib.Adelic.Adeles.CoprimeValuation`
-- **Declarations:** `1` theorems/lemmas, `0` definitions/inductives (`1` reachable kernel constants)
+- **Declarations:** `4` theorems/lemmas, `0` definitions/inductives (`4` reachable kernel constants)
 ```lean
+theorem s11_d2.{u_1} {E : Type u_1} [Field E] [NumberField.IsTotallyComplex E] (σ : E →+* ℂ) : NumberField.ComplexEmbedding.conjugate σ ≠ σ -- L4
+theorem prod_embeddings_eq_prod_pairs.{u_1, u_2} {E : Type u_1} [Field E] [NumberField.IsTotallyComplex E] [NumberField E] [PlaceEmbedding E] {M : Type u_2} [CommMonoid M] (F : (E →+* ℂ) → M) : ∏ σ, F σ = ∏ v, F (Φ v) * F (NumberField.ComplexEmbedding.conjugate (Φ v)) -- L5
 theorem sum_embeddings_eq_sum_pairs.{u_1, u_2} {E : Type u_1} [Field E] [NumberField.IsTotallyComplex E] [NumberField E] [PlaceEmbedding E] {M : Type u_2} [AddCommMonoid M] (F : (E →+* ℂ) → M) : ∑ σ, F σ = ∑ v, (F (Φ v) + F (NumberField.ComplexEmbedding.conjugate (Φ v))) -- L5
+theorem s11_p6.{u_1} {E : Type u_1} [Field E] (P : Polynomial E) (σ : E →+* ℂ) : (Polynomial.map (NumberField.ComplexEmbedding.conjugate σ) P).roots = Multiset.map star (Polynomial.map σ P).roots -- L7
 ```
 
 ### `Lib.General.NumberTheory.FundamentalDomains` (`src/Lib/General/NumberTheory/FundamentalDomains.lean`)
 - **Imports (1):** `Lib.Shimura.Uniformisation.PeriodLattice`
-- **Declarations:** `3` theorems/lemmas, `0` definitions/inductives (`5` reachable kernel constants)
+- **Declarations:** `3` theorems/lemmas, `0` definitions/inductives (`12` reachable kernel constants)
 ```lean
 theorem exists_fundamental_domain_classLattice {E n : Type} [Field E] [CMType E] [Fintype n] (t : RealVectors E n) (ht : IsUnit t) (m : GL n (𝔸f E)) : ∃ F, MeasurableSet F ∧ MeasureTheory.volume.real F = (∏ w, ‖∏ j, t j w‖ ^ 2) / genIndex (↑m).det / ↑(volÔ E) ^ Fintype.card n ∧ ∀ (x : RealVectors E n), ∃! l, ↑l + x ∈ F -- L4
 theorem Filling.existsUnique_mul_mem_box.{u_1, u_2, u_3} {G : Type u_1} {ι : Type u_2} [Group G] [Fintype ι] {V : ι → AddGrpCat} (deg : ι → ℕ) (c : G → (i : ι) → ↑(V i)) (inj : Function.Injective c) (Γ : Subgroup G) (L : (x : ι) → AddSubmonoid ↑(V x)) (F : (i : ι) → Set ↑(V i)) (hF : ∀ (i : ι) (v : ↑(V i)), ∃! l, ↑l + v ∈ F i) (hL' : ∀ (i : ι), ∀ l ∈ L i, ∃ γ, c (↑γ) i = l ∧ ∀ (j : ι), j ≠ i → deg j ≤ deg i → c (↑γ) j = c 1 j) (hL : ∀ (γ : ↥Γ) (i : ι), (∀ (j : ... -- L18
@@ -2733,7 +2765,7 @@ theorem mem_O_locProd {E : Type} [Field E] [NumberField E] {P : Finset (FinPlace
 
 ### `Lib.General.NumberTheory.QuadFieldSplitting` (`src/Lib/General/NumberTheory/QuadFieldSplitting.lean`)
 - **Imports (2):** `Lib.General.Analysis.ZpowSum`, `Lib.General.NumberTheory.Embeddings`
-- **Declarations:** `28` theorems/lemmas, `13` definitions/inductives (`54` reachable kernel constants)
+- **Declarations:** `30` theorems/lemmas, `13` definitions/inductives (`57` reachable kernel constants)
 ```lean
 def chiK (d : ℕ) [Fact (Nat.Prime d)] : DirichletCharacter ℤ d -- L7
 def quadTwist {N : ℕ} (χ : DirichletCharacter ℂ N) (d : ℕ) [Fact (Nat.Prime d)] : DirichletCharacter ℂ (N * d) -- L9
@@ -2743,28 +2775,29 @@ theorem chiK_eq_legendreSym (d : ℕ) [Fact (Nat.Prime d)] (n : ℕ) : (chiK d) 
 theorem PrimeSevenModEight.mod_eight {d : ℕ} [self : PrimeSevenModEight d] : d % 8 = 7 -- L14
 theorem PrimeSevenModEight.toFact {d : ℕ} [self : PrimeSevenModEight d] : Fact (Nat.Prime d) -- L14
 theorem totient_mul_totient_le_finrank (d n : ℕ) [NeZero n] {M : Type} [Field M] [CharZero M] {x y : M} [NeZero d] [NumberField M] (c : n.Coprime d) (hx : IsPrimitiveRoot x n) (hy : IsPrimitiveRoot y d) : d.totient * n.totient ≤ Module.finrank ℚ M -- L17
--- ... (+33 additional declarations in src/Lib/General/NumberTheory/QuadFieldSplitting.lean)
+-- ... (+35 additional declarations in src/Lib/General/NumberTheory/QuadFieldSplitting.lean)
 ```
 
 ### `Lib.General.NumberTheory.UpsilonValues` (`src/Lib/General/NumberTheory/UpsilonValues.lean`)
 - **Imports (2):** `Lib.Adelic.Unitary.CongruenceLevel`, `Lib.ClassField.HeckeCharacter.CharacterDefs`
-- **Declarations:** `14` theorems/lemmas, `8` definitions/inductives (`26` reachable kernel constants)
+- **Declarations:** `16` theorems/lemmas, `8` definitions/inductives (`29` reachable kernel constants)
 ```lean
 inductive SplittingChar.{u_1} (E : Type u_1) [Field E] [CMType E] : Type u_1 -- L5
 def SplittingChar.υ.{u_1} {E : Type u_1} {inst✝ : Field E} {inst✝¹ : CMType E} [self : SplittingChar E] : HeckeChar E -- L6
-def WeilData.toSplittingChar.{u_1} {E : Type u_1} {inst✝ : Field E} {inst✝¹ : CMType E} [self : WeilData E] : SplittingChar E -- L9
 inductive WeilData.{u_1} (E : Type u_1) [Field E] [CMType E] : Type u_1 -- L9
+def WeilData.toSplittingChar.{u_1} {E : Type u_1} {inst✝ : Field E} {inst✝¹ : CMType E} [self : WeilData E] : SplittingChar E -- L9
 theorem SplittingChar.υ_unit.{u_1} {E : Type u_1} {inst✝ : Field E} {inst✝¹ : CMType E} [self : SplittingChar E] (x : (𝔸 E)ˣ) : (Units.map (MonoidHom.snd (NumberField.InfinitePlace E → ℂ) (𝔸f E))) x ∈ (Ô E).units → ↑(↑SplittingChar.υ x) = ∏ w, (↑x).1 w / ↑‖(↑x).1 w‖ -- L7
 theorem SplittingChar.υ_star.{u_1} {E : Type u_1} {inst✝ : Field E} {inst✝¹ : CMType E} [self : SplittingChar E] (x : (𝔸 E)ˣ) : ↑SplittingChar.υ (star x) = (↑SplittingChar.υ x)⁻¹ -- L8
 theorem WeilData.toStablyUnram.{u_1} {E : Type u_1} {inst✝ : Field E} {inst✝¹ : CMType E} [self : WeilData E] : StablyUnram E -- L9
 theorem WeilData.star_j.{u_1} {E : Type u_1} {inst✝ : Field E} {inst✝¹ : CMType E} [self : WeilData E] : star WeilData.j = -WeilData.j -- L11
--- ... (+14 additional declarations in src/Lib/General/NumberTheory/UpsilonValues.lean)
+-- ... (+16 additional declarations in src/Lib/General/NumberTheory/UpsilonValues.lean)
 ```
 
 ### `Lib.General.NumberTheory.ZeroSymmetry` (`src/Lib/General/NumberTheory/ZeroSymmetry.lean`)
 - **Imports (1):** `Lib.General.Analysis.OstrowskiTaussky`
-- **Declarations:** `5` theorems/lemmas, `0` definitions/inductives (`5` reachable kernel constants)
+- **Declarations:** `6` theorems/lemmas, `0` definitions/inductives (`6` reachable kernel constants)
 ```lean
+theorem exists_procyclic_generator.{u_1} {ℓ : ℕ} {Γ : Type u_1} [Fact (Nat.Prime ℓ)] [Group Γ] [TopologicalSpace Γ] [CompactSpace Γ] [ContinuousMul Γ] (κ : Γ →* ℤ_[ℓ]ˣ) (hκ : Continuous ⇑κ) (h₂ : ∀ (g : Γ), 4 ∣ ↑(κ g) - 1) : ∃ γ, ∀ S ≥ κ.ker, S.IsOpen → γ ∈ S → ∀ (g : Γ), g ∈ S -- L5
 theorem classNumber_le.{u_1} (F : Type u_1) [Field F] [NumberField F] : NumberField.classNumber F ≤ (2 ^ Module.finrank ℚ F * (NumberField.discr F).natAbs) ^ (Module.finrank ℚ F + 1) -- L21
 theorem sum_eq_add_sum_units.{u_1} {N : ℕ} [Fact (Nat.Prime N)] {V : Type u_1} [AddCommMonoid V] (f : ZMod N → V) : ∑ c, f c = f 0 + ∑ c, f ↑c -- L30
 theorem prod_euler_factor_ne_zero {N : ℕ} (χ : DirichletCharacter ℂ N) {M : ℕ} {s : ℂ} (h0 : s.re ≠ 0) : ∏ p ∈ M.primeFactors, (1 - χ ↑p * ↑p ^ (-s)) ≠ 0 -- L35
@@ -2774,7 +2807,7 @@ theorem LFunction_one_sub_eq_zero {N : ℕ} [NeZero N] (χ : DirichletCharacter 
 
 ### `Lib.General.Topology.LocalDefs` (`src/Lib/General/Topology/LocalDefs.lean`)
 - **Imports (2):** `Lib.Adelic.Witt.FrameAction`, `Lib.Weil.GaussSum.LocalHomUnit`
-- **Declarations:** `18` theorems/lemmas, `15` definitions/inductives (`38` reachable kernel constants)
+- **Declarations:** `18` theorems/lemmas, `15` definitions/inductives (`40` reachable kernel constants)
 ```lean
 def schwartzBruhat.{u_1} {X : Type u_1} [TopologicalSpace X] (s : Set X) : Submodule ℂ (X → ℂ) -- L4
 def SemilocalField.toTopologicalSpace.{u_1} {F : Type u_1} [self : SemilocalField F] : TopologicalSpace F -- L18
@@ -2791,7 +2824,7 @@ theorem SemilocalField.toIsTopologicalRing.{u_1} {F : Type u_1} [self : Semiloca
 
 ### `Lib.LocalGL.Green.CuspidalAtScalars` (`src/Lib/LocalGL/Green/CuspidalAtScalars.lean`)
 - **Imports (2):** `Lib.General.Combinatorics.Average`, `Lib.General.LinearAlgebra.ValuedMatrix`
-- **Declarations:** `74` theorems/lemmas, `36` definitions/inductives (`151` reachable kernel constants)
+- **Declarations:** `79` theorems/lemmas, `36` definitions/inductives (`161` reachable kernel constants)
 ```lean
 def virtualChars.{u_1, u_2} (S : Type u_1) [CommSemiring S] [Algebra S ℂ] (G : Type u_2) [Group G] : Subalgebra S (G → ℂ) -- L9
 def IsCentralProj.{u_1} {H : Type u_1} [Group H] (e : MonoidAlgebra ℂ H) : Prop -- L38
@@ -2801,26 +2834,26 @@ theorem IsChar.mul.{u_1} {G : Type u_1} [Group G] {χ ψ : G → ℂ} : IsChar �
 theorem isChar_monoidHom.{u_1} {G : Type u_1} [Group G] (l : G →* ℂ) : IsChar ⇑l -- L7
 theorem isChar_of_mem_virtualChars.{u_1} {G : Type u_1} [Group G] {f : G → ℂ} (h : f ∈ virtualChars ℕ G) : IsChar f -- L10
 theorem IsChar.comp.{u_1, u_2} {G : Type u_2} [Group G] {χ : G → ℂ} (h : IsChar χ) {H : Type u_1} [Group H] (p : H →* G) : IsChar (χ ∘ ⇑p) -- L15
--- ... (+102 additional declarations in src/Lib/LocalGL/Green/CuspidalAtScalars.lean)
+-- ... (+107 additional declarations in src/Lib/LocalGL/Green/CuspidalAtScalars.lean)
 ```
 
 ### `Lib.LocalGL.Green.GreenTau` (`src/Lib/LocalGL/Green/GreenTau.lean`)
 - **Imports (1):** `Lib.LocalGL.Green.CuspidalAtScalars`
-- **Declarations:** `12` theorems/lemmas, `1` definitions/inductives (`16` reachable kernel constants)
+- **Declarations:** `14` theorems/lemmas, `1` definitions/inductives (`20` reachable kernel constants)
 ```lean
 def charName.{u_1, u_2} {k : Type u_1} {K : Type u_2} [Field k] [Finite k] [Field K] [Algebra k K] (T : MulChar K ℂ) [IsFaithfulMulChar K T] : MulChar k ℂ ≃* kˣ -- L16
+theorem thetaChar_apply_pow.{u_2} {K : Type u_2} [Field K] (T : MulChar K ℂ) {Q : ℕ} {x z : K} (hQ : 2 ≤ Q) (hx : x ^ (Q - 1) = 1) {m a N : ℕ} (hN : N ≠ 0) (hm : N = (Q - 1) * m) (h : T z = Complex.exp (2 * ↑Real.pi * Complex.I / ↑N) ^ a) : (thetaChar T Q x) (z ^ m) = (T ^ a) x -- L9
 theorem r4.{u_2} {K : Type u_2} [Field K] (T : MulChar K ℂ) {Q : ℕ} {x y z : K} (hQ : 2 ≤ Q) (hx : x ^ (Q - 1) = 1) : y ^ (Q - 1) = 1 → z ^ (Q - 1) = 1 → (thetaChar T Q (x * y)) z = (thetaChar T Q x) z * (thetaChar T Q y) z -- L13
 theorem s11_j8.{u_2} {K : Type u_2} [Field K] (T : MulChar K ℂ) {Q : ℕ} {x y z : K} (hQ : 2 ≤ Q) (hx : x ^ (Q - 1) = 1) {m r a : ℕ} (h : 2 ≤ m) (e : m = Q ^ r) (o : x ^ a = y) : z ^ (m - 1) = 1 → (thetaChar T m y) z = (thetaChar T Q x) (z ^ ∑ i ∈ Finset.range r, Q ^ i) ^ a -- L14
 theorem thetaChar_charName.{u_1, u_2} {k : Type u_1} {K : Type u_2} [Field k] [Finite k] [Field K] [Algebra k K] (T : MulChar K ℂ) [IsFaithfulMulChar K T] (χ : MulChar k ℂ) (y : k) : (thetaChar T (Nat.card k) ((algebraMap k K) ↑((charName T) χ))) ((algebraMap k K) y) = χ y -- L22
 theorem charName_pow_eq_one.{u_1, u_2} {k : Type u_1} {K : Type u_2} [Field k] [Finite k] [Field K] [Algebra k K] {T : MulChar K ℂ} [IsFaithfulMulChar K T] {χ : MulChar k ℂ} {M : ℕ} (h : χ ^ M = 1) : ↑((charName T) χ) ^ M = 1 -- L23
 theorem y0.{u_1, u_2, u_3} {k : Type u_1} {K : Type u_2} [Field k] [Finite k] [Field K] [Algebra k K] (η : K → ℂ) {L : Type u_3} [Field L] [Finite L] [Algebra k L] (φ : L →ₐ[k] K) (B : Hall k) : Hall.q0 (Module.finrank k L) (Hall.greenCuspidal k η) B.mulMu = finMean fun z ↦ (starRingEnd ℂ) (η (φ ↑z)) * B (simClassOf (LinearMap.mulLeft k ↑z)) -- L25
-theorem gt_v2.{u_1, u_2} {k : Type u_2} {K : Type u_1} [Field k] [Finite k] [Field K] [Algebra k K] {P : Polynomial k} (T : MulChar K ℂ) (hP : Irreducible P) (hm : P.Monic) : (labelChar T) P = greenTau T P -- L50
--- ... (+6 additional declarations in src/Lib/LocalGL/Green/GreenTau.lean)
+-- ... (+8 additional declarations in src/Lib/LocalGL/Green/GreenTau.lean)
 ```
 
 ### `Lib.LocalGL.Green.LabelIdempotents` (`src/Lib/LocalGL/Green/LabelIdempotents.lean`)
 - **Imports (2):** `Lib.Adelic.Witt.SpaceOperations`, `Lib.LocalGL.Green.GreenTau`
-- **Declarations:** `47` theorems/lemmas, `10` definitions/inductives (`75` reachable kernel constants)
+- **Declarations:** `47` theorems/lemmas, `10` definitions/inductives (`78` reachable kernel constants)
 ```lean
 def DescendsOnCoset.{u_1, u_2, u_3} {E : Type u_1} {Γ : Type u_2} {G : Type u_3} [Group E] [Group Γ] (π : E →* Γ) (σ : Γ) (j : G → E) (h : E → ℂ) (f : G → ℂ) : Prop -- L43
 inductive Q0.{u_1, u_2, u_3} {E : Type u_1} {Γ : Type u_2} {G : Type u_3} [Group E] [Group Γ] [Group G] (π : E →* Γ) (σ : Γ) (j : G →* E) (r : G → E) : Prop -- L46
@@ -2835,15 +2868,15 @@ theorem labelChar_degree_bounds.{u_1, u_2, u_3} {k : Type u_1} {n : Type u_2} (K
 
 ### `Lib.LocalGL.Iwahori.ExponentOfLabel` (`src/Lib/LocalGL/Iwahori/ExponentOfLabel.lean`)
 - **Imports (2):** `Lib.LocalGL.Green.LabelIdempotents`, `Lib.LocalGL.Iwahori.SortedExponents`
-- **Declarations:** `7` theorems/lemmas, `0` definitions/inductives (`10` reachable kernel constants)
+- **Declarations:** `8` theorems/lemmas, `0` definitions/inductives (`11` reachable kernel constants)
 ```lean
 theorem sum_evalGL_prod_eq_zero_iff.{u_1, u_2, u_3, u_4} {k : Type u_2} {n : Type u_3} {V : Type u_4} {ι : Type u_1} [Field k] [Finite k] [Fintype n] [AddCommGroup V] [_root_.Module ℂ V] [LinearOrder ι] (b : n → ι) [Fintype ι] {F : ι → Hall k} (hF : ∀ (a : ι), Lift ℕ (F a) (F a)) (A : GL n k → Module.End ℂ V) {v : V} (h : ∀ (g x : GL n k), (A g) ((A x) v) = (A (g * x)) v) : ∑ᶠ (g : GL n k), star ((∏ a, Hall.rankPart (Fintype.card { i // b i = a }) (F a)).evalGL... -- L6
 theorem evalGL_detChar.{u_1, u_2} {k : Type u_1} {n : Type u_2} [Field k] [Fintype n] (χ : MulChar k ℂ) (g : GL n k) : (detChar χ).evalGL g = χ (↑g).det -- L18
 theorem b1.{u_1, u_2, u_3, u_4} {k : Type u_1} {k' : Type u_3} {n : Type u_2} {K : Type u_4} {r : ℕ} [Field k] [Field k'] [Algebra k k'] [Finite k] [Finite k'] [Fintype n] [Field K] [Algebra k K] [Algebra k' K] (T : MulChar K ℂ) [IsFaithfulMulChar K T] (σ : Gal(k'/k)) {c : Polynomial k'} (hc : IsLabel r c) (g : GL n k') : ((labelChar T) c).evalGL ((Matrix.GeneralLinearGroup.map ↑σ) g) = ((labelChar T) (Polynomial.map (↑σ) c)).evalGL g -- L61
 theorem lift_detChar.{u_1, u_3, u_4} {k : Type u_1} {k' : Type u_3} {K : Type u_4} [Field k] [Field k'] [Algebra k k'] [Finite k] [Finite k'] [Field K] [Algebra k K] [Algebra k' K] [IsScalarTower k k' K] (T : MulChar K ℂ) [IsFaithfulMulChar K T] {χ : MulChar k ℂ} {χ' : MulChar k' ℂ} (h : ↑((charName T) χ') = (algebraMap k k') ↑((charName T) χ)) : Lift ℕ (detChar χ) (detChar χ') -- L73
+theorem fixed_eq_range_iff_ne_one.{u_1, u_3} {k : Type u_1} [Field k] {L : Type u_3} [Field L] [Algebra k L] (hp : Nat.Prime (Module.finrank k L)) {σ : Gal(L/k)} : HasFixedField k σ ↔ σ ≠ 1 -- L81
 theorem DescendsTo.r0.{u_1, u_2, u_3} {k : Type u_1} {k' : Type u_3} {n : Type u_2} [Field k] [Field k'] [Algebra k k'] [Finite k] [Finite k'] [Fintype n] (hp : Nat.Prime (Module.finrank k k')) {F G : Hall k} {Φ Ψ : GalSemidirect k k' n → ℂ} (v : IsClassFunction Φ) (w : IsClassFunction Ψ) (l : DescendsTo Φ F) (m : DescendsTo Ψ G) : have N := ↑(Nat.card Gal(k'/k)); N * classInner Φ Ψ = classInner (Φ ∘ ⇑SemidirectProduct.inl) (Ψ ∘ ⇑SemidirectProduct.inl) + (N - 1... -- L82
-theorem shintani_lift_labelChar.{u_1, u_3, u_4} {k : Type u_1} {k' : Type u_3} {K : Type u_4} {r : ℕ} [Field k] [Field k'] [Algebra k k'] [Finite k] [Finite k'] [Field K] [Algebra k K] [Algebra k' K] [IsScalarTower k k' K] (hp : Nat.Prime (Module.finrank k k')) (T : MulChar K ℂ) [IsFaithfulMulChar K T] {c : Polynomial k} (hc : IsLabel r c) : Lift ℕ ((labelChar T) c) ((labelChar T) (Polynomial.map (algebraMap k k') c)) -- L88
--- ... (+1 additional declarations in src/Lib/LocalGL/Iwahori/ExponentOfLabel.lean)
+-- ... (+2 additional declarations in src/Lib/LocalGL/Iwahori/ExponentOfLabel.lean)
 ```
 
 ### `Lib.LocalGL.Iwahori.HeckeCounts` (`src/Lib/LocalGL/Iwahori/HeckeCounts.lean`)
@@ -2863,22 +2896,22 @@ theorem s11_k6.{u_1, u_2} {E : Type u_2} {V : Type u_1} [Field E] [NumberField E
 
 ### `Lib.LocalGL.Iwahori.SortedExponents` (`src/Lib/LocalGL/Iwahori/SortedExponents.lean`)
 - **Imports (1):** `Lib.Shimura.IntegralModel.NeatLevel`
-- **Declarations:** `20` theorems/lemmas, `4` definitions/inductives (`43` reachable kernel constants)
+- **Declarations:** `22` theorems/lemmas, `5` definitions/inductives (`48` reachable kernel constants)
 ```lean
 def s08_r8.{u_1} {G : Type u_1} [Group G] : Representation ℂ G (G → ℂ) -- L10
 def IsOperatorOf.{u_1, u_2} {G : Type u_1} {W : Type u_2} [Group G] [AddCommGroup W] [_root_.Module ℂ W] (π : Representation ℂ G W) (K : Subgroup G) (T : Module.End ℂ (SubmoduleElem (levelSpace π K))) (f : G → ℂ) : Prop -- L11
 def cyclicSpan.{u_1, u_2} {G : Type u_1} {V : Type u_2} [Group G] [AddCommGroup V] [_root_.Module ℂ V] (ρ : Representation ℂ G V) (y : V) : Submodule ℂ V -- L18
-def iwahoriDoubleCoset.{u_1} {F : Type u_1} {N : ℕ} [Field F] [Valued F (WithZero (Multiplicative ℤ))] (t : Fin N → Fˣ) : Set (GL (Fin N) F) -- L31
+def smoothVectorRep.{u_1, u_2} {G : Type u_1} {V : Type u_2} [Group G] [AddCommGroup V] [_root_.Module ℂ V] (ρ : Representation ℂ G V) [TopologicalSpace G] [IsTopologicalGroup G] : Representation ℂ G ↥{ carrier := {x | ∀ᶠ (g : G) in nhds 1, (ρ g) x = x}, add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ } -- L19
 theorem coeff_heckePoly {R : Type} [CommRing R] (q N : ℕ) (t : ℕ → R) (j : ℕ) : (heckePoly q N t).coeff j = ↑(if j ≤ N then (-1) ^ (N - j) * ↑q ^ (N - j).choose 2 else 0) * t (N - j) -- L5
 theorem HasHeckePolyAt.isMonicOfDegree {E n M : Type} [Field E] [CMType E] [Fintype n] {f : Gf E n → M → ℂ} (hf : f ≠ 0) {w : FinPlace E} {hw : star w ≠ w} {P : Polynomial ℂ} : HasHeckePolyAt f w hw P → P.IsMonicOfDegree (Fintype.card n) -- L7
 theorem r9.{u_1} {G : Type u_1} [Group G] {K : Subgroup G} {k g : G} : k ∈ K → (↑K).indicator 1 (k * g) = (↑K).indicator 1 g -- L13
 theorem IsOperatorOf.t3.{u_1, u_2, u_3} {G : Type u_2} {G' : Type u_1} {W : Type u_3} [Group G] [Group G'] [AddCommGroup W] [_root_.Module ℂ W] {π : Representation ℂ G W} {K : Subgroup G} {J : Subgroup G'} {f : G → ℂ} {F : G' → ℂ} {T : Module.End ℂ (SubmoduleElem (levelSpace π K))} {φ : G → ℂ} {a : G' →* G} {s : ∀ x ∈ levelSpace π K, (heckeFun (MonoidHom.comp π a) J F) x ∈ levelSpace π K} (hF : HasFiniteCosets J F) (e : φ = (heckeFun (MonoidHom.comp s08_r8 a) J... -- L14
--- ... (+16 additional declarations in src/Lib/LocalGL/Iwahori/SortedExponents.lean)
+-- ... (+19 additional declarations in src/Lib/LocalGL/Iwahori/SortedExponents.lean)
 ```
 
 ### `Lib.LocalGL.TaylorWiles.AuxPlaceOperators` (`src/Lib/LocalGL/TaylorWiles/AuxPlaceOperators.lean`)
 - **Imports (1):** `Lib.LocalGL.TaylorWiles.HeckeAlgebra`
-- **Declarations:** `6` theorems/lemmas, `3` definitions/inductives (`12` reachable kernel constants)
+- **Declarations:** `6` theorems/lemmas, `3` definitions/inductives (`14` reachable kernel constants)
 ```lean
 def BaseLevel.s11_x4 {ℓ : ℕ} {E : Type} [Field E] [CMType E] {n : Type} [Fintype n] {J : Type} {ν : ℕ} [Algebra E Ω] (Q : TaylorWilesPlaces E J (ℓ ^ ν)) : ((j : J) → GL (Fin (Fintype.card n)) (ResField (Q.w j))) ≃* ((j : J) → GL n (ResField (Q.w j))) -- L7
 def BaseLevel.localOps {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E : Type} [Field E] [CMType E] {n : Type} [Fintype n] {V : Space E n 1} {κ : Weight E} {J : Type} {ν c : ℕ} (D : BaseLevel V κ c) [Algebra E Ω] (Q : TaylorWilesPlaces E J (ℓ ^ ν)) (j : J) : Subalgebra EllAdicIntegers ↥(BaseLevel.integralEnd Q.w) -- L8
@@ -2893,7 +2926,7 @@ theorem BaseLevel.exists_localOps_aeval_hecke {ℓ : ℕ} [ThePrime ℓ] [PadicI
 
 ### `Lib.LocalGL.TaylorWiles.HeckeAlgebra` (`src/Lib/LocalGL/TaylorWiles/HeckeAlgebra.lean`)
 - **Imports (1):** `Lib.Adelic.CuspForms.BaseLevel`
-- **Declarations:** `6` theorems/lemmas, `4` definitions/inductives (`18` reachable kernel constants)
+- **Declarations:** `6` theorems/lemmas, `4` definitions/inductives (`19` reachable kernel constants)
 ```lean
 def BaseLevel.diagOp {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E : Type} [Field E] [CMType E] {n : Type} [Fintype n] {V : Space E n 1} {κ : Weight E} {c : ℕ} {D : BaseLevel V κ c} {J : Type} {L : J → FinPlace E} (t : ↑(BaseLevel.Eigensystem L) → PadicAlgCl ℓ) : Module.End ℂ (SubmoduleElem (V.forms κ)) -- L15
 def BaseLevel.systemAction {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E : Type} [Field E] [CMType E] {n : Type} [Fintype n] {V : Space E n 1} {κ : Weight E} {c : ℕ} {D : BaseLevel V κ c} {J : Type} [Finite J] {L : J → FinPlace E} : (↑(BaseLevel.Eigensystem L) → PadicAlgCl ℓ) →ₐ[EllAdicIntegers] BaseLevel.FormEnd L -- L23
@@ -2908,10 +2941,11 @@ theorem BaseLevel.formsOfLevel_le_of_eigensystem {E : Type} [Field E] [CMType E]
 
 ### `Lib.LocalGL.TraceFormula.ChangingSigns` (`src/Lib/LocalGL/TraceFormula/ChangingSigns.lean`)
 - **Imports (3):** `Lib.ClassField.Global.CMNorms`, `Lib.GaloisRep.BaseChange.BaseChangePlaces`, `Lib.Shimura.IntegralModel.NeatLevel`
-- **Declarations:** `5` theorems/lemmas, `2` definitions/inductives (`11` reachable kernel constants)
+- **Declarations:** `6` theorems/lemmas, `2` definitions/inductives (`16` reachable kernel constants)
 ```lean
 def IsEllipticSimilitude {E n : Type} [Field E] [Fintype n] [CMType E] (ν : ℚ) (y : GL n E) (β : Matrix n n E) : Prop -- L31
 def HasSignType {E n : Type} [Field E] [Fintype n] [CMType E] (ε : NumberField.InfinitePlace E → n → ℤˣ) (ν : ℚ) (y : GL n E) (F : Set (Matrix n n (𝔸f E))) (x : GL n (𝔸f E)) : Prop -- L32
+theorem finite_isSignedFrame_classes {E n : Type} [Field E] [CMBase E] [Fintype n] {V : Subgroup (GL n (𝔸f E))} (hV : V.IsOpen) : (DoubleCoset.mk toFinGL.range (GU E n ⊓ V) '' {x | ∃ ℓ, IsSignedFrame x ℓ}).Finite -- L5
 theorem roots_eq_map_numberedRoots {E n : Type} [Field E] [Fintype n] {y : GL n E} (h : (↑y).charpoly.Separable) (t : E →+* ℂ) : (Polynomial.map t (↑y).charpoly).roots = Multiset.map (⇑(numberedRoots t (↑y).charpoly)) Finset.univ.val -- L26
 theorem isRoot_numberedRoots {E n : Type} [Field E] [Fintype n] {y : GL n E} (h : (↑y).charpoly.Separable) (t : E →+* ℂ) (i : n) : (↑((Matrix.GeneralLinearGroup.map t) y)).charpoly.IsRoot ((numberedRoots t (↑y).charpoly) i) -- L28
 theorem eval_interpolate_univ_node {n : Type} [Fintype n] (r : n ↪ ℂ) (f : n → ℂ) (i : n) : Polynomial.eval (r i) ((Lagrange.interpolate Finset.univ ⇑r) f) = f i -- L30
@@ -2938,115 +2972,117 @@ theorem Space.orbitalIntegral_unfold {E n : Type} [Field E] [CMType E] [Fintype 
 
 ### `Lib.PadicComparison.Crystalline.PeriodLifting` (`src/Lib/PadicComparison/Crystalline/PeriodLifting.lean`)
 - **Imports (2):** `Lib.Cohomology.ProperBaseChange.ValuativeDensity`, `Lib.PadicHodge.PeriodRings.BdR`
-- **Declarations:** `35` theorems/lemmas, `17` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `37` theorems/lemmas, `17` definitions/inductives (`74` reachable kernel constants)
 ```lean
-abbrev IsDerivedComplete -- L8
-abbrev ModShortExact (a:S) (q:moduleCoeff Φ ⟶ G) -- L33
-abbrev IsBijOnCompletion (p:ℕ) (j:X→ₗ[W] E) -- L44
-def algCompletion.of : 𝟭 _ ⟶ algCompletion S p -- L66
-lemma IsDerivedComplete.of_isAdicComplete (_:IsAdicComplete (span {π}) X):IsDerivedComplete π X -- L9
-lemma IsDerivedComplete.exists_eq_of_approx (hD:IsDerivedComplete π X) (hF:IsDerivedComplete π E) (f:E→ₗ[W] X) (g:F→ X) (h:∀ x,∃ n y,g x=f n + π•g y) x:∃ n,f n=g x -- L10
-lemma IsDerivedComplete.pi {ι} (h:IsDerivedComplete π X):IsDerivedComplete π (ι→ X) -- L11
-lemma IsDerivedComplete.of_retract (hF:IsDerivedComplete π E) m (a:E→ₗ[W] X) (b:X→ₗ[W] E) (h:∀ x,a (b x) = π ^ m•x):IsDerivedComplete π X -- L13
--- ... (+44 additional declarations in src/Lib/PadicComparison/Crystalline/PeriodLifting.lean)
+def IsDerivedComplete.{u_1, u_5} {W : Type u_5} [CommRing W] (π : W) (X : Type u_1) [AddCommGroup X] [_root_.Module W X] : Prop -- L8
+def ModShortExact {C : Type 1} [CategoryTheory.Category.{0, 1} C] {S : Type} [CommRing S] {G : AbFunctor C} {Φ : CategoryTheory.Functor C (ModuleCat S)} (a : S) (q : moduleCoeff Φ ⟶ G) : Prop -- L33
+def IsBijOnCompletion.{u_1, u_2, u_5} {W : Type u_5} [CommRing W] {X : Type u_1} {E : Type u_2} [AddCommGroup X] [_root_.Module W X] [AddCommGroup E] [_root_.Module W E] (p : ℕ) (j : X →ₗ[W] E) : Prop -- L44
+def algCompletion.of (S : Type) [CommRing S] (p : ℕ) : CategoryTheory.Functor.id (CommAlg S) ⟶ algCompletion S p -- L66
+theorem IsDerivedComplete.of_isAdicComplete.{u_1, u_5} {W : Type u_5} [CommRing W] {π : W} {X : Type u_1} [AddCommGroup X] [_root_.Module W X] : IsAdicComplete (Ideal.span {π}) X → IsDerivedComplete π X -- L9
+theorem IsDerivedComplete.exists_eq_of_approx.{u_1, u_2, u_4, u_5} {W : Type u_5} [CommRing W] {π : W} {X : Type u_1} {E : Type u_2} {F : Type u_4} [AddCommGroup X] [_root_.Module W X] [AddCommGroup E] [_root_.Module W E] (hD : IsDerivedComplete π X) (hF : IsDerivedComplete π E) (f : E →ₗ[W] X) (g : F → X) (h : ∀ (x : F), ∃ n y, g x = f n + π • g y) (x : F) : ∃ n, f n = g x -- L10
+theorem IsDerivedComplete.pi.{u_1, u_5, u_6} {W : Type u_6} [CommRing W] {π : W} {X : Type u_1} [AddCommGroup X] [_root_.Module W X] {ι : Type u_5} (h : IsDerivedComplete π X) : IsDerivedComplete π (ι → X) -- L11
+theorem IsDerivedComplete.of_retract.{u_1, u_2, u_5} {W : Type u_5} [CommRing W] {π : W} {X : Type u_1} {E : Type u_2} [AddCommGroup X] [_root_.Module W X] [AddCommGroup E] [_root_.Module W E] (hF : IsDerivedComplete π E) (m : ℕ) (a : E →ₗ[W] X) (b : X →ₗ[W] E) (h : ∀ (x : X), a (b x) = π ^ m • x) : IsDerivedComplete π X -- L13
+-- ... (+46 additional declarations in src/Lib/PadicComparison/Crystalline/PeriodLifting.lean)
 ```
 
 ### `Lib.PadicComparison.Descent.AlmostAcyclic` (`src/Lib/PadicComparison/Descent/AlmostAcyclic.lean`)
 - **Imports (3):** `Lib.Cohomology.Etale.RelativeChains`, `Lib.General.Geometry.OpenSubfunctors`, `Lib.PadicComparison.Crystalline.PeriodLifting`
-- **Declarations:** `19` theorems/lemmas, `5` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `20` theorems/lemmas, `5` definitions/inductives (`44` reachable kernel constants)
 ```lean
-def tensorPush -- L132
-abbrev relFreeAbOfHom -- L149
-def perfectAlmostCoeff : PerfectAlg S ⥤ ModuleCat S -- L163
-def perfectAlgAlong : PerfectAlg b.1 -- L230
-lemma exists_cell_over {B} [CommRing.{0} B] {m} (_ : IsPrime m) (h : IsSMulRegular B p) (hp : ↑p ∈ m) : ∃ W, ∃ (_ : CommRing W) (_ : IsCell p W) (y : B →+* W), ∀ z ∈ m, ¬IsUnit (y z) -- L10
-lemma FP.isClosedClass : @IsClosedClass C _ FP -- L53
-lemma isAffinelyCovered_reprBy B : IsAffinelyCovered ι (reprBy B) -- L56
-lemma IsAffinelyCovered.devissage_bijective {M N f} (h : @Devissage C _ M N f) (rp : ∀ c, AllBijective (f (freeAb.obj (reprBy c)))) (k : IsAffinelyCovered ι Y) : AllBijective (f (freeAb.obj (ι ⋙ Y))) -- L60
--- ... (+16 additional declarations in src/Lib/PadicComparison/Descent/AlmostAcyclic.lean)
+def tensorPush {S M M' : Type} [CommRing S] [AddCommGroup M] [AddCommGroup M'] [_root_.Module S M] [_root_.Module S M'] {C : Type 1} [CategoryTheory.Category.{0, 1} C] {K : AbFunctor C} {n : ℕ} {Φ : CategoryTheory.Functor C (ModuleCat S)} : (M →ₗ[S] M') →+ H K (moduleCoeff (Φ.comp (tensorWith S M))) n →+ H K (moduleCoeff (Φ.comp (tensorWith S M'))) n -- L132
+def relFreeAbOfHom {p : ℕ} [ThePrime p] {S : Type} [CommRing S] {b d : PerfectAlg S} (φ : b ⟶ d) : CategoryTheory.Functor (PerfectAlg S) Ab -- L149
+def perfectAlmostCoeff {p : ℕ} [ThePrime p] {S : Type} [CommRing S] (N : Type) [AddCommGroup N] [_root_.Module OFlat N] [Algebra OFlat S] : CategoryTheory.Functor (PerfectAlg S) (ModuleCat S) -- L163
+def perfectAlgAlong {p : ℕ} [ThePrime p] {S : Type} [CommRing S] {b d : PerfectAlg S} (φ : b ⟶ d) : PerfectAlg ↑b.obj -- L230
+theorem exists_cell_over {p : ℕ} {B : Type} [CommRing B] {m : Ideal B} : m.IsPrime → ∀ (h : IsSMulRegular B p) (hp : ↑p ∈ m), ∃ W x, ∃ (_ : IsCell p W), ∃ y, ∀ z ∈ m, ¬IsUnit (y z) -- L10
+theorem exists_padicTest_cover {p : ℕ} [ThePrime p] : HasCoveringPoints PadicTest.algFunctor -- L39
+theorem FP.isClosedClass {C : Type 1} [CategoryTheory.Category.{0, 1} C] : IsClosedClass FP -- L53
+theorem isAffinelyCovered_reprBy {C : Type 1} [CategoryTheory.Category.{0, 1} C] {A : Type} [CommRing A] {ι : CategoryTheory.Functor C (CommAlg A)} (B : CommAlg A) : IsAffinelyCovered ι (reprBy B) -- L56
+-- ... (+17 additional declarations in src/Lib/PadicComparison/Descent/AlmostAcyclic.lean)
 ```
 
 ### `Lib.PadicComparison.Duality.IntegrationOverLine` (`src/Lib/PadicComparison/Duality/IntegrationOverLine.lean`)
 - **Imports (1):** `Lib.Cohomology.ProjectiveLine.LineChernClass`
-- **Declarations:** `13` theorems/lemmas, `12` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `17` theorems/lemmas, `21` definitions/inductives (`49` reachable kernel constants)
 ```lean
-def projLinePow.component {ι} (q : (ringOf g ⋙ projLinePow ι).sections) (i : ι) : (projLineAlong g).sections -- L7
-def topPoints:Subfunctor X -- L9
-def atSection:relFreeAb (I.whisker (sectionLift g q)).topLocus ⟶ g ⋙ relFreeAb I.topPoints -- L10
-def zerosEquiv -- L11
-lemma exists_move_kernel (K:TorsionCoeff g) (hQ:∀ c m,m.IsMaximal→ ∃ d f,RingHom.ker ((ringOf g).map (f:c ⟶ d)).hom=m) (t:(_→ (projLineAlong g).sections)→ (g ⋙ X).sections) (h:∀ {r r'} c,(∀ j,(r j).1 c=(r' j).1 c)→ (t r).1 c=(t r').1 c):∀ q q' (δ : TotalH _ K.F),∃ δ',∀ C' [Category C'] (φ : C' ⥤ C) (Θ : Theory (φ ⋙ g)) T w,mapThenComp (restrictAlong φ) T δ = pullbackAlong (φ.whiskerLeft (I.atSection (t q))) w→ map... -- L14
-lemma map_restrictAlong_restrictAlong:map (restrictAlong ψ) (map (restrictAlong φ) x)=map (restrictAlong (ψ ⋙ φ)) x -- L37
-lemma lineBasis_naturality T i (x:TotalH S _):mapThenComp _ (M'.lineBasis i).toTotalH (mapThenComp (restrictAlong φ) T x)=mapThenComp (restrictAlong (precomp φ _)) (.map (restrictAlong (elementsProj _)) T) (mapThenComp _ (M.lineBasis i).toTotalH x) -- L39
-lemma bijective_iff_of_hasUnivPoints {Y Y'} {u:Y' ⟶ φ ⋙ Y} (k:(Comparison.of φ β).HasUnivPoints u):IsLerayHirschBasis M.lineBasis (freeAb Y)↔IsLerayHirschBasis M'.lineBasis (freeAb Y') -- L44
--- ... (+17 additional declarations in src/Lib/PadicComparison/Duality/IntegrationOverLine.lean)
+def projLinePow.component {C : Type 1} [CategoryTheory.Category.{0, 1} C] {A : Type} [CommRing A] {g : CategoryTheory.Functor C (TestOver A)} {ι : Type} (q : ↑((ringOf g).comp (projLinePow ι)).sections) (i : ι) : ↑(projLineAlong g).sections -- L7
+def IdealFamily.topPoints {A : Type} [CommRing A] {X : CategoryTheory.Functor (TestOver A) (Type 1)} (I : IdealFamily (ringOf ((elementsProj X).comp (CategoryTheory.Functor.id (TestOver A))))) : CategoryTheory.Subfunctor X -- L9
+def IdealFamily.atSection {C : Type 1} [CategoryTheory.Category.{0, 1} C] {A : Type} [CommRing A] {g : CategoryTheory.Functor C (TestOver A)} {X : CategoryTheory.Functor (TestOver A) (Type 1)} (I : IdealFamily (ringOf ((elementsProj X).comp (CategoryTheory.Functor.id (TestOver A))))) (q : ↑(g.comp X).sections) : relFreeAb (I.whisker (sectionLift g q)).topLocus ⟶ g.comp (relFreeAb I.topPoints) -- L10
+def IdealFamily.zerosEquiv {C : Type 1} [CategoryTheory.Category.{0, 1} C] {ℓ : ℕ} {A : Type} [CommRing A] [InvertsPrime A ℓ] {g : CategoryTheory.Functor C (TestOver A)} (Θ : Theory g) {X : CategoryTheory.Functor (TestOver A) (Type 1)} (I : IdealFamily (ringOf ((elementsProj X).comp (CategoryTheory.Functor.id (TestOver A))))) (q : ↑(g.comp X).sections) : TotalH ((sectionLift g q).comp (IdealFamily.zerosCoeff (locConstAlong ((elementsProj X).comp (CategoryTh... -- L11
+theorem IdealFamily.exists_move_kernel {C : Type 1} [CategoryTheory.Category.{0, 1} C] {ℓ : ℕ} {A : Type} [CommRing A] [InvertsPrime A ℓ] {g : CategoryTheory.Functor C (TestOver A)} {d : ℕ} {X : CategoryTheory.Functor (TestOver A) (Type 1)} (I : IdealFamily (ringOf ((elementsProj X).comp (CategoryTheory.Functor.id (TestOver A))))) (K : TorsionCoeff g) (hQ : ∀ (c : C) (m : Ideal ↑((ringOf g).obj c)), m.IsMaximal → ∃ d f, RingHom.ker (CommRingCat.Hom.hom ((ringOf... -- L14
+theorem map_restrictAlong_restrictAlong {C C' D : Type 1} [CategoryTheory.Category.{0, 1} C] [CategoryTheory.Category.{0, 1} C'] [CategoryTheory.Category.{0, 1} D] {S F : AbFunctor C} (φ : CategoryTheory.Functor C' C) (ψ : CategoryTheory.Functor D C') (x : TotalH S F) : (TotalH.map (restrictAlong ψ)) ((TotalH.map (restrictAlong φ)) x) = (TotalH.map (restrictAlong (ψ.comp φ))) x -- L37
+theorem lineBasis_naturality {C C' : Type 1} [CategoryTheory.Category.{0, 1} C] [CategoryTheory.Category.{0, 1} C'] {ℓ : ℕ} {A : Type} [CommRing A] [InvertsPrime A ℓ] {g : CategoryTheory.Functor C (TestOver A)} {M : TorsionCoeff g} {S : AbFunctor C} {φ : CategoryTheory.Functor C' C} {M' : TorsionCoeff (φ.comp g)} (T : TotalH ((restrictAlong φ).obj M.F) M'.F) (i : Bool) (x : TotalH S M.F) : (TotalH.mapThenComp (restrictAlong (elementsProj (projLineAlong (φ.comp ... -- L39
+theorem TorsionCoeff.HasLineFormula.bijective_iff_of_hasUnivPoints {C C' : Type 1} [CategoryTheory.Category.{0, 1} C] [CategoryTheory.Category.{0, 1} C'] {ℓ : ℕ} {A : Type} [CommRing A] [InvertsPrime A ℓ] {g : CategoryTheory.Functor C (TestOver A)} {M : TorsionCoeff g} {φ : CategoryTheory.Functor C' C} {M' : TorsionCoeff (φ.comp g)} (β : φ.comp M.F ⟶ M'.F) {Y : CategoryTheory.Functor C (Type 1)} {Y' : CategoryTheory.Functor C' (Type 1)} {u : Y' ⟶ φ.comp Y} (k :... -- L44
+-- ... (+30 additional declarations in src/Lib/PadicComparison/Duality/IntegrationOverLine.lean)
 ```
 
 ### `Lib.PadicComparison.HodgeTate.GaloisTwist` (`src/Lib/PadicComparison/HodgeTate/GaloisTwist.lean`)
 - **Imports (1):** `Lib.PadicComparison.HodgeTate.HodgeTatePairs`
-- **Declarations:** `13` theorems/lemmas, `9` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `13` theorems/lemmas, `9` definitions/inductives (`31` reachable kernel constants)
 ```lean
-abbrev PairH N -- L8
-noncomputable def hodgeTateMap (h:ℕ):HodgeH N q→ₗ[k] PairH N -- L9
-noncomputable def PairH.map:PairH N→ₗ[k] PairH N' -- L12
-noncomputable def restrictToPairs:H (genericOver ⋙ N) genericCoeff n→ₗ[k] PairH N -- L13
-lemma restrictToPairs_map x:restrictToPairs (.map _ (genericOver.whiskerLeft α) n x) = .map α (restrictToPairs x) -- L15
-lemma hodgeTateMap_map:hodgeTateMap h (.map α x) = .map α (hodgeTateMap h x) -- L18
-lemma hodgeTateMap_scale t (x:HodgeH N q):hodgeTateMap h (.scale t x) = t^h•hodgeTateMap h x -- L20
-lemma HodgeTatePair.contractionPow_cup l (x:H M _ a) (y:TotalH L _):comp (.cup x.toTotalH y) (pullbackAlong wedgePairing (contractionPow l))=∑ h∈range (l+1),l.choose h•(-1:k)^((a+h)*(l - h))•cross (comp y (contractionPow (l - h))) (comp x.toTotalH (contractionPow h)) -- L31
+def PairH {p : ℕ} {k : Type} [Field k] [EmbeddedInQpBar p k] (N : CategoryTheory.Functor (CommAlg k) AddCommGrpCat) : Type 2 -- L8
+def hodgeTateMap {p : ℕ} {k : Type} [Field k] [EmbeddedInQpBar p k] {N : AbFunctor (CommAlg k)} {q : ℕ} (h : ℕ) : HodgeH N q →ₗ[k] PairH N -- L9
+def PairH.map {p : ℕ} {k : Type} [Field k] [EmbeddedInQpBar p k] {N N' : AbFunctor (CommAlg k)} (α : N' ⟶ N) : PairH N →ₗ[k] PairH N' -- L12
+def restrictToPairs {p : ℕ} {k : Type} [Field k] [EmbeddedInQpBar p k] {N : AbFunctor (CommAlg k)} {n : ℕ} : H (genericOver.comp N) genericCoeff n →ₗ[k] PairH N -- L13
+theorem restrictToPairs_map {p : ℕ} {k : Type} [Field k] [EmbeddedInQpBar p k] {N N' : AbFunctor (CommAlg k)} (α : N' ⟶ N) {n : ℕ} (x : H (genericOver.comp N) genericCoeff n) : restrictToPairs ((H.map genericCoeff (genericOver.whiskerLeft α) n) x) = (PairH.map α) (restrictToPairs x) -- L15
+theorem hodgeTateMap_map {p : ℕ} {k : Type} [Field k] [EmbeddedInQpBar p k] {N N' : AbFunctor (CommAlg k)} {q h : ℕ} (α : N' ⟶ N) (x : HodgeH N q) : (hodgeTateMap h) ((HodgeH.map α) x) = (PairH.map α) ((hodgeTateMap h) x) -- L18
+theorem hodgeTateMap_scale {p : ℕ} {k : Type} [Field k] [EmbeddedInQpBar p k] {N : AbFunctor (CommAlg k)} {q h : ℕ} (t : k) (x : HodgeH N q) : (hodgeTateMap h) ((HodgeH.scale t) x) = t ^ h • (hodgeTateMap h) x -- L20
+theorem HodgeTatePair.contractionPow_cup {p : ℕ} {k : Type} [Field k] [EmbeddedInQpBar p k] {a : ℕ} {M L : AbFunctor HodgeTatePair} [HasFlatValues M] (l : ℕ) (x : H M HodgeTatePair.formCoeff a) (y : TotalH L HodgeTatePair.formCoeff) : (TotalH.comp ((CategoryTheory.Abelian.Ext.toTotalH x).cup y)) ((TotalH.pullbackAlong HodgeTatePair.wedgePairing) (HodgeTatePair.contractionPow l)) = ∑ h ∈ Finset.range (l + 1), l.choose h • (-1) ^ ((a + h) * (l - h)) • (HodgeTateP... -- L31
 -- ... (+14 additional declarations in src/Lib/PadicComparison/HodgeTate/GaloisTwist.lean)
 ```
 
 ### `Lib.PadicComparison.HodgeTate.HodgeTatePairs` (`src/Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean`)
 - **Imports (2):** `Lib.Cohomology.Duality.Contraction`, `Lib.PadicComparison.Crystalline.PeriodLifting`
-- **Declarations:** `16` theorems/lemmas, `31` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `19` theorems/lemmas, `35` definitions/inductives (`68` reachable kernel constants)
 ```lean
-class EmbeddedInQpBar (p : outParam ℕ) (k : outParam Type) [Field k] extends ThePrime p, Algebra k (PadicAlgCl p), CharZero k -- L7
-def structMap -- L13
-def thetaGeneric : Localization.Away (p : WittVector p c.TiltRing) →+* c.GenericRing -- L16
-abbrev Thickening -- L19
-lemma structMap_coe x : c.structMap x.1 = algebraMap _ _ (c.structureMap x) -- L14
-lemma thetaGeneric_algebraMap_ainf a : c.thetaGeneric (algebraMap _ _ a) = c.structMap (theta a) -- L17
-lemma thetaGeneric_mu : c.thetaGeneric (algebraMap _ _ mu) = 0 -- L18
-lemma thetaGeneric_spec : Surjective c.thickeningProj ∧ ker c.thetaGeneric = span {algebraMap _ _ xi} -- L22
--- ... (+39 additional declarations in src/Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean)
+def EmbeddedInQpBar.toAlgebra {p : outParam ℕ} {k : outParam Type} {inst✝ : Field k} [self : EmbeddedInQpBar p k] : Algebra k (PadicAlgCl p) -- L7
+inductive EmbeddedInQpBar (p : outParam ℕ) (k : outParam Type) [Field k] : Type -- L7
+def PadicTest.algebraGenericRing {p : ℕ} [ThePrime p] (c : PadicTest) : Algebra ℂ_[p] c.GenericRing -- L12
+def PadicTest.structMap {p : ℕ} [ThePrime p] (c : PadicTest) : ℂ_[p] →+* c.GenericRing -- L13
+theorem EmbeddedInQpBar.toThePrime {p : outParam ℕ} {k : outParam Type} {inst✝ : Field k} [self : EmbeddedInQpBar p k] : ThePrime p -- L7
+theorem EmbeddedInQpBar.toCharZero {p : outParam ℕ} {k : outParam Type} {inst✝ : Field k} [self : EmbeddedInQpBar p k] : CharZero k -- L7
+theorem PadicTest.structMap_coe {p : ℕ} [ThePrime p] (c : PadicTest) (x : OC) : c.structMap ↑x = (algebraMap ((i : c.Index) → c.Cell i) c.GenericRing) (c.structureMap x) -- L14
+theorem PadicTest.thetaGeneric_algebraMap_ainf {p : ℕ} [ThePrime p] (c : PadicTest) (a : Ainf) : c.thetaGeneric ((algebraMap Ainf (Localization.Away ↑p)) a) = c.structMap ↑(theta a) -- L17
+-- ... (+46 additional declarations in src/Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean)
 ```
 
 ### `Lib.PadicComparison.HodgeTate.HodgeTateVectors` (`src/Lib/PadicComparison/HodgeTate/HodgeTateVectors.lean`)
 - **Imports (4):** `Lib.Cohomology.SmoothBaseChange.SmoothBaseChange`, `Lib.PadicComparison.HodgeTate.GaloisTwist`, `Lib.PadicHodge.Crystalline.RegularityFrobenius`, `Lib.Shimura.AbelianScheme.Specialisation`
-- **Declarations:** `30` theorems/lemmas, `14` definitions/inductives (`1` reachable kernel constants)
+- **Declarations:** `33` theorems/lemmas, `15` definitions/inductives (`75` reachable kernel constants)
 ```lean
-abbrev crysPeriodCoeff:AbFunctor (CrysTest Amax) -- L11
-class CrysPeriodAlgebra extends Algebra Ainf Amax,IsPeriodRingPair p Amax Bcris -- L12
-def ocToAmaxModPd [h:CrysPeriodAlgebra]:OC→+* _ ⧸ pdIdeal Amax -- L15
-def crysThickening:PadicTest ⥤ CrysTest Amax -- L63
-lemma ocToAmaxModPd_untilt [h:CrysPeriodAlgebra] t:ocToAmaxModPd t.untilt=h.algebraMap (teichmuller p t) -- L17
-lemma exists_crysPeriodAlgebra {N} {y:OC} (hy : ↑p∣y^N):∃ h:CrysPeriodAlgebra,IsScalarTower ℤ_[p] Ainf Amax∧(∀ (m:FrobGal) a,m•h.algebraMap a=h.algebraMap (m•a))∧ocToAmaxModPd y=0 -- L18
-lemma exists_etale_lift B [CommRing B] [Algebra D B] [e:Etale D B] (s:Surjective (algebraMap C D)):∃ T:CommAlg C,Etale C T∧Nonempty (D⊗[C] T≃ₐ[D] B) -- L35
-lemma perfectRing_of_etale [Etale C D] [k:PerfectRing C p] (h:(p:C)=0):PerfectRing D p -- L49
--- ... (+36 additional declarations in src/Lib/PadicComparison/HodgeTate/HodgeTateVectors.lean)
+def crysPeriodCoeff {p : ℕ} [ThePrime p] : AbFunctor (CrysTest Amax) -- L11
+def CrysPeriodAlgebra.toAlgebra {p : ℕ} {inst✝ : ThePrime p} [self : CrysPeriodAlgebra] : Algebra Ainf Amax -- L12
+inductive CrysPeriodAlgebra {p : ℕ} [ThePrime p] : Type -- L12
+def ocToAmaxModPd {p : ℕ} [ThePrime p] [h : CrysPeriodAlgebra] : OC →+* Amax ⧸ pdIdeal Amax -- L15
+theorem CrysPeriodAlgebra.toIsPeriodRingPair {p : ℕ} {inst✝ : ThePrime p} [self : CrysPeriodAlgebra] : IsPeriodRingPair p Amax Bcris -- L12
+theorem CrysPeriodAlgebra.p_cube_dvd_mu {p : ℕ} {inst✝ : ThePrime p} [self : CrysPeriodAlgebra] : ↑p ^ 3 ∣ (algebraMap Ainf Amax) mu -- L13
+theorem CrysPeriodAlgebra.isUnit_mu {p : ℕ} {inst✝ : ThePrime p} [self : CrysPeriodAlgebra] : IsUnit ((Algebra.ofId Amax Bcris) ((algebraMap Ainf Amax) mu)) -- L14
+theorem ocToAmaxModPd_untilt {p : ℕ} [ThePrime p] [h : CrysPeriodAlgebra] (t : OFlat) : ocToAmaxModPd (PreTilt.untilt t) = (Ideal.Quotient.mk (pdIdeal Amax)) ((algebraMap Ainf Amax) ((WittVector.teichmuller p) t)) -- L17
+-- ... (+40 additional declarations in src/Lib/PadicComparison/HodgeTate/HodgeTateVectors.lean)
 ```
 
 ### `Lib.PadicComparison.Primitive.TiltedTheory` (`src/Lib/PadicComparison/Primitive/TiltedTheory.lean`)
 - **Imports (2):** `Lib.PadicComparison.Descent.AlmostAcyclic`, `Lib.PadicComparison.HodgeTate.HodgeTatePairs`
-- **Declarations:** `0` theorems/lemmas, `4` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `0` theorems/lemmas, `4` definitions/inductives (`7` reachable kernel constants)
 ```lean
-def locConstToTilt:genericTest ⋙ testIncl ⋙ locConstAlg ⟶ tilt ⋙ restrictAlg _ _ -- L7
-abbrev oFlatLocConst -- L12
-def primitiveMap:genericTest ⋙ oFlatLocConst ⟶ tilt -- L13
-def tiltTheory (ac:IsAcyclicOnPerfect (moduleCoeff (tensorCoeff M))) : Theory (genericTestOver Ω) -- L16
+def locConstToTilt {p : ℕ} [ThePrime p] : PadicTest.genericTest.comp (testIncl.comp locConstAlg) ⟶ PadicTest.tilt.comp (restrictAlg (ZMod p) OFlat) -- L7
+def oFlatLocConst {p : ℕ} [ThePrime p] : CategoryTheory.Functor TestRing (CommAlg OFlat) -- L12
+def primitiveMap {p : ℕ} [ThePrime p] : PadicTest.genericTest.comp oFlatLocConst ⟶ PadicTest.tilt -- L13
+def tiltTheory {p : ℕ} (Ω : Type) [CommRing Ω] [InvertsPrime Ω p] [Algebra Ω ℂ_[p]] (M : ModuleCat OFlat) (ac : IsAcyclicOnPerfect (moduleCoeff (tensorCoeff M))) : Theory (genericTestOver Ω) -- L16
 ```
 
 ## Lib.PadicHodge
 
 ### `Lib.PadicHodge.BlochKato.BlochKato` (`src/Lib/PadicHodge/BlochKato/BlochKato.lean`)
 - **Imports (1):** `Lib.PadicHodge.WachGamma.KisinModuleDefs`
-- **Declarations:** `5` theorems/lemmas, `0` definitions/inductives (`14` reachable kernel constants)
+- **Declarations:** `11` theorems/lemmas, `0` definitions/inductives (`23` reachable kernel constants)
 ```lean
-theorem rank_comap_eq_add {R T T' : Type} [CommRing R] [AddCommGroup T] [_root_.Module R T] [AddCommGroup T'] [IsDomain R] [_root_.Module R T'] {e : T →ₗ[R] T'} {N : Submodule R T'} : Module.rank R (SubmoduleElem (Submodule.comap e N)) = Module.rank R (SubmoduleElem (N ⊓ e.range)) + Module.rank R (SubmoduleElem e.ker) -- L41
-theorem crysCocycles.finrank_eq {p : ℕ} [ThePrime p] {Γ R T : Type} [Group Γ] [CommRing R] [Algebra ℤ_[p] R] [AddCommGroup T] [_root_.Module R T] [_root_.Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [𝒥 : OverGp Γ p] {ρ : Representation R Γ T} [Module.Free ℤ_[p] T] [Module.Finite ℤ_[p] T] (h : IsPotCrys ρ) {J : Multiset ℤ} (hJ : HasJumps (overZp ρ) (Algebra.ofId ℤ_[p] ℂ_[p]) J) : Module.Finite ℤ_[p] (SubmoduleElem (crysCocycles ρ)) ∧ Module.finrank ℤ_[p] (Submodule... -- L44
-theorem crysCocycles.fg {p : ℕ} [ThePrime p] {Γ R T : Type} [Group Γ] [CommRing R] [Algebra ℤ_[p] R] [AddCommGroup T] [_root_.Module R T] [_root_.Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [𝒥 : OverGp Γ p] {ρ : Representation R Γ T} [Module.Free ℤ_[p] T] [Module.Finite ℤ_[p] T] (h : IsPotCrys ρ) : Module.Finite R (SubmoduleElem (crysCocycles ρ)) -- L78
-theorem IsPotCrys.exists_coboundary_eq_smul {p : ℕ} [ThePrime p] {Γ R T : Type} [Group Γ] [CommRing R] [Algebra ℤ_[p] R] [AddCommGroup T] [_root_.Module R T] [_root_.Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [𝒥 : OverGp Γ p] {ρ : Representation R Γ T} [Module.Free ℤ_[p] T] [Module.Finite ℤ_[p] T] (h : IsPotCrys ρ) (H : ∀ (u : ℤ), jump (overZp ρ) (Algebra.ofId ℤ_[p] ℂ_[p]) u ≠ 0 → 0 < u) {c : Γ → T} (hc : c ∈ crysCocycles ρ) : ∃ t, t ≠ 0 ∧ ∃ x, (fun x_1 ↦ (ρ x_1... -- L79
-theorem crysCocycles.apply_eq_zero_of_cyclotomicGp {p : ℕ} [ThePrime p] {Γ R T : Type} [Group Γ] [CommRing R] [Algebra ℤ_[p] R] [AddCommGroup T] [_root_.Module R T] [_root_.Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [𝒥 : OverGp Γ p] {ρ : Representation R Γ T} [Module.Free ℤ_[p] T] [Module.Finite ℤ_[p] T] {a : ℕ} (h : ∀ (g : Γ) (x : T), (ρ g) x = ↑(χ g ^ (-↑a)) • x) {c : Γ → T} (hc : c ∈ crysCocycles ρ) {s : Γ} (e : ρ s = 1) (hs : a = 0 → IsWeilPair (toGp s) 0) :... -- L87
+theorem Lift.InClass.of_cyclotomic_pow {p : ℕ} [ThePrime p] {O Γ : Type} [CommRing O] [Algebra ℤ_[p] O] [Group Γ] [OverGp Γ p] {F : Filter Γ} {L : Lift.GalLattice O Γ} [Module.Finite ℤ_[p] O] (c : ℤ) (h : ∀ (g : Γ) (x : L.Carrier), (L.ρ g) x = χ g ^ c • x := by simp) : InClass F ⊥ (fun x ↦ {-c}) L -- L11
+theorem Lift.jump_tateDual {p : ℕ} [ThePrime p] {O Γ : Type} [CommRing O] [Algebra ℤ_[p] O] [Group Γ] [OverGp Γ p] {L : Lift.GalLattice O Γ} [Module.Finite ℤ_[p] O] (h : IsPotCrys L.ρ) (γ : O →ₐ[ℤ_[p]] ℂ_[p]) (u : ℤ) : jump L.tateDual.ρ γ u = jump L.ρ γ (-u - 1) -- L12
+theorem Lift.InClass.of_jointly_injective.{u_1} {p : ℕ} [ThePrime p] {O Γ : Type} [CommRing O] [Algebra ℤ_[p] O] [Group Γ] [OverGp Γ p] {F : Filter Γ} {K : Γ → Polynomial O → Prop} {U : (O →ₐ[ℤ_[p]] ℂ_[p]) → Finset ℤ} {Y : Lift.GalLattice O Γ} [Module.Finite ℤ_[p] O] [IsDomain O] {ι : Type u_1} [Fintype ι] {M : ι → Lift.GalLattice O Γ} (h : ∀ (a : ι), InClass F K U (M a)) (f : (x : ι) → Y.Carrier →ₗ[O] (M x).Carrier) (hf : ∀ (a : ι) (g : Γ) (x : Y.Carrier), (f ... -- L14
+theorem Lift.InClass.dual {p : ℕ} [ThePrime p] {O Γ : Type} [CommRing O] [Algebra ℤ_[p] O] [Group Γ] [OverGp Γ p] {F : Filter Γ} {K : Γ → Polynomial O → Prop} {U : (O →ₐ[ℤ_[p]] ℂ_[p]) → Finset ℤ} {Y : Lift.GalLattice O Γ} [Module.Finite ℤ_[p] O] (h : InClass F K U Y) : InClass F (fun x ↦ K x⁻¹) (fun x ↦ Finset.image (fun x ↦ -x - 1) (U x)) Y.tateDual -- L18
+theorem Lift.InClass.tensor {p : ℕ} [ThePrime p] {O Γ : Type} [CommRing O] [Algebra ℤ_[p] O] [Group Γ] [OverGp Γ p] {F : Filter Γ} {K : Γ → Polynomial O → Prop} {U : (O →ₐ[ℤ_[p]] ℂ_[p]) → Finset ℤ} {Y L : Lift.GalLattice O Γ} [Module.Finite ℤ_[p] O] {K' : Γ → Polynomial O → Prop} {U' : (O →ₐ[ℤ_[p]] ℂ_[p]) → Finset ℤ} (h : InClass F K U Y) (h' : InClass F K' U' L) [IsDomain O] : InClass F ⊥ (fun g ↦ Finset.image₂ (fun x1 x2 ↦ x1 + x2) (U g) (U' g)) (Y.tensor L) -- L19
+theorem Lift.exists_isKilledBy_tateDual_tensor {p : ℕ} [ThePrime p] {O Γ : Type} [CommRing O] [Algebra ℤ_[p] O] [Group Γ] [OverGp Γ p] {F : Filter Γ} {K : Γ → Polynomial O → Prop} {U : (O →ₐ[ℤ_[p]] ℂ_[p]) → Finset ℤ} {Y L : Lift.GalLattice O Γ} [Module.Finite ℤ_[p] O] {K' : Γ → Polynomial O → Prop} {U' : (O →ₐ[ℤ_[p]] ℂ_[p]) → Finset ℤ} (h : InClass F K U Y) (h' : InClass F K' U' L) [IsDomain O] {s : Γ} {q r : Polynomial ℤ_[p]} (hs : IsWeilPair (toGp s) 0) (m : ... -- L25
+-- ... (+5 additional declarations in src/Lib/PadicHodge/BlochKato/BlochKato.lean)
 ```
 
 ### `Lib.PadicHodge.Characters.LocalCharacters` (`src/Lib/PadicHodge/Characters/LocalCharacters.lean`)
@@ -3065,36 +3101,36 @@ theorem JumpsRelAt.congr {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E : Type} [F
 
 ### `Lib.PadicHodge.Comparison.CrystallineLimit` (`src/Lib/PadicHodge/Comparison/CrystallineLimit.lean`)
 - **Imports (1):** `Lib.PadicHodge.WachKisin.CrystallinePeriodMatrix`
-- **Declarations:** `7` theorems/lemmas, `2` definitions/inductives (`24` reachable kernel constants)
+- **Declarations:** `8` theorems/lemmas, `2` definitions/inductives (`25` reachable kernel constants)
 ```lean
 def groupRingHom {p : ℕ} [ThePrime p] {G : Type} [Group G] (σ : PadicRep G p) : MonoidAlgebra ℤ_[p] G →ₐ[ℤ_[p]] Matrix σ.Index σ.Index (PadicAlgCl p) -- L129
 def viaGroupRing {p : ℕ} [ThePrime p] {G Δ : Type} [Group G] [Group Δ] (w : Δ →* MonoidAlgebra ℤ_[p] G) (σ : PadicRep G p) : Representation (PadicAlgCl p) Δ (σ.Index → PadicAlgCl p) -- L130
 theorem Lift.Chart.tau_mul_z_pow_dvd {p : ℕ} [ThePrime p] {c : Lift.Chart} {n h : ℕ} {a : Ainf} (H : Lift.Chart.ainfToBPlus (tau * ↑c.z ^ n) ∣ Lift.Chart.ainfToBPlus (↑c.E ^ h * a)) : tau * ↑c.z ^ n ∣ a -- L7
+theorem Lift.Chart.frobEnd_pow_ainfToBPlus {p : ℕ} [ThePrime p] {c : Lift.Chart} (l : ℕ) (s : ↥c.S) : (frobEnd ^ l) (Lift.Chart.ainfToBPlus ↑s) = Lift.Chart.ainfToBPlus ↑((c.φ ^ l) s) -- L13
 theorem Lift.Chart.frobEnd_pow_ainfToBPlus_z {p : ℕ} [ThePrime p] {c : Lift.Chart} (l : ℕ) : (frobEnd ^ l) (Lift.Chart.ainfToBPlus ↑c.z) = Lift.Chart.ainfToBPlus ↑c.z ^ p ^ l -- L14
 theorem Lift.Chart.tau_mul_z_dvd_smul_sub {p : ℕ} [ThePrime p] {c : Lift.Chart} {t : Gp p} (hΛ : c.FixesThetaZ t) {y : BPlus} (hy : y ∈ c.bicommutant) : Lift.Chart.ainfToBPlus (tau * ↑c.z) ∣ t • y - y -- L16
 theorem Lift.Chart.radius_lemma {p : ℕ} [ThePrime p] {c : Lift.Chart} {d : Type} [Fintype d] {t : Gp p} (hΛ : c.FixesThetaZ t) (ht : t • ↑c.z = (WittVector.teichmuller p) epsTilt * ↑c.z) {Z Z' : Matrix d d BPlus} {h : ℕ} (hZ : ∀ (i j : d), Z i j ∈ c.bicommutant) (e : Z' * Z = c.E ^ h • 1) {G : Matrix d d Ainf} (hG : t • Z = Z * G.map ⇑Lift.Chart.ainfToBPlus) {l : ℕ} (hl : 3 * c.e ≤ p ^ l) (b : ℕ) : ∃ V C, (∀ (g : Gp p), Lift.FixesLambda c.f g → g • C = C) ∧ Z.m... -- L18
 theorem Lift.uniform_period_bound {p : ℕ} [ThePrime p] (Γ : Type) [Group Γ] [OverGp Γ p] (h : ℕ) : ∃ a, IsUnit ↑a ∧ ∀ {T ι : Type} [inst : AddCommGroup T] [inst_1 : _root_.Module ℤ_[p] T] [inst_2 : Fintype ι] (e : Module.Basis ι ℤ_[p] T) {ρ : Representation ℤ_[p] Γ T}, IsCrystallineUpTo h ρ → (∀ (t : T), a ⊗ₜ[ℤ_[p]] t ∈ Submodule.span Amax (fixedPeriods ρ Amax ⊤)) ∧ ∃ U U', U * U' = a • 1 ∧ ∀ (g : Γ), (((LinearMap.toMatrix e e) (ρ g)).map Algebra.cast * U.map f... -- L105
-theorem exists_finite_groupRing_quotient {p : ℕ} [ThePrime p] {G : Type} (Δ : Type) {κ : Type} [Group G] [Group Δ] [OverGp Δ p] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [Finite κ] {τ : κ → PadicRep G p} (hτ : ∀ (s : κ), Continuous ⇑(τ s).rep) : ∃ T q u, Module.Free ℤ_[p] ↑T ∧ Module.Finite ℤ_[p] ↑T ∧ Function.Surjective ⇑q ∧ (∀ (s : κ) (y : MonoidAlgebra ℤ_[p] G), (u s) (q y) = (groupRingHom (τ s)) y) ∧ (∀ (y : MonoidAlgebra ℤ_[p] G), q y = ... -- L132
--- ... (+1 additional declarations in src/Lib/PadicHodge/Comparison/CrystallineLimit.lean)
+-- ... (+2 additional declarations in src/Lib/PadicHodge/Comparison/CrystallineLimit.lean)
 ```
 
 ### `Lib.PadicHodge.Crystalline.Defs` (`src/Lib/PadicHodge/Crystalline/Defs.lean`)
 - **Imports (1):** `Lib.PadicHodge.PeriodRings.BdR`
-- **Declarations:** `3` theorems/lemmas, `23` definitions/inductives (`29` reachable kernel constants)
+- **Declarations:** `3` theorems/lemmas, `24` definitions/inductives (`32` reachable kernel constants)
 ```lean
 inductive OverGp.{u_1} (Γ : Type u_1) (p : outParam ℕ) [Fact (Nat.Prime p)] [Group Γ] : Type u_1 -- L4
 def OverGp.toGp.{u_1} {Γ : Type u_1} {p : outParam ℕ} {inst✝ : Fact (Nat.Prime p)} {inst✝¹ : Group Γ} [self : OverGp Γ p] : Γ →* Gp p -- L5
 inductive GroupOverGp (p : outParam ℕ) [Fact (Nat.Prime p)] : Type 1 -- L6
-def GroupOverGp.group {p : outParam ℕ} {inst✝ : Fact (Nat.Prime p)} [self : GroupOverGp p] : Group GroupOverGp.G -- L6
+def GroupOverGp.overGp {p : outParam ℕ} {inst✝ : Fact (Nat.Prime p)} [self : GroupOverGp p] : OverGp GroupOverGp.G p -- L6
 theorem OverGp.isOpen_range.{u_1} {Γ : Type u_1} {p : outParam ℕ} {inst✝ : Fact (Nat.Prime p)} {inst✝¹ : Group Γ} [self : OverGp Γ p] : Fact (IsOpen ↑toGp.range) -- L5
 theorem isWeilPair_zero_iff {p : ℕ} [ThePrime p] {s : Gp p} : IsWeilPair s 0 ↔ s ∈ inertiaGroup (Gp p) (intQpBar p) -- L18
 theorem eventually_nearOne_apply_eq.{u_1} {p : ℕ} [ThePrime p] (Γ : Type u_1) [Group Γ] [𝒥 : OverGp Γ p] (c : PadicAlgCl p) : ∀ᶠ (g : Γ) in nearOne Γ, (toGp g) c = c -- L21
--- ... (+19 additional declarations in src/Lib/PadicHodge/Crystalline/Defs.lean)
+-- ... (+20 additional declarations in src/Lib/PadicHodge/Crystalline/Defs.lean)
 ```
 
 ### `Lib.PadicHodge.Crystalline.GoodCriterion` (`src/Lib/PadicHodge/Crystalline/GoodCriterion.lean`)
 - **Imports (1):** `Lib.PadicHodge.Limit.LocalLimit`
-- **Declarations:** `4` theorems/lemmas, `0` definitions/inductives (`8` reachable kernel constants)
+- **Declarations:** `4` theorems/lemmas, `0` definitions/inductives (`10` reachable kernel constants)
 ```lean
 theorem IsPotCrys.isCrystalline_of_inertia_fixes.{u_1, u_2, u_3} {p : ℕ} [ThePrime p] {Γ : Type u_1} {R : Type u_2} {T : Type u_3} [Group Γ] [CommRing R] [AddCommGroup T] [_root_.Module R T] [Algebra ℤ_[p] R] [_root_.Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [𝒥 : OverGp Γ p] {ρ : Representation R Γ T} (h : IsPotCrys ρ) (hI : ∀ (s : Γ), IsWeilPair (toGp s) 0 → linearFrob ρ s 0 = 1) : IsCrystalline ρ -- L3
 theorem IsFiniteTypeAt.aeval_eq_zero_of_roots {ℓ : ℕ} {E m : Type} {A : ClosurePlace} [ThePrime ℓ] [Field E] [EmbeddedNumberField E] [Fintype m] {r : GalRep ℓ E m} (h : IsFiniteTypeAt r A) (hA : (ValuationSubring.valuation A) ↑ℓ = 1) {s : Gal(Ω/E)} (hs : s ∈ inertiaGroup Gal(Ω/E) A) {P : Polynomial (PadicAlgCl ℓ)} (hP : PolyKillsAt r A s P) (p : Polynomial (PadicAlgCl ℓ)) : (∀ (x : PadicAlgCl ℓ), P.IsRoot x → p.IsRoot x) → (Polynomial.aeval ↑(r s)) p = 0 -- L14
@@ -3104,37 +3140,37 @@ theorem isGoodAt_iff {ℓ : ℕ} {E m : Type} {A : ClosurePlace} [ThePrime ℓ] 
 
 ### `Lib.PadicHodge.Crystalline.HodgeTateFrame` (`src/Lib/PadicHodge/Crystalline/HodgeTateFrame.lean`)
 - **Imports (1):** `Lib.PadicHodge.WachKisin.HodgeFrame`
-- **Declarations:** `18` theorems/lemmas, `3` definitions/inductives (`28` reachable kernel constants)
+- **Declarations:** `21` theorems/lemmas, `3` definitions/inductives (`31` reachable kernel constants)
 ```lean
 def Lift.baseChangePairing {p : ℕ} [ThePrime p] {T T' T'' A : Type} [AddCommGroup T] [_root_.Module ℤ_[p] T] [AddCommGroup T'] [_root_.Module ℤ_[p] T'] [AddCommGroup T''] [_root_.Module ℤ_[p] T''] [CommRing A] [Algebra ℤ_[p] A] (b : T →ₗ[ℤ_[p]] T' →ₗ[ℤ_[p]] T'') : TensorProduct ℤ_[p] A T →ₗ[A] TensorProduct ℤ_[p] A T' →ₗ[A] TensorProduct ℤ_[p] A T'' -- L7
 def overZp.{u_1, u_2, u_4} {p : ℕ} [ThePrime p] {Γ : Type u_1} {R : Type u_4} {T : Type u_2} [Group Γ] [CommRing R] [AddCommGroup T] [_root_.Module R T] [Algebra ℤ_[p] R] [_root_.Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] (ρ : Representation R Γ T) : Representation ℤ_[p] Γ T -- L21
 def periodTensorMap.{u_2, u_3, u_4, u_5} {p : ℕ} [ThePrime p] {T : Type u_2} {T' : Type u_3} [AddCommGroup T] [_root_.Module ℤ_[p] T] [AddCommGroup T'] [_root_.Module ℤ_[p] T'] (B : Type u_4) (B' : Type u_5) [CommRing B] [Algebra ℤ_[p] B] [CommRing B'] [Algebra ℤ_[p] B'] [Algebra B B'] [IsScalarTower ℤ_[p] B B'] (f : T →ₗ[ℤ_[p]] T') : TensorProduct ℤ_[p] B T →ₗ[B] TensorProduct ℤ_[p] B' T' -- L24
 theorem Lift.baseChangePairing_map {p : ℕ} [ThePrime p] {T T' T'' A A' : Type} [AddCommGroup T] [_root_.Module ℤ_[p] T] [AddCommGroup T'] [_root_.Module ℤ_[p] T'] [AddCommGroup T''] [_root_.Module ℤ_[p] T''] [CommRing A] [CommRing A'] [Algebra ℤ_[p] A] [Algebra ℤ_[p] A'] (b : T →ₗ[ℤ_[p]] T' →ₗ[ℤ_[p]] T'') {ψ : A →ₗ[ℤ_[p]] A'} {f : T →ₗ[ℤ_[p]] T} {f' : T' →ₗ[ℤ_[p]] T'} {f'' : T'' →ₗ[ℤ_[p]] T''} (h : ∀ (t : T) (t' : T'), (b (f t)) (f' t') = f'' ((b t) t')) (x : T... -- L8
+theorem baseChange_eq_periodTensorMap.{u_2, u_3, u_4} {p : ℕ} [ThePrime p] {T : Type u_2} {T' : Type u_3} [AddCommGroup T] [_root_.Module ℤ_[p] T] [AddCommGroup T'] [_root_.Module ℤ_[p] T'] {B : Type u_4} [CommRing B] [Algebra ℤ_[p] B] {f : T →ₗ[ℤ_[p]] T'} : LinearMap.baseChange B f = periodTensorMap B B f -- L25
 theorem tensorAction_smul.{u_2, u_4, u_5, u_6} {p : ℕ} [ThePrime p] {R : Type u_5} {T : Type u_2} [CommRing R] [AddCommGroup T] [_root_.Module R T] [Algebra ℤ_[p] R] [_root_.Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] {B : Type u_4} {M : Type u_6} [CommRing B] [Algebra ℤ_[p] B] [Monoid M] [MulSemiringAction M B] [SMulCommClass M ℤ_[p] B] (m : M) (g : Module.End R T) (b : B) (x : TensorProduct ℤ_[p] B T) : (tensorAction B m g) (b • x) = (m • b) • (tensorAction B m... -- L28
 theorem tensorAction_periodTensorMap.{u_2, u_3, u_4, u_5, u_6, u_7, u_8} {p : ℕ} [ThePrime p] {R : Type u_5} {T : Type u_2} {R' : Type u_4} {T' : Type u_3} [CommRing R] [AddCommGroup T] [_root_.Module R T] [Algebra ℤ_[p] R] [_root_.Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [CommRing R'] [AddCommGroup T'] [_root_.Module R' T'] [Algebra ℤ_[p] R'] [_root_.Module ℤ_[p] T'] [IsScalarTower ℤ_[p] R' T'] {B : Type u_6} {B' : Type u_7} {M : Type u_8} [CommRing B] [Algeb... -- L31
 theorem tensorAction_tensorAction.{u_2, u_4, u_5, u_6} {p : ℕ} [ThePrime p] {R : Type u_5} {T : Type u_2} [CommRing R] [AddCommGroup T] [_root_.Module R T] [Algebra ℤ_[p] R] [_root_.Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] {B : Type u_4} {M : Type u_6} [CommRing B] [Algebra ℤ_[p] B] [Monoid M] [MulSemiringAction M B] [SMulCommClass M ℤ_[p] B] (m n : M) (g k : Module.End R T) (x : TensorProduct ℤ_[p] B T) : (tensorAction B m g) ((tensorAction B n k) x) = (tenso... -- L33
-theorem isAdmissible_of_one_tmul_mem_span.{u_1, u_2, u_4} {p : ℕ} [ThePrime p] {Γ : Type u_1} {R : Type u_4} {T : Type u_2} [Group Γ] [CommRing R] [AddCommGroup T] [_root_.Module R T] [Algebra ℤ_[p] R] [_root_.Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [𝒥 : OverGp Γ p] {ρ : Representation R Γ T} {F : Filter Γ} (h : ∀ (x : T), 1 ⊗ₜ[ℤ_[p]] x ∈ Submodule.span Bcris (fixedPeriods ρ Bcris F)) : IsAdmissible ρ F -- L35
--- ... (+13 additional declarations in src/Lib/PadicHodge/Crystalline/HodgeTateFrame.lean)
+-- ... (+16 additional declarations in src/Lib/PadicHodge/Crystalline/HodgeTateFrame.lean)
 ```
 
 ### `Lib.PadicHodge.Crystalline.Jumps` (`src/Lib/PadicHodge/Crystalline/Jumps.lean`)
 - **Imports (1):** `Lib.PadicHodge.Crystalline.HodgeTateFrame`
-- **Declarations:** `15` theorems/lemmas, `10` definitions/inductives (`29` reachable kernel constants)
+- **Declarations:** `19` theorems/lemmas, `10` definitions/inductives (`36` reachable kernel constants)
 ```lean
 def IsCrystallineUpTo {p : ℕ} [ThePrime p] {Γ T R : Type} [Group Γ] [OverGp Γ p] [AddCommGroup T] [_root_.Module ℤ_[p] T] [CommRing R] [_root_.Module R T] [Algebra ℤ_[p] R] [IsScalarTower ℤ_[p] R T] (h : ℕ) (ρ : Representation R Γ T) : Prop -- L6
 inductive PadicRep.{u_1} (Γ : Type u_1) [Group Γ] (p : ℕ) [ThePrime p] : Type (max 1 u_1) -- L7
+def PadicRep.fintypeIndex.{u_1} {Γ : Type u_1} [Group Γ] {p : ℕ} [ThePrime p] (self : PadicRep Γ p) : Fintype self.Index -- L8
 def PadicRep.Index.{u_1} {Γ : Type u_1} [Group Γ] {p : ℕ} [ThePrime p] (self : PadicRep Γ p) : Type -- L8
-def PadicRep.rep.{u_1} {Γ : Type u_1} [Group Γ] {p : ℕ} [ThePrime p] (self : PadicRep Γ p) : Γ →* GL self.Index (PadicAlgCl p) -- L8
 theorem periodTensorMap_injective {p : ℕ} [ThePrime p] {T : Type} [AddCommGroup T] [_root_.Module ℤ_[p] T] [Module.Flat ℤ_[p] T] : Function.Injective ⇑(periodTensorMap Amax Bcris LinearMap.id) -- L5
 theorem equivFun_tensorAction.{u_1, u_2, u_3, u_4, u_5} {p : ℕ} [ThePrime p] {Γ : Type u_5} {ι : Type u_3} {B : Type u_1} {R : Type u_4} {T : Type u_2} [Group Γ] [Fintype ι] [OverGp Γ p] [CommRing B] [Algebra ℤ_[p] B] [MulSemiringAction (Gp p) B] [SMulCommClass (Gp p) ℤ_[p] B] [CommRing R] [Algebra ℤ_[p] R] [AddCommGroup T] [_root_.Module R T] [_root_.Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] (ρ : Representation R Γ T) (e : Module.Basis ι ℤ_[p] T) (g : Γ) (y : ... -- L18
 theorem crysCocycles.map.{u_1, u_2, u_3, u_4, u_5} {p : ℕ} {Γ : Type u_1} {R : Type u_3} {R' : Type u_5} {T : Type u_2} {T' : Type u_4} {c : Γ → T} [ThePrime p] [Group Γ] [CommRing R] [Algebra ℤ_[p] R] [CommRing R'] [Algebra ℤ_[p] R'] [AddCommGroup T] [_root_.Module R T] [_root_.Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [AddCommGroup T'] [_root_.Module R' T'] [_root_.Module ℤ_[p] T'] [IsScalarTower ℤ_[p] R' T'] [OverGp Γ p] {ρ : Representation R Γ T} {σ : Repre... -- L22
 theorem crysCocycles.coboundary_mem.{u_1, u_2, u_3} {p : ℕ} {Γ : Type u_1} {R : Type u_3} {T : Type u_2} [ThePrime p] [Group Γ] [CommRing R] [Algebra ℤ_[p] R] [AddCommGroup T] [_root_.Module R T] [_root_.Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [OverGp Γ p] {ρ : Representation R Γ T} (x : T) : (fun x_1 ↦ (ρ x_1) x - x) ∈ crysCocycles ρ -- L24
--- ... (+17 additional declarations in src/Lib/PadicHodge/Crystalline/Jumps.lean)
+-- ... (+21 additional declarations in src/Lib/PadicHodge/Crystalline/Jumps.lean)
 ```
 
 ### `Lib.PadicHodge.Crystalline.RegularityFrobenius` (`src/Lib/PadicHodge/Crystalline/RegularityFrobenius.lean`)
 - **Imports (3):** `Lib.GaloisRep.Main.LocalEmbedding`, `Lib.General.Groups.ResidualIrreducibility`, `Lib.PadicHodge.Crystalline.Jumps`
-- **Declarations:** `74` theorems/lemmas, `13` definitions/inductives (`128` reachable kernel constants)
+- **Declarations:** `97` theorems/lemmas, `21` definitions/inductives (`168` reachable kernel constants)
 ```lean
 def Lift.thetaPhiInv {p : ℕ} [ThePrime p] (n : ℕ) : Ainf →+* OC -- L9
 def Lift.Chart.x7 {p : ℕ} [ThePrime p] (c : Lift.Chart) (n : ℕ) : ↥c.S →ₐ[ℤ_[p]] ℂ_[p] -- L17
@@ -3144,19 +3180,27 @@ theorem Lift.d1 {p : ℕ} [ThePrime p] (n : ℕ) (a : Ainf) : (Lift.thetaPhiInv 
 theorem Lift.q7 {p : ℕ} [ThePrime p] (n : ℕ) (a : Ainf) : (Ideal.Quotient.mk (Ideal.span {↑p})) ((Lift.thetaPhiInv n) a) = (PreTilt.coeff n) (WittVector.constantCoeff a) -- L11
 theorem Lift.thetaPhiInv_smul {p : ℕ} [ThePrime p] (n : ℕ) (g : Gp p) (a : Ainf) : (Lift.thetaPhiInv n) (g • a) = g • (Lift.thetaPhiInv n) a -- L13
 theorem Lift.frobE_dvd_iff {p : ℕ} [ThePrime p] {c : Lift.Chart} {n : ℕ} {a : Ainf} : ↑(c.frobE n) ∣ a ↔ (Lift.thetaPhiInv n) a = 0 -- L14
--- ... (+79 additional declarations in src/Lib/PadicHodge/Crystalline/RegularityFrobenius.lean)
+-- ... (+110 additional declarations in src/Lib/PadicHodge/Crystalline/RegularityFrobenius.lean)
 ```
 
 ### `Lib.PadicHodge.Limit.LocalLimit` (`src/Lib/PadicHodge/Limit/LocalLimit.lean`)
 - **Imports (1):** `Lib.PadicHodge.Comparison.CrystallineLimit`
-- **Declarations:** `1` theorems/lemmas, `0` definitions/inductives (`3` reachable kernel constants)
+- **Declarations:** `7` theorems/lemmas, `3` definitions/inductives (`17` reachable kernel constants)
 ```lean
-theorem local_clauses_of_trace_limit {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E m I : Type} [Field E] [EmbeddedNumberField E] [Fintype m] {r : GalRep ℓ E m} {A : ClosurePlace} (hr : Continuous ⇑r) (hn : IsTraceNondeg r) (R : ℕ → ℕ → Prop) {R' : ℕ → ℕ → Prop} {J : (E →+* ℂ) → Multiset ℤ} {ι : I → Type} [(η : I) → Fintype (ι η)] (F : Filter I) [F.NeBot] (a : (x : I) → ι x → PadicAlgCl ℓ) (J' : (x : I) → ι x → (E →+* ℂ) → Multiset ℤ) (ρ : (η : I) → ι η → PadicRep Gal(Ω/... -- L46
+def pPowMultiples {p : ℕ} [ThePrime p] (T : Type) [AddCommGroup T] [_root_.Module ℤ_[p] T] (m : ℕ) : AddSubgroup T -- L7
+def zmodPowToUnits {p : ℕ} [ThePrime p] (m : ℕ) : QuotSpan (↑p ^ m) →+ DiscreteUnits (PadicAlgCl p) -- L9
+def IsPotCrys.reducedCocycle {p : ℕ} [ThePrime p] {Γ R T : Type} [Group Γ] [CommRing R] [Algebra ℤ_[p] R] [AddCommGroup T] [_root_.Module R T] [_root_.Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [𝒥 : OverGp Γ p] {ρ : Representation R Γ T} [Module.Free ℤ_[p] T] [Module.Finite ℤ_[p] T] [TopologicalSpace Γ] [IsTopologicalGroup Γ] (hj : Topology.IsOpenEmbedding ⇑toGp) (h : IsPotCrys ρ) {S : Type} [CommRing S] {V : DiscreteModule S Γ} {q : T →+ V.V} {m : ℕ} (e : ∀... -- L17
+theorem index_pPowMultiples {p : ℕ} [ThePrime p] {T : Type} [AddCommGroup T] [_root_.Module ℤ_[p] T] [Module.Free ℤ_[p] T] [Module.Finite ℤ_[p] T] (m : ℕ) : (pPowMultiples T m).index = (p ^ m) ^ Module.finrank ℤ_[p] T -- L8
+theorem map_cyclotomicGp_smul {p : ℕ} [ThePrime p] {μ : Type} [AddCommGroup μ] [_root_.Module ℤ_[p] μ] (f : μ →+ DiscreteUnits (PadicAlgCl p)) {n : ℕ} (h : ∀ (x : μ), p ^ n • f x = 0) (x : μ) (g : Gp p) : f (↑(cyclotomicGp g) • x) = (unitsRep g) (f x) -- L10
+theorem nsmul_zmodPowToUnits {p : ℕ} [ThePrime p] {m : ℕ} (x : QuotSpan (↑p ^ m)) : p ^ m • (zmodPowToUnits m) x = 0 -- L12
+theorem crysCocycles.continuous_comp {p : ℕ} [ThePrime p] {Γ R T μ : Type} [Group Γ] [CommRing R] [Algebra ℤ_[p] R] [AddCommGroup T] [_root_.Module R T] [_root_.Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [AddCommGroup μ] [𝒥 : OverGp Γ p] {ρ : Representation R Γ T} [Module.Free ℤ_[p] T] [Module.Finite ℤ_[p] T] [TopologicalSpace Γ] [IsTopologicalGroup Γ] (hj : Topology.IsOpenEmbedding ⇑toGp) (h : IsPotCrys ρ) {m : ℕ} [TopologicalSpace μ] (q : T →+ μ) (k : ∀ (y : T... -- L14
+theorem IsPotCrys.ker_reducedCocycle {p : ℕ} [ThePrime p] {Γ R T : Type} [Group Γ] [CommRing R] [Algebra ℤ_[p] R] [AddCommGroup T] [_root_.Module R T] [_root_.Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [𝒥 : OverGp Γ p] {ρ : Representation R Γ T} [Module.Free ℤ_[p] T] [Module.Finite ℤ_[p] T] [TopologicalSpace Γ] [IsTopologicalGroup Γ] (hj : Topology.IsOpenEmbedding ⇑toGp) (h : IsPotCrys ρ) {S : Type} [CommRing S] {V : DiscreteModule S Γ} {q : T →+ V.V} {m : ℕ} (e... -- L18
+-- ... (+2 additional declarations in src/Lib/PadicHodge/Limit/LocalLimit.lean)
 ```
 
 ### `Lib.PadicHodge.PeriodRings.Ainf` (`src/Lib/PadicHodge/PeriodRings/Ainf.lean`)
 - **Imports (1):** `Lib.PadicHodge.PeriodRings.CpIntegers`
-- **Declarations:** `15` theorems/lemmas, `15` definitions/inductives (`50` reachable kernel constants)
+- **Declarations:** `15` theorems/lemmas, `16` definitions/inductives (`62` reachable kernel constants)
 ```lean
 def FrobGal {p : ℕ} [ThePrime p] : Type -- L7
 def OFlat {p : ℕ} [ThePrime p] : Type -- L8
@@ -3166,12 +3210,12 @@ theorem mk_complex_eq_mk_padicAlgCl {p : ℕ} [Fact (Nat.Prime p)] : Cardinal.mk
 theorem theta_teichmuller {p : ℕ} [ThePrime p] (x : OFlat) : theta ((WittVector.teichmuller p) x) = PreTilt.untilt x -- L15
 theorem exists_tilt_lift_of_character {p : ℕ} [ThePrime p] (a : Multiplicative ℚ →* ℂ_[p]) (k : a (Multiplicative.ofAdd 1) = 1) : ∃ χ, ∀ (s : Multiplicative ℚ), ↑(PreTilt.untilt (χ s)) = a s -- L17
 theorem isPrimitiveRoot_untilt_epsPow {p : ℕ} [ThePrime p] (s : Multiplicative ℚ) : IsPrimitiveRoot (PreTilt.untilt (epsPow s)) (Multiplicative.toAdd s).den -- L20
--- ... (+22 additional declarations in src/Lib/PadicHodge/PeriodRings/Ainf.lean)
+-- ... (+23 additional declarations in src/Lib/PadicHodge/PeriodRings/Ainf.lean)
 ```
 
 ### `Lib.PadicHodge.PeriodRings.BdR` (`src/Lib/PadicHodge/PeriodRings/BdR.lean`)
 - **Imports (2):** `Lib.ClassField.Places.CyclotomicCharacter`, `Lib.PadicHodge.PeriodRings.ThetaKernel`
-- **Declarations:** `54` theorems/lemmas, `22` definitions/inductives (`149` reachable kernel constants)
+- **Declarations:** `58` theorems/lemmas, `23` definitions/inductives (`162` reachable kernel constants)
 ```lean
 inductive Lift.AdicBasis.{u, u_1} {S : Type u_1} [CommRing S] (I : Ideal S) (M : Type u) [AddCommGroup M] [_root_.Module S M] : Type (max (u + 1) u_1) -- L19
 def Lift.AdicBasis.b.{u, u_1} {S : Type u_1} [CommRing S] {I : Ideal S} {M : Type u} [AddCommGroup M] [_root_.Module S M] (self : Lift.AdicBasis I M) : self.Index → M -- L20
@@ -3181,12 +3225,12 @@ theorem isHausdorff_of_injective_pi.{u_1, u_2, u_3, u_4} {S : Type u_1} {F : Typ
 theorem isAdicComplete_of_free.{u_1, u_2} {S : Type u_1} {M : Type u_2} [CommRing S] [AddCommGroup M] [_root_.Module S M] (I : Ideal S) [IsAdicComplete I S] [Module.Free S M] [Module.Finite S M] : IsAdicComplete I M -- L11
 theorem k9.{u_1, u_2, u_3, u_4} {S : Type u_1} {F : Type u_2} {M : Type u_4} [CommRing S] [AddCommGroup F] [_root_.Module S F] [AddCommGroup M] [_root_.Module S M] {C : Type u_3} [AddCommGroup C] [_root_.Module S C] (I : Ideal S) [IsAdicComplete I C] (β : F →ₗ[S] M) (g : F →ₗ[S] C) (h₁ : Function.Surjective ⇑((I • ⊤).mkQ ∘ₗ β)) (h₂ : ∀ (n : ℕ), Submodule.comap β (I ^ (n + n) • ⊤) ≤ Submodule.comap g (I ^ n • ⊤)) : ∃ G, ∀ (f : F), G (β f) = g f -- L12
 theorem Lift.AdicBasis.dense.{u, u_1} {S : Type u_1} [CommRing S] {I : Ideal S} {M : Type u} [AddCommGroup M] [_root_.Module S M] (self : Lift.AdicBasis I M) : Function.Surjective ⇑((I • ⊤).mkQ ∘ₗ Finsupp.linearCombination S self.b) -- L21
--- ... (+68 additional declarations in src/Lib/PadicHodge/PeriodRings/BdR.lean)
+-- ... (+73 additional declarations in src/Lib/PadicHodge/PeriodRings/BdR.lean)
 ```
 
 ### `Lib.PadicHodge.PeriodRings.CpIntegers` (`src/Lib/PadicHodge/PeriodRings/CpIntegers.lean`)
 - **Imports (3):** `Lib.ClassField.Places.ProfiniteGalois`, `Lib.General.Algebra.AdicRingHomExt`, `Lib.General.LinearAlgebra.CommonEigenvectors`
-- **Declarations:** `22` theorems/lemmas, `11` definitions/inductives (`45` reachable kernel constants)
+- **Declarations:** `27` theorems/lemmas, `11` definitions/inductives (`53` reachable kernel constants)
 ```lean
 def adicMap.{u_1, u_2} {R : Type u_1} {S : Type u_2} [CommRing R] [CommRing S] {I : Ideal R} {J : Ideal S} (f : R →+* S) (h : I ≤ Ideal.comap f J) : AdicCompletion I R →+* AdicCompletion J S -- L9
 def actionOfHoms.{u_3, u_4} (M : Type u_3) [Monoid M] {B : Type u_4} [CommRing B] (f : M → B →+* B) (h1 : f 1 = 1) (hm : ∀ (a b : M), f (a * b) = f a * f b) : MulSemiringAction M B -- L14
@@ -3196,12 +3240,12 @@ theorem evalₐ_adicMap.{u_1, u_2} {R : Type u_1} {S : Type u_2} [CommRing R] [C
 theorem adicMap_algebraMap.{u_1, u_2} {R : Type u_1} {S : Type u_2} [CommRing R] [CommRing S] {I : Ideal R} {J : Ideal S} (f : R →+* S) (h : I ≤ Ideal.comap f J) (x : R) : (adicMap f h) ↑x = ↑(f x) -- L12
 theorem smul_natCast'.{u_1, u_3} (M : Type u_3) {R : Type u_1} [Monoid M] [CommRing R] [MulSemiringAction M R] (m : M) (n : ℕ) : m • ↑n = ↑n -- L15
 theorem smul_algebraMap_eq_algebraMap_smul.{u_1, u_3, u_4} {M : Type u_3} {R : Type u_1} [Monoid M] [CommRing R] [MulSemiringAction M R] {A : Type u_4} [CommRing A] [Algebra A R] (m : M) [SMul M A] [SMulDistribClass M A R] (a : A) : m • ↑a = ↑(m • a) -- L21
--- ... (+25 additional declarations in src/Lib/PadicHodge/PeriodRings/CpIntegers.lean)
+-- ... (+30 additional declarations in src/Lib/PadicHodge/PeriodRings/CpIntegers.lean)
 ```
 
 ### `Lib.PadicHodge.PeriodRings.ThetaKernel` (`src/Lib/PadicHodge/PeriodRings/ThetaKernel.lean`)
 - **Imports (1):** `Lib.PadicHodge.PeriodRings.Ainf`
-- **Declarations:** `43` theorems/lemmas, `1` definitions/inductives (`50` reachable kernel constants)
+- **Declarations:** `47` theorems/lemmas, `1` definitions/inductives (`55` reachable kernel constants)
 ```lean
 def toWittResidue {p : ℕ} [ThePrime p] : Ainf →ₐ[ℤ_[p]] WittVector p (IsLocalRing.ResidueField OFlat) -- L19
 theorem mem_range_of_approx.{u_1, u_2, u_3, u_4, u_5} {R : Type u_3} {R' : Type u_5} {N : Type u_2} {M : Type u_4} [CommRing R] [CommRing R'] [AddCommGroup N] [_root_.Module R N] [AddCommGroup M] [_root_.Module R' M] {π : R} {π' : R'} [s : Fact (Function.Surjective (shiftDiff N π))] [i : Fact (Function.Injective (shiftDiff M π'))] (f : N →+ M) (hf : ∀ (n : N), f (π • n) = π' • f n) {X : Type u_1} (g : X → M) (h : ∀ (x : X), ∃ n y, g x = f n + π' • g y) (x : X) ... -- L8
@@ -3209,53 +3253,57 @@ theorem exists_eq_pow_mul_of_not_forall_dvd.{u_1} {R : Type u_1} [CommRing R] (�
 theorem Witt.p_dvd_iff.{u_1} {p : ℕ} [ThePrime p] {k : Type u_1} [CommRing k] [CharP k p] [PerfectRing k p] {a : WittVector p k} : ↑p ∣ a ↔ WittVector.constantCoeff a = 0 -- L21
 theorem Ainf.isUnit_iff_isUnit_constantCoeff.{u_1} {p : ℕ} [ThePrime p] {k : Type u_1} [CommRing k] [CharP k p] {a : WittVector p k} : IsUnit a ↔ IsUnit (WittVector.constantCoeff a) -- L23
 theorem Witt.w8.{u_1} {p : ℕ} [ThePrime p] {k : Type u_1} [CommRing k] [CharP k p] [PerfectRing k p] {a : WittVector p k} (F G : k →+* k) (s : WittVector p k) (h : Function.Surjective (⇑F - WittVector.constantCoeff s • ⇑G)) : ∃ b, (WittVector.map F) b - s * (WittVector.map G) b = a -- L24
-theorem Witt.mem_span_pair_iff.{u_1} {p : ℕ} [ThePrime p] {k : Type u_1} [CommRing k] [CharP k p] [PerfectRing k p] {a c : WittVector p k} : a ∈ Ideal.span {↑p, c} ↔ WittVector.constantCoeff c ∣ WittVector.constantCoeff a -- L28
--- ... (+37 additional declarations in src/Lib/PadicHodge/PeriodRings/ThetaKernel.lean)
+theorem Witt.y0.{u_1} {p : ℕ} [ThePrime p] {k : Type u_1} [CommRing k] [CharP k p] [PerfectRing k p] [Nontrivial k] [h : IsAIC k] (s a : WittVector p k) : ∃ y, WittVector.frobenius y - s * y = a -- L26
+-- ... (+41 additional declarations in src/Lib/PadicHodge/PeriodRings/ThetaKernel.lean)
 ```
 
 ### `Lib.PadicHodge.WachGamma.GaloisOnFrames` (`src/Lib/PadicHodge/WachGamma/GaloisOnFrames.lean`)
 - **Imports (1):** `Lib.PadicHodge.WachGamma.KisinModuleDefs`
-- **Declarations:** `42` theorems/lemmas, `2` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `39` theorems/lemmas, `2` definitions/inductives (`57` reachable kernel constants)
 ```lean
-def basisValues:L.Functional→ₗ[BdR] Fin (finrank ℤ_[p] L.Carrier)→ BdR -- L34
-def conjForm (μ : L.Functional) (g : Γ):L.Functional -- L40
-lemma Hom.b3:∀ x,F.wittMap (m•x)=m•F.wittMap x -- L10
-lemma wittMap_mem_ainfLattice F:x∈L.ainfLattice→ L.wittMap L' F x∈L'.ainfLattice -- L11
-lemma Hom.comp_wittMap_mem_forms {μ} : μ∈L'.forms→ μ∘ₗ F.wittMap∈L.forms -- L12
-lemma Hom.map_mem_kisinAinf:x∈L.kisinAinf→ F.wittMap x∈L'.kisinAinf -- L13
-lemma Hom.wittMap_mem_frobKisinAinf:x∈L.frobKisinAinf l→ F.wittMap x∈L'.frobKisinAinf l -- L14
-lemma d3 n a t:(L.letterOp i^n) (no_index (.mk a t))=k.letterTeich i⁻¹^n•.mk a (O.ζ.1^n•t) -- L15
--- ... (+36 additional declarations in src/Lib/PadicHodge/WachGamma/GaloisOnFrames.lean)
+def Lift.KummerChart.JumpLattice.basisValues {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : Lift.KummerChart.Coeffs} {L : Lift.KummerChart.JumpLattice O} : Lift.KummerChart.JumpLattice.Functional →ₗ[BdR] Fin (Module.finrank ℤ_[p] L.Carrier) → BdR -- L34
+def Lift.KummerChart.JumpLattice.conjForm {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : Lift.KummerChart.Coeffs} {L : Lift.KummerChart.JumpLattice O} (μ : Lift.KummerChart.JumpLattice.Functional) (g : GroupOverGp.G) : Lift.KummerChart.JumpLattice.Functional -- L40
+theorem Lift.KummerChart.JumpLattice.Hom.b3 {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : Lift.KummerChart.Coeffs} {L L' : Lift.KummerChart.JumpLattice O} (F : Lift.KummerChart.JumpLattice.Hom L') (m : Lift.FrobGroup Γ) (x : Lift.KummerChart.JumpLattice.Ambient) : F.wittMap (m • x) = m • F.wittMap x -- L10
+theorem Lift.KummerChart.JumpLattice.wittMap_mem_ainfLattice {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : Lift.KummerChart.Coeffs} {L L' : Lift.KummerChart.JumpLattice O} {x : Lift.KummerChart.JumpLattice.Ambient} (F : L.Carrier →ₗ[O.O] L'.Carrier) : x ∈ Lift.KummerChart.JumpLattice.ainfLattice → (Lift.KummerChart.JumpLattice.wittMap L' F) x ∈ Lift.KummerChart.JumpLattice.ainfLattice -- L11
+theorem Lift.KummerChart.JumpLattice.Hom.comp_wittMap_mem_forms {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : Lift.KummerChart.Coeffs} {L L' : Lift.KummerChart.JumpLattice O} (F : Lift.KummerChart.JumpLattice.Hom L') {μ : Lift.KummerChart.JumpLattice.Functional} : μ ∈ Lift.KummerChart.JumpLattice.forms → μ ∘ₗ ↑Ainf F.wittMap ∈ Lift.KummerChart.JumpLattice.forms -- L12
+theorem Lift.KummerChart.JumpLattice.Hom.map_mem_kisinAinf {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : Lift.KummerChart.Coeffs} {L L' : Lift.KummerChart.JumpLattice O} {x : Lift.KummerChart.JumpLattice.Ambient} (F : Lift.KummerChart.JumpLattice.Hom L') : x ∈ Lift.KummerChart.JumpLattice.kisinAinf → F.wittMap x ∈ Lift.KummerChart.JumpLattice.kisinAinf -- L13
+theorem Lift.KummerChart.JumpLattice.Hom.wittMap_mem_frobKisinAinf {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : Lift.KummerChart.Coeffs} {L L' : Lift.KummerChart.JumpLattice O} {l : ℕ} {x : Lift.KummerChart.JumpLattice.Ambient} (F : Lift.KummerChart.JumpLattice.Hom L') : x ∈ Lift.KummerChart.JumpLattice.frobKisinAinf l → F.wittMap x ∈ Lift.KummerChart.JumpLattice.frobKisinAinf l -- L14
+theorem Lift.KummerChart.JumpLattice.d3 {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : Lift.KummerChart.Coeffs} {L : Lift.KummerChart.JumpLattice O} {i : Lift.KummerChart.Letter} (n : ℕ) (a : WittCFlat) (t : ↑(Rep.of (overZp L.ρ))) : (Lift.KummerChart.JumpLattice.letterOp i ^ n) ((Lift.DiagTensor.mk a) t) = Lift.KummerChart.letterTeich i⁻¹ ^ n • (Lift.DiagTensor.mk a) (↑O.ζ ^ n • t) -- L15
+-- ... (+33 additional declarations in src/Lib/PadicHodge/WachGamma/GaloisOnFrames.lean)
 ```
 
 ### `Lib.PadicHodge.WachGamma.KisinModuleDefs` (`src/Lib/PadicHodge/WachGamma/KisinModuleDefs.lean`)
 - **Imports (1):** `Lib.PadicHodge.Limit.LocalLimit`
-- **Declarations:** `2` theorems/lemmas, `7` definitions/inductives (`10` reachable kernel constants)
+- **Declarations:** `31` theorems/lemmas, `64` definitions/inductives (`127` reachable kernel constants)
 ```lean
 inductive Lift.GalLattice {p : ℕ} [ThePrime p] (O Γ : Type) [CommRing O] [Algebra ℤ_[p] O] [Group Γ] : Type 1 -- L6
 def Lift.GalLattice.Carrier {p : ℕ} [ThePrime p] {O Γ : Type} [CommRing O] [Algebra ℤ_[p] O] [Group Γ] (self : Lift.GalLattice O Γ) : Type -- L7
 def Lift.GalLattice.moduleO {p : ℕ} [ThePrime p] {O Γ : Type} [CommRing O] [Algebra ℤ_[p] O] [Group Γ] (self : Lift.GalLattice O Γ) : _root_.Module O self.Carrier -- L7
 def Lift.GalLattice.addCommGroup {p : ℕ} [ThePrime p] {O Γ : Type} [CommRing O] [Algebra ℤ_[p] O] [Group Γ] (self : Lift.GalLattice O Γ) : AddCommGroup self.Carrier -- L7
+theorem Lift.GalLattice.module_finite {p : ℕ} [ThePrime p] {O Γ : Type} [CommRing O] [Algebra ℤ_[p] O] [Group Γ] (self : Lift.GalLattice O Γ) : Module.Finite O self.Carrier -- L9
+theorem Lift.GalLattice.free {p : ℕ} [ThePrime p] {O Γ : Type} [CommRing O] [Algebra ℤ_[p] O] [Group Γ] (self : Lift.GalLattice O Γ) : Module.Free O self.Carrier -- L9
 theorem Lift.GalLattice.isScalarTower {p : ℕ} [ThePrime p] {O Γ : Type} [CommRing O] [Algebra ℤ_[p] O] [Group Γ] (self : Lift.GalLattice O Γ) : IsScalarTower ℤ_[p] O self.Carrier -- L9
 theorem Lift.InClass.isPotCrys {p : ℕ} [ThePrime p] {O Γ : Type} [CommRing O] [Algebra ℤ_[p] O] [Group Γ] [OverGp Γ p] (F : Filter Γ) (K : Γ → Polynomial O → Prop) (U : (O →ₐ[ℤ_[p]] ℂ_[p]) → Finset ℤ) (Y : Lift.GalLattice O Γ) (h : InClass F K U Y) : IsPotCrys Y.ρ -- L18
--- ... (+3 additional declarations in src/Lib/PadicHodge/WachGamma/KisinModuleDefs.lean)
+-- ... (+87 additional declarations in src/Lib/PadicHodge/WachGamma/KisinModuleDefs.lean)
 ```
 
 ### `Lib.PadicHodge.WachKisin.CrystallinePeriodMatrix` (`src/Lib/PadicHodge/WachKisin/CrystallinePeriodMatrix.lean`)
 - **Imports (1):** `Lib.PadicHodge.Crystalline.RegularityFrobenius`
-- **Declarations:** `6` theorems/lemmas, `0` definitions/inductives (`17` reachable kernel constants)
+- **Declarations:** `9` theorems/lemmas, `1` definitions/inductives (`23` reachable kernel constants)
 ```lean
+def extensionRep {p : ℕ} [ThePrime p] {Γ R T C : Type} [Group Γ] [CommRing R] [Algebra ℤ_[p] R] [AddCommGroup T] [_root_.Module R T] [_root_.Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [AddCommGroup C] [_root_.Module R C] [OverGp Γ p] {ρ : Representation R Γ T} (a : C →ₗ[R] SubmoduleElem (crysCocycles ρ)) [Module.Free ℤ_[p] T] : Representation R Γ (T × C) -- L23
 theorem IsPotCrys.exists_hodge_basis.{u_1} {p : ℕ} [ThePrime p] {Γ R T : Type} [Group Γ] [CommRing R] [Algebra ℤ_[p] R] [AddCommGroup T] [_root_.Module R T] [_root_.Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [OverGp Γ p] {ρ : Representation R Γ T} {ι : Type u_1} [Fintype ι] (h : IsPotCrys ρ) (e : Module.Basis ι ℤ_[p] T) : ∃ k N, HasJumps (overZp ρ) (Algebra.ofId ℤ_[p] ℂ_[p]) (Multiset.map k Finset.univ.val) ∧ (∀ (g : Γ) (y : ι → BdR), N (((coordAction ρ e) g) y)... -- L7
+theorem isAdmissible_extensionRep {p : ℕ} [ThePrime p] {Γ R T C : Type} [Group Γ] [CommRing R] [Algebra ℤ_[p] R] [AddCommGroup T] [_root_.Module R T] [_root_.Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [AddCommGroup C] [_root_.Module R C] [OverGp Γ p] {ρ : Representation R Γ T} (a : C →ₗ[R] SubmoduleElem (crysCocycles ρ)) [Module.Free ℤ_[p] T] [_root_.Module ℤ_[p] C] [IsScalarTower ℤ_[p] R C] {F : Filter Γ} (h : IsAdmissible ρ F) : IsAdmissible (extensionRep a) F -- L27
+theorem jump_extension_le {p : ℕ} [ThePrime p] {Γ R T C : Type} [Group Γ] [CommRing R] [Algebra ℤ_[p] R] [AddCommGroup T] [_root_.Module R T] [_root_.Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [AddCommGroup C] [_root_.Module R C] [OverGp Γ p] {ρ : Representation R Γ T} (a : C →ₗ[R] SubmoduleElem (crysCocycles ρ)) [Module.Free ℤ_[p] T] [Module.Finite R T] {γ : R →ₐ[ℤ_[p]] ℂ_[p]} {u : ℤ} (hu : u ≠ 0) : jump (extensionRep a) γ u ≤ jump ρ γ u -- L32
+theorem crysCocycles.eventually_eq_pow_smul {p : ℕ} [ThePrime p] {Γ R T : Type} [Group Γ] [CommRing R] [Algebra ℤ_[p] R] [AddCommGroup T] [_root_.Module R T] [_root_.Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [OverGp Γ p] {ρ : Representation R Γ T} [Module.Free ℤ_[p] T] [Module.Finite ℤ_[p] T] (h : IsPotCrys ρ) {c : Γ → T} (hc : c ∈ crysCocycles ρ) (m : ℕ) : ∀ᶠ (g : Γ) in nearOne Γ, ∃ y, c g = p ^ m • y -- L37
 theorem y2 {p : ℕ} [ThePrime p] (y : Bcris) (a : ℕ) {ν : Ainf} (hν : mu ∣ ν) (h : ∀ (n : ℕ), ↑((Multiplicative.ofAdd n, 1) • y) ∈ hodgeFil (-↑a)) : ∃ c, ↑c = ν ^ a • y -- L50
 theorem Bcris.exists_padic_eq_of_frobEnd_fixed {p : ℕ} [ThePrime p] {y : Bcris} (h : frobEnd y = y) {x : BdRPlus} (hx : ↑y = ↑x) : ∃ a, ↑a = y -- L56
-theorem Lift.Chart.IsPeriodMatrix.exists_frame {p : ℕ} [ThePrime p] {d : Type} {c : Lift.Chart} [Fintype d] {U : Matrix d d BPlus} {h : ℕ} {v : Ainfˣ} (hU : c.IsPeriodMatrix U h v) : ∃ Q L Z Z' B, Q * L = tau ^ h • 1 ∧ (∀ (i j : d), Z i j ∈ c.bicommutant) ∧ U * Z = ↑c.E ^ h • Q.map ⇑Lift.Chart.ainfToBPlus ∧ Z' * Z = ↑c.E ^ h • 1 ∧ Q.map ⇑frobEnd = v • (Q * B.map Subtype.val) ∧ ∀ (g : Gp p), c.FixesThetaZ g → ∃ G, g • Z = Z * G.map ⇑Lift.Chart.ainfToBPlus -- L70
-theorem Lift.Chart.IsChartOf.v1 {p : ℕ} [ThePrime p] {Γ : Type} [Group Γ] [𝒥 : OverGp Γ p] {c : Lift.Chart} (hc : c.IsChartOf toGp) {b : Bcris} (hb : ∀ (g : Γ), toGp g • b = b) : ∃ s ∈ c.bicommutant, ↑s = b -- L123
-theorem Lift.Chart.IsChartOf.exists_isPeriodMatrix {p : ℕ} [ThePrime p] {T Γ ι : Type} [AddCommGroup T] [_root_.Module ℤ_[p] T] [Group Γ] [Fintype ι] [𝒥 : OverGp Γ p] {ρ : Representation ℤ_[p] Γ T} (a b : ℕ) {c : Lift.Chart} (hc : c.IsChartOf toGp) (h : IsCrystalline ρ) (e : Module.Basis ι ℤ_[p] T) (hab : ∀ (k : ℤ), jump ρ (Algebra.ofId ℤ_[p] ℂ_[p]) k ≠ 0 → -↑a ≤ k ∧ k ≤ ↑b) : ∃ M U v, (∀ (g : Γ), (((repMatrix ρ e) g).map ⇑(algebraMap ℤ_[p] Bcris) * (↑M).map fu... -- L124
+-- ... (+3 additional declarations in src/Lib/PadicHodge/WachKisin/CrystallinePeriodMatrix.lean)
 ```
 
 ### `Lib.PadicHodge.WachKisin.HodgeFrame` (`src/Lib/PadicHodge/WachKisin/HodgeFrame.lean`)
 - **Imports (3):** `Lib.ClassField.Places.FrobeniusOnRoots`, `Lib.ClassField.Places.TameInertia`, `Lib.PadicHodge.Crystalline.Defs`
-- **Declarations:** `48` theorems/lemmas, `27` definitions/inductives (`99` reachable kernel constants)
+- **Declarations:** `53` theorems/lemmas, `27` definitions/inductives (`105` reachable kernel constants)
 ```lean
 def localFieldOf.{u_1} {p : ℕ} [ThePrime p] (Γ : Type u_1) [Group Γ] [𝒥 : OverGp Γ p] : IntermediateField ℚ_[p] (PadicAlgCl p) -- L65
 def tUnit {p : ℕ} [ThePrime p] : BdRˣ -- L75
@@ -3265,63 +3313,65 @@ theorem exists_cyclotomicGp_eq_of_isClosed {p : ℕ} [ThePrime p] (a : ℕ) {S :
 theorem exists_inertia_cyclotomicGp_eq {p : ℕ} [ThePrime p] (a : ℕ) (c : p.Coprime a) : ∃ g ∈ inertiaGroup (Gp p) (intQpBar p), ↑(cyclotomicGp g) = ↑a -- L11
 theorem tate_eq_zero_of_chi_twist {p : ℕ} [ThePrime p] {x : ℂ_[p]} {u v : ℤ} (hu : u ≠ v) (h : ∀ᶠ (g : Gp p) in nhds 1, ↑(cyclotomicGp g ^ u) • g • x = ↑(cyclotomicGp g ^ v) • x) : x = 0 -- L19
 theorem b2.{u_1, u_2, u_3} {A : Type u_1} {V : Type u_2} {ι : Type u_3} [CommRing A] [AddCommGroup V] [_root_.Module A V] (b : V ≃ₗ[A] ι →₀ A) {W W' : Submodule A V} (hP : ∀ v ∈ W, v ≠ 0 → (∀ y ∈ W, (∀ (i : ι), (b v) i = 0 → (b y) i = 0) → ∀ (k : ι), (b v) k • y = (b y) k • v) → ∃ u ∈ W ⊓ W', (∃ k, (b u) k = 1) ∧ ∀ (i : ι), (b v) i = 0 → (b u) i = 0) : W ≤ W' -- L46
--- ... (+67 additional declarations in src/Lib/PadicHodge/WachKisin/HodgeFrame.lean)
+-- ... (+72 additional declarations in src/Lib/PadicHodge/WachKisin/HodgeFrame.lean)
 ```
 
 ## Lib.Shimura
 
 ### `Lib.Shimura.AbelianScheme.KernelRing` (`src/Lib/Shimura/AbelianScheme/KernelRing.lean`)
 - **Imports (1):** `Lib.General.Geometry.TensorPowers`
-- **Declarations:** `9` theorems/lemmas, `13` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `22` theorems/lemmas, `17` definitions/inductives (`57` reachable kernel constants)
 ```lean
-class abbrev AddObj -- L5
-class ModuleObj [AddObj A] -- L8
-class IsAbelianScheme extends AddObj A,Smooth A.hom,IsProper A.hom -- L12
-structure IsGroupBaseChange {B} [AddObj B] [ModuleObj R B] (p : (CategoryTheory.Over.map b).obj B ⟶ A) -- L15
-lemma IsLinear.smul_comp [h:IsLinear f] t:(c•t:T ⟶ A) ≫ f=c•t ≫ f -- L23
-lemma isAdditive_of_universal (h:(fst A A+snd ..) ≫ f=fst .. ≫ f+snd .. ≫ f):IsAdditive f -- L25
-lemma specOver.map_comp:map ψ ≫ map φ = map (ψ.comp φ) -- L48
-lemma specOver.map_id:map (.id R C) = 𝟙 _ -- L49
--- ... (+14 additional declarations in src/Lib/Shimura/AbelianScheme/KernelRing.lean)
+inductive AddObj {S : AlgebraicGeometry.Scheme} (A : CategoryTheory.Over S) : Type -- L5
+def AddObj.toAddGrpObj {S : AlgebraicGeometry.Scheme} {A : CategoryTheory.Over S} [self : AddObj A] : CategoryTheory.AddGrpObj A -- L5
+inductive ModuleObj {S : AlgebraicGeometry.Scheme} (O : outParam Type) [CommRing O] (A : CategoryTheory.Over S) [AddObj A] : Type 1 -- L8
+def ModuleObj.homModule {S : AlgebraicGeometry.Scheme} {O : outParam Type} {inst✝ : CommRing O} {A : CategoryTheory.Over S} {inst✝¹ : AddObj A} [self : ModuleObj O A] (T : CategoryTheory.Over S) : _root_.Module O (T ⟶ A) -- L9
+theorem AddObj.toIsCommAddMonObj {S : AlgebraicGeometry.Scheme} {A : CategoryTheory.Over S} [self : AddObj A] : CategoryTheory.IsCommAddMonObj A -- L5
+theorem ModuleObj.comp_smul {S : AlgebraicGeometry.Scheme} {O : outParam Type} {inst✝ : CommRing O} {A : CategoryTheory.Over S} {inst✝¹ : AddObj A} [self : ModuleObj O A] {T' T : CategoryTheory.Over S} (a : T' ⟶ T) (c : O) (x : T ⟶ A) : CategoryTheory.CategoryStruct.comp a (c • x) = c • CategoryTheory.CategoryStruct.comp a x -- L10
+theorem IsAbelianScheme.toIsProper {S : AlgebraicGeometry.Scheme} {A : CategoryTheory.Over S} [self : IsAbelianScheme A] : AlgebraicGeometry.IsProper A.hom -- L12
+theorem IsAbelianScheme.toSmooth {S : AlgebraicGeometry.Scheme} {A : CategoryTheory.Over S} [self : IsAbelianScheme A] : AlgebraicGeometry.Smooth A.hom -- L12
+-- ... (+31 additional declarations in src/Lib/Shimura/AbelianScheme/KernelRing.lean)
 ```
 
 ### `Lib.Shimura.AbelianScheme.Specialisation` (`src/Lib/Shimura/AbelianScheme/Specialisation.lean`)
 - **Imports (1):** `Lib.Shimura.Uniformisation.HolomorphicFamily`
-- **Declarations:** `13` theorems/lemmas, `1` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `13` theorems/lemmas, `1` definitions/inductives (`26` reachable kernel constants)
 ```lean
-def AllSpecializeTo S (Q:∀ {k} [Field.{0} k],(Spec ⟨k⟩ ⟶ S)→ _) -- L50
-lemma countable_sections {W} (h:IsAffineOpen W):Countable Γ(X,W) -- L6
-lemma exists_countable_residue_point {K} [Field K] t:∃ᵉ (z) (φ : X.residueField z→+* K),specMap φ ≫ X.fromSpecResidueField z=t∧Countable (X.residueField z) -- L7
-lemma exists_generic_member {φ : P→ (_ ⟶ X)} (u:IsOpen U) (n:IsConnected U) (h:∀ b∈U,HolomorphicAt φ b):∃ b∈U,∀ c∈U, φ b (closedPoint ℂ) ⤳ φ c (closedPoint ℂ) -- L8
-lemma IsDenseFamily.surjective (h : IsDenseFamily ξ) f [@UniversallyClosed Y X f] (y : Z→ _) (H : ∀ z,y z ≫ f = ξ z) : Surjective f -- L16
-lemma pointFn_ext (hξ : IsSeparatingFamily ξ) {U f g} (hf:IsRegularOn f U) (hg:IsRegularOn g U) (h:∀ z,LandsIn (ξ z) U→ f _ (ξ z)=g _ (ξ z)) A t:LandsIn t U→ f A t=g A t -- L18
-lemma hom_ext [IsSeparated G.hom] {f g:X ⟶ G} (h:∀ z,e z ≫ f=e z ≫ g):f=g -- L23
+def AllSpecializeTo (S : AlgebraicGeometry.Scheme) (Q : {k : Type} → [inst : Field k] → (AlgebraicGeometry.Spec ↧k ⟶ S) → Prop) : Prop -- L50
+theorem countable_sections.{u_1} {X : AlgebraicGeometry.Scheme} {R : CommRingCat} (s : X ⟶ AlgebraicGeometry.Spec R) [Countable ↑R] [AlgebraicGeometry.LocallyOfFiniteType s] {W : X.Opens} (h : AlgebraicGeometry.IsAffineOpen W) : Countable ↑(X.presheaf.obj (Opposite.op W)) -- L6
+theorem exists_countable_residue_point {X : AlgebraicGeometry.Scheme} {R : CommRingCat} (s : X ⟶ AlgebraicGeometry.Spec R) [Countable ↑R] [AlgebraicGeometry.LocallyOfFiniteType s] {K : Type} [Field K] (t : AlgebraicGeometry.Spec ↧K ⟶ X) : ∃ z φ, CategoryTheory.CategoryStruct.comp (specMap φ) (X.fromSpecResidueField z) = t ∧ Countable ↑(X.residueField z) -- L7
+theorem exists_generic_member {P : Type} [FinComplexSpace P] {U : Set P} {X : AlgebraicGeometry.Scheme} {R : CommRingCat} (s : X ⟶ AlgebraicGeometry.Spec R) [Countable ↑R] [AlgebraicGeometry.LocallyOfFiniteType s] {φ : P → (AlgebraicGeometry.Spec ↧ℂ ⟶ X)} (u : IsOpen U) (n : IsConnected U) (h : ∀ b ∈ U, HolomorphicAt φ b) : ∃ b ∈ U, ∀ c ∈ U, (φ b) (IsLocalRing.closedPoint ℂ) ⤳ (φ c) (IsLocalRing.closedPoint ℂ) -- L8
+theorem IsDenseFamily.surjective {Z : Type} {X Y : AlgebraicGeometry.Scheme} {ξ : Z → (AlgebraicGeometry.Spec ↧ℂ ⟶ X)} (h : IsDenseFamily ξ) (f : Y ⟶ X) [AlgebraicGeometry.UniversallyClosed f] (y : Z → (AlgebraicGeometry.Spec ↧ℂ ⟶ Y)) (H : ∀ (z : Z), CategoryTheory.CategoryStruct.comp (y z) f = ξ z) : AlgebraicGeometry.Surjective f -- L16
+theorem IsSeparatingFamily.pointFn_ext {Z : Type} {X : AlgebraicGeometry.Scheme} {ξ : Z → (AlgebraicGeometry.Spec ↧ℂ ⟶ X)} (hξ : IsSeparatingFamily ξ) {U : X.Opens} {f g : PointFn X} (hf : f.IsRegularOn U) (hg : g.IsRegularOn U) (h : ∀ (z : Z), LandsIn (ξ z) U → f (↧ℂ) (ξ z) = g (↧ℂ) (ξ z)) (A : CommRingCat) (t : AlgebraicGeometry.Spec A ⟶ X) : LandsIn t U → f A t = g A t -- L18
+theorem IsSeparatingFamily.hom_ext {Z : Type} {S : AlgebraicGeometry.Scheme} {η : Z → (AlgebraicGeometry.Spec ↧ℂ ⟶ S)} {X G : CategoryTheory.Over S} {e : (z : Z) → CategoryTheory.Over.mk (η z) ⟶ X} (he : IsSeparatingFamily fun x ↦ CategoryTheory.Over.Hom.left (e x)) [AlgebraicGeometry.IsSeparated G.hom] {f g : X ⟶ G} (h : ∀ (z : Z), CategoryTheory.CategoryStruct.comp (e z) f = CategoryTheory.CategoryStruct.comp (e z) g) : f = g -- L23
 -- ... (+7 additional declarations in src/Lib/Shimura/AbelianScheme/Specialisation.lean)
 ```
 
 ### `Lib.Shimura.AbelianScheme.ThetaFamily` (`src/Lib/Shimura/AbelianScheme/ThetaFamily.lean`)
 - **Imports (2):** `Lib.Shimura.Uniformisation.PeriodLattice`, `Lib.Shimura.Uniformisation.UniformisationExists`
-- **Declarations:** `20` theorems/lemmas, `10` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `29` theorems/lemmas, `16` definitions/inductives (`58` reachable kernel constants)
 ```lean
-structure ThetaFamily S (τ : S ⟶ Spec ⟨𝓞 E⟩) -- L58
-abbrev ThetaObject (_:ThetaFamily D Z τ) T -- L77
-def groupScheme -- L80
-def toFamily:map x x.groupScheme ⟶ X.A -- L81
-lemma exists_factor_through_isogeny {k} [CommRing k] [IsArtinianRing k] {A B C} [AddObj A] [IsAbelianScheme B] [IsAbelianScheme C] (f:A ⟶ B) [F:IsIsogeny f] (g:A ⟶ C) [IsAdditive g] (h:∀ S [CommRing S] [IsLocalRing S] [Algebra k S] [Module.Finite k S] [IsNoetherianRing S] (y:specOver k S ⟶ _),y ≫ f=0→ y ≫ g=0):∃ j,IsAdditive j∧f ≫ j=g -- L6
-lemma finite_flat_of_quasiFinite {R} [CommRing R] [IsLocalRing R] {A B} [@IsAbelianScheme (Spec ⟨R⟩) A] [IsAbelianScheme B] (f:A ⟶ B) [IsAdditive f] (h:LocallyQuasiFinite f.left) (hf:Surjective f.left):IsIsogeny f -- L15
-lemma Uniformisation.linear_ext {F G:V'→L[ℂ] _} (h:∀ z,u.expMap (F z)=u.expMap (G z)):F=G -- L47
-lemma relIndex_comap_lattice {L} [IsFullRankLattice L] {F:V→ₗ[ℂ] V} (h:∀ z∈L,F z∈L) (hb:(⇑F).Injective):relIndex L.toAddSubgroup (L.toAddSubgroup.comap F)=F.det*conj F.det -- L48
--- ... (+22 additional declarations in src/Lib/Shimura/AbelianScheme/ThetaFamily.lean)
+inductive ThetaFamily {E : Type} [Field E] [CMBase E] (D : PEL E) (S : AlgebraicGeometry.Scheme) (τ : S ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)) : Type 1 -- L58
+def ThetaFamily.A {E : Type} [Field E] [CMBase E] {D : PEL E} {S : AlgebraicGeometry.Scheme} {τ : S ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)} (self : ThetaFamily D S τ) : CategoryTheory.Over S -- L59
+def ThetaFamily.isAbelianScheme {E : Type} [Field E] [CMBase E] {D : PEL E} {S : AlgebraicGeometry.Scheme} {τ : S ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)} (self : ThetaFamily D S τ) : IsAbelianScheme self.A -- L60
+def ThetaFamily.moduleObj {E : Type} [Field E] [CMBase E] {D : PEL E} {S : AlgebraicGeometry.Scheme} {τ : S ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)} (self : ThetaFamily D S τ) : ModuleObj (NumberField.RingOfIntegers E) self.A -- L61
+theorem exists_factor_through_isogeny {k : Type} [CommRing k] [IsArtinianRing k] {A B C : CategoryTheory.Over (AlgebraicGeometry.Spec ↧k)} [AddObj A] [IsAbelianScheme B] [IsAbelianScheme C] (f : A ⟶ B) [F : IsIsogeny f] (g : A ⟶ C) [IsAdditive g] (h : ∀ (S : Type) [inst : CommRing S] [IsLocalRing S] [inst_2 : Algebra k S] [Module.Finite k S] [IsNoetherianRing S] (y : specOver k S ⟶ A), CategoryTheory.CategoryStruct.comp y f = 0 → CategoryTheory.CategoryStruct.c... -- L6
+theorem finite_flat_of_quasiFinite {R : Type} [CommRing R] [IsLocalRing R] {A B : CategoryTheory.Over (AlgebraicGeometry.Spec ↧R)} [IsAbelianScheme A] [IsAbelianScheme B] (f : A ⟶ B) [IsAdditive f] (h : AlgebraicGeometry.LocallyQuasiFinite (CategoryTheory.Over.Hom.left f)) (hf : AlgebraicGeometry.Surjective (CategoryTheory.Over.Hom.left f)) : IsIsogeny f -- L15
+theorem Uniformisation.linear_ext.{u_1} {O : Type} [CommRing O] [ValuativeArc O] {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧O)} [AddObj A] {V : Type} {V' : Type u_1} [FinComplexSpace V] [FinComplexSpace V'] (u : Uniformisation A V) {F G : V' →L[ℂ] V} (h : ∀ (z : V'), u.expMap (F z) = u.expMap (G z)) : F = G -- L47
+theorem relIndex_comap_lattice {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} [IsFullRankLattice L] {F : V →ₗ[ℂ] V} (h : ∀ z ∈ L, F z ∈ L) (hb : Function.Injective ⇑F) : ↑(L.toAddSubgroup.relIndex (AddSubgroup.comap (↑F) L.toAddSubgroup)) = LinearMap.det F * (starRingEnd ℂ) (LinearMap.det F) -- L48
+-- ... (+37 additional declarations in src/Lib/Shimura/AbelianScheme/ThetaFamily.lean)
 ```
 
 ### `Lib.Shimura.ComplexTheta.CanonicalMultiplier` (`src/Lib/Shimura/ComplexTheta/CanonicalMultiplier.lean`)
 - **Imports (1):** `Lib.Shimura.Uniformisation.LieExponential`
-- **Declarations:** `2` theorems/lemmas, `2` definitions/inductives (`4` reachable kernel constants)
+- **Declarations:** `4` theorems/lemmas, `2` definitions/inductives (`7` reachable kernel constants)
 ```lean
 def canonicalMultiplier {V : Type} [FinComplexSpace V] (B : RealComplexForm V) (b : V →L[ℂ] V) (x : V) : ℂ -- L5
 def normalizedShift {V : Type} [FinComplexSpace V] (B : RealComplexForm V) (b : V →L[ℂ] V) (x : V) : (V → ℂ) →ₗ[ℂ] V → ℂ -- L6
 theorem thetaShift_prod {V V' ι : Type} [FinComplexSpace V] [FinComplexSpace V'] [Fintype ι] {B : ι → RealComplexForm V} {A : ι → V' →L[ℂ] V} {f : ι → V → ℂ} (u : V') : ((∑ i, pullForm (A i) (B i)).thetaShift u) (∏ i, f i ∘ ⇑(A i)) = ∏ i, ((B i).thetaShift ((A i) u)) (f i) ∘ ⇑(A i) -- L8
 theorem mem_thetaSpace_iff_normalizedShift {V : Type} [FinComplexSpace V] {b : V →L[ℂ] V} {L : Submodule ℤ V} {B : LatticeForm L} {f : V → ℂ} : f ∈ thetaSpace (canonicalMultiplier B b) B ↔ Differentiable ℂ f ∧ ∀ l ∈ L, (normalizedShift B b l) f = f -- L10
+theorem isAppellHumbert_canonicalMultiplier {V : Type} [FinComplexSpace V] {b : V →L[ℂ] V} {L : Submodule ℤ V} {B : LatticeForm L} (adj : ∀ (u w : V), ((riemannForm B) (b u)) w = ((riemannForm B) u) w - ((riemannForm B) u) (b w)) (re : ∀ (u w : V), ((B u) w).re = ((B w) u).re) (h : ∀ l ∈ L, ∀ m ∈ L, ∃ n, ((riemannForm B) (b l)) m = ↑n) : IsAppellHumbert B (canonicalMultiplier B b) -- L12
+theorem IsAppellHumbert.normalizedShift_normalizedShift {V : Type} [FinComplexSpace V] {b : V →L[ℂ] V} {L : Submodule ℤ V} {B : LatticeForm L} {x y : V} {f : V → ℂ} (adj : ∀ (u w : V), ((riemannForm B) (b u)) w = ((riemannForm B) u) w - ((riemannForm B) u) (b w)) {χ : V → ℂ} (h : IsAppellHumbert B χ) : (normalizedShift B b x) ((normalizedShift B b y) f) = RealComplexForm.riemannPhase B (b x) y • (normalizedShift B b (x + y)) f -- L13
 ```
 
 ### `Lib.Shimura.ComplexTheta.PeriodVanishing` (`src/Lib/Shimura/ComplexTheta/PeriodVanishing.lean`)
@@ -3333,290 +3383,306 @@ theorem period_eq_zero {E n n₁ n₂ : Type} [Field E] [CMType E] [WeilData E] 
 
 ### `Lib.Shimura.ComplexTheta.ThetaDimension` (`src/Lib/Shimura/ComplexTheta/ThetaDimension.lean`)
 - **Imports (3):** `Lib.Adelic.Adeles.AdditiveCharDefs`, `Lib.General.Analysis.FundamentalDomain`, `Lib.Shimura.Uniformisation.LieExponential`
-- **Declarations:** `12` theorems/lemmas, `0` definitions/inductives (`24` reachable kernel constants)
+- **Declarations:** `14` theorems/lemmas, `0` definitions/inductives (`29` reachable kernel constants)
 ```lean
+theorem exists_factor_of_automorphy {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} [IsFullRankLattice L] {f : V → ℂ} (h0 : ∀ (z : V), f z ≠ 0) (D : ∀ (l : SubmoduleElem L), have g := (fun x ↦ f (↑l + x)) / f; ∃ a, ∀ (z : V), HasFDerivAt g (g z • a) z) : ∃ B, (∀ l ∈ L, ∀ (z : V), f (z + l) = f z * Complex.exp ((B l) z) * f l / f 0) ∧ ∀ (u v : V), ((B u) v).re = ((B v) u).re -- L8
 theorem IsPosRiemann.nondegenerate {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} {B : LatticeForm L} [hp : IsPosRiemann B] : (riemannForm B).Nondegenerate -- L19
+theorem IsPosRiemann.eventually_add_neg {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} {B : LatticeForm L} [hp : IsPosRiemann B] : ∀ᶠ (A : LatticeForm L) in nhds 0, IsPosRiemann (B + -A) -- L21
 theorem IsAppellHumbert.isFullRankLattice_dualLattice {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} [IsFullRankLattice L] {B : LatticeForm L} [hp : IsPosRiemann B] : IsFullRankLattice (RealComplexForm.dualLattice B) -- L23
 theorem IsPosRiemann.isDualFamily {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} [IsFullRankLattice L] {B : LatticeForm L} [hp : IsPosRiemann B] : IsDualFamily L.toAddSubgroup fun a x ↦ ↑(Real.fourierChar (((riemannForm B) x) ↑a)) -- L24
 theorem IsAppellHumbert.isCompact_range_norm_thetaShift {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} [IsFullRankLattice L] {B : LatticeForm L} {χ f : V → ℂ} [hB : IsAppellHumbert B χ] (hf : f ∈ thetaSpace χ B) : IsCompact (Set.range fun x ↦ ‖(thetaShift B x) f 0‖) -- L31
-theorem IsAppellHumbert.apply_smul_of_nonpos {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} [IsFullRankLattice L] {B : LatticeForm L} {χ f : V → ℂ} [hB : IsAppellHumbert B χ] (hf : f ∈ thetaSpace χ B) (u : V) (h : ((riemannForm B) u) (Complex.I • u) ≤ 0) (t : ℂ) : f (t • u) = Complex.exp (t * t * (B u) u / 2) * f 0 -- L33
-theorem IsAppellHumbert.summable_and_analyticAt_tsum.{u_1} {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} [IsFullRankLattice L] {B : LatticeForm L} {χ : V → ℂ} [hB : IsAppellHumbert B χ] {P : Type u_1} {b : P} [FinComplexSpace P] {T : P → V →L[ℝ] V} (h : ∀ᶠ (b : P) in nhds b, ∀ (x : V), AnalyticAt ℂ (fun x_1 ↦ (T x_1) x) b) (k : ∀ (x : V), x ≠ 0 → 0 < ((B x) ((T b) x)).re) (p : StrongDual ℂ V × V × V) : have X := fun x l ↦ match x, l with | (c, ξ, u, z), l ... -- L43
--- ... (+6 additional declarations in src/Lib/Shimura/ComplexTheta/ThetaDimension.lean)
+-- ... (+8 additional declarations in src/Lib/Shimura/ComplexTheta/ThetaDimension.lean)
 ```
 
 ### `Lib.Shimura.Deformation.DrinfeldLifting` (`src/Lib/Shimura/Deformation/DrinfeldLifting.lean`)
 - **Imports (1):** `Lib.Shimura.Extension.ArcExtension`
-- **Declarations:** `18` theorems/lemmas, `4` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `15` theorems/lemmas, `4` definitions/inductives (`29` reachable kernel constants)
 ```lean
-noncomputable abbrev placeTorsion -- L9
-noncomputable def placeTorsionMap:placeTorsion x C→ₗ[𝓞 E] placeTorsion x C' -- L10
-noncomputable def absFrobenius -- L156
-def AgreeModEps T y y' -- L166
-lemma isGoodAt_ker_spec {E} [Field E] [CMBase E] {D:PEL E} {k} [Field k] {ρ : _→+* k} (h:D.IsGoodAt (ker ρ)):Fact (ringChar k).Prime∧(ker ρ≠⊥∧∃ c, ρ c=0∧c≠0∧∃ t,t - 1∈ker ρ∧t•ker ρ≤ Ideal.span {c})∧∃ b:ℤ, ρ (D.β - b)=0∧IsCoprime (D.β - b) (Star.star D.β - b)∧Ideal.span {D.𝔑} ⊔ ker ρ * Ideal.span {↑(ringChar k),Star.star D.β - b} = ⊤ -- L6
-lemma placeTorsionMap_comp {C''} [CommRing C''] [Algebra k C''] ψ (y:placeTorsion x C''):placeTorsionMap (G.comp ψ) y=placeTorsionMap G (placeTorsionMap ψ y) -- L11
-private lemma cr {V} [CommRing V] {A:Over (Spec ⟨V⟩)} [AddObj A] K [Field.{0} K] [IsAlgClosed K] [CharZero K] [Algebra V K] [FaithfulSMul V K] {S} [CommRing S] [Algebra V S] [Module.Finite V S] [Flat V S] {ι : specOver V S ⟶ A} (_:Mono ι) (h:∀ {T} (x y z:T ⟶ _),∃ w,w ≫ ι = x ≫ ι - y ≫ ι + z ≫ ι) {s} (n:s≠0):∃ o:S→ₐ[V] K,o s≠0 -- L12
-private lemma kf {V} [CommRing V] {A B:Over (Spec ⟨V⟩)} [AddObj A] [AddObj B] [ValuativeArc V] [IsSeparated B.hom] (ψ : A ⟶ B) [IsAdditive ψ] [IsFinite ψ.1] [Flat ψ.1] {Y Z j} [@IsClosedImmersion Z Y j] r (hr:∀ s:specOver V ℂ ⟶ A,IsOfFinAddOrder s→ s ≫ ψ = 0→ ∃ l,l ≫ j=s.1 ≫ r) ⦃T⦄ (z:T ⟶ A) (o:z ≫ ψ = 0):∃ l,l ≫ j=z.1 ≫ r -- L19
--- ... (+14 additional declarations in src/Lib/Shimura/Deformation/DrinfeldLifting.lean)
+def placeTorsion {E : Type} [Field E] [CMBase E] {D : PEL E} {k : Type} [Field k] {Z : AlgebraicGeometry.Scheme} {τ : Z ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)} {X : ThetaFamily D Z τ} (x : ThetaObject X (AlgebraicGeometry.Spec ↧k)) (C : Type) [CommRing C] [Algebra k C] : Submodule (NumberField.RingOfIntegers E) (specOver k C ⟶ x.groupScheme) -- L9
+def placeTorsionMap {E : Type} [Field E] [CMBase E] {D : PEL E} {k : Type} [Field k] {Z : AlgebraicGeometry.Scheme} {τ : Z ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)} {X : ThetaFamily D Z τ} {x : ThetaObject X (AlgebraicGeometry.Spec ↧k)} {C C' : Type} [CommRing C] [Algebra k C] [CommRing C'] [Algebra k C'] (G : C →ₐ[k] C') : SubmoduleElem (placeTorsion x C) →ₗ[NumberField.RingOfIntegers E] SubmoduleElem (placeTorsion x C') -- L10
+def absFrobenius {k : Type} {l : ℕ} [Field k] [CharP k l] [Fact (Nat.Prime l)] (f : ℕ) (X : CategoryTheory.Over (AlgebraicGeometry.Spec ↧k)) : X.left ⟶ X.left -- L156
+def AgreeModEps {E k : Type} [Field E] [CMBase E] {D : PEL E} [Field k] {Z : AlgebraicGeometry.Scheme} {σ : Z ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)} {Y : ThetaFamily D Z σ} {x₀ : ThetaObject Y (AlgebraicGeometry.Spec ↧k)} {x x' : ThetaObject Y (AlgebraicGeometry.Spec ↧(TrivSqZeroExt k k))} (hq : ThetaObject.IsPullbackAlong (sqZeroReduction k k) x₀ x) (hq' : ThetaObject.IsPullbackAlong (sqZeroReduction k k) x₀ x') (T : CategoryTheory.Over ... -- L166
+theorem isGoodAt_ker_spec.{u_1} {E : Type} [Field E] [CMBase E] {D : PEL E} {k : Type u_1} [Field k] {ρ : NumberField.RingOfIntegers E →+* k} (h : D.IsGoodAt (RingHom.ker ρ)) : Fact (Nat.Prime (ringChar k)) ∧ (RingHom.ker ρ ≠ ⊥ ∧ ∃ c, ρ c = 0 ∧ c ≠ 0 ∧ ∃ t, t - 1 ∈ RingHom.ker ρ ∧ t • RingHom.ker ρ ≤ Ideal.span {c}) ∧ ∃ b, ρ (D.β - ↑b) = 0 ∧ IsCoprime (D.β - ↑b) (star D.β - ↑b) ∧ Ideal.span {D.𝔑} ⊔ RingHom.ker ρ * Ideal.span {↑(ringChar k), star D.β - ↑b} = ⊤ -- L6
+theorem placeTorsionMap_comp {E : Type} [Field E] [CMBase E] {D : PEL E} {k : Type} [Field k] {Z : AlgebraicGeometry.Scheme} {τ : Z ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)} {X : ThetaFamily D Z τ} {x : ThetaObject X (AlgebraicGeometry.Spec ↧k)} {C C' : Type} [CommRing C] [Algebra k C] [CommRing C'] [Algebra k C'] (G : C →ₐ[k] C') {C'' : Type} [CommRing C''] [Algebra k C''] (ψ : C'' →ₐ[k] C) (y : SubmoduleElem (placeTorsion x C'')) : (placeTorsi... -- L11
+theorem ker_factors_of_torsionPoint {E : Type} [Field E] [CMBase E] {D : PEL E} {V : ValuationSubring ℂ} {Z : AlgebraicGeometry.Scheme} {τ : Z ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)} {X : ThetaFamily D Z τ} {y : ThetaObject X (AlgebraicGeometry.Spec ↧↥V)} (e : y.FullStructure) {B : CategoryTheory.Over (AlgebraicGeometry.Spec ↧↥V)} [IsAbelianScheme B] (ψ : y.groupScheme ⟶ B) [IsIsogeny ψ] {Y : CategoryTheory.Over (AlgebraicGeometry.Spec ↧↥V)} {... -- L20
+theorem exists_lie_line {E : Type} [Field E] [CMBase E] {D : PEL E} {k : Type} [Field k] {Z : AlgebraicGeometry.Scheme} {τ : Z ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)} {X : ThetaFamily D Z τ} {R : Type} [CommRing R] [IsLocalRing R] [Algebra R k] (x : ThetaObject X (AlgebraicGeometry.Spec ↧R)) {ρ : NumberField.RingOfIntegers E →+* k} (hρ : ρ = (algebraMap R k).comp x.baseHom) {b : ℤ} (hb : ρ (D.β - ↑b) = 0) : have r := specOver.map (TrivSqZeroEx... -- L25
+-- ... (+11 additional declarations in src/Lib/Shimura/Deformation/DrinfeldLifting.lean)
 ```
 
 ### `Lib.Shimura.Eigenspace.EigenQuotient` (`src/Lib/Shimura/Eigenspace/EigenQuotient.lean`)
 - **Imports (1):** `Lib.PadicHodge.Comparison.CrystallineLimit`
-- **Declarations:** `4` theorems/lemmas, `1` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `4` theorems/lemmas, `1` definitions/inductives (`10` reachable kernel constants)
 ```lean
-def IsEigenQuotient -- L4
-lemma exists_isEigenQuotient [TopologicalSpace Γ] [IsTopologicalGroup Γ] (h:∀ i s g,Commute (T i s) (ρ i g)) (hc:∀ i x {N} (f:_→ₗ[ℚ_[ℓ]] Fin N→ PadicAlgCl ℓ),Continuous fun g↦f (ρ i g x)):∃ N r F,IsEigenQuotient (N:=N) ρ T θ r F∧Continuous r -- L6
-lemma IsEigenQuotient.isCrystalline:IsCrystalline (matrixRep r) -- L17
-lemma IsEigenQuotient.isKilledBy {f g} (hg:IsWeilPair (toGp g) f) (hφ : ∀ i y,∑ k∈s,m k•baseChange _ ((T i (t k)).restrictScalars _) (linearFrob (ρ i) (g^d k) (d k*f) y)=0):IsKilledBy (matrixRep r) g f (∑ k∈s,C (m k * θ (t k))*X^d k) -- L19
-lemma IsEigenQuotient.exists_word_kill_of_jump_eq_zero {γ : _→ₐ[_] ℂ_[ℓ]} {u} {a:Gp ℓ} (ha:∀ x, γ x=a x) (hc:∀ i s g,Commute (T i s) (ρ i g)) (hc':∀ i s t,Commute (T i s) (T i t)) (e:jump (matrixRep r) γ u=0):∃ c:List σ→₀ _,(c.sum fun L z↦z*(L.map (a∘θ)).prod)=1∧∀ i y,HasHodgeTateWeight (ρ i) u y → (c.sum fun L z↦z•((L.map (T i)).prod.restrictScalars _).baseChange ℂ_[ℓ]) y=0 -- L25
+def IsEigenQuotient.{u_1, u_2, u_3, u_4} {ℓ : ℕ} {Γ : Type u_1} {ι : Type u_2} {σ : Sort u_3} [ThePrime ℓ] [Group Γ] {V : ι → ModuleCat ℚ_[ℓ]} (ρ : (i : ι) → Representation ℚ_[ℓ] Γ ↑(V i)) (T : (i : ι) → σ → Module.End ℚ_[ℓ] ↑(V i)) (θ : σ → PadicAlgCl ℓ) {N : ℕ} (r : Γ →* GL (Fin N) (PadicAlgCl ℓ)) (F : (i : ι) → ↑(V i) →ₗ[ℚ_[ℓ]] Fin N → PadicAlgCl ℓ) : Prop -- L4
+theorem exists_isEigenQuotient.{u_1, u_2, u_3, u_4} {ℓ : ℕ} {Γ : Type u_1} {ι : Type u_3} {σ : Sort u_4} [ThePrime ℓ] [Group Γ] [Fintype ι] {V : ι → ModuleCat ℚ_[ℓ]} [∀ (i : ι), Module.Finite ℚ_[ℓ] ↑(V i)] {ρ : (i : ι) → Representation ℚ_[ℓ] Γ ↑(V i)} {T : (i : ι) → σ → Module.End ℚ_[ℓ] ↑(V i)} (θ : σ → PadicAlgCl ℓ) [TopologicalSpace Γ] [IsTopologicalGroup Γ] (h : ∀ (i : ι) (s : σ) (g : Γ), Commute (T i s) ((ρ i) g)) (hc : ∀ (i : ι) (x : ↑(V i)) {N : ℕ} (f : ↑... -- L6
+theorem IsEigenQuotient.isCrystalline.{u_1, u_2, u_3, u_4} {ℓ : ℕ} {Γ : Type u_1} {ι : Type u_2} {σ : Sort u_3} [ThePrime ℓ] [Group Γ] {V : ι → ModuleCat ℚ_[ℓ]} {ρ : (i : ι) → Representation ℚ_[ℓ] Γ ↑(V i)} {T : (i : ι) → σ → Module.End ℚ_[ℓ] ↑(V i)} {θ : σ → PadicAlgCl ℓ} {N : ℕ} {r : Γ →* GL (Fin N) (PadicAlgCl ℓ)} {F : (i : ι) → ↑(V i) →ₗ[ℚ_[ℓ]] Fin N → PadicAlgCl ℓ} (h : IsEigenQuotient ρ T θ r F) [OverGp Γ ℓ] (hρ : ∀ (i : ι), IsCrystalline (ρ i)) : IsCryst... -- L17
+theorem IsEigenQuotient.isKilledBy.{u_1, u_2, u_3, u_4} {ℓ : ℕ} {Γ : Type u_1} {ι : Type u_3} {σ : Sort u_4} [ThePrime ℓ] [Group Γ] {V : ι → ModuleCat ℚ_[ℓ]} {ρ : (i : ι) → Representation ℚ_[ℓ] Γ ↑(V i)} {T : (i : ι) → σ → Module.End ℚ_[ℓ] ↑(V i)} {θ : σ → PadicAlgCl ℓ} {N : ℕ} {r : Γ →* GL (Fin N) (PadicAlgCl ℓ)} {F : (i : ι) → ↑(V i) →ₗ[ℚ_[ℓ]] Fin N → PadicAlgCl ℓ} (h : IsEigenQuotient ρ T θ r F) {s : Finset ℕ} {m : ℕ → ℤ} {d : ℕ → ℕ} (t : ℕ → σ) [OverGp Γ ℓ]... -- L19
+theorem IsEigenQuotient.exists_word_kill_of_jump_eq_zero.{u_1, u_2, u_3, u_4} {ℓ : ℕ} {Γ : Type u_2} {ι : Type u_4} {σ : Type u_3} [ThePrime ℓ] [Group Γ] [Fintype ι] {V : ι → ModuleCat ℚ_[ℓ]} [∀ (i : ι), Module.Finite ℚ_[ℓ] ↑(V i)] {ρ : (i : ι) → Representation ℚ_[ℓ] Γ ↑(V i)} {T : (i : ι) → σ → Module.End ℚ_[ℓ] ↑(V i)} {θ : σ → PadicAlgCl ℓ} {N : ℕ} {r : Γ →* GL (Fin N) (PadicAlgCl ℓ)} {F : (i : ι) → ↑(V i) →ₗ[ℚ_[ℓ]] Fin N → PadicAlgCl ℓ} (h : IsEigenQuotient ... -- L25
 ```
 
 ### `Lib.Shimura.Extension.ArcExtension` (`src/Lib/Shimura/Extension/ArcExtension.lean`)
 - **Imports (2):** `Lib.Shimura.AbelianScheme.ThetaFamily`, `Lib.Shimura.GoodReduction.ThetaOrthogonality`
-- **Declarations:** `18` theorems/lemmas, `1` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `18` theorems/lemmas, `1` definitions/inductives (`31` reachable kernel constants)
 ```lean
-def ThetaObject.IsRigid (x:ThetaObject X (Spec ⟨R⟩)) -- L6
-lemma ThetaObject.obj_isThetaStructure (x:ThetaObject X (Spec ⟨R⟩)) [IsLocalRing R]:IsThetaStructure (D.lagrangian.addSubgroupOf _) (.comp x.levelPoints (inclusion D.T_le_levelTorsion)) x.isProjEmbedding.1 (X.theta_law _ x.isGroupBaseChange).choose -- L7
-lemma card_torsionBySet_adelicTorsion {I:Ideal (𝓞 E)} (hI:I≠⊥) : .card (torsionBySet (𝓞 E) (_root_.AdelicTorsion E n) I)=I.absNorm^Fintype.card n -- L10
-lemma ThetaObject.finite_flat_surjective_smul {a : 𝓞 E} (ha:a≠0):IsIsogeny (a•𝟙 y.groupScheme) -- L13
-lemma ThetaObject.exists_apply_eq_of_torsion (x:ThetaObject X (Spec ⟨ℂ⟩)) {f:_root_.AdelicTorsion E D.Index→ₗ[𝓞 E] 𝟙_ _ ⟶ x.groupScheme} (i:(⇑f).Injective) y:(∃ m≠0,m•y=0)→ ∃ l,f l=y | ⟨m,hm,h⟩ => have c -- L14
-lemma Uniformisation.atGeneric_add a z:atGeneric u.expMap (z+a)=atGeneric u.expMap z ≫ (translation (u.expMap a)).1 -- L19
-lemma pull {S' L' e' f} F (he:∀ z,e (F z)=e' z ≫ f) (hF:∀ l∈L',F l∈L:=by aesop) : @HasThetaCoords S' _ V' _ L' e' (N.pull f) (B.pullForm F) (χ∘F) (θ∘F) -- L22
+def ThetaObject.IsRigid {E : Type} [Field E] [CMBase E] {D : PEL E} {Z : AlgebraicGeometry.Scheme} {τ : Z ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)} {X : ThetaFamily D Z τ} {R : Type} [CommRing R] (x : ThetaObject X (AlgebraicGeometry.Spec ↧R)) : Prop -- L6
+theorem ThetaObject.obj_isThetaStructure {E : Type} [Field E] [CMBase E] {D : PEL E} {Z : AlgebraicGeometry.Scheme} {τ : Z ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)} {X : ThetaFamily D Z τ} {R : Type} [CommRing R] (x : ThetaObject X (AlgebraicGeometry.Spec ↧R)) [IsLocalRing R] : IsThetaStructure (D.lagrangian.addSubgroupOf D.T) ((↑x.levelPoints).comp (AddSubgroup.inclusion ⋯)) ⋯ ⋯.choose -- L7
+theorem card_torsionBySet_adelicTorsion {E n : Type} [Field E] [NumberField E] [Fintype n] {I : Ideal (NumberField.RingOfIntegers E)} (hI : I ≠ ⊥) : Nat.card (SubmoduleElem (Submodule.torsionBySet (NumberField.RingOfIntegers E) (AdelicTorsion E n) ↑I)) = Ideal.absNorm I ^ Fintype.card n -- L10
+theorem ThetaObject.finite_flat_surjective_smul {E : Type} [Field E] [CMBase E] {D : PEL E} {Z : AlgebraicGeometry.Scheme} {τ : Z ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)} {X : ThetaFamily D Z τ} {R : CommRingCat} (y : ThetaObject X (AlgebraicGeometry.Spec R)) [IsLocalRing ↑R] {a : NumberField.RingOfIntegers E} (ha : a ≠ 0) : IsIsogeny (a • CategoryTheory.CategoryStruct.id y.groupScheme) -- L13
+theorem ThetaObject.exists_apply_eq_of_torsion {E : Type} [Field E] [CMBase E] {D : PEL E} {Z : AlgebraicGeometry.Scheme} {τ : Z ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)} {X : ThetaFamily D Z τ} (x : ThetaObject X (AlgebraicGeometry.Spec ↧ℂ)) {f : AdelicTorsion E D.Index →ₗ[NumberField.RingOfIntegers E] CategoryTheory.MonoidalCategoryStruct.tensorUnit (CategoryTheory.Over (AlgebraicGeometry.Spec ↧ℂ)) ⟶ x.groupScheme} (i : Function.Injective ⇑f) ... -- L14
+theorem Uniformisation.atGeneric_add {O : Type} [CommRing O] [ValuativeArc O] {X : CategoryTheory.Over (AlgebraicGeometry.Spec ↧O)} {V : Type} [FinComplexSpace V] [AddObj X] (u : Uniformisation X V) (a z : V) : atGeneric (⇑u.expMap) (z + a) = CategoryTheory.CategoryStruct.comp (atGeneric (⇑u.expMap) z) (translation (u.expMap a)).left -- L19
+theorem HasThetaCoords.pull {ι V V' : Type} [FinComplexSpace V] [FinComplexSpace V'] {L : Submodule ℤ V} {B : LatticeForm L} {χ : V → ℂ} {θ : V → ι → ℂ} {S : AlgebraicGeometry.Scheme} {e : V → (AlgebraicGeometry.Spec ↧ℂ ⟶ S)} {N : LineBundle S ι} (h : HasThetaCoords L e N B χ θ) {S' : AlgebraicGeometry.Scheme} {L' : Submodule ℤ V'} {e' : V' → (AlgebraicGeometry.Spec ↧ℂ ⟶ S')} {f : S' ⟶ S} (F : V' →L[ℂ] V) (he : ∀ (z : V'), e (F z) = CategoryTheory.CategoryStruc... -- L22
 -- ... (+12 additional declarations in src/Lib/Shimura/Extension/ArcExtension.lean)
 ```
 
 ### `Lib.Shimura.GoodReduction.ThetaOrthogonality` (`src/Lib/Shimura/GoodReduction/ThetaOrthogonality.lean`)
 - **Imports (1):** `Lib.CM.Sigma.SigmaFunction`
-- **Declarations:** `1` theorems/lemmas, `0` definitions/inductives (`1` reachable kernel constants)
+- **Declarations:** `27` theorems/lemmas, `8` definitions/inductives (`56` reachable kernel constants)
 ```lean
-theorem IsAppellHumbert.sum_shift_mul_shift.{u_1} {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} [IsFullRankLattice L] {B : LatticeForm L} {χ : V → ℂ} [hB : IsAppellHumbert B χ] [hp : IsPosRiemann B] (T : Type u_1) [Fintype T] (a : T → SubmoduleElem (RealComplexForm.dualLattice B)) (ha : ∀ (t : SubmoduleElem (RealComplexForm.dualLattice B)), ∃ e, ∀ (s : T), ↑(t + a s - a (e s)) ∈ L) (f g : SubmoduleElem (thetaSpace χ B)) (z w : V) : ↑(L.toAddSubgroup.relInd... -- L74
+def torsionPoints {V : Type} [FinComplexSpace V] (L : Submodule ℤ V) : Submodule ℤ V -- L4
+inductive IsAmpleType {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} (B : LatticeForm L) (χ : V → ℂ) : Prop -- L6
+def LatticeForm.sizeAt {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} (v : Valuation ℂ NNReal) (B : LatticeForm L) (f : V → ℂ) (x : SubmoduleElem (torsionPoints L)) : NNReal -- L8
+def LatticeForm.thetaNorm {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} (B : LatticeForm L) (v : Valuation ℂ NNReal) (f : V → ℂ) : NNReal -- L9
+theorem IsAmpleType.isAppellHumbert {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} {B : LatticeForm L} {χ : V → ℂ} (self : IsAmpleType B χ) : IsAppellHumbert B χ -- L6
+theorem IsAmpleType.isPosRiemann {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} {B : LatticeForm L} {χ : V → ℂ} (self : IsAmpleType B χ) : IsPosRiemann B -- L6
+theorem IsAmpleType.finite_order {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} {B : LatticeForm L} {χ : V → ℂ} (self : IsAmpleType B χ) : ∃ n, n ≠ 0 ∧ ∀ l ∈ L, χ l ^ n = 1 -- L6
+theorem HasGoodReduction.toIsAmpleType {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} {B : LatticeForm L} {χ : V → ℂ} {v : Valuation ℂ NNReal} {r : ℕ} (self : HasGoodReduction B χ v r) : IsAmpleType B χ -- L12
+-- ... (+27 additional declarations in src/Lib/Shimura/GoodReduction/ThetaOrthogonality.lean)
 ```
 
 ### `Lib.Shimura.HeckeTower.WildType` (`src/Lib/Shimura/HeckeTower/WildType.lean`)
 - **Imports (1):** `Lib.Shimura.Uniformisation.RiemannFormAdelic`
-- **Declarations:** `23` theorems/lemmas, `2` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `22` theorems/lemmas, `2` definitions/inductives (`34` reachable kernel constants)
 ```lean
-def entryConj {R} [CommRing R] [StarRing R] -- L6
-def tauHecke:heckeAlgebra n k 𝔑 -- L46
-lemma conjAtSplit_unitary:(conjAtSplit w g).1ᴴ * conjAtSplit w g=1 -- L7
-lemma conjAtSplit_mem_GU:conjAtSplit w g∈GU E n -- L8
-lemma evalAt_conjAtSplit : .map (evalAt _) (conjAtSplit w g)=invTransposeGL g -- L10
-lemma evalAt_conjAtSplit_of_ne {u}:u≠w.1→ star u≠w→ (conjAtSplit w g).map (evalAt u)=1 -- L11
-lemma dualComponent_conjAtSplit:dualComponent w (conjAtSplit w g)=g -- L12
-lemma conj_conjAtSplit {g}:g∈GU E n→ ∀ m,g*conjAtSplit w m*g⁻¹=conjAtSplit w (dualComponent w g*m*(dualComponent w g)⁻¹) -- L13
--- ... (+17 additional declarations in src/Lib/Shimura/HeckeTower/WildType.lean)
+def entryConj.{u_1} {n : Type} [Fintype n] {R : Type u_1} [CommRing R] [StarRing R] : ↥(U 1) →* ↥(U 1) -- L6
+def tauHecke {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] {n : Type} [Fintype n] {𝔑 : NumberField.RingOfIntegers E} {d₀ : ℕ} [HasQuadSubfield d₀ E] {k : Type} [CommRing k] (s : SafePlace 𝔑 × ℕ) : ↥(heckeAlgebra n k 𝔑) -- L46
+theorem conjAtSplit_unitary {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] {n : Type} [Fintype n] {w : SplitFinPlace E} (g : GL n (LocField ↑w)) : (↑((conjAtSplit w) g)).conjTranspose * ↑((conjAtSplit w) g) = 1 -- L7
+theorem conjAtSplit_mem_GU {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] {n : Type} [Fintype n] {w : SplitFinPlace E} (g : GL n (LocField ↑w)) : (conjAtSplit w) g ∈ GU E n -- L8
+theorem evalAt_conjAtSplit {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] {n : Type} [Fintype n] {w : SplitFinPlace E} (g : GL n (LocField ↑w)) : (Matrix.GeneralLinearGroup.map (evalAt ↑w)) ((conjAtSplit w) g) = invTransposeGL g -- L10
+theorem evalAt_conjAtSplit_of_ne {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] {n : Type} [Fintype n] {w : SplitFinPlace E} (g : GL n (LocField ↑w)) {u : FinPlace E} : u ≠ ↑w → star u ≠ ↑w → (Matrix.GeneralLinearGroup.map (evalAt u)) ((conjAtSplit w) g) = 1 -- L11
+theorem dualComponent_conjAtSplit {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] {n : Type} [Fintype n] {w : SplitFinPlace E} (g : GL n (LocField ↑w)) : (dualComponent w) ((conjAtSplit w) g) = g -- L12
+theorem conj_conjAtSplit {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] {n : Type} [Fintype n] {w : SplitFinPlace E} {g : GL n (𝔸f E)} : g ∈ GU E n → ∀ (m : GL n (LocField ↑w)), g * (conjAtSplit w) m * g⁻¹ = (conjAtSplit w) ((dualComponent w) g * m * ((dualComponent w) g)⁻¹) -- L13
+-- ... (+16 additional declarations in src/Lib/Shimura/HeckeTower/WildType.lean)
 ```
 
 ### `Lib.Shimura.IntegralModel.ModelExistence` (`src/Lib/Shimura/IntegralModel/ModelExistence.lean`)
 - **Imports (2):** `Lib.General.Geometry.Lefschetz`, `Lib.Shimura.Uniformisation.LiftedIsogenies`
-- **Declarations:** `71` theorems/lemmas, `22` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `85` theorems/lemmas, `26` definitions/inductives (`187` reachable kernel constants)
 ```lean
-def ballPeriod : ℂ × BallBase n →ₗ[ℂ] RealVectors E n →ₗ[ℝ] BallFibre E n -- L73
-abbrev positiveBall -- L78
-abbrev formReflection u -- L79
-def AnalyticFamily.ballPoint {ν} (f : AnalyticFamily D) (P : Fin ν → _) (p : _ × _) -- L146
-lemma ThetaObject.TorusModel.isRigid_pullback {E O W} [Field E] [CMBase E] [CommRing O] [ValuativeArc O] [FinComplexSpace W] {D : PEL E} {Z τ} {X : ThetaFamily D Z τ} {y : ThetaObject X (Spec ⟨O⟩)} {g ℓ} {Y : PeriodMap D g ℓ W} (a : y.TorusModel Y) {k} [Field k] [IsAlgClosed k] (χ : O →+* k) {x₀ : ThetaObject X _} (h : specMap χ ≫ y = x₀) : x₀.IsRigid -- L7
-lemma exists_eq_formReflection (hH : H.IsHermitian) {J} (p : (H * J).PosDef) : IsReflection J → ∃ u, 0 < star u ⬝ᵥ H *ᵥ u ∧ J = formReflection H u | ⟨u, _, _⟩ => ⟨u, by obtain _ := p.dotProduct_mulVec_pos (by aesop : u ≠ 0), star_form p.1 simp_all [star_form hH, ext_iff_mulVec] grind⟩ -- L81
-lemma exists_analyticFamily_positiveBall e {H} (hS : IsConnected (positiveBall e H)) (hn : ∀ y ≠ 0, (e (star y)).1 = 0 → star y ⬝ᵥ H *ᵥ y < 0) {ℓ g β} (hβ : IsSignedFrameFor g ℓ β) (hH : β.map (Φ v₀) = H) : ∃ f : AnalyticFamily D, f.U.1 = positiveBall e H ∧ f.frame = g ∧ ∀ b ∈ f.U, f.reflection b = formReflection H (star (e.symm (1, b))) ∧ ⇑(f.torus b).Q = ⇑(ballPeriod E e H (1, b)) -- L86
-lemma exists_ball_chart (hH : H.IsHermitian) {u a} (ha : star u ⬝ᵥ H *ᵥ u = a) (hu : 0 < a) : ∃ e, StarConvex ℝ 0 (positiveBall e H) ∧ (∀ y, a * (e y).1 = y ⬝ᵥ H *ᵥ u) ∧ e.symm (1, 0) = star u -- L131
--- ... (+85 additional declarations in src/Lib/Shimura/IntegralModel/ModelExistence.lean)
+def ballPeriod (E : Type) {n : Type} [Field E] [Ψ : CMBase E] [Fintype n] (e : (n → ℂ) ≃L[ℂ] ℂ × BallBase n) (H : Matrix n n ℂ) : ℂ × BallBase n →ₗ[ℂ] RealVectors E n →ₗ[ℝ] BallFibre E n -- L73
+def positiveBall {n : Type} [Fintype n] (e : (n → ℂ) ≃L[ℂ] ℂ × BallBase n) (H : Matrix n n ℂ) : Set (BallBase n) -- L78
+def formReflection {n : Type} [Fintype n] (H : Matrix n n ℂ) (u : n → ℂ) : Matrix n n ℂ -- L79
+def AnalyticFamily.ballPoint {E : Type} [Field E] [Ψ : CMBase E] {D : PEL E} {ν : ℕ} (f : AnalyticFamily D) (P : Fin ν → RealVectors E D.Index) (p : BallBase D.Index × (Fin ν → BallFibre E D.Index)) : ModuliPoint E D.Index ν -- L146
+theorem ThetaObject.TorusModel.isRigid_pullback {E O W : Type} [Field E] [CMBase E] [CommRing O] [ValuativeArc O] [FinComplexSpace W] {D : PEL E} {Z : AlgebraicGeometry.Scheme} {τ : Z ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)} {X : ThetaFamily D Z τ} {y : ThetaObject X (AlgebraicGeometry.Spec ↧O)} {g : GL D.Index (𝔸f E)} {ℓ : Matrix D.Index D.Index ℂ} {Y : PeriodMap D g ℓ W} (a : y.TorusModel Y) {k : Type} [Field k] [IsAlgClosed k] (χ : O →+* k) ... -- L7
+theorem exists_eq_formReflection {n : Type} [Fintype n] {H : Matrix n n ℂ} (hH : H.IsHermitian) {J : Matrix n n ℂ} (p : (H * J).PosDef) : IsReflection J → ∃ u, 0 < star u ⬝ᵥ H.mulVec u ∧ J = formReflection H u -- L81
+theorem exists_analyticFamily_positiveBall {E : Type} [Field E] [Ψ : CMBase E] {D : PEL E} (e : (D.Index → ℂ) ≃L[ℂ] ℂ × BallBase D.Index) {H : Matrix D.Index D.Index ℂ} (hS : IsConnected (positiveBall e H)) (hn : ∀ (y : D.Index → ℂ), y ≠ 0 → (e (star y)).1 = 0 → star y ⬝ᵥ H.mulVec y < 0) {ℓ : Matrix D.Index D.Index ℂ} {g : GL D.Index (𝔸f E)} {β : Matrix D.Index D.Index E} (hβ : IsSignedFrameFor g ℓ β) (hH : β.map ⇑(Φ v₀) = H) : ∃ f, f.U.carrier = positiveBall e... -- L86
+theorem exists_ball_chart {n : Type} [Fintype n] {H : Matrix n n ℂ} (hH : H.IsHermitian) {u : n → ℂ} {a : ℂ} (ha : star u ⬝ᵥ H.mulVec u = a) (hu : 0 < a) : ∃ e, StarConvex ℝ 0 (positiveBall e H) ∧ (∀ (y : n → ℂ), a * (e y).1 = y ⬝ᵥ H.mulVec u) ∧ e.symm (1, 0) = star u -- L131
+-- ... (+103 additional declarations in src/Lib/Shimura/IntegralModel/ModelExistence.lean)
 ```
 
 ### `Lib.Shimura.IntegralModel.NeatLevel` (`src/Lib/Shimura/IntegralModel/NeatLevel.lean`)
 - **Imports (6):** `Lib.Adelic.Adeles.NormAbsValue`, `Lib.Adelic.Adeles.OneSidedPoisson`, `Lib.Adelic.Reduction.MahlerForms`, `Lib.General.NumberTheory.QuadFieldSplitting`, `Lib.Shimura.Uniformisation.Frames`, `Lib.Weil.Unramified.SphericalHecke`
-- **Declarations:** `9` theorems/lemmas, `7` definitions/inductives (`25` reachable kernel constants)
+- **Declarations:** `17` theorems/lemmas, `30` definitions/inductives (`62` reachable kernel constants)
 ```lean
+def spanOn.{u_1, u_2} {G : Type u_1} (k : Type u_2) [Group G] [CommRing k] (D : Set G) : Submodule k (MonoidAlgebra k G) -- L10
 def cosetFn.{u_1, u_2} {G : Type u_1} {k : Type u_2} [Group G] [CommRing k] (K : Subgroup G) (a : MonoidAlgebra k G) : G ⧸ K →₀ k -- L13
-def IsSplitPrimeToDisc {d : ℕ} [Fact (d % 4 = 3)] (u : FinPlace ↥(QuadField d)) : Prop -- L47
-def HasQuadSubfield.toAlgebra {d : outParam ℕ} {E : semiOutParam Type} {inst✝ : semiOutParam (Field E)} [self : HasQuadSubfield d E] : Algebra (↥(QuadField d)) E -- L49
-inductive HasQuadSubfield (d : outParam ℕ) (E : semiOutParam Type) [semiOutParam (Field E)] : Type -- L49
+def fixedToEigen.{u_1, u_2, u_3} {G : Type u_1} {k : Type u_2} [Group G] [CommRing k] (K : Subgroup G) {H : Type u_3} [Group H] (ι : H →* G) (J : Subgroup H := Subgroup.comap ι K) (χ : ↥J →* k := 1) : Submodule k (MonoidAlgebra k G) -- L14
+def Model.cosetSum.{u_1, u_2, u_3} {G : Type u_1} {k : Type u_2} [Group G] [CommRing k] {K : Subgroup G} {W : Type u_3} [AddCommGroup W] [_root_.Module k W] (ψ : G ⧸ K → W) (a : MonoidAlgebra k G) : W -- L18
+theorem single_one_mem_levelSpace.{u_1, u_2} {G : Type u_1} {k : Type u_2} [Group G] [CommRing k] {K : Subgroup G} : MonoidAlgebra.single (↑1) 1 ∈ levelSpace (Representation.ofMulAction k G (G ⧸ K)) K -- L19
+theorem spanOn.exists_mem_of_cosetFn_ne_zero.{u_1, u_2} {G : Type u_1} {k : Type u_2} [Group G] [CommRing k] {K : Subgroup G} {a : MonoidAlgebra k G} {D : Set G} (h : a ∈ spanOn k D) {q : G ⧸ K} : (cosetFn K a) q ≠ 0 → ∃ d ∈ D, ↑d = q -- L21
+theorem spanOn.mul.{u_1, u_2} {G : Type u_1} {k : Type u_2} [Group G] [CommRing k] {a b : MonoidAlgebra k G} {D D' D'' : Set G} (h : a ∈ spanOn k D) (h' : b ∈ spanOn k D') (H : ∀ g ∈ D, ∀ g' ∈ D', g * g' ∈ D'') : a * b ∈ spanOn k D'' -- L22
 theorem trace_eq_weighted_sum.{u_1, u_2, u_3, u_4, u_5, u_6} {A : Type u_1} {G : Type u_2} {Γ : Type u_3} {W : Type u_4} {M : Type u_5} {I : Type u_6} [Group G] [Group Γ] {e : Γ →* G} {K : Subgroup G} [Field A] [AddCommGroup W] [_root_.Module A W] [Module.Finite A W] [AddCommGroup M] [_root_.Module A M] [Fintype I] {ρ : Representation A Γ W} {s : W →ₗ[A] W} {T : M →ₗ[A] M} {D : Set G} {a : MonoidAlgebra A G} (r : I → G) (w : I → A) (ι : M →ₗ[A] G → W) (hM : ι.r... -- L28
-theorem HasQuadSubfield.toFact {d : outParam ℕ} (E : semiOutParam Type) {inst✝ : semiOutParam (Field E)} [self : HasQuadSubfield d E] : Fact (d % 4 = 3) -- L49
-theorem mem_GUPlus_of_mem_levelGU {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] {n : Type} [Fintype n] {x : GL n (𝔸f E)} {𝔑 : NumberField.RingOfIntegers E} : x ∈ levelGU n 𝔑 → x ∈ GUPlus E n -- L92
-theorem isSignedFrameFor_one {E : Type} [Field E] [Ψ : CMBase E] {n : Type} [Fintype n] (g : Gf E n) : IsSignedFrameFor (↑g) 1 1 -- L99
--- ... (+8 additional declarations in src/Lib/Shimura/IntegralModel/NeatLevel.lean)
+-- ... (+39 additional declarations in src/Lib/Shimura/IntegralModel/NeatLevel.lean)
 ```
 
 ### `Lib.Shimura.ThetaGroup.ThetaStructure` (`src/Lib/Shimura/ThetaGroup/ThetaStructure.lean`)
 - **Imports (3):** `Lib.Cohomology.Etale.TestRings`, `Lib.General.Geometry.ConstantFunctions`, `Lib.Shimura.AbelianScheme.Specialisation`
-- **Declarations:** `27` theorems/lemmas, `6` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `33` theorems/lemmas, `6` definitions/inductives (`53` reachable kernel constants)
 ```lean
-def IsPullbackVia u -- L34
-def IsSectionLift -- L35
-abbrev IsTranslationLift [AddObj X] z (Φ : Module.End R (L.H0 R)) -- L36
-def coordSection j -- L38
-lemma locallyQuasiFinite_of_pull_picClass [IsSeparated B.hom] {ι c m} {N:LineBundle _ ι} (h:N.IsProjEmbedding A.hom) {f:A ⟶ B} (hm:m≠0) (hf : .pull f.left c=m•N.picClass):LocallyQuasiFinite f.1 -- L7
-lemma Pic.ParallelogramLaw.pairing_add_add_pairing_sub:c.pairing (x+y) z+c.pairing (x - y) z=2•c.pairing x z -- L17
-lemma Pic.ParallelogramLaw.pairing_nsmul_left:c.pairing (m•x) y=m•c.pairing x y -- L18
-lemma Pic.ParallelogramLaw.nsmul_class_pairing:(m•c).pairing x y=c.pairing (m•x) y -- L19
--- ... (+25 additional declarations in src/Lib/Shimura/ThetaGroup/ThetaStructure.lean)
+def IsPullbackVia {R R' : Type} [CommRing R] [CommRing R'] {X : CategoryTheory.Over (AlgebraicGeometry.Spec ↧R)} {X' : CategoryTheory.Over (AlgebraicGeometry.Spec ↧R')} {ι κ : Type} (L' : LineBundle X'.left κ) (L : LineBundle X.left ι) (f : X'.left ⟶ X.left) (Φ : SubmoduleElem (L.H0 R) → SubmoduleElem (L'.H0 R')) (u : κ × ι → PointFn X'.left) : Prop -- L34
+def IsSectionLift {R R' : Type} [CommRing R] [CommRing R'] {X : CategoryTheory.Over (AlgebraicGeometry.Spec ↧R)} {X' : CategoryTheory.Over (AlgebraicGeometry.Spec ↧R')} {ι κ : Type} (L' : LineBundle X'.left κ) (L : LineBundle X.left ι) (f : X'.left ⟶ X.left) (Φ : SubmoduleElem (L.H0 R) → SubmoduleElem (L'.H0 R')) : Prop -- L35
+def IsTranslationLift {R : Type} [CommRing R] {X : CategoryTheory.Over (AlgebraicGeometry.Spec ↧R)} {ι : Type} (L : LineBundle X.left ι) [AddObj X] (z : CategoryTheory.MonoidalCategoryStruct.tensorUnit (CategoryTheory.Over (AlgebraicGeometry.Spec ↧R)) ⟶ X) (Φ : Module.End R (SubmoduleElem (L.H0 R))) : Prop -- L36
+def coordSection {R : Type} [CommRing R] {X : CategoryTheory.Over (AlgebraicGeometry.Spec ↧R)} {ι : Type} {L : LineBundle X.left ι} (h : L.IsLinearSystem) (j : ι) : ↥(L.H0 R) -- L38
+theorem locallyQuasiFinite_of_pull_picClass {S : AlgebraicGeometry.Scheme} {A B : CategoryTheory.Over S} [AlgebraicGeometry.IsSeparated B.hom] {ι : Type} {c : Pic B.left} {m : ℕ} {N : LineBundle A.left ι} (h : N.IsProjEmbedding A.hom) {f : A ⟶ B} (hm : m ≠ 0) (hf : (Pic.pull (CategoryTheory.Over.Hom.left f)) c = m • N.picClass) : AlgebraicGeometry.LocallyQuasiFinite f.left -- L7
+theorem Pic.ParallelogramLaw.pairing_add_add_pairing_sub {S : AlgebraicGeometry.Scheme} {A T : CategoryTheory.Over S} [AddObj A] {c : Pic A.left} (h : c.ParallelogramLaw) (x y z : T ⟶ A) : c.pairing (x + y) z + c.pairing (x - y) z = 2 • c.pairing x z -- L17
+theorem Pic.ParallelogramLaw.pairing_nsmul_left {S : AlgebraicGeometry.Scheme} {A T : CategoryTheory.Over S} [AddObj A] {c : Pic A.left} (h : c.ParallelogramLaw) (x y : T ⟶ A) (m : ℕ) : c.pairing (m • x) y = m • c.pairing x y -- L18
+theorem Pic.ParallelogramLaw.nsmul_class_pairing {S : AlgebraicGeometry.Scheme} {A T : CategoryTheory.Over S} [AddObj A] {c : Pic A.left} (h : c.ParallelogramLaw) (x y : T ⟶ A) (m : ℕ) : (m • c).pairing x y = c.pairing (m • x) y -- L19
+-- ... (+31 additional declarations in src/Lib/Shimura/ThetaGroup/ThetaStructure.lean)
 ```
 
 ### `Lib.Shimura.ThetaNormality.NormalGeneration` (`src/Lib/Shimura/ThetaNormality/NormalGeneration.lean`)
 - **Imports (2):** `Lib.General.Geometry.ReducedClosure`, `Lib.Shimura.GoodReduction.ThetaOrthogonality`
-- **Declarations:** `16` theorems/lemmas, `3` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `17` theorems/lemmas, `3` definitions/inductives (`29` reachable kernel constants)
 ```lean
-abbrev formSpan -- L36
-def IsIntegralCoords (w:V→ ℂ) (p:V→ v.valuationSubring) -- L40
-noncomputable def HasGoodReduction.normBall (_:HasGoodReduction B χ v r) f -- L49
-lemma exists_arc {S ι} [IsLocallyNoetherian S] [Finite ι] η (hη : @IsDenseFamily ι S η) s:∃ᵉ (i) (v:Valuation ℂ NNReal) (a),specMap v.valuationSubring.subtype ≫ a = η i∧a (closedPoint _)=s -- L5
-lemma map_homogeneousSubmodule_eq_formSpan:(homogeneousSubmodule ι R m).map (aeval x).toLinearMap = _root_.formSpan R x m -- L37
-lemma thetaNorm_smul c:B.thetaNorm v (c•f)=v c*B.thetaNorm v f -- L41
-lemma thetaNorm_zero:B.thetaNorm v 0=0 -- L42
-lemma thetaNorm_pow:(a•B).thetaNorm v (f^a)=B.thetaNorm v f^a -- L43
--- ... (+11 additional declarations in src/Lib/Shimura/ThetaNormality/NormalGeneration.lean)
+def formSpan.{u_1, u_2} {ι : Type} (R : Type u_1) {A : Type u_2} [CommRing R] [CommRing A] [Algebra R A] (x : ι → A) (m : ℕ) : Submodule R A -- L36
+def IsIntegralCoords {V : Type} {v : Valuation ℂ NNReal} (w : V → ℂ) (p : V → ↥v.valuationSubring) : Prop -- L40
+def HasGoodReduction.normBall {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} {B : LatticeForm L} {χ : V → ℂ} {v : Valuation ℂ NNReal} {r : ℕ} : HasGoodReduction B χ v r → (f : V → ℂ) → Submodule (↥v.valuationSubring) (V → ℂ) -- L49
+theorem exists_arc {S : AlgebraicGeometry.Scheme} {ι : Type} [AlgebraicGeometry.IsLocallyNoetherian S] [Finite ι] (η : ι → (AlgebraicGeometry.Spec ↧ℂ ⟶ S)) (hη : IsDenseFamily η) (s : ↥S) : ∃ i v a, CategoryTheory.CategoryStruct.comp (specMap v.valuationSubring.subtype) a = η i ∧ a (IsLocalRing.closedPoint ↑↧↥v.valuationSubring) = s -- L5
+theorem isProper_pi.{u_1, u_2} {S : AlgebraicGeometry.Scheme} {J : Type u_2} [Finite J] {A : J → CategoryTheory.Over S} [h : ∀ (l : J), AlgebraicGeometry.IsProper (A l).hom] : AlgebraicGeometry.IsProper (∏ᶜ A).hom -- L31
+theorem map_homogeneousSubmodule_eq_formSpan.{u_1, u_2} {ι : Type} (R : Type u_2) {A : Type u_1} [CommRing R] [CommRing A] [Algebra R A] (x : ι → A) (m : ℕ) : Submodule.map (MvPolynomial.aeval x).toLinearMap (MvPolynomial.homogeneousSubmodule ι R m) = formSpan R x m -- L37
+theorem thetaNorm_smul {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} {B : LatticeForm L} {f : V → ℂ} {v : Valuation ℂ NNReal} (c : ℂ) : B.thetaNorm v (c • f) = v c * B.thetaNorm v f -- L41
+theorem thetaNorm_zero {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} {B : LatticeForm L} {v : Valuation ℂ NNReal} : B.thetaNorm v 0 = 0 -- L42
+-- ... (+12 additional declarations in src/Lib/Shimura/ThetaNormality/NormalGeneration.lean)
 ```
 
 ### `Lib.Shimura.ThetaNormality.RiemannRelation` (`src/Lib/Shimura/ThetaNormality/RiemannRelation.lean`)
 - **Imports (2):** `Lib.Shimura.ThetaNormality.NormalGeneration`, `Lib.Shimura.Uniformisation.RiemannFormAdelic`
-- **Declarations:** `43` theorems/lemmas, `18` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `49` theorems/lemmas, `19` definitions/inductives (`95` reachable kernel constants)
 ```lean
-def IsCutOutAt {J I K} [Field K] {S} r i σ (P:I→ LineBundle S J) t (Z:Set (J→ K)) -- L30
-def PEL.rescaledBeta -- L83
-def PEL.rTorsion -- L85
-def ratLift g -- L87
-lemma isSeparatingFamily_stalk {A z x} [IsReduced A] (d : @IsDenseFamily W A x) (hx:(range (x · ≫ z)).Finite) s:IsSeparatingFamily fun n : Σ' w ψ,map ψ ≫ S.fromSpecStalk s=x w ≫ z↦lift _ _ n.2.2.symm -- L8
-lemma stalk_eq_zero_of_dense (hξ : IsDenseFamily ξ) {x} a (h:∀ n : Σ' i ψ,map ψ ≫ S.fromSpecStalk x = ξ i,n.2.1 a=0):a=0 -- L12
-lemma IsSeparatingFamily.prod [IsLocallyNoetherian S] [Flat A.hom] [Flat B.hom] {y:∀ w, .mk (η w) ⟶ B} {e:∀ _,V→ (_ ⟶ A)} (k:IsSeparatingFamily (y · |>.1)) (hξ : IsDenseFamily ξ) (r:IsReduced A.left) (h:∀ w,IsSeparatingFamily fun v↦lift _ (𝟙 _) (e w v).w):IsSeparatingFamily fun z:W×V↦(lift (e _ z.2) (y z.1)).1 -- L16
-lemma exists_isLinearSystem {Z J Q X M} [Fintype J] [Fintype Q] {ξ : X→ (_ ⟶ Z)} (w:_→ X→ J→ ℂ) (sep:IsSeparatingFamily ξ) (hM:IsLinearSystem M) (blk:∀ a,M.IsHomogCoords (ξ a) (w false a)) (h:∀ b j s,∃ U,s∈U∧∃ e:Q→ _,∃ c,IsRegularOn c U∧∀ a,LandsIn (ξ a) U→ c _ (ξ a)*∑ q,w (!b) a (e q)=w b a j):∃ N,IsLinearSystem N∧(∀ a,N.IsHomogCoords (ξ a) (w true a))∧N.picClass=M.picClass -- L25
--- ... (+53 additional declarations in src/Lib/Shimura/ThetaNormality/RiemannRelation.lean)
+def IsCutOutAt {J I K : Type} [Field K] {S : AlgebraicGeometry.Scheme} (r i : ℕ) (σ : ℕ → ℕ) (P : I → LineBundle S J) (t : AlgebraicGeometry.Spec ↧K ⟶ S) (Z : Set (J → K)) : Prop -- L30
+def PEL.rescaledBeta {E : Type} [Field E] [CMBase E] (D : PEL E) : NumberField.RingOfIntegers E -- L83
+def PEL.rTorsion {E : Type} [Field E] [CMBase E] (D : PEL E) : AddSubgroup (AdelicTorsion E D.Index) -- L85
+def ratLift {E n : Type} [Field E] [CMBase E] [Fintype n] (g : GL n (𝔸f E)) (s : AdelicTorsion E n) : n → E -- L87
+theorem isSeparatingFamily_stalk {S : AlgebraicGeometry.Scheme} {W : Type} {A : AlgebraicGeometry.Scheme} {z : A ⟶ S} {x : W → (AlgebraicGeometry.Spec ↧ℂ ⟶ A)} [AlgebraicGeometry.IsReduced A] (d : IsDenseFamily x) (hx : (Set.range fun x_1 ↦ CategoryTheory.CategoryStruct.comp (x x_1) z).Finite) (s : ↥S) : IsSeparatingFamily fun n ↦ CategoryTheory.Limits.pullback.lift (x n.fst) (AlgebraicGeometry.Spec.map n.snd.fst) ⋯ -- L8
+theorem stalk_eq_zero_of_dense {S : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsReduced S] {J : Type} [Finite J] {ξ : J → (AlgebraicGeometry.Spec ↧ℂ ⟶ S)} (hξ : IsDenseFamily ξ) {x : ↥S} (a : ↑(S.presheaf.stalk x)) (h : ∀ (n : (i : J) ×' (ψ : S.presheaf.stalk x ⟶ ↧ℂ) ×' CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Spec.map ψ) (S.fromSpecStalk x) = ξ i), (CategoryTheory.ConcreteCategory.hom n.snd.fst) a = 0) : a = 0 -- L12
+theorem IsSeparatingFamily.prod {S : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsReduced S] {A B : CategoryTheory.Over S} {V W J : Type} [Finite J] {ξ : J → (AlgebraicGeometry.Spec ↧ℂ ⟶ S)} {η : W → (AlgebraicGeometry.Spec ↧ℂ ⟶ S)} [AlgebraicGeometry.LocallyOfFiniteType A.hom] [AlgebraicGeometry.LocallyOfFiniteType B.hom] [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.Flat A.hom] [AlgebraicGeometry.Flat B.hom] {y : (w : W) → CategoryTheory.Over... -- L16
+theorem exists_isLinearSystem.{u_1} {Z : AlgebraicGeometry.Scheme} {J : Type} {Q : Type u_1} {X : Type} {M : LineBundle Z J} [Fintype J] [Fintype Q] {ξ : X → (AlgebraicGeometry.Spec ↧ℂ ⟶ Z)} (w : Bool → X → J → ℂ) (sep : IsSeparatingFamily ξ) (hM : M.IsLinearSystem) (blk : ∀ (a : X), M.IsHomogCoords (ξ a) (w false a)) (h : ∀ (b : Bool) (j : J) (s : ↥Z), ∃ U, s ∈ U ∧ ∃ e c, c.IsRegularOn U ∧ ∀ (a : X), LandsIn (ξ a) U → c (↧ℂ) (ξ a) * ∑ q, w (!b) a (e q) = w b a... -- L25
+-- ... (+60 additional declarations in src/Lib/Shimura/ThetaNormality/RiemannRelation.lean)
 ```
 
 ### `Lib.Shimura.TraceFormula.DefiniteTrace` (`src/Lib/Shimura/TraceFormula/DefiniteTrace.lean`)
 - **Imports (2):** `Lib.GaloisRep.Pseudocharacter.FibreSum`, `Lib.LocalGL.TraceFormula.ChangingSigns`
-- **Declarations:** `8` theorems/lemmas, `2` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `8` theorems/lemmas, `2` definitions/inductives (`20` reachable kernel constants)
 ```lean
-abbrev definiteForms -- L24
-def definiteForms.rep -- L27
-lemma ratConj_eigenReflection {ε μ} {y:GL n E} z:ratConj z (eigenReflection ε y μ)=eigenReflection ε (z*y*z⁻¹) μ -- L7
-lemma isSignedFrame_mul_iff z (h:g∈GU E n):IsSignedFrame (x*g) ℓ↔IsSignedFrame (toFinGL z*x) (ratConj z ℓ) -- L8
-lemma finsum_countTerm_eq_sum w (h:(countTerm ε f 1).support.Finite):∑ᶠ c,countTerm ε f w c=∑ c∈h.toFinset,countTerm ε f 1 c*w c.out.2.1.1.charpoly c.out.2.2 -- L9
-lemma isReflection_eigenReflection {y:GL n E} (hz:y.1.charpoly.Separable):(∀ i,IsReflection (eigenReflection True y i))∧∀ J,IsReflection J→ ratConj y J=J→ ∃ i,y.1.map (Φ v₀)*(J+1)=numberedRoots (Φ v₀) y.1.charpoly i•(J+1)∧∀ j,J=eigenReflection True y j↔i=j -- L10
-lemma heckeAlgebra.heckeCosetFn_conj (h : x∈levelGU n 𝔑) : heckeCosetFn f (x⁻¹*g*x)=heckeCosetFn f g -- L17
-lemma heckeAlgebra.mem_GUPlus_of_ne_zero:heckeCosetFn f g≠0→ g∈GUPlus E n -- L18
+def definiteForms {E : Type} [Field E] [CMBase E] {n : Type} [Fintype n] (𝔑 : NumberField.RingOfIntegers E) {W : Type} [AddCommGroup W] [_root_.Module ℂ W] (ξ : Representation ℂ (GL n E) W) : Submodule ℂ (GL n (𝔸f E) → W) -- L24
+def definiteForms.rep {E : Type} [Field E] [CMBase E] {n : Type} [Fintype n] (𝔑 : NumberField.RingOfIntegers E) {W : Type} [AddCommGroup W] [_root_.Module ℂ W] (ξ : Representation ℂ (GL n E) W) : Representation ℂ ↥(heckeAlgebra n ℂ 𝔑) ↥(definiteForms 𝔑 ξ) -- L27
+theorem ratConj_eigenReflection {E n : Type} [Field E] [CMBase E] [Fintype n] {ε : Prop} {μ : n} {y : GL n E} (z : GL n E) : ratConj z (eigenReflection ε y μ) = eigenReflection ε (z * y * z⁻¹) μ -- L7
+theorem isSignedFrame_mul_iff {E n : Type} [Field E] [CMBase E] [Fintype n] {x g : GL n (𝔸f E)} {ℓ : Matrix n n ℂ} (z : GL n E) (h : g ∈ GU E n) : IsSignedFrame (x * g) ℓ ↔ IsSignedFrame (toFinGL z * x) (ratConj z ℓ) -- L8
+theorem finsum_countTerm_eq_sum {E n : Type} [Field E] [CMBase E] [Fintype n] {ε : Prop} {𝔑 : NumberField.RingOfIntegers E} {f : ↥(heckeAlgebra n ℂ 𝔑)} (w : Polynomial E → n → ℂ) (h : (Function.support (countTerm ε f 1)).Finite) : ∑ᶠ (c : MulAction.orbitRel.Quotient (GL n E) (MarkedTriple (levelGU n 𝔑) n)), countTerm ε f w c = ∑ c ∈ h.toFinset, countTerm ε f 1 c * w (↑(Quotient.out c).2.1).charpoly (Quotient.out c).2.2 -- L9
+theorem isReflection_eigenReflection {E n : Type} [Field E] [CMBase E] [Fintype n] {y : GL n E} (hz : (↑y).charpoly.Separable) : (∀ (i : n), IsReflection (eigenReflection True y i)) ∧ ∀ (J : Matrix n n ℂ), IsReflection J → ratConj y J = J → ∃ i, (↑y).map ⇑(Φ v₀) * (J + 1) = (numberedRoots (Φ v₀) (↑y).charpoly) i • (J + 1) ∧ ∀ (j : n), J = eigenReflection True y j ↔ i = j -- L10
+theorem heckeAlgebra.heckeCosetFn_conj {E n : Type} [Field E] [CMBase E] [Fintype n] {x g : GL n (𝔸f E)} {𝔑 : NumberField.RingOfIntegers E} {f : ↥(heckeAlgebra n ℂ 𝔑)} (h : x ∈ levelGU n 𝔑) : (heckeCosetFn f) ↑(x⁻¹ * g * x) = (heckeCosetFn f) ↑g -- L17
+theorem heckeAlgebra.mem_GUPlus_of_ne_zero {E n : Type} [Field E] [CMBase E] [Fintype n] {g : GL n (𝔸f E)} {𝔑 : NumberField.RingOfIntegers E} {f : ↥(heckeAlgebra n ℂ 𝔑)} : (heckeCosetFn f) ↑g ≠ 0 → g ∈ GUPlus E n -- L18
 -- ... (+2 additional declarations in src/Lib/Shimura/TraceFormula/DefiniteTrace.lean)
 ```
 
 ### `Lib.Shimura.TraceFormula.MarkedEqDefinite` (`src/Lib/Shimura/TraceFormula/MarkedEqDefinite.lean`)
 - **Imports (2):** `Lib.Shimura.HeckeTower.WildType`, `Lib.Shimura.TraceFormula.DefiniteTrace`
-- **Declarations:** `2` theorems/lemmas, `0` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `2` theorems/lemmas, `0` definitions/inductives (`7` reachable kernel constants)
 ```lean
-lemma finsum_orbits_eq_zero_of_blocks {Γ X} [Group Γ] [MulAction Γ X] {F:orbitRel.Quotient Γ X→ ℂ} (π : X→ _) (hm:∀ p,p∈π p) (hπ : ∀ (z : Γ) {p q},p∈π q→ π (z•p)=z•π q) (h0:∀ s,F ⟦s⟧≠0→ stabilizer Γ s≤ ⊥∧(π s∩support (F ⟦·⟧)).Finite∧∑ᶠ p∈π s,F ⟦p⟧ = 0) : ∑ᶠ c,F c=0 -- L8
-lemma sum_countTerm_marked_eq_definite {E n} [Field E] [Ψ : CMBase E] [Fintype n] {𝔑 : 𝓞 E} (hN:IsNeat n 𝔑) (hn:Odd (card n)) {f:heckeAlgebra n ℂ 𝔑} (hr:IsRegularHecke f) {w₀ J χ} (hχ : IsCuspidalType J χ) (hJ : ↑f∈fixedToEigen (levelGU n 𝔑) (conjAtSplit w₀) J χ) w (fin:∀ ε, (countTerm ε f 1).support.Finite):∑ᶠ c,countTerm True f w c=∑ᶠ c,countTerm False f w c -- L18
+theorem finsum_orbits_eq_zero_of_blocks.{u_1, u_2} {Γ : Type u_1} {X : Type u_2} [Group Γ] [MulAction Γ X] {F : MulAction.orbitRel.Quotient Γ X → ℂ} (π : X → Set X) (hm : ∀ (p : X), p ∈ π p) (hπ : ∀ (z : Γ) {p q : X}, p ∈ π q → π (z • p) = z • π q) (h0 : ∀ (s : X), F ⟦s⟧ ≠ 0 → MulAction.stabilizer Γ s ≤ ⊥ ∧ (π s ∩ Function.support fun x ↦ F ⟦x⟧).Finite ∧ ∑ᶠ (p : X) (_ : p ∈ π s), F ⟦p⟧ = 0) : ∑ᶠ (c : MulAction.orbitRel.Quotient Γ X), F c = 0 -- L8
+theorem sum_countTerm_marked_eq_definite {E n : Type} [Field E] [Ψ : CMBase E] [Fintype n] {𝔑 : NumberField.RingOfIntegers E} (hN : IsNeat n 𝔑) (hn : Odd (Fintype.card n)) {f : ↥(heckeAlgebra n ℂ 𝔑)} (hr : IsRegularHecke f) {w₀ : SplitFinPlace E} {J : Subgroup (GL n (LocField ↑w₀))} {χ : ↥J →* ℂ} (hχ : IsCuspidalType J χ) (hJ : ↑f ∈ fixedToEigen (levelGU n 𝔑) (conjAtSplit w₀) J χ) (w : Polynomial E → n → ℂ) (fin : ∀ (ε : Prop), (Function.support (countTerm ε f ... -- L18
 ```
 
 ### `Lib.Shimura.Transfer.PELDataExistence` (`src/Lib/Shimura/Transfer/PELDataExistence.lean`)
 - **Imports (4):** `Lib.Adelic.CuspForms.WeightParameter`, `Lib.GaloisRep.Main.SplitPlaceCount`, `Lib.General.Geometry.Lefschetz`, `Lib.LocalGL.Iwahori.ExponentOfLabel`
-- **Declarations:** `7` theorems/lemmas, `1` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `8` theorems/lemmas, `1` definitions/inductives (`25` reachable kernel constants)
 ```lean
-structure IsTestVector 𝔑 (π : Representation ℂ (GL (Fin a) (𝔸f E)) W) (v:W) (w₀ w₁:SplitFinPlace E) {J} χ -- L16
-lemma det_zpow_add {r:Fin a→ ℂ} {g:GL (Fin a) ℂ} (h:∀ i,g.1.charpoly.IsRoot (r i)) d (k:_→ ℤ):(Matrix.of fun i j↦r i^(d+k j)).det=Finset.univ.prod r^d*(Matrix.of (r · ^ k ·)).det -- L7
-lemma trace_weylRep κ e {g : ι→ GL (Fin a) ℂ} {x : ι→ Fin a ↪ ℂ} (hg:∀ v i,(g v).1.charpoly.IsRoot (x v i)):(weylRep κ e g).trace*∏ v,(Matrix.vandermonde (x v)).det=∏ v,Matrix.det (.of fun i j:Fin a↦x v i^(e v + ↑(diagramWeight (rankAt (Fin a)) κ (v,j.rev)+j))) -- L8
-lemma exists_local_hecke_element (π : Representation ℂ _ W) {w J z} (c:J≤ Kw ..) (χ : J→* ℂ) (hχ : ∀ g,conjAtSplit w g∈levelGU (Fin a) 𝔑→ ∃ h, χ ⟨g,h⟩=1) (hw : 𝔑∉(star w.1).1) t (cz:∀ g,Commute g z) (o:z*conjAtSplit w t∈GUPlus E _):let r (j:J) -- L24
-lemma exists_test_function {w₀ w₁ J χ π} {φ : W} (h₂ : φ∈levelSpace π (levelGU (Fin a) 𝔑)):IsTestVector 𝔑 π φ _ w₁ χ→ ∀ {c:heckeAlgebra _ ℂ 𝔑},c.1∈spanOn ℂ (GU E _ ⊓ (dualComponent w₁).ker).carrier→ π.asAlgebraHom c φ = φ→ ∃ b,∀ m, π.asAlgebraHom ((b*c)^m).1 φ≠0∧let f -- L37
-lemma exists_occursInWeight {E} [Field E] [CMType E] {a d₀} [HasQuadSubfield d₀ E] (ha:Odd a) (i:QuadField d₀→+* E) s₀ (κ : Weight E):∃ (ξ : Representation ℂ (GL (Fin a) E) _) (μ N:ℕ) (A:_→ ℤ),A s₀ = μ∧(∀ y,(stdSpace E _).weightRep κ.1 κ.2 (entryConj y) = ξ y.1)∧(∀ x:(QuadField d₀)ˣ, ξ (.scalar _ (star (x.map i)))=(∏ s,s x^(-A s))•1)∧∀ σ, σ.comp i=s₀→ ∀ z∈jumps κ a σ,0≤ z + μ∧∀ [Ψ : CMBase E] {𝔑 w₀ w₁ J χ φ} {θ : ... -- L65
-private lemma exists_lagrangian {V G} [AddCommGroup V] [CommGroup G] (e:V→ V→ G) (l:∀ x y z,e (x - y) z=e x z / e y z∧e z (x - y)=e z x / e z y) (h:∀ x,e x x=1) S (i:IsChain (e · · = 1) S):∃ Λ : AddSubgroup V,S⊆Λ∧∀ x,x∈Λ↔∀ y∈Λ,e x y=1 -- L123
--- ... (+1 additional declarations in src/Lib/Shimura/Transfer/PELDataExistence.lean)
+inductive IsTestVector {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] {a : ℕ} {W : Type} [AddCommGroup W] [_root_.Module ℂ W] (𝔑 : NumberField.RingOfIntegers E) (π : Representation ℂ (GL (Fin a) (𝔸f E)) W) (v : W) (w₀ w₁ : SplitFinPlace E) {J : Subgroup (GL (Fin a) (LocField ↑w₀))} (χ : ↥J →* ℂ) : Prop -- L16
+theorem det_zpow_add {a : ℕ} {r : Fin a → ℂ} {g : GL (Fin a) ℂ} (h : ∀ (i : Fin a), (↑g).charpoly.IsRoot (r i)) (d : ℤ) (k : Fin a → ℤ) : (Matrix.of fun i j ↦ r i ^ (d + k j)).det = Finset.univ.prod r ^ d * (Matrix.of fun x1 x2 ↦ r x1 ^ k x2).det -- L7
+theorem trace_weylRep {a : ℕ} {ι : Type} [Fintype ι] (κ : ι → ℕ → ℕ) (e : ι → ℤ) {g : ι → GL (Fin a) ℂ} {x : ι → Fin a ↪ ℂ} (hg : ∀ (v : ι) (i : Fin a), (↑(g v)).charpoly.IsRoot ((x v) i)) : ((weylRep κ e) g).trace * ∏ v, (Matrix.vandermonde ⇑(x v)).det = ∏ v, (Matrix.of fun i j ↦ (x v) i ^ (e v + ↑((diagramWeight (rankAt fun x ↦ Fin a) κ) (v, ↑j.rev) + ↑j))).det -- L8
+theorem IsTestVector.places {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] {a : ℕ} {W : Type} [AddCommGroup W] [_root_.Module ℂ W] {𝔑 : NumberField.RingOfIntegers E} {π : Representation ℂ (GL (Fin a) (𝔸f E)) W} {v : W} {w₀ w₁ : SplitFinPlace E} {J : Subgroup (GL (Fin a) (LocField ↑w₀))} {χ : ↥J →* ℂ} (self : IsTestVector 𝔑 π v w₀ w₁ χ) : ↑w₀ ≠ ↑w₁ ∧ 𝔑 ∉ (star ↑w₀).asIdeal ∧ 𝔑 ∈ (↑w₁).asIdeal ∧ 𝔑 ∉ (star ↑w₁).asIdeal -- L17
+theorem IsTestVector.isCuspidalType {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] {a : ℕ} {W : Type} [AddCommGroup W] [_root_.Module ℂ W] {𝔑 : NumberField.RingOfIntegers E} {π : Representation ℂ (GL (Fin a) (𝔸f E)) W} {v : W} {w₀ w₁ : SplitFinPlace E} {J : Subgroup (GL (Fin a) (LocField ↑w₀))} {χ : ↥J →* ℂ} (self : IsTestVector 𝔑 π v w₀ w₁ χ) : IsCuspidalType J χ -- L19
+theorem exists_local_hecke_element {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] {a : ℕ} {𝔑 : NumberField.RingOfIntegers E} {W : Type} [AddCommGroup W] [_root_.Module ℂ W] (π : Representation ℂ (GL (Fin a) (𝔸f E)) W) {w : SplitFinPlace E} {J : Subgroup (GL (Fin a) (LocField ↑w))} {z : GL (Fin a) (𝔸f E)} (c : J ≤ Kw (Fin a) ↑w) (χ : ↥J →* ℂ) (hχ : ∀ (g : GL (Fin a) (LocField ↑w)), (conjAtSplit w) g ∈ levelGU (Fin a) 𝔑 → ∃ (h : g ∈ J), χ ⟨g, h⟩ =... -- L24
+theorem exists_test_function {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] {a : ℕ} {𝔑 : NumberField.RingOfIntegers E} {W : Type} [AddCommGroup W] [_root_.Module ℂ W] {w₀ w₁ : SplitFinPlace E} {J : Subgroup (GL (Fin a) (LocField ↑w₀))} {χ : ↥J →* ℂ} {π : Representation ℂ (GL (Fin a) (𝔸f E)) W} {φ : W} (h₂ : φ ∈ levelSpace π (levelGU (Fin a) 𝔑)) : IsTestVector 𝔑 π φ w₀ w₁ χ → ∀ {c : ↥(heckeAlgebra (Fin a) ℂ 𝔑)}, ↑c ∈ spanOn ℂ (GU E (Fin a) ⊓ (dua... -- L37
+-- ... (+2 additional declarations in src/Lib/Shimura/Transfer/PELDataExistence.lean)
 ```
 
 ### `Lib.Shimura.Uniformisation.AppellHumbert` (`src/Lib/Shimura/Uniformisation/AppellHumbert.lean`)
 - **Imports (2):** `Lib.General.Geometry.SerreSaturation`, `Lib.Shimura.AbelianScheme.ThetaFamily`
-- **Declarations:** `1` theorems/lemmas, `0` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `1` theorems/lemmas, `0` definitions/inductives (`7` reachable kernel constants)
 ```lean
-lemma Uniformisation.appell_humbert {A} [AddObj A] {ι V} [Finite ι] [FinComplexSpace V] (u:Uniformisation (O:=ℂ) A V) {N} (hN : @IsProjEmbedding _ _ ι N A.hom) (c:N.picClass.ParallelogramLaw):∃ B χ θ,HasThetaCoords u.L (atGeneric u.expMap) N B χ θ∧IsPosRiemann B -- L8
+theorem Uniformisation.appell_humbert {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧ℂ)} [AddObj A] {ι V : Type} [Finite ι] [FinComplexSpace V] (u : Uniformisation A V) {N : LineBundle A.left ι} (hN : N.IsProjEmbedding A.hom) (c : N.picClass.ParallelogramLaw) : ∃ B χ θ, HasThetaCoords u.L (atGeneric ⇑u.expMap) N B χ θ ∧ IsPosRiemann B -- L8
 ```
 
 ### `Lib.Shimura.Uniformisation.Frames` (`src/Lib/Shimura/Uniformisation/Frames.lean`)
 - **Imports (2):** `Lib.Adelic.Adeles.AdeleIdempotent`, `Lib.General.LinearAlgebra.ValuedMatrix`
-- **Declarations:** `2` theorems/lemmas, `12` definitions/inductives (`19` reachable kernel constants)
+- **Declarations:** `5` theorems/lemmas, `15` definitions/inductives (`31` reachable kernel constants)
 ```lean
-inductive CMBase.{u_1} (E : Type u_1) [Field E] : Type u_1 -- L5
 def CMBase.v₀.{u_1} {E : Type u_1} {inst✝ : Field E} [self : CMBase E] : NumberField.InfinitePlace E -- L5
+inductive CMBase.{u_1} (E : Type u_1) [Field E] : Type u_1 -- L5
 def CMBase.toCMType.{u_1} {E : Type u_1} {inst✝ : Field E} [self : CMBase E] : CMType E -- L5
 def AdelicTorsion (E : Type) [Field E] [NumberField E] (n : Type) : Type -- L9
 theorem CMBase.toNontrivial.{u_1} {E : Type u_1} {inst✝ : Field E} [self : CMBase E] : Nontrivial (NumberField.InfinitePlace E) -- L5
 theorem IsFrameFor.mul_iff {E : Type} [Field E] [NumberField E] {n : Type} [Fintype n] [NumberField.IsCMField E] (β : Matrix n n E) (x : GL n (𝔸f E)) {c : E} {g : GL n (𝔸f E)} : IsFrameFor β x → (IsFrameFor (c • β) (x * g) ↔ IsFrameFor (c • 1) g) -- L13
--- ... (+8 additional declarations in src/Lib/Shimura/Uniformisation/Frames.lean)
+theorem IsReflection.conj {n : Type} [Fintype n] {J : Matrix n n ℂ} (z : GL n ℂ) : IsReflection J → IsReflection (↑z * J * ↑z⁻¹) -- L27
+theorem IsFrameFor.conj_iff {E : Type} [Field E] [CMBase E] {n : Type} [Fintype n] {β : Matrix n n E} (x : GL n (𝔸f E)) (z : GL n E) : IsFrameFor ((↑z).conjTranspose * β * ↑z) x ↔ IsFrameFor β (toFinGL z * x) -- L28
+-- ... (+12 additional declarations in src/Lib/Shimura/Uniformisation/Frames.lean)
 ```
 
 ### `Lib.Shimura.Uniformisation.HolomorphicFamily` (`src/Lib/Shimura/Uniformisation/HolomorphicFamily.lean`)
 - **Imports (5):** `Lib.Adelic.Adeles.AdditiveCharBasic`, `Lib.General.LinearAlgebra.CommonEigenvectors`, `Lib.Shimura.AbelianScheme.KernelRing`, `Lib.Shimura.ComplexTheta.CanonicalMultiplier`, `Lib.Shimura.Uniformisation.Frames`
-- **Declarations:** `2` theorems/lemmas, `1` definitions/inductives (`5` reachable kernel constants)
+- **Declarations:** `75` theorems/lemmas, `43` definitions/inductives (`164` reachable kernel constants)
 ```lean
-inductive ValuativeArc (O : Type) [CommRing O] : Type -- L197
-theorem ValuativeArc.toValuationRing {O : Type} {inst✝ : CommRing O} [self : ValuativeArc O] : ValuationRing O -- L197
-theorem ValuativeArc.toIsDomain {O : Type} {inst✝ : CommRing O} [self : ValuativeArc O] : IsDomain O -- L197
+def IsCutDegree (J : Type) (d r : ℕ) (σ : ℕ → ℕ) : Prop -- L11
+def thetaRanks.{u_1} {G : Type u_1} [AddGroup G] (T : AddSubgroup G) (r j : ℕ) : ℕ -- L12
+def imageMod {J A : Type} [CommRing A] (T : Ideal (MvPolynomial J A)) (p : Submodule A (MvPolynomial J A)) : Submodule A (MvPolynomial J A ⧸ T) -- L21
+inductive IsCutOut {ι J k : Type} [Field k] (r i : ℕ) (σ : ℕ → ℕ) (c : J) (p : ι → J → k) (I : Ideal (MvPolynomial J k)) : Prop -- L22
+theorem eventually_isCutDegree (J : Type) [Finite J] (r : ℕ) (σ : ℕ → ℕ) : ∀ᶠ (d : ℕ) in Filter.atTop, IsCutDegree J d r σ -- L13
+theorem IsCutOut.X_sub_one_mem {ι J k : Type} [Field k] {r i : ℕ} {σ : ℕ → ℕ} {c : J} {p : ι → J → k} {I : Ideal (MvPolynomial J k)} (self : IsCutOut r i σ c p I) : MvPolynomial.X c - 1 ∈ I -- L23
+theorem IsCutOut.rank {ι J k : Type} [Field k] {r i : ℕ} {σ : ℕ → ℕ} {c : J} {p : ι → J → k} {I : Ideal (MvPolynomial J k)} (self : IsCutOut r i σ c p I) (j : ℕ) : Module.finrank k (SubmoduleElem (imageMod I (MvPolynomial.homogeneousSubmodule J k (r ^ j)))) = σ j -- L24
+theorem IsCutOut.mem_iff_vanish {ι J k : Type} [Field k] {r i : ℕ} {σ : ℕ → ℕ} {c : J} {p : ι → J → k} {I : Ideal (MvPolynomial J k)} (self : IsCutOut r i σ c p I) (j : ℕ) : j ≤ i → ∀ f ∈ MvPolynomial.homogeneousSubmodule J k (r ^ j), f ∈ I ↔ ∀ (a : ι), (MvPolynomial.eval (p a)) f = 0 -- L25
+-- ... (+110 additional declarations in src/Lib/Shimura/Uniformisation/HolomorphicFamily.lean)
 ```
 
 ### `Lib.Shimura.Uniformisation.LieExponential` (`src/Lib/Shimura/Uniformisation/LieExponential.lean`)
 - **Imports (1):** `Lib.General.Analysis.HolomorphicIntegral`
-- **Declarations:** `33` theorems/lemmas, `17` definitions/inductives (`61` reachable kernel constants)
+- **Declarations:** `41` theorems/lemmas, `17` definitions/inductives (`75` reachable kernel constants)
 ```lean
+def FinComplexSpace.toNormedAddCommGroup.{u_1} {V : Type u_1} [self : FinComplexSpace V] : NormedAddCommGroup V -- L9
 def FinComplexSpace.toNormedSpace.{u_1} {V : Type u_1} [self : FinComplexSpace V] : NormedSpace ℂ V -- L9
 inductive FinComplexSpace.{u_1} (V : Type u_1) : Type u_1 -- L9
-def FinComplexSpace.toNormedAddCommGroup.{u_1} {V : Type u_1} [self : FinComplexSpace V] : NormedAddCommGroup V -- L9
 def RealComplexForm.{u_1} (V : Type u_1) [FinComplexSpace V] : Type u_1 -- L13
 theorem coe_fourierChar_eq_exp (t : ℝ) : ↑(Real.fourierChar t) = Complex.exp (2 * ↑Real.pi * Complex.I * ↑t) -- L8
 theorem FinComplexSpace.toFinite.{u_1} {V : Type u_1} [self : FinComplexSpace V] : Module.Finite ℂ V -- L9
-theorem IsFullRankLattice.toDiscreteTopology.{u_1} {V : Type u_1} {inst✝ : FinComplexSpace V} {L : Submodule ℤ V} [self : IsFullRankLattice L] : DiscreteTopology (SubmoduleElem L) -- L16
 theorem IsFullRankLattice.toIsZLattice.{u_1} {V : Type u_1} {inst✝ : FinComplexSpace V} {L : Submodule ℤ V} [self : IsFullRankLattice L] : IsZLattice ℝ L -- L16
--- ... (+42 additional declarations in src/Lib/Shimura/Uniformisation/LieExponential.lean)
+theorem IsFullRankLattice.toDiscreteTopology.{u_1} {V : Type u_1} {inst✝ : FinComplexSpace V} {L : Submodule ℤ V} [self : IsFullRankLattice L] : DiscreteTopology (SubmoduleElem L) -- L16
+-- ... (+50 additional declarations in src/Lib/Shimura/Uniformisation/LieExponential.lean)
 ```
 
 ### `Lib.Shimura.Uniformisation.LiftedIsogenies` (`src/Lib/Shimura/Uniformisation/LiftedIsogenies.lean`)
 - **Imports (3):** `Lib.Shimura.Deformation.DrinfeldLifting`, `Lib.Shimura.ThetaNormality.RiemannRelation`, `Lib.Shimura.Uniformisation.AppellHumbert`
-- **Declarations:** `16` theorems/lemmas, `3` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `23` theorems/lemmas, `11` definitions/inductives (`53` reachable kernel constants)
 ```lean
-structure ThetaObject.TorusModel -- L16
-noncomputable def fullStructure:y.FullStructure -- L53
-structure AnalyticFamily (D:PEL E) -- L90
-lemma exMatTC:∃ h,∀ y,torsionClass (h *ᵥ frameCoords 1 y) = φ y -- L7
-lemma PeriodMap.exists_uniformisation_of_dense {A N} [IsAbelianScheme A] d (h:SmoothOfRelativeDimension d A.hom) (hN:IsProjEmbedding N A.hom) (w:N.picClass.ParallelogramLaw) (e:V→+ ComplexPoint A) (hd:IsSeparatingFamily (atGeneric e)) (hl:∀ z,N.IsHomogCoords (e z).left (Y.thetaCoord · z)) (hL:∀ l∈Y.periodLattice,e l=0):∃ u:Uniformisation A V,HasThetaCoords u.L (atGeneric u.expMap) N Y.B Y.multiplier (flip Y.thetaC... -- L24
-lemma exURoU (φ : O→+* ℂ):∃ ε : (Ô ℚ)ˣ,∀ t,∃ c,algebraMap O ℂ c = ψf E t∧φ c = ψf E (t*finAdeleIncl ℚ E ε) -- L48
-lemma tpFTC z:m.fullStructure.torsionPoint (frameTorsionClass g z)=m.uniformisation.expMap (Y.periodPoint z) -- L59
-lemma exists_isTranslationLift_of_dualLattice:∀ b∈Y.B.dualLattice (L:=m.uniformisation.L),Nat.card D.T•b∈m.uniformisation.L∧∃ Φ,IsTranslationLift _ (m.uniformisation.expMap b) Φ∧span O (range (coordSection y.isProjEmbedding.1))∈Φ.invtSubmodule -- L60
--- ... (+11 additional declarations in src/Lib/Shimura/Uniformisation/LiftedIsogenies.lean)
+inductive ThetaObject.TorusModel {E : Type} [Field E] [CMBase E] {D : PEL E} {Z : AlgebraicGeometry.Scheme} {τ : Z ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)} {X : ThetaFamily D Z τ} {O : Type} [CommRing O] [ValuativeArc O] (y : ThetaObject X (AlgebraicGeometry.Spec ↧O)) {g : GL D.Index (𝔸f E)} {ℓ : Matrix D.Index D.Index ℂ} {V : Type} [FinComplexSpace V] (Y : PeriodMap D g ℓ V) : Type -- L16
+def ThetaObject.TorusModel.uniformisation {E : Type} [Field E] [CMBase E] {D : PEL E} {Z : AlgebraicGeometry.Scheme} {τ : Z ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)} {X : ThetaFamily D Z τ} {O : Type} [CommRing O] [ValuativeArc O] {y : ThetaObject X (AlgebraicGeometry.Spec ↧O)} {g : GL D.Index (𝔸f E)} {ℓ : Matrix D.Index D.Index ℂ} {V : Type} [FinComplexSpace V] {Y : PeriodMap D g ℓ V} (self : y.TorusModel Y) : Uniformisation y.groupScheme V -- L18
+def ThetaObject.TorusModel.χ {E : Type} [Field E] [CMBase E] {D : PEL E} {Z : AlgebraicGeometry.Scheme} {τ : Z ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)} {X : ThetaFamily D Z τ} {O : Type} [CommRing O] [ValuativeArc O] {y : ThetaObject X (AlgebraicGeometry.Spec ↧O)} {g : GL D.Index (𝔸f E)} {ℓ : Matrix D.Index D.Index ℂ} {V : Type} [FinComplexSpace V] {Y : PeriodMap D g ℓ V} (self : y.TorusModel Y) : V → ℂ -- L19
+def ThetaObject.TorusModel.θ {E : Type} [Field E] [CMBase E] {D : PEL E} {Z : AlgebraicGeometry.Scheme} {τ : Z ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)} {X : ThetaFamily D Z τ} {O : Type} [CommRing O] [ValuativeArc O] {y : ThetaObject X (AlgebraicGeometry.Spec ↧O)} {g : GL D.Index (𝔸f E)} {ℓ : Matrix D.Index D.Index ℂ} {V : Type} [FinComplexSpace V] {Y : PeriodMap D g ℓ V} (self : y.TorusModel Y) : V → ↥D.T → ℂ -- L19
+theorem exMatTC {E n : Type} [Field E] [NumberField E] [Fintype n] (φ : (n → E) →ₗ[NumberField.RingOfIntegers E] AdelicTorsion E n) : ∃ h, ∀ (y : n → E), torsionClass (h.mulVec ((frameCoords 1) y)) = φ y -- L7
+theorem ThetaObject.TorusModel.baseHom_eq {E : Type} [Field E] [CMBase E] {D : PEL E} {Z : AlgebraicGeometry.Scheme} {τ : Z ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)} {X : ThetaFamily D Z τ} {O : Type} [CommRing O] [ValuativeArc O] {y : ThetaObject X (AlgebraicGeometry.Spec ↧O)} {g : GL D.Index (𝔸f E)} {ℓ : Matrix D.Index D.Index ℂ} {V : Type} [FinComplexSpace V] {Y : PeriodMap D g ℓ V} (self : y.TorusModel Y) (c : NumberField.RingOfIntegers E) :... -- L17
+theorem ThetaObject.TorusModel.hasThetaCoords {E : Type} [Field E] [CMBase E] {D : PEL E} {Z : AlgebraicGeometry.Scheme} {τ : Z ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)} {X : ThetaFamily D Z τ} {O : Type} [CommRing O] [ValuativeArc O] {y : ThetaObject X (AlgebraicGeometry.Spec ↧O)} {g : GL D.Index (𝔸f E)} {ℓ : Matrix D.Index D.Index ℂ} {V : Type} [FinComplexSpace V] {Y : PeriodMap D g ℓ V} (self : y.TorusModel Y) : HasThetaCoords self.uniformisa... -- L19
+theorem ThetaObject.TorusModel.equivariant {E : Type} [Field E] [CMBase E] {D : PEL E} {Z : AlgebraicGeometry.Scheme} {τ : Z ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)} {X : ThetaFamily D Z τ} {O : Type} [CommRing O] [ValuativeArc O] {y : ThetaObject X (AlgebraicGeometry.Spec ↧O)} {g : GL D.Index (𝔸f E)} {ℓ : Matrix D.Index D.Index ℂ} {V : Type} [FinComplexSpace V] {Y : PeriodMap D g ℓ V} (self : y.TorusModel Y) (c : NumberField.RingOfIntegers E) ... -- L21
+-- ... (+26 additional declarations in src/Lib/Shimura/Uniformisation/LiftedIsogenies.lean)
 ```
 
 ### `Lib.Shimura.Uniformisation.PeriodLattice` (`src/Lib/Shimura/Uniformisation/PeriodLattice.lean`)
 - **Imports (4):** `Lib.Adelic.Adeles.MatrixApprox`, `Lib.Adelic.Unitary.SpaceBasic`, `Lib.Shimura.ComplexTheta.CanonicalMultiplier`, `Lib.Shimura.Uniformisation.Frames`
-- **Declarations:** `10` theorems/lemmas, `6` definitions/inductives (`19` reachable kernel constants)
+- **Declarations:** `24` theorems/lemmas, `15` definitions/inductives (`53` reachable kernel constants)
 ```lean
 def RealVectors (E n : Type) [Field E] : Type -- L19
-def cmEmbedding {E : Type} [Field E] [CMType E] : E →+* NumberField.InfinitePlace E → ℂ -- L24
-def frameCoords {E n : Type} [Field E] [NumberField E] [Fintype n] (g : GL n (𝔸f E)) : (n → E) →ₗ[E] n → 𝔸f E -- L25
-def frameTorsionClass {E n : Type} [Field E] [NumberField E] [Fintype n] (g : GL n (𝔸f E)) : (n → E) →ₗ[NumberField.RingOfIntegers E] AdelicTorsion E n -- L26
+inductive ModuliPoint (E n : Type) [Field E] [CMBase E] [Fintype n] (ν : ℕ) : Type -- L20
+def ModuliPoint.reflection {E n : Type} [Field E] [CMBase E] [Fintype n] {ν : ℕ} (self : ModuliPoint E n ν) : Matrix n n ℂ -- L21
+def ModuliPoint.P {E n : Type} [Field E] [CMBase E] [Fintype n] {ν : ℕ} (self : ModuliPoint E n ν) : Fin ν → RealVectors E n -- L21
 theorem torsionClass_eq_iff {E n : Type} [Field E] [NumberField E] {x y : n → 𝔸f E} : torsionClass x = torsionClass y ↔ ∀ (i : n), x i - y i ∈ Ô E -- L12
 theorem torsionClass_eq_zero {E n : Type} [Field E] [NumberField E] {x : n → 𝔸f E} : torsionClass x = 0 ↔ ∀ (i : n), x i ∈ Ô E -- L13
 theorem torsionClass_induction {E n : Type} [Field E] [NumberField E] {p : AdelicTorsion E n → Prop} : (∀ (y : n → 𝔸f E), p (torsionClass y)) → ∀ (s : AdelicTorsion E n), p s -- L14
 theorem exists_nsmul_adelicTorsion_eq_zero {E n : Type} [Field E] [NumberField E] [Fintype n] (s : AdelicTorsion E n) : ∃ m, m ≠ 0 ∧ m • s = 0 -- L16
--- ... (+8 additional declarations in src/Lib/Shimura/Uniformisation/PeriodLattice.lean)
+-- ... (+31 additional declarations in src/Lib/Shimura/Uniformisation/PeriodLattice.lean)
 ```
 
 ### `Lib.Shimura.Uniformisation.RiemannFormAdelic` (`src/Lib/Shimura/Uniformisation/RiemannFormAdelic.lean`)
 - **Imports (3):** `Lib.General.Geometry.LocalTerms`, `Lib.Shimura.AbelianScheme.ThetaFamily`, `Lib.Shimura.IntegralModel.NeatLevel`
-- **Declarations:** `5` theorems/lemmas, `6` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `25` theorems/lemmas, `18` definitions/inductives (`45` reachable kernel constants)
 ```lean
-abbrev BallBase -- L6
-abbrev BallFibre -- L7
-noncomputable def IsPeriodMap.complexMul:(InfinitePlace E→ ℂ)→+* V→L[ℂ] V -- L13
-structure Model {E} [Field E] [CMBase E] n [Fintype n] d₀ [HasQuadSubfield d₀ E] 𝔑 ν (R:Subalgebra (𝓞 E) E) -- L15
-lemma smul_re_im (a:ℂ) (z:V):a•z=a.re•z+a.im•Complex.I•z -- L9
-lemma IsPeriodMap.finrank_eq_abelianDim (_:IsPeriodMap ℓ Q):finrank ℂ V=abelianDim E n -- L10
-lemma IsPeriodMap.ratConj_eq {J R} (p : IsPeriodMap J R) {z : GL n E} (F : V→ₗ[ℂ] V') (k : ∀ w,F (Q w)=R (realVecAction z w)) : ratConj z ℓ = J -- L12
-lemma polarisationForm_toRealVectors y z:polarisationForm _ β' (toRealVectors y) (toRealVectors z)=Algebra.trace ℚ E (D'.ξ * star z ⬝ᵥ β' *ᵥ y) -- L51
--- ... (+3 additional declarations in src/Lib/Shimura/Uniformisation/RiemannFormAdelic.lean)
+def BallBase (n : Type) [Fintype n] : Type -- L6
+def BallFibre.{u_1} (E : Type u_1) (n : Type) [Field E] [CMBase E] [Fintype n] : Type u_1 -- L7
+def IsPeriodMap.complexMul {E n : Type} [Field E] [CMBase E] [Fintype n] {V : Type} [FinComplexSpace V] {ℓ : Matrix n n ℂ} {Q : RealVectors E n ≃L[ℝ] V} (h : IsPeriodMap ℓ Q) : (NumberField.InfinitePlace E → ℂ) →+* V →L[ℂ] V -- L13
+inductive Model {E : Type} [Field E] [CMBase E] (n : Type) [Fintype n] (d₀ : ℕ) [HasQuadSubfield d₀ E] (𝔑 : NumberField.RingOfIntegers E) (ν : ℕ) (R : Subalgebra (NumberField.RingOfIntegers E) E) : Type 1 -- L15
+theorem smul_re_im {V : Type} [FinComplexSpace V] (a : ℂ) (z : V) : a • z = a.re • z + a.im • Complex.I • z -- L9
+theorem IsPeriodMap.finrank_eq_abelianDim {E n : Type} [Field E] [CMBase E] [Fintype n] {V : Type} [FinComplexSpace V] {ℓ : Matrix n n ℂ} {Q : RealVectors E n ≃L[ℝ] V} : IsPeriodMap ℓ Q → Module.finrank ℂ V = abelianDim E n -- L10
+theorem IsPeriodMap.ratConj_eq {E n : Type} [Field E] [CMBase E] [Fintype n] {V V' : Type} [FinComplexSpace V] [FinComplexSpace V'] {ℓ : Matrix n n ℂ} {Q : RealVectors E n ≃L[ℝ] V} (h : IsPeriodMap ℓ Q) {J : Matrix n n ℂ} {R : RealVectors E n ≃L[ℝ] V'} (p : IsPeriodMap J R) {z : GL n E} (F : V →ₗ[ℂ] V') (k : ∀ (w : RealVectors E n), F (Q w) = R ((realVecAction ↑z) w)) : ratConj z ℓ = J -- L12
+theorem IsPeriodMap.complexMul_apply_apply {E n : Type} [Field E] [CMBase E] [Fintype n] {V : Type} [FinComplexSpace V] {ℓ : Matrix n n ℂ} {Q : RealVectors E n ≃L[ℝ] V} (h : IsPeriodMap ℓ Q) (c : NumberField.InfinitePlace E → ℂ) (x : V) : (h.complexMul c) x = Q (c • Q.symm x) -- L13
+-- ... (+35 additional declarations in src/Lib/Shimura/Uniformisation/RiemannFormAdelic.lean)
 ```
 
 ### `Lib.Shimura.Uniformisation.UniformisationExists` (`src/Lib/Shimura/Uniformisation/UniformisationExists.lean`)
 - **Imports (1):** `Lib.Shimura.ThetaGroup.ThetaStructure`
-- **Declarations:** `8` theorems/lemmas, `0` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `8` theorems/lemmas, `0` definitions/inductives (`19` reachable kernel constants)
 ```lean
-lemma isReduced_of_etale {A B} [CommRing A] [CommRing B] [IsDomain A] {_:Algebra A B} (_:Etale A B):IsReduced B -- L4
-lemma section_eq_zero_of_torsion {R K g} [CommRing R] [IsLocalRing R] {B:Over (Spec ⟨R⟩)} [IsAbelianScheme B] (hd:SmoothOfRelativeDimension g B.hom) {m:ℕ} (u:IsUnit (m:R)) {x} (e:m•x=(0:_ ⟶ B)) [CommRing K] [Nontrivial K] {s:Spec ⟨K⟩ ⟶ _} (h:toUnit (.mk s) ≫ x=0):x=0 -- L15
-lemma eqPZS c (h:pull (f ▷ A').1 c=0):c=pull (A₁ ◁ 0).1 c -- L25
-lemma pairing_eq_of_fpqc_cover {c c'} a (b : _ ⟶ B) [IsAdditive b] a' (b' : A' ⟶ B') [IsAdditive b'] (h : ∀ ⦃T⦄ (x : T ⟶ A) y,pairing c (x ≫ f ≫ a) (y ≫ b)=pairing c' (x ≫ f ≫ a') (y ≫ b')) ⦃T⦄ (x : T ⟶ A₁) y : c.pairing (x ≫ a) (y ≫ b)=c'.pairing (x ≫ a') (y ≫ b') -- L30
-lemma contCP:ContinuousAt γ t₀↔HasGermAt (ContinuousAt · t₀) (γ · |>.1) t₀ -- L35
-lemma exHolC (hd:SmoothOfRelativeDimension d A.hom) x:∃ᵉ (φ) (ψ : (Fin d→ ℂ)→ ComplexPoint A), φ x=0∧(∀ᶠ y in 𝓝 x, ψ (φ y)=y∧ContinuousAt φ y)∧φ∘ψ =ᶠ[𝓝 0] id∧HolomorphicAt (ψ · |>.1) 0∧∀ {P} [FinComplexSpace P] {γ} {w:P}, γ w=x→ HolomorphicAt (γ · |>.1) w→ AnalyticAt ℂ (φ∘γ) w∧∀ v,IsFirstOrderConst (γ · |>.1) w v→ fderiv ℂ (φ∘γ) w v=0 -- L36
+theorem isReduced_of_etale.{u_1, u_2} {A : Type u_1} {B : Type u_2} [CommRing A] [CommRing B] [IsDomain A] {x✝ : Algebra A B} : Algebra.Etale A B → IsReduced B -- L4
+theorem section_eq_zero_of_torsion {R K : Type} {g : ℕ} [CommRing R] [IsLocalRing R] {B : CategoryTheory.Over (AlgebraicGeometry.Spec ↧R)} [IsAbelianScheme B] (hd : AlgebraicGeometry.SmoothOfRelativeDimension g B.hom) {m : ℕ} (u : IsUnit ↑m) {x : CategoryTheory.MonoidalCategoryStruct.tensorUnit (CategoryTheory.Over (AlgebraicGeometry.Spec ↧R)) ⟶ B} (e : m • x = 0) [CommRing K] [Nontrivial K] {s : AlgebraicGeometry.Spec ↧K ⟶ AlgebraicGeometry.Spec ↧R} (h : Categ... -- L15
+theorem eqPZS {k : Type} [Field k] {A₀ : CategoryTheory.Over (AlgebraicGeometry.Spec ↧k)} [IsAbelianScheme A₀] [AlgebraicGeometry.IsIntegral A₀.left] {S : AlgebraicGeometry.Scheme} {A A₁ A' : CategoryTheory.Over S} [AddObj A'] {p : A'.left ⟶ A₀.left} {q : S ⟶ AlgebraicGeometry.Spec ↧k} (hp : CategoryTheory.IsPullback p A'.hom A₀.hom q) (f : A ⟶ A₁) [AlgebraicGeometry.Flat f.left] [AlgebraicGeometry.Surjective f.left] [AlgebraicGeometry.QuasiCompact f.left] (c :... -- L25
+theorem pairing_eq_of_fpqc_cover {k : Type} [Field k] {A₀ : CategoryTheory.Over (AlgebraicGeometry.Spec ↧k)} [IsAbelianScheme A₀] [AlgebraicGeometry.IsIntegral A₀.left] {S : AlgebraicGeometry.Scheme} {A A₁ A' B B' : CategoryTheory.Over S} [AddObj A'] [AddObj B] [AddObj B'] {p : A'.left ⟶ A₀.left} {q : S ⟶ AlgebraicGeometry.Spec ↧k} (hp : CategoryTheory.IsPullback p A'.hom A₀.hom q) (f : A ⟶ A₁) [AlgebraicGeometry.Flat f.left] [AlgebraicGeometry.Surjective f.lef... -- L30
+theorem contCP.{u_1} {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧ℂ)} {T : Type u_1} {t₀ : T} [TopologicalSpace T] {γ : T → ComplexPoint A} : ContinuousAt γ t₀ ↔ HasGermAt (fun x ↦ ContinuousAt x t₀) (fun x ↦ (γ x).left) t₀ -- L35
+theorem exHolC {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧ℂ)} {d : ℕ} (hd : AlgebraicGeometry.SmoothOfRelativeDimension d A.hom) (x : ComplexPoint A) : ∃ φ ψ, φ x = 0 ∧ (∀ᶠ (y : ComplexPoint A) in nhds x, ψ (φ y) = y ∧ ContinuousAt φ y) ∧ φ ∘ ψ =ᶠ[nhds 0] id ∧ HolomorphicAt (fun x ↦ (ψ x).left) 0 ∧ ∀ {P : Type} [inst : FinComplexSpace P] {γ : P → ComplexPoint A} {w : P}, γ w = x → HolomorphicAt (fun x ↦ (γ x).left) w → AnalyticAt ℂ (φ ∘ γ) w ∧ ∀ (v : P),... -- L36
 -- ... (+2 additional declarations in src/Lib/Shimura/Uniformisation/UniformisationExists.lean)
 ```
 
@@ -3639,7 +3705,7 @@ theorem IsArrow.integral_mul_formLift_swap.{u_1} {E n n' : Type} [Field E] [CMTy
 
 ### `Lib.SiegelWeil.Formula.ZeroTermHeight` (`src/Lib/SiegelWeil/Formula/ZeroTermHeight.lean`)
 - **Imports (1):** `Lib.Weil.DualPair.ThetaIntegralLaws`
-- **Declarations:** `13` theorems/lemmas, `9` definitions/inductives (`27` reachable kernel constants)
+- **Declarations:** `13` theorems/lemmas, `9` definitions/inductives (`28` reachable kernel constants)
 ```lean
 def CompleteSplitting {E m : Type} [Field E] [CMType E] [Fintype m] {t : m → ℤˣ} (T : Space E m t) (p : Type) [Fintype p] : Type -- L6
 def sw {E n m : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype m] {s : n → ℤˣ} {t : m → ℤˣ} (S' : Space E n s) (T' : Space E m t) : G E s × G E t →* 𝒮 (S'.hom T') →L[ℂ] 𝒮 (S'.hom T') -- L7
@@ -3654,7 +3720,7 @@ theorem ztLag {E n m : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [Fint
 
 ### `Lib.SiegelWeil.Mass.TorusMajorant` (`src/Lib/SiegelWeil/Mass/TorusMajorant.lean`)
 - **Imports (3):** `Lib.Adelic.Adeles.OneSidedPoisson`, `Lib.General.Algebra.LatticeComplement`, `Lib.Weil.Construction.FiniteVacuum`
-- **Declarations:** `9` theorems/lemmas, `3` definitions/inductives (`16` reachable kernel constants)
+- **Declarations:** `10` theorems/lemmas, `3` definitions/inductives (`17` reachable kernel constants)
 ```lean
 def codifferent.{u_1} (E : Type u_1) [Field E] [NumberField E] [NumberField.IsCMField E] (M : 𝔸f E) : AddSubgroup ↥(selfAdjoint (𝔸f E)) -- L7
 def idealZeta {A : Type} [CommRing A] (R : Subring A) (s : ℕ) : ENNReal -- L15
@@ -3664,7 +3730,7 @@ theorem isCompact_codifferent.{u_1} (E : Type u_1) [Field E] [NumberField E] [Nu
 theorem volume_codifferent.{u_1} (E : Type u_1) [Field E] [NumberField E] [NumberField.IsCMField E] : MeasureTheory.volume ↑(codifferent E 1) = 1 -- L12
 theorem le_two_of_pow_le_ofReal {μ e : ℕ} {x : ENNReal} (h : x ^ (μ + 1) ≤ ENNReal.ofReal (1 + 2⁻¹ ^ e)) : x ≤ 2 -- L16
 theorem lintegral_le_idealZeta_mul.{u_1} {A : Type} [CommRing A] {R : Subring A} {μ : ℕ} (hμ : idealZeta R μ ≤ 2) {α : Type u_1} [MeasurableSpace α] {ρ : MeasureTheory.Measure α} {f : α → ENNReal} {V : ENNReal} {s : Set α} (S : Ideal ↥R → Set α) (h : ∀ᵐ (x : α) ∂ρ, x ∈ s → ∃ I, Submodule.cardQuot I ≠ 0 ∧ x ∈ S I ∧ ↑(Submodule.cardQuot I) ^ μ * (f x * ρ (S I)) ≤ V) : ∫⁻ (x : α) in s, f x ∂ρ ≤ idealZeta R μ * V -- L17
--- ... (+4 additional declarations in src/Lib/SiegelWeil/Mass/TorusMajorant.lean)
+-- ... (+5 additional declarations in src/Lib/SiegelWeil/Mass/TorusMajorant.lean)
 ```
 
 ### `Lib.SiegelWeil.OneVector.OneVector` (`src/Lib/SiegelWeil/OneVector/OneVector.lean`)
@@ -3677,7 +3743,7 @@ theorem classSum_norm_eq {E κ : Type} [Field E] [CMType E] [WeilData E] [Fintyp
 
 ### `Lib.SiegelWeil.RallisInner.SharpData` (`src/Lib/SiegelWeil/RallisInner/SharpData.lean`)
 - **Imports (5):** `Lib.DiscreteSeries.CuspKernel.BesselSchurBound`, `Lib.SiegelWeil.Formula.SiegelWeilFormula`, `Lib.Weil.DualPair.Flip`, `Lib.Weil.Lift.Staircase`, `Lib.Weil.Periods.DegreeOfT`
-- **Declarations:** `29` theorems/lemmas, `16` definitions/inductives (`56` reachable kernel constants)
+- **Declarations:** `29` theorems/lemmas, `16` definitions/inductives (`57` reachable kernel constants)
 ```lean
 def vacuumCoeff {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] (M : ℕ) (b : AutChar E) (g : Gf E n) : ℂ -- L14
 def cosetRep {E n : Type} [Field E] [CMType E] [Fintype n] {A : Set (FinPlace E)} (γ : Gf E n ⧸ localLevel n A) : ↥(Gf.supportedOn n A) -- L15
@@ -3692,7 +3758,7 @@ theorem IsSharp.vacuum_off {E n m : Type} [Field E] [CMType E] [WeilData E] [Fin
 
 ### `Lib.SiegelWeil.SingularForms.AdaptedHom` (`src/Lib/SiegelWeil/SingularForms/AdaptedHom.lean`)
 - **Imports (2):** `Lib.SiegelWeil.Mass.TorusMajorant`, `Lib.Weil.DualPair.PairSplitting`
-- **Declarations:** `16` theorems/lemmas, `4` definitions/inductives (`27` reachable kernel constants)
+- **Declarations:** `17` theorems/lemmas, `4` definitions/inductives (`29` reachable kernel constants)
 ```lean
 def Space.Splitting.radicalCentre.{u_1, u_2, u_3, u_4} {E : Type u_1} [Field E] [CMType E] [WeilData E] {n : Type u_2} {n₀ : Type u_3} {p : Type u_4} [Fintype n] [Fintype n₀] [Fintype p] {s : n → ℤˣ} {s₀ : n₀ → ℤˣ} {W : Space E n s} {W₀ : Space E n₀ s₀} (H : W.Splitting W₀ p) : AddChar (Matrix p p (𝔸 E)) (G E s) -- L7
 def Space.Splitting.centreCoeff.{u_1, u_2, u_3, u_4} {E : Type u_1} [Field E] [CMType E] [WeilData E] {n : Type u_2} {n₀ : Type u_3} {p : Type u_4} [Fintype n] [Fintype n₀] [Fintype p] {s : n → ℤˣ} {s₀ : n₀ → ℤˣ} {W : Space E n s} {W₀ : Space E n₀ s₀} (H : W.Splitting W₀ p) (T : Matrix p p E) (D : G E s → ℂ) (g : G E s) : ℂ -- L15
@@ -3700,14 +3766,14 @@ def IsAutFunction.{u_1, u_2} {E : Type u_1} [Field E] [CMType E] {n : Type u_2} 
 def adaptedHomBasis.{u_1, u_2, u_3} {E : Type u_1} [Field E] [CMType E] {r : Type u_2} (p : Type u_3) [Fintype r] [Fintype p] {t : r → ℤˣ} (T : Space E r t) : GL (r × p) (𝔸 E) -- L47
 theorem Space.Splitting.mat_radicalCentre.{u_1, u_2, u_3, u_4} {E : Type u_1} [Field E] [CMType E] [WeilData E] {n : Type u_3} {n₀ : Type u_4} {p : Type u_2} [Fintype n] [Fintype n₀] [Fintype p] {s : n → ℤˣ} {s₀ : n₀ → ℤˣ} {W : Space E n s} {W₀ : Space E n₀ s₀} (H : W.Splitting W₀ p) (M : Matrix p p (𝔸 E)) : (H.radicalCentre M).mat = 1 + H.kAdelic * (M - M.conjTranspose) * H.lCoord -- L9
 theorem Space.Splitting.mulRC.{u_1, u_2, u_3, u_4} {E : Type u_1} [Field E] [CMType E] [WeilData E] {n : Type u_2} {n₀ : Type u_4} {p : Type u_3} [Fintype n] [Fintype n₀] [Fintype p] {s : n → ℤˣ} {s₀ : n₀ → ℤˣ} {W : Space E n s} {W₀ : Space E n₀ s₀} (H : W.Splitting W₀ p) {g : G E s} {c : Matrix p p (𝔸 E)} (h : H.ActsOnFrame g c) (M : Matrix p p (𝔸 E)) : g * H.radicalCentre M = H.radicalCentre (c * M * c.conjTranspose) * g -- L10
+theorem Space.Splitting.radicalCentre_mem.{u_1, u_2, u_3, u_4} {E : Type u_1} [Field E] [CMType E] [WeilData E] {n : Type u_3} {n₀ : Type u_4} {p : Type u_2} [Fintype n] [Fintype n₀] [Fintype p] {s : n → ℤˣ} {s₀ : n₀ → ℤˣ} {W : Space E n s} {W₀ : Space E n₀ s₀} (H : W.Splitting W₀ p) (M : Matrix p p (𝔸 E)) : M ∈ ratMatrices E p p → H.radicalCentre M ∈ W.Γ -- L12
 theorem Space.Splitting.continuous_radicalCentre.{u_1, u_2, u_3, u_4} {E : Type u_1} [Field E] [CMType E] [WeilData E] {n : Type u_3} {n₀ : Type u_4} {p : Type u_2} [Fintype n] [Fintype n₀] [Fintype p] {s : n → ℤˣ} {s₀ : n₀ → ℤˣ} {W : Space E n s} {W₀ : Space E n₀ s₀} (H : W.Splitting W₀ p) : Continuous ⇑H.radicalCentre -- L14
-theorem Space.Splitting.iwWitt.{u_1, u_2, u_3, u_4, u_5} {E : Type u_1} [Field E] [CMType E] {n : Type u_3} {n₀ : Type u_5} {p : Type u_4} [Fintype n] [Fintype n₀] [Fintype p] {s : n → ℤˣ} {s₀ : n₀ → ℤˣ} {W : Space E n s} {W₀ : Space E n₀ s₀} (H : W.Splitting W₀ p) {wt : p → ℕ} {S : Type u_2} [CommRing S] [StarRing S] {A : Matrix n n S} {P : Set (Matrix n p S)} {C : Set ↥(U A)} (f : 𝔸 E →+* S) (u : ↥(U A)) (hP : ∀ {X : Matrix n p S}, HasLeftInv X → ∃ b ∈ parabo... -- L17
--- ... (+12 additional declarations in src/Lib/SiegelWeil/SingularForms/AdaptedHom.lean)
+-- ... (+13 additional declarations in src/Lib/SiegelWeil/SingularForms/AdaptedHom.lean)
 ```
 
 ### `Lib.SiegelWeil.SingularForms.SingularForms` (`src/Lib/SiegelWeil/SingularForms/SingularForms.lean`)
 - **Imports (2):** `Lib.SiegelWeil.SingularForms.AdaptedHom`, `Lib.Weil.DualPair.PairSumNegation`
-- **Declarations:** `17` theorems/lemmas, `7` definitions/inductives (`32` reachable kernel constants)
+- **Declarations:** `19` theorems/lemmas, `7` definitions/inductives (`34` reachable kernel constants)
 ```lean
 def Space.Splitting.bCC {E n n₂ p : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype n₂] [Fintype p] {s : n → ℤˣ} {s₂ : n₂ → ℤˣ} {W : Space E n s} {W₀ : Space E ((p ⊕ p) ⊕ n₂) (Sum.elim (hypSigns p) s₂)} {W₂ : Space E n₂ s₂} (A : W.Splitting W₀ Unit) (B : W₀.Splitting W₂ p) (T : Matrix p p E) (f : G E s → ℂ) (σ : Matrix Unit (Unit ⊕ p) E) (g : G E s) : ℂ -- L28
 def Space.Splitting.RadicalInvariant {E n n₂ p : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype n₂] [Fintype p] {s : n → ℤˣ} {s₂ : n₂ → ℤˣ} {W : Space E n s} {W₀ : Space E ((p ⊕ p) ⊕ n₂) (Sum.elim (hypSigns p) s₂)} {W₂ : Space E n₂ s₂} (A : W.Splitting W₀ Unit) (B : W₀.Splitting W₂ p) (T : Matrix p p E) (f : G E s → ℂ) (e : 𝔸 E) (g : G E s) : Prop -- L29
@@ -3716,8 +3782,8 @@ def closureIntegers {E : Type} [Field E] [NumberField E] [NumberField.IsCMField 
 theorem intKL {E : Type} [Field E] [CMType E] {n m p : Type} [Fintype n] [Fintype m] [Fintype p] {s : n → ℤˣ} {t : m → ℤˣ} {V' : Space E m t} {V : Space E n s} (D : V'.Splitting V p) [h : IsBaseAdapted D] : have O := Subring.comap (RingHom.snd (NumberField.InfinitePlace E → ℂ) (𝔸f E)) (Ô E); IsIntMatrix O D.kAdelic ∧ IsIntMatrix O D.lCoord -- L9
 theorem exists_isBaseAdapted_reindex {E : Type} [Field E] [CMType E] [WeilData E] {n m p : Type} [Fintype n] [Fintype m] [Fintype p] {s : n → ℤˣ} {t : m → ℤˣ} {V' : Space E m t} {V : Space E n s} (D : V'.Splitting V p) [h : IsBaseAdapted D] (e : Unit ≃ p) : ∃ A', IsBaseAdapted A' ∧ A'.k = D.k.submatrix id ⇑e ∧ A'.i = D.i -- L12
 theorem exists_isBaseAdapted_stage {E : Type} [Field E] [CMType E] [WeilData E] {n m p q n₁ : Type} [Fintype n] [Fintype m] [Fintype p] [Fintype q] [Fintype n₁] {s : n → ℤˣ} {t : m → ℤˣ} {V' : Space E m t} {V : Space E n s} (D : V'.Splitting V p) [h : IsBaseAdapted D] (e : n₁ ⊕ q ≃ p) : ∃ A₁, IsBaseAdapted A₁ ∧ (A₁.comp (removePlanes q V)).k = D.k.submatrix id ⇑e ∧ (A₁.comp (removePlanes q V)).i = D.i -- L13
-theorem Space.Splitting.comp_lCoord {E n n₂ p : Type} [Field E] [CMType E] [Fintype n] [Fintype n₂] [Fintype p] {s : n → ℤˣ} {s₂ : n₂ → ℤˣ} {W : Space E n s} {W₀ : Space E ((p ⊕ p) ⊕ n₂) (Sum.elim (hypSigns p) s₂)} {W₂ : Space E n₂ s₂} (A : W.Splitting W₀ Unit) (B : W₀.Splitting W₂ p) : (A.comp B).lCoord = A.lCoord.fromRows (B.lCoord * A.iCoord) -- L27
--- ... (+16 additional declarations in src/Lib/SiegelWeil/SingularForms/SingularForms.lean)
+theorem Space.Splitting.symm_adelic {E n n₂ p : Type} [Field E] [CMType E] [Fintype n] [Fintype n₂] [Fintype p] {s : n → ℤˣ} {s₂ : n₂ → ℤˣ} {W : Space E n s} {W₂ : Space E n₂ s₂} (A : W.Splitting W₂ p) : A.symm.kAdelic = A.lAdelic ∧ A.symm.iAdelic = A.iAdelic ∧ A.symm.lCoord = A.kCoord ∧ A.symm.iCoord = A.iCoord ∧ A.symm.symm = A -- L25
+-- ... (+18 additional declarations in src/Lib/SiegelWeil/SingularForms/SingularForms.lean)
 ```
 
 ### `Lib.SiegelWeil.StrongApproximation.EqualRankConstant` (`src/Lib/SiegelWeil/StrongApproximation/EqualRankConstant.lean`)
@@ -3729,7 +3795,7 @@ theorem IsAutFunction.apply_eq_apply_one {E n m : Type} [Field E] [CMType E] [We
 
 ### `Lib.SiegelWeil.Tower.LargeSideConstantTerm` (`src/Lib/SiegelWeil/Tower/LargeSideConstantTerm.lean`)
 - **Imports (1):** `Lib.Weil.MixedModel.EquivariantCoefficients`
-- **Declarations:** `11` theorems/lemmas, `4` definitions/inductives (`35` reachable kernel constants)
+- **Declarations:** `11` theorems/lemmas, `4` definitions/inductives (`36` reachable kernel constants)
 ```lean
 def radicalMeasure.{u_1, u_2} {E : Type u_1} {n : Type u_2} [Field E] [CMType E] [Fintype n] : MeasureTheory.Measure (Matrix n Unit (𝔸 E) × Matrix Unit Unit (𝔸 E)) -- L27
 def constTermAt {E n n' r : Type} {s : n → ℤˣ} {s' : n' → ℤˣ} {t : r → ℤˣ} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype n'] [Fintype r] {W : Space E n s} {W' : Space E n' s'} {V : Space E r t} (A : W'.Splitting W Unit) (x : Matrix r Unit E) (f : 𝒮 (W'.hom V)) : ℂ -- L28
@@ -3746,7 +3812,7 @@ theorem constTermAt_zero {E n n' r : Type} {s : n → ℤˣ} {s' : n' → ℤˣ}
 
 ### `Lib.Weil.CompactLift.BranchingPeriod` (`src/Lib/Weil/CompactLift/BranchingPeriod.lean`)
 - **Imports (3):** `Lib.Adelic.CuspForms.AlgebraicForms`, `Lib.General.Algebra.JetChainRule`, `Lib.Weil.DualPair.DatumLevel`
-- **Declarations:** `15` theorems/lemmas, `9` definitions/inductives (`28` reachable kernel constants)
+- **Declarations:** `15` theorems/lemmas, `9` definitions/inductives (`29` reachable kernel constants)
 ```lean
 def IsLiftWeight {Φ : Type} (n n' : Type) [Fintype n] [Fintype n'] (κ : Φ → ℕ → ℕ) (eb e : Φ → ℤ) : Prop -- L10
 def schurCoeffPoly {E n n' : Type} [Field E] [CMType E] [Fintype n] [Fintype n'] {κ : NumberField.InfinitePlace E → ℕ → ℕ} (A : WeylIndex n' κ → ℂ) (ξ : WeylIndex n κ → ℂ) : MvPolynomial (NumberField.InfinitePlace E × n' × n) ℂ -- L12
@@ -3761,7 +3827,7 @@ theorem Kernel.equivariant.{u_1} {E n n' : Type} [Field E] [CMType E] [Fintype n
 
 ### `Lib.Weil.CompactLift.RallisFormula` (`src/Lib/Weil/CompactLift/RallisFormula.lean`)
 - **Imports (6):** `Lib.CM.FormalGroup.FormalHeight`, `Lib.LocalGL.Green.LabelIdempotents`, `Lib.Shimura.IntegralModel.NeatLevel`, `Lib.SiegelWeil.OneVector.OneVector`, `Lib.SiegelWeil.RallisInner.SharpData`, `Lib.Weil.Periods.BesselIntegral`
-- **Declarations:** `11` theorems/lemmas, `1` definitions/inductives (`24` reachable kernel constants)
+- **Declarations:** `11` theorems/lemmas, `1` definitions/inductives (`25` reachable kernel constants)
 ```lean
 def Space.periodPairing {E n m : Type} [Field E] [CMType E] [Fintype n] [Fintype m] {s : n → ℤˣ} {t : m → ℤˣ} {S : Space E n s} {T : Space E m t} {k : Bool → GInf E s → ℂ} {d : Bool} {e : GInf E t → ℂ} (h : IsConjKernelPair k) (w : S.ModerateWeight T) (r : GInf E t) : S.Form (k d) →ₗ[ℂ] T.Form e →ₗ[ℂ] ℂ -- L57
 theorem abs_log_mass_ratio_sub_le (E : Type) [Field E] [CMType E] [WeilData E] (j u : ℕ) (hu : 8 * numInfPlaces E ≤ 2 ^ u) (hj : 4 * u + 12 ≤ j) : |Real.log (mass E (j + 1)) - Real.log (mass E j) - ↑(numInfPlaces E) * ((↑j + 1 / 2) * Real.log (NumberField.rootDiscr E) + Real.log ↑j.factorial - (↑j + 1) * Real.log (2 * Real.pi))| ≤ 2 / 2 ^ u -- L10
@@ -3775,7 +3841,7 @@ theorem Space.integrable_moderate_mul_forms {E n m : Type} [Field E] [CMType E] 
 
 ### `Lib.Weil.Construction.DataProduct` (`src/Lib/Weil/Construction/DataProduct.lean`)
 - **Imports (2):** `Lib.GLn.SchurModule.RationalRep`, `Lib.Weil.Construction.PairDefs`
-- **Declarations:** `12` theorems/lemmas, `6` definitions/inductives (`23` reachable kernel constants)
+- **Declarations:** `13` theorems/lemmas, `6` definitions/inductives (`24` reachable kernel constants)
 ```lean
 inductive Space.IsStd {E : Type} [Field E] [CMType E] {n : Type} [Fintype n] {s : n → ℤˣ} (V : Space E n s) : Prop -- L7
 def Space.jetSeries {E : Type} [Field E] [CMType E] [WeilData E] {n : Type} [Fintype n] {s : n → ℤˣ} (V : Space E n s) (a : ℂ) : 𝒮 V →ₗ[ℂ] MvPowerSeries (NumberField.InfinitePlace E × n) ℂ -- L12
@@ -3785,12 +3851,12 @@ theorem Space.IsStd.signs_eq_one {E : Type} {inst✝ : Field E} {inst✝¹ : CMT
 theorem Space.IsStd.point_eq_one {E : Type} {inst✝ : Field E} {inst✝¹ : CMType E} {n : Type} {inst✝² : Fintype n} {s : n → ℤˣ} {V : Space E n s} [self : V.IsStd] : V.x = 1 -- L9
 theorem Space.jetSeries_apply {E : Type} [Field E] [CMType E] [WeilData E] {n : Type} [Fintype n] {s : n → ℤˣ} (V : Space E n s) (a : ℂ) (c : 𝒮 V) (i : NumberField.InfinitePlace E × n →₀ ℕ) : (V.jetSeries a) c i = (a ^ Finsupp.degree i / i.prod fun x x_1 ↦ ↑x_1.factorial) * ((V.integrated ((polyVector (realSigns E s)) ((MvPolynomial.monomial i) 1))) c) 0 -- L12
 theorem Space.jet_jetSeries_eq_theta {E : Type} [Field E] [CMType E] [WeilData E] {n : Type} [Fintype n] {s : n → ℤˣ} (V : Space E n s) (f : 𝒮 V) (P : MvPolynomial (NumberField.InfinitePlace E × n) ℂ) (a : ℂ) : ((jet ℂ) P) ((V.jetSeries a) f) = V.θ ((V.integrated ((polyVector (realSigns E s)) ((MvPolynomial.aeval fun x ↦ a • MvPolynomial.X x) P))) f) -- L13
--- ... (+10 additional declarations in src/Lib/Weil/Construction/DataProduct.lean)
+-- ... (+11 additional declarations in src/Lib/Weil/Construction/DataProduct.lean)
 ```
 
 ### `Lib.Weil.Construction.FiniteVacuum` (`src/Lib/Weil/Construction/FiniteVacuum.lean`)
 - **Imports (3):** `Lib.Adelic.Adeles.AdeleSelfDual`, `Lib.Adelic.Unitary.SpaceGram`, `Lib.General.NumberTheory.UpsilonValues`
-- **Declarations:** `18` theorems/lemmas, `11` definitions/inductives (`33` reachable kernel constants)
+- **Declarations:** `24` theorems/lemmas, `11` definitions/inductives (`43` reachable kernel constants)
 ```lean
 def G.ofMat.{u_1, u_2} {E : Type u_1} [Field E] [NumberField E] [NumberField.IsCMField E] {n : Type u_2} [Fintype n] {s : n → ℤˣ} (m : Matrix n n (𝔸 E)) (h : m.conjTranspose * stdForm E s * m = stdForm E s) : G E s -- L7
 def vacuumFn.{u_1, u_2} {E : Type u_1} [Field E] [CMType E] [WeilData E] {n : Type u_2} [Fintype n] (x : n → 𝔸 E) : ℂ -- L13
@@ -3800,12 +3866,12 @@ theorem stdLattice.psi₀_apply.{u_1} {E : Type u_1} [Field E] [CMType E] [WeilD
 theorem stdLattice.norm_psi₀.{u_1} {E : Type u_1} [Field E] [CMType E] [WeilData E] (z : 𝔸f E) : ‖(stdLattice.psi₀ E) z‖ = 1 -- L25
 theorem stdLattice.continuous_psi₀.{u_1} {E : Type u_1} [Field E] [CMType E] [WeilData E] : Continuous ⇑(stdLattice.psi₀ E) -- L26
 theorem stdLattice.psi₀_star.{u_1} {E : Type u_1} [Field E] [CMType E] [WeilData E] (z : 𝔸f E) : (stdLattice.psi₀ E) (star z) = (stdLattice.psi₀ E) (-z) -- L27
--- ... (+21 additional declarations in src/Lib/Weil/Construction/FiniteVacuum.lean)
+-- ... (+27 additional declarations in src/Lib/Weil/Construction/FiniteVacuum.lean)
 ```
 
 ### `Lib.Weil.Construction.FockThetaFunctions` (`src/Lib/Weil/Construction/FockThetaFunctions.lean`)
 - **Imports (3):** `Lib.Shimura.GoodReduction.ThetaOrthogonality`, `Lib.Shimura.Uniformisation.PeriodLattice`, `Lib.Weil.MixedModel.NameWeilAction`
-- **Declarations:** `7` theorems/lemmas, `5` definitions/inductives (`16` reachable kernel constants)
+- **Declarations:** `8` theorems/lemmas, `5` definitions/inductives (`17` reachable kernel constants)
 ```lean
 def finiteImage {E I : Type} [Field E] [CMType E] [WeilData E] : (I → E) →ₗ[E] I → 𝔸f E -- L6
 def IsTightFrame {E I : Type} [Field E] [CMType E] [WeilData E] (w : I → E) [Fintype I] (m : I → ℕ) (M : ℕ) : Prop -- L7
@@ -3815,7 +3881,7 @@ theorem IsTightFrame.repeat_vectors {E I : Type} [Field E] [CMType E] [WeilData 
 theorem Space.constantCoeff_jetSeries {E I : Type} [Field E] [CMType E] [WeilData E] [Fintype I] {s : I → ℤˣ} {V : Space E I s} (t : ℂ) (f : 𝒮 V) : MvPowerSeries.constantCoeff ((V.jetSeries t) f) = V.θ (V.projReal f) -- L14
 theorem denseRange_finiteImage {E n : Type} [Field E] [CMType E] [WeilData E] : DenseRange ⇑finiteImage -- L24
 theorem exists_finiteImage_approx {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] {ε : n → ℤˣ} {V : Space E n ε} {F : 𝒮 V} (hF : F ∈ V.finitePart) (x : n → 𝔸f E) : ∃ γ, finiteImage γ - x ∈ stdLattice E n ∧ (V.ϱ (finVec (finiteImage γ))) F = (V.ϱ (finVec x)) F -- L29
--- ... (+4 additional declarations in src/Lib/Weil/Construction/FockThetaFunctions.lean)
+-- ... (+5 additional declarations in src/Lib/Weil/Construction/FockThetaFunctions.lean)
 ```
 
 ### `Lib.Weil.Construction.PairDefs` (`src/Lib/Weil/Construction/PairDefs.lean`)
@@ -3835,34 +3901,34 @@ theorem vacuumFn_eq_prod.{u_1, u_2} {E : Type u_1} [Field E] [CMType E] [WeilDat
 
 ### `Lib.Weil.Construction.Projections` (`src/Lib/Weil/Construction/Projections.lean`)
 - **Imports (2):** `Lib.Weil.Construction.PairDefs`, `Lib.Weil.Fock.FockHarmonicCoeff`
-- **Declarations:** `40` theorems/lemmas, `0` definitions/inductives (`45` reachable kernel constants)
+- **Declarations:** `41` theorems/lemmas, `0` definitions/inductives (`46` reachable kernel constants)
 ```lean
 theorem Space.heisRep_left_rho.{u_1, u_2} {E : Type u_1} [Field E] [CMType E] [WeilData E] {n : Type u_2} [Fintype n] {s : n → ℤˣ} (V : Space E n s) (y : NumberField.InfinitePlace E × n → ℂ) : (V.heisRep.left (adelicSum E s)).ρ y = V.ϱ (realVec y) -- L9
 theorem Space.heisRep_right_rho.{u_1, u_2} {E : Type u_1} [Field E] [CMType E] [WeilData E] {n : Type u_2} [Fintype n] {s : n → ℤˣ} (V : Space E n s) (y : n → 𝔸f E) : (V.heisRep.right (adelicSum E s)).ρ y = V.ϱ (finVec y) -- L15
 theorem Space.rho_finVec.{u_1, u_2} {E : Type u_1} [Field E] [CMType E] [WeilData E] {n : Type u_2} [Fintype n] {s : n → ℤˣ} (V : Space E n s) (x y : n → 𝔸f E) (f : 𝒮 V) : (V.ϱ (finVec x)) ((V.ϱ (finVec y)) f) = (stdLattice.psi₀ E) (stdLattice.half * star y ⬝ᵥ x) • (V.ϱ (finVec (x + y))) f -- L16
 theorem Space.finHeisOp_finHeisOp.{u_1, u_2} {E : Type u_1} [Field E] [CMType E] [WeilData E] {n : Type u_2} [Fintype n] {s : n → ℤˣ} (V : Space E n s) (x y : n → 𝔸f E) (f : 𝒮 V) : (V.finHeisOp x) ((V.finHeisOp y) f) = (stdLattice.psi₀ E) (star stdLattice.traceOneAdele * star y ⬝ᵥ x) • (V.finHeisOp (x + y)) f -- L18
 theorem Space.dataInner_finHeisOp.{u_1, u_2} {E : Type u_1} [Field E] [CMType E] [WeilData E] {n : Type u_2} [Fintype n] {s : n → ℤˣ} (V : Space E n s) (x : n → 𝔸f E) (f f' : 𝒮 V) : (V.dataInner ((V.finHeisOp x) f)) ((V.finHeisOp x) f') = (V.dataInner f) f' -- L20
-theorem Space.ϱ_swap.{u_1, u_2} {E : Type u_1} [Field E] [CMType E] [WeilData E] {n : Type u_2} [Fintype n] {s : n → ℤˣ} (V : Space E n s) (x y : n → 𝔸 E) (f : 𝒮 V) : (V.ϱ x) ((V.ϱ y) f) = (adelicHeis E s).β x y ^ 2 • (V.ϱ y) ((V.ϱ x) f) -- L23
--- ... (+34 additional declarations in src/Lib/Weil/Construction/Projections.lean)
+theorem Space.semichar_ne_zero.{u_1, u_2} {E : Type u_1} [Field E] [CMType E] [WeilData E] {n : Type u_2} [Fintype n] (x : n → 𝔸f E) : stdLattice.semichar x ≠ 0 -- L22
+-- ... (+35 additional declarations in src/Lib/Weil/Construction/Projections.lean)
 ```
 
 ### `Lib.Weil.Construction.SubmoduleNormedSpace` (`src/Lib/Weil/Construction/SubmoduleNormedSpace.lean`)
 - **Imports (1):** `Lib.General.Groups.ValuationPair`
-- **Declarations:** `11` theorems/lemmas, `1` definitions/inductives (`14` reachable kernel constants)
+- **Declarations:** `12` theorems/lemmas, `1` definitions/inductives (`15` reachable kernel constants)
 ```lean
 def Heisenberg.Rep.moveBy.{u_1, u_2, u_3} {W : Type u_1} [AddCommGroup W] [TopologicalSpace W] {H : Heisenberg W} [MeasurableSpace W] {μ : MeasureTheory.Measure W} {e : W → ℂ} {X : Type u_2} [NormedAddCommGroup X] [NormedSpace ℂ X] (R : H.Rep X) {G : Type u_3} [Group G] [TopologicalSpace G] [DistribMulAction G W] [ContinuousSMul G W] {c : G → G → ℂ} (A : H.MultiplierAction μ e G c) (g : G) : H.Rep X -- L25
+theorem Heisenberg.β_ne_zero.{u_1} {W : Type u_1} [AddCommGroup W] [TopologicalSpace W] {H : Heisenberg W} (x y : W) : H.β x y ≠ 0 -- L8
 theorem Heisenberg.β_zero_left.{u_1} {W : Type u_1} [AddCommGroup W] [TopologicalSpace W] {H : Heisenberg W} (y : W) : H.β 0 y = 1 -- L9
 theorem Heisenberg.β_mul_β.{u_1} {W : Type u_1} [AddCommGroup W] [TopologicalSpace W] {H : Heisenberg W} (x y : W) : H.β x y * H.β y x = 1 -- L10
 theorem Heisenberg.β_zero_right.{u_1} {W : Type u_1} [AddCommGroup W] [TopologicalSpace W] {H : Heisenberg W} (y : W) : H.β y 0 = 1 -- L11
 theorem Heisenberg.β_neg_left.{u_1} {W : Type u_1} [AddCommGroup W] [TopologicalSpace W] {H : Heisenberg W} (x y : W) : H.β (-x) y = H.β y x -- L12
 theorem Heisenberg.β_neg_right.{u_1} {W : Type u_1} [AddCommGroup W] [TopologicalSpace W] {H : Heisenberg W} (x y : W) : H.β x (-y) = H.β y x -- L13
-theorem Heisenberg.conj_β.{u_1} {W : Type u_1} [AddCommGroup W] [TopologicalSpace W] {H : Heisenberg W} (x y : W) : (starRingEnd ℂ) (H.β x y) = H.β y x -- L14
--- ... (+5 additional declarations in src/Lib/Weil/Construction/SubmoduleNormedSpace.lean)
+-- ... (+6 additional declarations in src/Lib/Weil/Construction/SubmoduleNormedSpace.lean)
 ```
 
 ### `Lib.Weil.Construction.ThetaFunctional` (`src/Lib/Weil/Construction/ThetaFunctional.lean`)
 - **Imports (3):** `Lib.Adelic.Unitary.SpaceBasic`, `Lib.Weil.MixedModel.AdelicSum`, `Lib.Weil.Unramified.HeckeGL`
-- **Declarations:** `34` theorems/lemmas, `14` definitions/inductives (`58` reachable kernel constants)
+- **Declarations:** `39` theorems/lemmas, `14` definitions/inductives (`68` reachable kernel constants)
 ```lean
 def Sat.{u_4} {B : Type u_4} [Ring B] (S : Subring B) (g u : Bˣ) : Prop -- L8
 def saturatingElem.{u_1, u_2} {E : Type u_1} {ι : Type u_2} [Field E] [Fintype ι] [NumberField E] (g : GL ι (𝔸f E)) : { u // Sat (Ô E).matrix g u } -- L20
@@ -3871,8 +3937,8 @@ def chiFin.{u_1} {E : Type u_1} [Field E] [CMType E] [WeilData E] : (𝔸f E)ˣ 
 theorem Sat.inv_mul_mem.{u_4} {B : Type u_4} [Ring B] {S : Subring B} {g u : Bˣ} (x : B) (p : Prop) : Sat S g u → x ∈ S ∧ ↑g * x ∈ S ∧ p → ↑u⁻¹ * x ∈ S -- L11
 theorem Sat.map_of_le_comap.{u_4, u_5} {B : Type u_4} [Ring B] {S : Subring B} {g u : Bˣ} {B' : Type u_5} [Ring B'] (h : Sat S g u) (f : B →+* B') {S' : Subring B'} : S ≤ Subring.comap f S' → Sat S' ((Units.map ↑f) g) ((Units.map ↑f) u) -- L12
 theorem Sat.of_mem.{u_4} {B : Type u_4} [Ring B] {S : Subring B} {g : Bˣ} : ↑g ∈ S → Sat S g 1 -- L13
-theorem ideleAbs_locFullIdele.{u_1} {E : Type u_1} [Field E] [NumberField E] (w : FinPlace E) (x : (LocField w)ˣ) : ideleAbs ((locFullIdele w) x) = ‖↑x‖ -- L18
--- ... (+40 additional declarations in src/Lib/Weil/Construction/ThetaFunctional.lean)
+theorem mem_subring_matrix_iff.{u_2, u_4} {ι : Type u_2} {B : Type u_4} [Ring B] {S : Subring B} [Fintype ι] {x : Matrix ι ι B} : x ∈ S.matrix ↔ ∀ (i j : ι), x i j ∈ S -- L15
+-- ... (+45 additional declarations in src/Lib/Weil/Construction/ThetaFunctional.lean)
 ```
 
 ### `Lib.Weil.DualPair.DatumLevel` (`src/Lib/Weil/DualPair/DatumLevel.lean`)
@@ -3899,17 +3965,17 @@ theorem flipSpace_x {E : Type} [Field E] [CMType E] [WeilData E] {a : Type} [Fin
 
 ### `Lib.Weil.DualPair.FourierCoefficient` (`src/Lib/Weil/DualPair/FourierCoefficient.lean`)
 - **Imports (2):** `Lib.SiegelWeil.SingularForms.AdaptedHom`, `Lib.Weil.DualPair.ModularDataDecay`
-- **Declarations:** `7` theorems/lemmas, `4` definitions/inductives (`15` reachable kernel constants)
+- **Declarations:** `8` theorems/lemmas, `4` definitions/inductives (`16` reachable kernel constants)
 ```lean
 def vacuumFactor.{u_1} {E : Type u_1} [Field E] [CMType E] [WeilData E] {n n₀ p : Type} [Fintype n] [Fintype n₀] [Fintype p] {s : n → ℤˣ} {s₀ : n₀ → ℤˣ} {V : Space E n s} {V₀ : Space E n₀ s₀} {D : V.Splitting V₀ p} {t : GL p (𝔸 E)} (h : D.IsAdapted 1 t) : ℂˣ -- L9
 def Space.Splitting.IsAdapted.mixedModel {E : Type} [Field E] [CMType E] [WeilData E] {n n₀ p : Type} [Fintype n] [Fintype n₀] [Fintype p] {s : n → ℤˣ} {s₀ : n₀ → ℤˣ} {V : Space E n s} {V₀ : Space E n₀ s₀} {D : V.Splitting V₀ p} {t : GL p (𝔸 E)} (h : D.IsAdapted 1 t) : MixedModel (realSigns E s) (realSigns E s₀) (NumberField.InfinitePlace E × p) -- L18
 def Space.Splitting.thetaTerm {E : Type} [Field E] [CMType E] [WeilData E] {n n' n₀ p : Type} [Fintype n] [Fintype n'] [Fintype n₀] [Fintype p] {s : n → ℤˣ} {s' : n' → ℤˣ} {s₀ : n₀ → ℤˣ} {S : Space E n s} {S₀ : Space E n₀ s₀} (D : S.Splitting S₀ p) (T : Space E n' s') (a b : AutChar E) (f : 𝒮 (S.hom T)) (g : G E s) (x : Matrix n' p E) (h : G E s') : ℂ -- L41
 def Space.Splitting.HasIntegrableTerms {E : Type} [Field E] [CMType E] [WeilData E] {n n' n₀ p : Type} [Fintype n] [Fintype n'] [Fintype n₀] [Fintype p] {s : n → ℤˣ} {s' : n' → ℤˣ} {s₀ : n₀ → ℤˣ} {S : Space E n s} {S₀ : Space E n₀ s₀} (D : S.Splitting S₀ p) (T : Space E n' s') (a b : AutChar E) (f : 𝒮 (S.hom T)) (g : G E s) (y : G E s' → ℂ := fun x ↦ 1) : Prop -- L42
+theorem scaleIdele_ne_zero.{u_1} {E : Type u_1} [Field E] [CMType E] [WeilData E] (v : NumberField.InfinitePlace E) : (↑(WeilData.scaleIdele E)).1 v ≠ 0 -- L8
 theorem zeroTerm_integrated {E : Type} [Field E] [CMType E] [WeilData E] {n n₀ p : Type} [Fintype n] [Fintype n₀] [Fintype p] {s : n → ℤˣ} {s₀ : n₀ → ℤˣ} {V : Space E n s} {V₀ : Space E n₀ s₀} {D : V.Splitting V₀ p} {t : GL p (𝔸 E)} (h : D.IsAdapted 1 t) (v : Heisenberg.IsVacuum.Model (realHeis (realSigns E s))) (f : 𝒮 V) : Space.Splitting.zeroTerm ((V.integrated v) f) = (V₀.integrated ((h.mixedModel.slice 0) v)) (Space.Splitting.zeroTerm (V.projReal f)) -- L30
 theorem mixedTerm_integrated {E : Type} [Field E] [CMType E] [WeilData E] {n n₀ p : Type} [Fintype n] [Fintype n₀] [Fintype p] {s : n → ℤˣ} {s₀ : n₀ → ℤˣ} {V : Space E n s} {V₀ : Space E n₀ s₀} {D : V.Splitting V₀ p} {t : GL p (𝔸 E)} (h : D.IsAdapted 1 t) (x : p → 𝔸 E) (v : Heisenberg.IsVacuum.Model (realHeis (realSigns E s))) (f : 𝒮 V) : (Space.Splitting.mixedTerm ((↑t⁻¹).conjTranspose.mulVec x)) ((V.integrated v) f) = (V₀.integrated ((h.mixedModel.slice (real... -- L33
 theorem Space.Splitting.thetaTerm_ratEmbed_mul {E : Type} [Field E] [CMType E] [WeilData E] {n n' n₀ p : Type} [Fintype n] [Fintype n'] [Fintype n₀] [Fintype p] {s : n → ℤˣ} {s' : n' → ℤˣ} {s₀ : n₀ → ℤˣ} {S : Space E n s} {S₀ : Space E n₀ s₀} (D : S.Splitting S₀ p) (T : Space E n' s') (a b : AutChar E) (f : 𝒮 (S.hom T)) (g : G E s) (γ : ↥(U T.J)) (x : Matrix n' p E) (h : G E s') : (S₀.hom T).θ ((D.sourceTerm T (↑T.x⁻¹ * (↑↑γ * x).map ⇑toAdele)) (((pairWeil S T ... -- L43
-theorem Space.Splitting.exists_tsum_thetaTerm_le {E : Type} [Field E] [CMType E] [WeilData E] {n n' n₀ p : Type} [Fintype n] [Fintype n'] [Fintype n₀] [Fintype p] {s : n → ℤˣ} {s' : n' → ℤˣ} {s₀ : n₀ → ℤˣ} {S : Space E n s} {S₀ : Space E n₀ s₀} (D : S.Splitting S₀ p) (T : Space E n' s') (a b : AutChar E) (g : G E s) : ∃ C B, ∀ (f : 𝒮 (S.hom T)) (h : G E s'), ∑' (x : Matrix n' p E), ‖(S₀.hom T).θ ((D.sourceTerm T (↑T.x⁻¹ * x.map ⇑toAdele)) (((pairWeil S T a b) (... -- L46
--- ... (+3 additional declarations in src/Lib/Weil/DualPair/FourierCoefficient.lean)
+-- ... (+4 additional declarations in src/Lib/Weil/DualPair/FourierCoefficient.lean)
 ```
 
 ### `Lib.Weil.DualPair.Kronecker` (`src/Lib/Weil/DualPair/Kronecker.lean`)
@@ -3969,22 +4035,22 @@ theorem vecToMat_matToVec.{u_2, u_3, u_4} {m : Type u_2} {m' : Type u_3} {R : Ty
 
 ### `Lib.Weil.DualPair.PairSumNegation` (`src/Lib/Weil/DualPair/PairSumNegation.lean`)
 - **Imports (1):** `Lib.Weil.DualPair.PairSplitting`
-- **Declarations:** `27` theorems/lemmas, `2` definitions/inductives (`33` reachable kernel constants)
+- **Declarations:** `28` theorems/lemmas, `2` definitions/inductives (`34` reachable kernel constants)
 ```lean
 def scalarFin.{u_1} {E : Type u_1} [Field E] [NumberField E] [NumberField.IsCMField E] (n : Type) [Fintype n] : ↥(unitary (𝔸f E)) →* Gf E n -- L17
 def negSource {E : Type} [Field E] [CMType E] [WeilData E] {n n' : Type} [Fintype n] [Fintype n'] {s : n → ℤˣ} {s' : n' → ℤˣ} : Std E (starRingEnd ℂ) (homSigns s s') (homSigns (-s) s') -- L102
 theorem onHom_snd_inv_mulVec.{u_1} {E : Type u_1} [Field E] [NumberField E] [NumberField.IsCMField E] {n n' : Type} [Fintype n] [Fintype n'] {s : n → ℤˣ} {s' : n' → ℤˣ} {p : G E s × G E s'} (x : n' × n → 𝔸f E) : (↑↑(G.onHom p).2⁻¹).mulVec x = matToVec (↑↑p.2.2⁻¹ * vecToMat x * ↑↑p.1.2) -- L11
+theorem G.onHom_mem_supportedOn.{u_1} {E : Type u_1} [Field E] [NumberField E] [NumberField.IsCMField E] {n n' : Type} [Fintype n] [Fintype n'] {s : n → ℤˣ} {s' : n' → ℤˣ} {A : Set (FinPlace E)} {p : G E s × G E s'} : p.1.2 ∈ Gf.supportedOn n A → p.2.2 ∈ Gf.supportedOn n' A → (G.onHom p).2 ∈ Gf.supportedOn (n' × n) A -- L13
 theorem G.onHom_atPlace_mem.{u_1} {E : Type u_1} [Field E] [NumberField E] [NumberField.IsCMField E] {n n' : Type} [Fintype n] [Fintype n'] {s : n → ℤˣ} {s' : n' → ℤˣ} {p : G E s × G E s'} {w : FinPlace E} : (Gf.atPlace w) p.1.2 ∈ Kw n w → (Gf.atPlace w) p.2.2 ∈ Kw n' w → (Gf.atPlace w) (G.onHom p).2 ∈ Kw (n' × n) w -- L15
 theorem commute_scalarFin.{u_1} {E : Type u_1} [Field E] [NumberField E] [NumberField.IsCMField E] {n : Type} [Fintype n] (g : Gf E n) {ν : ↥(unitary (𝔸f E))} : Commute ((scalarFin n) ν) g -- L19
 theorem G.det_of_supportedOn.{u_1} {E : Type u_1} [Field E] [NumberField E] [NumberField.IsCMField E] {n : Type} [Fintype n] {s : n → ℤˣ} {A : Set (FinPlace E)} (hA : A.IsConjDisjoint) {g : Gf E n} (hg : g ∈ Gf.supportedOn n A) : detFin s g = divStar ((detOn A) ↑g) -- L20
 theorem G.mat_scalarFin.{u_1} {E : Type u_1} [Field E] [NumberField E] [NumberField.IsCMField E] {n : Type} [Fintype n] {s : n → ℤˣ} (ν : ↥(unitary (𝔸f E))) : G.mat (1, (scalarFin n) ν) = (1, ↑ν) • 1 -- L25
-theorem G.onHom_scalarFin.{u_1} {E : Type u_1} [Field E] [NumberField E] [NumberField.IsCMField E] {n n' : Type} [Fintype n] [Fintype n'] {s : n → ℤˣ} {s' : n' → ℤˣ} (ν ν' : ↥(unitary (𝔸f E))) : G.onHom ((1, (scalarFin n) ν), 1, (scalarFin n') ν') = (1, (scalarFin (n' × n)) (ν' / ν)) -- L27
--- ... (+21 additional declarations in src/Lib/Weil/DualPair/PairSumNegation.lean)
+-- ... (+22 additional declarations in src/Lib/Weil/DualPair/PairSumNegation.lean)
 ```
 
 ### `Lib.Weil.DualPair.ThetaIntegralLaws` (`src/Lib/Weil/DualPair/ThetaIntegralLaws.lean`)
 - **Imports (3):** `Lib.ClassField.HeckeCharacter.LocalCharacters`, `Lib.Weil.DualPair.FourierCoefficient`, `Lib.Weil.DualPair.PairSumNegation`
-- **Declarations:** `20` theorems/lemmas, `11` definitions/inductives (`41` reachable kernel constants)
+- **Declarations:** `21` theorems/lemmas, `11` definitions/inductives (`42` reachable kernel constants)
 ```lean
 def Modulus.reductionK₀.{u_1} {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] {n : Type u_1} [Fintype n] (𝔪 : Modulus E) : ↥(Kf E n) →* GL n 𝔪.ResRing -- L11
 def modKernelI {E : Type} [Field E] [CMType E] {n n' : Type} [Fintype n] [Fintype n'] [WeilData E] {s : n → ℤˣ} (S : Space E n s) (a b : AutChar E) (𝔪 : Modulus E) (Ψ : Matrix n' n 𝔪.ResRing → ℂ) (P : MvPolynomial (NumberField.InfinitePlace E × n' × n) ℂ) (g : G E s) (h : Gf E n') : ℂ -- L19
@@ -3994,12 +4060,12 @@ theorem Modulus.factor_reductionK₀.{u_1} {E : Type} [Field E] [CMType E] {n : 
 theorem modKernelBilin_apply {E : Type} [Field E] [CMType E] {n n' : Type} [Fintype n] [Fintype n'] [WeilData E] {s : n → ℤˣ} {s' : n' → ℤˣ} (S : Space E n s) (T : Space E n' s') (a b : AutChar E) (𝔪 : Modulus E) (g : G E s) (h : G E s') (Ψ : Matrix n' n 𝔪.ResRing → ℂ) (P : MvPolynomial (NumberField.InfinitePlace E × n' × n) ℂ) : ((modKernelBilin S T a b 𝔪 g h) Ψ) P = modKernel S T a b 𝔪 Ψ P g h -- L24
 theorem modKernel_twist {E : Type} [Field E] [CMType E] {n n' : Type} [Fintype n] [Fintype n'] [WeilData E] {s : n → ℤˣ} {s' : n' → ℤˣ} (S : Space E n s) (T : Space E n' s') (a b : AutChar E) (𝔪 : Modulus E) (μ μ' : AutChar E) (Ψ : Matrix n' n 𝔪.ResRing → ℂ) (P : MvPolynomial (NumberField.InfinitePlace E × n' × n) ℂ) (g : G E s) (h : G E s') : modKernel S T (a * μ) (b * μ') 𝔪 Ψ P g h = ↑(↑μ (G.det h)) / ↑(↑μ' (G.det g)) * modKernel S T a b 𝔪 Ψ P g h -- L25
 theorem pairWeil_modDatum_Kf {E : Type} [Field E] [CMType E] {n n' : Type} [Fintype n] [Fintype n'] [WeilData E] {s : n → ℤˣ} {s' : n' → ℤˣ} (S : Space E n s) (T : Space E n' s') (a b : AutChar E) (𝔪 : Modulus E) (k : ↥(Kf E n)) (k' : ↥(Kf E n')) (Ψ : Matrix n' n 𝔪.ResRing → ℂ) (v : Heisenberg.IsVacuum.Model (realHeis (realSigns E (homSigns s s')))) : ((pairWeil S T a b) ((1, ↑k), 1, ↑k')) (modDatum S T 𝔪 Ψ v) = ↑(↑a (detFin s' ↑k') * (↑b (detFin s ↑k))⁻¹) • mo... -- L27
--- ... (+23 additional declarations in src/Lib/Weil/DualPair/ThetaIntegralLaws.lean)
+-- ... (+24 additional declarations in src/Lib/Weil/DualPair/ThetaIntegralLaws.lean)
 ```
 
 ### `Lib.Weil.DualPair.TwoEdgesOnePair` (`src/Lib/Weil/DualPair/TwoEdgesOnePair.lean`)
 - **Imports (2):** `Lib.Weil.DualPair.Flip`, `Lib.Weil.Periods.BesselIntegral`
-- **Declarations:** `19` theorems/lemmas, `5` definitions/inductives (`26` reachable kernel constants)
+- **Declarations:** `20` theorems/lemmas, `5` definitions/inductives (`27` reachable kernel constants)
 ```lean
 def flipSum {E ι ι'' : Type} [Field E] [CMType E] [WeilData E] [Fintype ι] [Fintype ι''] {ε : ι → ℤˣ} {ε'' : ι'' → ℤˣ} (V : Space E ι ε) (V'' : Space E ι'' ε'') : Space E (ι ⊕ ι'') (Sum.elim (-ε) ε'') -- L42
 def arrowProduct {E ι ι' ι'' : Type} [Field E] [CMType E] [WeilData E] [Fintype ι] [Fintype ι'] [Fintype ι''] {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {ε'' : ι'' → ℤˣ} {V : Space E ι ε} {V' : Space E ι' ε'} {V'' : Space E ι'' ε''} : 𝒮 (V.hom V') →L[ℂ] 𝒮 (V'.hom V'') →L[ℂ] 𝒮 (V'.hom (flipSum V V'')) -- L43
@@ -4009,7 +4075,7 @@ theorem x_inv_mulVec_matToVec {E ι ι' : Type} [Field E] [CMType E] [Fintype ι
 theorem ratCoordMatrix_onHom {E n n₀ : Type} [Field E] [CMType E] [Fintype n] [Fintype n₀] {t : n → ℤˣ} {t₀ : n₀ → ℤˣ} {g : G E t} {g₀ : G E t₀} {U : Space E n t} {V₀ : Space E n₀ t₀} : (U.hom V₀).ratCoordMatrix (G.onHom (g, g₀)) = Matrix.kroneckerMap (fun x1 x2 ↦ x1 * x2) (V₀.ratCoordMatrix g₀) (U.ratCoordMatrix g⁻¹).transpose -- L12
 theorem pairWeil_homHeisOp {E n n₀ : Type} [Field E] [CMType E] [Fintype n] [Fintype n₀] {t : n → ℤˣ} {t₀ : n₀ → ℤˣ} {g : G E t} {g₀ : G E t₀} {U : Space E n t} {V₀ : Space E n₀ t₀} [WeilData E] (a b : AutChar E) (w : Matrix n₀ n (𝔸 E)) (f : 𝒮 (U.hom V₀)) : ((pairWeil U V₀ a b) (g, g₀)) ((Space.homHeisOp w) f) = (Space.homHeisOp (V₀.ratCoordMatrix g₀ * w * U.ratCoordMatrix g⁻¹)) (((pairWeil U V₀ a b) (g, g₀)) f) -- L14
 theorem det_ratCoordMatrix {E n : Type} [Field E] [CMType E] [Fintype n] {t : n → ℤˣ} {U : Space E n t} (g : G E t) : (U.ratCoordMatrix g).det = ↑(G.det g) -- L16
--- ... (+16 additional declarations in src/Lib/Weil/DualPair/TwoEdgesOnePair.lean)
+-- ... (+17 additional declarations in src/Lib/Weil/DualPair/TwoEdgesOnePair.lean)
 ```
 
 ### `Lib.Weil.Fock.EntireTheta` (`src/Lib/Weil/Fock/EntireTheta.lean`)
@@ -4041,7 +4107,7 @@ theorem denseRange_polyVector.{u_2} {ι : Type u_2} [Fintype ι] {ε : ι → �
 
 ### `Lib.Weil.Fock.FockTensor` (`src/Lib/Weil/Fock/FockTensor.lean`)
 - **Imports (4):** `Lib.DiscreteSeries.Haar.UnitaryNorm`, `Lib.General.Analysis.HolomorphicIntegral`, `Lib.General.Measure.HaarModulus`, `Lib.Weil.Construction.SubmoduleNormedSpace`
-- **Declarations:** `71` theorems/lemmas, `31` definitions/inductives (`124` reachable kernel constants)
+- **Declarations:** `75` theorems/lemmas, `32` definitions/inductives (`130` reachable kernel constants)
 ```lean
 def Heisenberg.IsVacuum.modelSubmodule.{u_1} {W : Type u_1} [AddCommGroup W] [TopologicalSpace W] (H : Heisenberg W) [MeasurableSpace W] [IsTopologicalAddGroup W] [BorelSpace W] [SecondCountableTopology W] {μ : MeasureTheory.Measure W} {e : W → ℂ} [he : H.IsVacuum μ e] : Submodule ℂ (W → ℂ) -- L17
 def Heisenberg.IsVacuum.Model.{u_1} {W : Type u_1} [AddCommGroup W] [TopologicalSpace W] (H : Heisenberg W) [MeasurableSpace W] [IsTopologicalAddGroup W] [BorelSpace W] [SecondCountableTopology W] {μ : MeasureTheory.Measure W} {e : W → ℂ} [he : H.IsVacuum μ e] : Type u_1 -- L20
@@ -4050,13 +4116,13 @@ def Heisenberg.IsVacuum.heisRep.{u_1} {W : Type u_1} [AddCommGroup W] [Topologic
 theorem Heisenberg.IsVacuum.integrable_mul_kernel.{u_1} {W : Type u_1} [AddCommGroup W] [TopologicalSpace W] (H : Heisenberg W) [MeasurableSpace W] [IsTopologicalAddGroup W] [BorelSpace W] [SecondCountableTopology W] {μ : MeasureTheory.Measure W} {e : W → ℂ} [he : H.IsVacuum μ e] (x : W) {f : W → ℂ} : MeasureTheory.Integrable f μ → MeasureTheory.Integrable (fun y ↦ f y * (H.β y x * e (x - y))) μ -- L15
 theorem Heisenberg.IsVacuum.smul_apply.{u_1} {W : Type u_1} [AddCommGroup W] [TopologicalSpace W] {H : Heisenberg W} [MeasurableSpace W] [IsTopologicalAddGroup W] [BorelSpace W] [SecondCountableTopology W] {μ : MeasureTheory.Measure W} {e : W → ℂ} [he : H.IsVacuum μ e] (x : W) (v : Heisenberg.IsVacuum.Model H) (c : ℂ) : ↑(c • v) x = c * ↑v x -- L32
 theorem Heisenberg.IsVacuum.ext.{u_1} {W : Type u_1} [AddCommGroup W] [TopologicalSpace W] {H : Heisenberg W} [MeasurableSpace W] [IsTopologicalAddGroup W] [BorelSpace W] [SecondCountableTopology W] {μ : MeasureTheory.Measure W} {e : W → ℂ} [he : H.IsVacuum μ e] {v w : Heisenberg.IsVacuum.Model H} : (∀ (x : W), ↑v x = ↑w x) → v = w -- L34
-theorem Heisenberg.IsVacuum.norm_eq.{u_1} {W : Type u_1} [AddCommGroup W] [TopologicalSpace W] {H : Heisenberg W} [MeasurableSpace W] [IsTopologicalAddGroup W] [BorelSpace W] [SecondCountableTopology W] {μ : MeasureTheory.Measure W} {e : W → ℂ} [he : H.IsVacuum μ e] (v : Heisenberg.IsVacuum.Model H) : ‖v‖ = ∫ (x : W), ‖↑v x‖ ∂μ -- L35
--- ... (+94 additional declarations in src/Lib/Weil/Fock/FockTensor.lean)
+theorem Heisenberg.IsVacuum.ext_iff.{u_1} {W : Type u_1} [AddCommGroup W] [TopologicalSpace W] {H : Heisenberg W} [MeasurableSpace W] [IsTopologicalAddGroup W] [BorelSpace W] [SecondCountableTopology W] {μ : MeasureTheory.Measure W} {e : W → ℂ} [he : H.IsVacuum μ e] {v w : Heisenberg.IsVacuum.Model H} : v = w ↔ ∀ (x : W), ↑v x = ↑w x -- L34
+-- ... (+99 additional declarations in src/Lib/Weil/Fock/FockTensor.lean)
 ```
 
 ### `Lib.Weil.Fock.MixedFockModel` (`src/Lib/Weil/Fock/MixedFockModel.lean`)
 - **Imports (1):** `Lib.Weil.Fock.FockTensor`
-- **Declarations:** `19` theorems/lemmas, `7` definitions/inductives (`32` reachable kernel constants)
+- **Declarations:** `19` theorems/lemmas, `7` definitions/inductives (`33` reachable kernel constants)
 ```lean
 def weightedNorm.{u_1} {ι : Type u_1} [Fintype ι] {ε : ι → ℤˣ} (N : ℕ) (v : fockSpace ε) : ENNReal -- L6
 def IsRapidDatum.{u_1} {ι : Type u_1} [Fintype ι] {ε : ι → ℤˣ} (v : fockSpace ε) : Prop -- L11
@@ -4071,7 +4137,7 @@ theorem weightedNorm_realHeisOp_le.{u_1} {ι : Type u_1} [Fintype ι] {ε : ι �
 
 ### `Lib.Weil.Fock.OscillatorPair` (`src/Lib/Weil/Fock/OscillatorPair.lean`)
 - **Imports (3):** `Lib.DiscreteSeries.Rigidity.AnalyticVectors`, `Lib.Weil.DualPair.Kronecker`, `Lib.Weil.Fock.FockHarmonicCoeff`
-- **Declarations:** `14` theorems/lemmas, `4` definitions/inductives (`25` reachable kernel constants)
+- **Declarations:** `14` theorems/lemmas, `4` definitions/inductives (`26` reachable kernel constants)
 ```lean
 def pairHom {R C : Type} [Fintype R] [Fintype C] (ε : R → ℤˣ) (ε' : C → ℤˣ) : ↥(USign ε') × ↥(USign ε) →* ↥(USign (pairSign 1 ε ε')) -- L20
 def detTwist {R C : Type} [Fintype R] [Fintype C] {ε : R → ℤˣ} {ε' : C → ℤˣ} (f : ↥(USign ε) →* ↥(USign ε')) (γ : ℤ) : ↥(USign ε) →* fockSpace ε' →L[ℂ] fockSpace ε' -- L24
@@ -4098,7 +4164,7 @@ theorem reproducing_formula_modKernel.{u_1} {n n' : Type} [Fintype n] [Fintype n
 
 ### `Lib.Weil.GaussSum.LocalHomUnit` (`src/Lib/Weil/GaussSum/LocalHomUnit.lean`)
 - **Imports (1):** `Lib.General.LinearAlgebra.AdelicRingDefs`
-- **Declarations:** `14` theorems/lemmas, `8` definitions/inductives (`23` reachable kernel constants)
+- **Declarations:** `14` theorems/lemmas, `8` definitions/inductives (`24` reachable kernel constants)
 ```lean
 def matrixFourier.{u_1, u_2, u_3} {R : Type u_1} {a : Type u_2} {N : Type u_3} [CommRing R] [Fintype R] [Fintype a] [Fintype N] (ψ' : AddChar R ℂ) (f : Matrix N a R → ℂ) (ρ : Matrix a N R) : ℂ -- L5
 def IsPrimitiveMulChar.{u_1} {R : Type u_1} [CommRing R] (χ : MulChar R ℂ) : Prop -- L6
@@ -4143,7 +4209,7 @@ theorem star_mem_rapidOfLevel {E n : Type} [Field E] [CMType E] [Fintype n] {s :
 
 ### `Lib.Weil.MixedModel.AdaptedSplitting` (`src/Lib/Weil/MixedModel/AdaptedSplitting.lean`)
 - **Imports (2):** `Lib.Adelic.Landherr.Landherr`, `Lib.Weil.MixedModel.NameWeilAction`
-- **Declarations:** `89` theorems/lemmas, `31` definitions/inductives (`143` reachable kernel constants)
+- **Declarations:** `91` theorems/lemmas, `31` definitions/inductives (`149` reachable kernel constants)
 ```lean
 def hypSigns.{u_1} (p : Type u_1) : p ⊕ p → ℤˣ -- L7
 def hypSpace.{u_1, u_2} (E : Type u_1) [Field E] [CMType E] [WeilData E] (p : Type u_2) [Fintype p] : Space E (p ⊕ p) (hypSigns p) -- L11
@@ -4153,12 +4219,12 @@ theorem hypSpace_J.{u_1, u_2} (E : Type u_1) [Field E] [CMType E] [WeilData E] (
 theorem signs_comp_refl.{u_1} {m : Sort u_1} {t : m → ℤˣ} : t ∘ ⇑(Equiv.refl m) = t -- L15
 theorem isOrthoIntegral_hypSpace.{u_1, u_2} {E : Type u_1} [Field E] [CMType E] [WeilData E] {p : Type u_2} [Fintype p] : IsOrthoIntegral ↑(hypSpace E p).x ∧ IsOrthoIntegral ↑(hypSpace E p).x⁻¹ -- L17
 theorem IsOrthoIntegral.of_stdForm.{u_1, u_2} {E : Type u_1} [Field E] [CMType E] {n : Type u_2} [Fintype n] (s : n → ℤˣ) : IsOrthoIntegral (stdForm E s) -- L20
--- ... (+112 additional declarations in src/Lib/Weil/MixedModel/AdaptedSplitting.lean)
+-- ... (+114 additional declarations in src/Lib/Weil/MixedModel/AdaptedSplitting.lean)
 ```
 
 ### `Lib.Weil.MixedModel.AdelicSum` (`src/Lib/Weil/MixedModel/AdelicSum.lean`)
 - **Imports (2):** `Lib.Weil.Construction.FiniteVacuum`, `Lib.Weil.Fock.FockTensor`
-- **Declarations:** `23` theorems/lemmas, `10` definitions/inductives (`44` reachable kernel constants)
+- **Declarations:** `25` theorems/lemmas, `10` definitions/inductives (`47` reachable kernel constants)
 ```lean
 def integralBox.{u_1, u_2} {E : Type u_1} [Field E] [NumberField E] (n : Type u_2) (S : Set (FinPlace E)) : AddSubgroup (n → 𝔸f E) -- L11
 def boxIndicator.{u_1, u_2} {E : Type u_1} [Field E] [NumberField E] (n : Type u_2) (S : Set (FinPlace E)) (x : n → 𝔸f E) : ℂ -- L12
@@ -4168,7 +4234,7 @@ theorem IsSchwartzBruhat.locally_constant.{u_1, u_2} {E : Type u_1} {inst✝ : F
 theorem IsSchwartzBruhat.compact_support.{u_1, u_2} {E : Type u_1} {inst✝ : Field E} {inst✝¹ : NumberField E} {n : Type u_2} {S : Set (FinPlace E)} {Ψ : (n → 𝔸f E) → ℂ} [self : IsSchwartzBruhat S Ψ] : ∃ C, IsCompact C ∧ ∀ (x : n → 𝔸f E), Ψ x ≠ 0 → idem S • x ∈ C -- L17
 theorem val_detOn_apply_fst.{u_1, u_2} {E : Type u_1} [Field E] [NumberField E] {n : Type u_2} [Fintype n] (S : Set (FinPlace E)) (x : GL n (𝔸f E)) (a✝ : NumberField.InfinitePlace E) : (↑((detOn S) x)).1 a✝ = 1 -- L18
 theorem boxIndicator_apply.{u_1, u_2} {E : Type u_1} [Field E] [NumberField E] {n : Type u_2} {S : Set (FinPlace E)} (x : n → 𝔸f E) : boxIndicator n S x = if x ∈ integralBox n S then 1 else 0 -- L22
--- ... (+25 additional declarations in src/Lib/Weil/MixedModel/AdelicSum.lean)
+-- ... (+27 additional declarations in src/Lib/Weil/MixedModel/AdelicSum.lean)
 ```
 
 ### `Lib.Weil.MixedModel.EquivariantCoefficients` (`src/Lib/Weil/MixedModel/EquivariantCoefficients.lean`)
@@ -4188,7 +4254,7 @@ theorem ReadsAt.sourceTerm_localDatum {E : Type} [Field E] [CMType E] [WeilData 
 
 ### `Lib.Weil.MixedModel.NameModulus` (`src/Lib/Weil/MixedModel/NameModulus.lean`)
 - **Imports (2):** `Lib.General.Algebra.LatticeComplement`, `Lib.Weil.Construction.Projections`
-- **Declarations:** `32` theorems/lemmas, `12` definitions/inductives (`51` reachable kernel constants)
+- **Declarations:** `33` theorems/lemmas, `12` definitions/inductives (`56` reachable kernel constants)
 ```lean
 def Space.heisenbergComb.{u_1, u_2} {E : Type u_1} [Field E] [CMType E] [WeilData E] {n : Type u_2} [Fintype n] {s : n → ℤˣ} (V : Space E n s) (S : Set (FinPlace E)) : ((n → 𝔸f E) →₀ ℂ) →ₗ[ℂ] 𝒮 V →L[ℂ] 𝒮 V -- L8
 def Space.name.{u_1, u_2} {E : Type u_1} [Field E] [CMType E] [WeilData E] {n : Type u_2} [Fintype n] {s : n → ℤˣ} (V : Space E n s) (S : Set (FinPlace E)) : ((n → 𝔸f E) → ℂ) →ₗ[ℂ] 𝒮 V →L[ℂ] 𝒮 V -- L9
@@ -4198,7 +4264,7 @@ theorem Space.integrated_name.{u_1, u_2} {E : Type u_1} [Field E] [CMType E] [We
 theorem Space.name_projOn.{u_1, u_2} {E : Type u_1} [Field E] [CMType E] [WeilData E] {n : Type u_2} [Fintype n] {s : n → ℤˣ} {S : Set (FinPlace E)} (V : Space E n s) {Ψ : (n → 𝔸f E) → ℂ} (f : 𝒮 V) : ((V.name S) Ψ) ((V.projOn S) f) = ((V.name S) Ψ) f -- L12
 theorem Space.smul_name.{u_1, u_2} {E : Type u_1} [Field E] [CMType E] [WeilData E] {n : Type u_2} [Fintype n] {s : n → ℤˣ} {S : Set (FinPlace E)} (V : Space E n s) {Ψ : (n → 𝔸f E) → ℂ} (c : ℂ) (f : 𝒮 V) : c • ((V.name S) Ψ) f = ((V.name S) (c • Ψ)) f -- L13
 theorem Space.projOn_name_vacElem.{u_1, u_2} {E : Type u_1} [Field E] [CMType E] [WeilData E] {n : Type u_2} [Fintype n] {s : n → ℤˣ} {S : Set (FinPlace E)} (V : Space E n s) {Ψ : (n → 𝔸f E) → ℂ} {T : Set (FinPlace E)} (hT : Disjoint S.conjClosure T) : (V.projOn T) (((V.name S) Ψ) V.vacElem) = ((V.name S) Ψ) V.vacElem -- L14
--- ... (+36 additional declarations in src/Lib/Weil/MixedModel/NameModulus.lean)
+-- ... (+37 additional declarations in src/Lib/Weil/MixedModel/NameModulus.lean)
 ```
 
 ### `Lib.Weil.MixedModel.NameWeilAction` (`src/Lib/Weil/MixedModel/NameWeilAction.lean`)
@@ -4240,31 +4306,32 @@ theorem Grading.exists_eichlerMap {E ι X : Type} [Field E] [CMType E] [Fintype 
 
 ### `Lib.Weil.Periods.DegreeOfT` (`src/Lib/Weil/Periods/DegreeOfT.lean`)
 - **Imports (1):** `Lib.Weil.Periods.FiniteBesselGroup`
-- **Declarations:** `2` theorems/lemmas, `1` definitions/inductives (`3` reachable kernel constants)
+- **Declarations:** `3` theorems/lemmas, `1` definitions/inductives (`4` reachable kernel constants)
 ```lean
 def ideleLogVal.{u_1} {E : Type u_1} [Field E] [NumberField E] (x : (𝔸f E)ˣ) (w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)) : ℤ -- L2
 theorem Grading.hasDegreeGe_neg_one_stringMap {E ι ι' X X' : Type} [Field E] [CMType E] [Fintype ι] [Fintype ι'] {s : ℕ} {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {N : E} {V : Space E ι ε} {V' : Space E ι' ε'} (Y : Grading V N X s) {Y' : Grading V' N X' (s - 1)} : HasDegreeGe Y'.gradeOf Y.gradeOf (-1) (Y.stringMap Y') -- L7
 theorem Grading.hasDegreeGe_zero_mul_stringMap_mul_sub {E ι ι' X X' : Type} [Field E] [CMType E] [Fintype ι] [Fintype ι'] [Fintype X] [Fintype X'] {s : ℕ} {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {N : E} {V : Space E ι ε} {V' : Space E ι' ε'} (Y : Grading V N X s) {Y' : Grading V' N X' (s - 1)} {g : G E ε} {δ : G E ε'} : g ∈ Y.besselGroup → δ ∈ Y'.besselGroup → HasDegreeGe Y'.gradeOf Y.gradeOf 0 (V'.ratCoordMatrix δ * (Y.stringMap Y' * V.ratCoordMatrix g) - Y.stringMap Y') -- L8
+theorem Grading.formAdjoint_stringMap_mul_stringMap {E ι ι' X X' : Type} [Field E] [CMType E] [Fintype ι] [Fintype ι'] [Fintype X] [Fintype X'] {s : ℕ} {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {N : E} {V : Space E ι ε} {V' : Space E ι' ε'} (Y : Grading V N X s) {Y' : Grading V' N X' (s - 1)} : V.formAdjoint V' (Y.stringMap Y') * Y.stringMap Y' = Y.shift ∧ (Y'.c = Y.c → Y.stringMap Y' * V.formAdjoint V' (Y.stringMap Y') = Y'.shift) -- L11
 ```
 
 ### `Lib.Weil.Periods.FiniteBesselGroup` (`src/Lib/Weil/Periods/FiniteBesselGroup.lean`)
 - **Imports (2):** `Lib.Adelic.Unitary.SpaceBasic`, `Lib.General.NumberTheory.UpsilonValues`
-- **Declarations:** `34` theorems/lemmas, `23` definitions/inductives (`66` reachable kernel constants)
+- **Declarations:** `36` theorems/lemmas, `23` definitions/inductives (`72` reachable kernel constants)
 ```lean
 def gradedBlocks.{u_2, u_3, u_4, u_5, u_6} {R : Type u_2} {X : Type u_3} {X' : Type u_4} {ι : Type u_5} {ι' : Type u_6} {s s' : ℕ} [CommRing R] (e' : X' ⊕ Fin s' ≃ ι') (e : X ⊕ Fin s ≃ ι) (A : Matrix X' X R) (B : Matrix (Fin s') (Fin s) R) : Matrix ι' ι R -- L7
 def gradedGram.{u_2, u_3, u_4} {R : Type u_2} {X : Type u_3} {ι : Type u_4} {s : ℕ} [CommRing R] (e : X ⊕ Fin s ≃ ι) (N : R) : Matrix ι ι R -- L8
 def Space.ratCoordMatrix.{u_1, u_2} {ι : Type u_2} {E : Type u_1} [Field E] [CMType E] [Fintype ι] {ε : ι → ℤˣ} (V : Space E ι ε) : G E ε →* Matrix ι ι (𝔸 E) -- L10
 inductive Grading.{u_1, u_2, u_3} {ι : Type u_2} {E : Type u_1} [Field E] [CMType E] [Fintype ι] {ε : ι → ℤˣ} (V : Space E ι ε) (N : E) (X : Type u_3) (s : ℕ) : Type (max (max u_1 u_2) u_3) -- L11
 theorem Grading.gram_eq.{u_1, u_2, u_3} {ι : Type u_2} {E : Type u_1} [Field E] [CMType E] [Fintype ι] {ε : ι → ℤˣ} {V : Space E ι ε} {N : E} {X : Type u_3} {s : ℕ} (self : Grading V N X s) : V.J = gradedGram self.indexEquiv N -- L13
+theorem Grading.N_spec.{u_1, u_2, u_3} {ι : Type u_2} {E : Type u_1} [Field E] [CMType E] [Fintype ι] {ε : ι → ℤˣ} {V : Space E ι ε} {N : E} {X : Type u_3} {s : ℕ} (self : Grading V N X s) : N ≠ 0 ∧ star N = N -- L14
 theorem Grading.gradeOf_inl.{u_1, u_2, u_3} {X : Type u_3} {ι : Type u_2} {s : ℕ} {E : Type u_1} [Field E] [CMType E] [Fintype ι] {ε : ι → ℤˣ} {N : E} {V : Space E ι ε} (a : X) (Y : Grading V N X s) : Y.gradeOf (Y.indexEquiv (Sum.inl a)) = 0 -- L20
 theorem Grading.gradeOf_inr.{u_1, u_2, u_3} {X : Type u_3} {ι : Type u_2} {s : ℕ} {E : Type u_1} [Field E] [CMType E] [Fintype ι] {ε : ι → ℤˣ} {N : E} {V : Space E ι ε} (a : Fin s) (Y : Grading V N X s) : Y.gradeOf (Y.indexEquiv (Sum.inr a)) = ↑s - 1 - 2 * ↑↑a -- L22
-theorem Grading.ratCoordMatrix_inclX.{u_1, u_2, u_3} {X : Type u_2} {ι : Type u_3} {s : ℕ} {E : Type u_1} [Field E] [CMType E] [Fintype ι] [Fintype X] {ε : ι → ℤˣ} {N : E} {V : Space E ι ε} (Y : Grading V N X s) (h : G E 1) : V.ratCoordMatrix (Y.inclX h) = gradedBlocks Y.indexEquiv Y.indexEquiv h.mat 1 -- L25
--- ... (+49 additional declarations in src/Lib/Weil/Periods/FiniteBesselGroup.lean)
+-- ... (+51 additional declarations in src/Lib/Weil/Periods/FiniteBesselGroup.lean)
 ```
 
 ### `Lib.Weil.Periods.UnfoldingStep` (`src/Lib/Weil/Periods/UnfoldingStep.lean`)
 - **Imports (1):** `Lib.Weil.DualPair.TwoEdgesOnePair`
-- **Declarations:** `15` theorems/lemmas, `5` definitions/inductives (`36` reachable kernel constants)
+- **Declarations:** `16` theorems/lemmas, `5` definitions/inductives (`41` reachable kernel constants)
 ```lean
 def Grading.Survives {E ι ι' X X' : Type} [Field E] [CMType E] [Fintype ι] [Fintype ι'] {s : ℕ} {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {N : E} {V : Space E ι ε} {V' : Space E ι' ε'} (Y : Grading V N X s) (Y' : Grading V' N X' (s - 1)) [WeilData E] (D : ι' → ℤ) (w : Matrix ι' ι (𝔸 E)) : Prop -- L12
 def Space.ratParabolic {E ι' : Type} [Field E] [CMType E] [Fintype ι'] {ε' : ι' → ℤˣ} (d : ι' → ℤ) (V : Space E ι' ε') : Subgroup (G E ε') -- L80
@@ -4274,27 +4341,27 @@ theorem Grading.exists_gradeOf_succ_isUnit_stringMap {E ι ι' X X' : Type} [Fie
 theorem Grading.agreesWithT_mul_iff {E ι ι' X X' : Type} [Field E] [CMType E] [Fintype ι] [Fintype ι'] [Fintype X] [Fintype X'] {s : ℕ} {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {N : E} {V : Space E ι ε} {V' : Space E ι' ε'} (Y : Grading V N X s) (Y' : Grading V' N X' (s - 1)) {w : Matrix ι' ι (𝔸 E)} {γ : G E ε} (hγ : γ ∈ Y.besselGroup) (hw : Y.AgreesWithT Y' w) (δ : G E ε') : Y.AgreesWithT Y' (V'.ratCoordMatrix δ * (w * V.ratCoordMatrix γ)) ↔ δ ∈ Y'.besselGroup -- L35
 theorem Grading.hasDegreeGe_of_survives {E ι ι' X X' : Type} [Field E] [CMType E] [Fintype ι] [Fintype ι'] [Fintype X] [Fintype X'] {s : ℕ} {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {N : E} {V : Space E ι ε} {V' : Space E ι' ε'} (Y : Grading V N X s) (Y' : Grading V' N X' (s - 1)) [WeilData E] {w : Matrix ι' ι (𝔸 E)} (hw : Y.AgreesWithT Y' w) (H : Y.Survives Y' Y'.gradeOf w) : HasDegreeGe Y'.gradeOf Y.gradeOf 0 (w - Y.stringMap Y') -- L42
 theorem Grading.exists_agreesWithT {E ι ι' X X' : Type} [Field E] [CMType E] [Fintype ι] [Fintype ι'] [Fintype X] [Fintype X'] {s : ℕ} {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {N : E} {V : Space E ι ε} {V' : Space E ι' ε'} (Y : Grading V N X s) (Y' : Grading V' N X' (s - 1)) [WeilData E] (w : Matrix ι' ι (𝔸 E)) : w ∈ ratMatrices E ι' ι → Y.Survives Y' 0 w → ∃ δ ∈ V'.Γ, Y.AgreesWithT Y' (V'.ratCoordMatrix δ * w) -- L47
--- ... (+12 additional declarations in src/Lib/Weil/Periods/UnfoldingStep.lean)
+-- ... (+13 additional declarations in src/Lib/Weil/Periods/UnfoldingStep.lean)
 ```
 
 ### `Lib.Weil.Unramified.HeckeGL` (`src/Lib/Weil/Unramified/HeckeGL.lean`)
 - **Imports (2):** `Lib.Adelic.Adeles.AdelicModulus`, `Lib.Adelic.Unitary.CongruenceLevel`
-- **Declarations:** `24` theorems/lemmas, `4` definitions/inductives (`37` reachable kernel constants)
+- **Declarations:** `25` theorems/lemmas, `4` definitions/inductives (`39` reachable kernel constants)
 ```lean
 def localCongruence.{u_1, u_4} (n : Type u_1) {E : Type u_4} [Fintype n] [Field E] [NumberField E] (w : FinPlace E) (m : ℕ) : Subgroup (GL n (LocField w)) -- L11
 def residueOrZero.{u_4} {E : Type u_4} [Field E] [NumberField E] {w : FinPlace E} (x : LocField w) : ResField w -- L19
 def residueKer.{u_1, u_4, u_5} {n : Type u_1} {E : Type u_4} [Fintype n] [Field E] [NumberField E] {w : FinPlace E} {m : Type u_5} (z : Matrix m n (LocField w)) : Submodule (ResField w) (n → ResField w) -- L20
 def basicCosetRep.{u_1, u_4} {n : Type u_1} {E : Type u_4} [Fintype n] [Field E] [NumberField E] {w : FinPlace E} (U : Submodule (ResField w) (n → ResField w)) : GL n (LocField w) -- L33
 theorem residueOrZero.fun_cases_unfolding.{u_4} {E : Type u_4} [Field E] [NumberField E] {w : FinPlace E} (x : LocField w) (motive : ResField w → Prop) (case1 : ∀ (h : Valued.v x ≤ 1), motive ((IsLocalRing.residue ↥(LocInt w)) ⟨x, h⟩)) (case2 : ¬Valued.v x ≤ 1 → motive 0) : motive (residueOrZero x)
+theorem isOpen_localCongruence.{u_1, u_4} {n : Type u_1} {E : Type u_4} [Fintype n] [Field E] [NumberField E] {w : FinPlace E} {m : ℕ} : (localCongruence n w m).IsOpen -- L13
 theorem mem_localCongruence_zero.{u_1, u_4} {n : Type u_1} {E : Type u_4} [Fintype n] [Field E] [NumberField E] {w : FinPlace E} {g : GL n (LocField w)} : g ∈ localCongruence n w 0 ↔ ∃ (h : g ∈ intGL n Valued.v.integer), reduceGL ⟨g, h⟩ = 1 -- L14
 theorem eventually_localCongruence_subset.{u_1, u_4} {n : Type u_1} {E : Type u_4} [Fintype n] [Field E] [NumberField E] {w : FinPlace E} {s : Set (GL n (LocField w))} : s ∈ nhds 1 → ∀ᶠ (m : ℕ) in Filter.atTop, ↑(localCongruence n w m) ⊆ s -- L16
-theorem pow_pow_mem_localCongruence.{u_1, u_4} {n : Type u_1} {E : Type u_4} [Fintype n] [Field E] [NumberField E] {w : FinPlace E} {g : GL n (LocField w)} {q : ℕ} (hq : ↑q ∈ w.asIdeal) (h : g ∈ localCongruence n w 0) (k : ℕ) : g ^ q ^ k ∈ localCongruence n w k -- L17
--- ... (+20 additional declarations in src/Lib/Weil/Unramified/HeckeGL.lean)
+-- ... (+21 additional declarations in src/Lib/Weil/Unramified/HeckeGL.lean)
 ```
 
 ### `Lib.Weil.Unramified.SphericalHecke` (`src/Lib/Weil/Unramified/SphericalHecke.lean`)
 - **Imports (2):** `Lib.General.LinearAlgebra.CommonEigenvectors`, `Lib.Weil.Unramified.HeckeGL`
-- **Declarations:** `24` theorems/lemmas, `15` definitions/inductives (`43` reachable kernel constants)
+- **Declarations:** `24` theorems/lemmas, `15` definitions/inductives (`45` reachable kernel constants)
 ```lean
 def maxCompactAt.{u_1, u_5} (n : Type u_1) {E : Type u_5} [Fintype n] [Field E] [NumberField E] [NumberField.IsCMField E] (w : FinPlace E) : Subgroup (Gf E n) -- L8
 def heckeSplit.{u_1, u_2, u_3, u_5} {n : Type u_1} {A : Type u_2} {W : Type u_3} {E : Type u_5} [Fintype n] [Field E] [NumberField E] [NumberField.IsCMField E] [CommRing A] [AddCommGroup W] [_root_.Module A W] {w : FinPlace E} (π : Representation A (Gf E n) W) (hw : w.IsSplit) (j : ℕ) : Module.End A W -- L9
@@ -4331,7 +4398,7 @@ theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine -- 
 
 ### `New.Columns.ChainValuation` (`src/New/Columns/ChainValuation.lean`)
 - **Imports (2):** `New.Rows.MemberKernels`, `New.Trace.GoodIdempotent`
-- **Declarations:** `44` theorems/lemmas, `13` definitions/inductives (`75` reachable kernel constants)
+- **Declarations:** `48` theorems/lemmas, `13` definitions/inductives (`82` reachable kernel constants)
 ```lean
 def Data.IsMarked.markOperator {P : Parameters} {D : Data P} {p : ℕ} [hq : Fact (Nat.Prime p)] [PadicPlace p] {Λ : Finset (FinPlace D.E)} (h : Data.IsMarked Λ) (l : ↥Λ) : Module.End (↥embValRing) (SubmoduleElem D.Column) -- L58
 def Data.jetExponent {P : Parameters} {D : Data P} (p j : ℕ) (ev : Finset D.Φ) : ℝ -- L59
@@ -4339,29 +4406,29 @@ def detKernel {E : Type} (n : Type) [Field E] [CMType E] [WeilData E] [Fintype n
 def detPeriod {E : Type} (n : Type) [Field E] [CMType E] [WeilData E] [Fintype n] (α : AutChar E) (c : NumberField.InfinitePlace E → ℕ) (𝔪 : Modulus E) (ψ : (w : FinPlace E) → MulChar (ResField w) ℂ) : ℂ -- L133
 theorem Data.IsServed.m_dvd_orderOf {P : Parameters} {D : Data P} {p : ℕ} [hq : Fact (Nat.Prime p)] (h : D.IsServed p) : D.m ∣ orderOf (D.placeOfInt (-↑p)) -- L8
 theorem Data.le_loss {P : Parameters} (D' : Data P) (p : ℕ) : ↑D'.f * D'.logB ^ 2 * (↑D'.a / ↑p) ≤ D'.loss p -- L16
+theorem Data.placeOfInt_mul_mem_tops_iff {P : Parameters} {p : ℕ} (D' : Data P) {e : ℕ} (o : Odd e) (τ : D'.Φ) : τ ∈ D'.tops → (D'.placeOfInt (-↑p ^ e) * τ ∈ D'.tops ↔ D'.o₀ p ∣ e) -- L17
 theorem Data.p_mem_inducedPlace {P : Parameters} (D' : Data P) {p : ℕ} [hq : Fact (Nat.Prime p)] [PadicPlace p] (σ : D'.Φ) : ↑p ∈ (Data.inducedPlace σ).asIdeal -- L21
-theorem Data.inducedPlace_neg_pow_mul_of_odd {P : Parameters} (D' : Data P) {e p : ℕ} [hq : Fact (Nat.Prime p)] [PadicPlace p] (h : (chiK P.d) ↑p = -1) (he : Odd e) (σ : D'.Φ) : Data.inducedPlace (D'.placeOfInt (-↑p ^ e) * σ) = star (Data.inducedPlace σ) -- L27
--- ... (+49 additional declarations in src/New/Columns/ChainValuation.lean)
+-- ... (+53 additional declarations in src/New/Columns/ChainValuation.lean)
 ```
 
 ### `New.Columns.ColumnDefs` (`src/New/Columns/ColumnDefs.lean`)
 - **Imports (5):** `Lib.Shimura.IntegralModel.NeatLevel`, `Lib.SiegelWeil.Formula.SiegelWeilFormula`, `New.Curve.ConjugatesOfJets`, `New.Seesaw.IndexTypes`, `New.Seesaw.NamesAtSplitLevel`
-- **Declarations:** `23` theorems/lemmas, `20` definitions/inductives (`56` reachable kernel constants)
+- **Declarations:** `29` theorems/lemmas, `20` definitions/inductives (`67` reachable kernel constants)
 ```lean
 def Data.TameChar.pow {P : Parameters} {D : Data P} (ϑ : D.TameChar) (n : ℕ) : D.TameChar -- L9
 inductive Data.MFoldTwist {P : Parameters} (D : Data P) : Type -- L10
 def Data.MFoldTwist.toTwist {P : Parameters} {D : Data P} (self : D.MFoldTwist) : D.Twist -- L10
 def Data.chainChar {P : Parameters} (D : Data P) (ϑ : D.TameChar) (j : ℕ) : AutChar D.E -- L11
 theorem Data.finite_pair {P : Parameters} {D : Data P} : Finite D.Pair -- L8
-theorem Data.summable_localAsk {P : Parameters} (D : Data P) {p : ℕ} [Fact (Nat.Prime p)] (h : (chiK P.d) ↑p ≠ 1) (y : ℝ) (σ : D.Φ) : Summable fun e ↦ if 0 < e ∧ (Odd e ∨ p = P.d) then (y / ↑p ^ e - D.nominalWeight (D.placeOfInt (-↑p ^ e) * σ))⁺ else 0 -- L27
-theorem Data.exists_isFrobPacking {P : Parameters} (D : Data P) {p : ℕ} {n : D.Φ → ℕ} (hn : ∀ (σ : D.Φ), D.nominalWeight σ ≤ ↑(n σ) ∧ ↑(n σ) ≤ D.nominalWeight σ + D.x ^ 42) (hp : Nat.Prime p) (h : (chiK P.d) ↑p ≠ 1) : ∃ i y, IsFrobPacking p n i y ∧ have L := D.forcedPart p + ∑ s, ↑(padicValNat p (D.depthLossInt (n s))); (chiK P.d) ↑p = -1 ∧ i = 1 ∧ ∑ s, (↑(padicValNat p (n s).factorial) - ↑(y s)) ≤ L ∨ ∑ s, ((1 / (↑p - 1) - nonsplitWeight P.d p) * ↑(n s) + ↑D.b... -- L31
-theorem exists_hasLargeSplit_of_pairs {P : Parameters} {s p : ℕ} [hp : Fact (Nat.Prime p)] [PadicPlace p] (l : (chiK P.d) ↑p ≠ 1) {N : (NumberField.InfinitePlace (P.E s) × Unit →₀ ℕ) → NNReal} {Θ : MvPowerSeries (NumberField.InfinitePlace (P.E s) × Unit) ℂ_[p]} {i y : P.Φ s → ℕ} {n : P.Φ s × Unit →₀ ℕ} (A : IsFrobPacking p (fun σ ↦ n (σ, ())) i y) (h0 : IsCarriedBy N 1 Θ) (h1 : MvPowerSeries.constantCoeff Θ = 1) (r : IsCarriedBy N 5 Θ⁻¹) (H : Θ ∈ P.thetaProduct... -- L86
--- ... (+35 additional declarations in src/New/Columns/ColumnDefs.lean)
+theorem Data.MFoldTwist.pow_ne_one {P : Parameters} {D : Data P} (self : D.MFoldTwist) (n : ℕ) : n ∈ D.LiftIndex → ∀ w ∈ self.Q, self.ψ w ^ n ≠ 1 -- L10
+theorem Data.twist_one_spec {P : Parameters} {D : Data P} : ((Data.Twist.toTameChar 1).toAutChar = 1 ∧ Data.MFoldTwist.toTwist 1 = 1) ∧ (Data.Twist.toTameChar 1).Q = ∅ -- L15
+theorem Data.ne_d_of_placeClass_eq {P : Parameters} (D : Data P) {p e : ℕ} {σ : P.Φ D.s} (h : (P.placeClass ⋯) (D.placeOfInt (-↑p ^ e) * σ) = (P.placeClass ⋯) σ) : p ≠ P.d -- L24
+-- ... (+41 additional declarations in src/New/Columns/ColumnDefs.lean)
 ```
 
 ### `New.Columns.SizeEstimates` (`src/New/Columns/SizeEstimates.lean`)
 - **Imports (2):** `New.Columns.ColumnDefs`, `New.Filling.BoxPartition`
-- **Declarations:** `8` theorems/lemmas, `3` definitions/inductives (`19` reachable kernel constants)
+- **Declarations:** `8` theorems/lemmas, `3` definitions/inductives (`20` reachable kernel constants)
 ```lean
 def Data.heightPerRow {P : Parameters} (D : Data P) : ℝ -- L31
 def Data.nonsplitPrimes {P : Parameters} (D : Data P) : Finset ℕ -- L32
@@ -4376,7 +4443,7 @@ theorem Data.jetSize_le_add {P : Parameters} (D : Data P) {l r e : ℕ} (h : l �
 
 ### `New.Columns.TwistedHeckeType` (`src/New/Columns/TwistedHeckeType.lean`)
 - **Imports (2):** `New.Seesaw.LiftCharacters`, `New.TwistedHecke.ElementaryDivisors`
-- **Declarations:** `5` theorems/lemmas, `0` definitions/inductives (`9` reachable kernel constants)
+- **Declarations:** `5` theorems/lemmas, `0` definitions/inductives (`10` reachable kernel constants)
 ```lean
 theorem Data.norm_detCharAt_diagN_le {P : Parameters} (D : Data P) (ϑ : D.TameChar) [PadicPlace D.N] [l : IsSplitLevel D.nonInducedPlaces D.N] {i : ℕ} (hi : i ≤ 2 * D.m) (k j : ℕ) (S : Finset (FinPlace D.E)) : ‖ιₚ ↑((IsSplitLevel.detCharAt (AutChar.baseChange (D.chainChar ϑ i)) k) (IsSplitLevel.diagN (D.InitIndex j) S))‖ ≤ ↑D.N ^ (2 * ↑D.f * D.b) -- L7
 theorem Data.name_lastColDatum_mem_raises {P : Parameters} (D : Data P) (ϑ : D.TameChar) [PadicPlace D.N] [l : IsSplitLevel D.nonInducedPlaces D.N] (x : Data.Translations) {j : ℕ} (hj : j < D.m) : (IsSplitLevel.name (IsSplitLevel.lastColDatum IsSplitLevel.lastBasisVector)) (Data.translateDatum x j) ∈ (Data.liftKernel ϑ j).raises 1 1 (↑D.N ^ (↑D.f * D.b)) -- L16
@@ -4389,24 +4456,24 @@ theorem Columns.hasType_markOperator {P : Parameters} {p : ℕ} {D : Data P} [Fa
 
 ### `New.Core.ModuleIndex` (`src/New/Core/ModuleIndex.lean`)
 - **Imports (1):** `Lib.Adelic.Witt.FrameAction`
-- **Declarations:** `7` theorems/lemmas, `2` definitions/inductives (`10` reachable kernel constants)
+- **Declarations:** `8` theorems/lemmas, `2` definitions/inductives (`11` reachable kernel constants)
 ```lean
 def IndexDvd.{u_1, u_2} {O : Type u_1} {V : Type u_2} [CommRing O] [AddCommGroup V] [_root_.Module O V] (M N : Submodule O V) (z : O) : Prop -- L7
 def HasType.{u_1, u_2} {O : Type u_1} {V : Type u_2} [CommRing O] [AddCommGroup V] [_root_.Module O V] (p : O) (M : Submodule O V) (n : ℕ) (y : Module.End O V) (c : ℝ) : Prop -- L23
 theorem IndexDvd.comap.{u_1, u_2, u_3} {O : Type u_1} {U : Type u_3} {V : Type u_2} [CommRing O] [AddCommGroup U] [_root_.Module O U] [AddCommGroup V] [_root_.Module O V] {M N : Submodule O V} {M' N' : Submodule O U} {z : O} (h : IndexDvd M N z) (f : U →ₗ[O] V) : M' ≤ Submodule.comap f M → (∀ x ∈ M', f x ∈ N → x ∈ N') → IndexDvd M' N' z -- L8
+theorem IndexDvd.of_le.{u_1, u_2} {O : Type u_2} {V : Type u_1} [CommRing O] [AddCommGroup V] [_root_.Module O V] {M N : Submodule O V} {z : O} : M ≤ N → IndexDvd M N z -- L10
 theorem IndexDvd.trans.{u_1, u_2} {O : Type u_1} {V : Type u_2} [CommRing O] [AddCommGroup V] [_root_.Module O V] {M N P : Submodule O V} {z a : O} (h : IndexDvd M N z) (g : IndexDvd N P a) : IndexDvd M P (z * a) -- L11
 theorem IndexDvd.map.{u_1, u_2, u_3} {O : Type u_1} {U : Type u_3} {V : Type u_2} [CommRing O] [AddCommGroup U] [_root_.Module O U] [AddCommGroup V] [_root_.Module O V] {M N : Submodule O V} {M' N' : Submodule O U} {z : O} (h : IndexDvd M N z) (f : V →ₗ[O] U) : M' ≤ Submodule.map f M ⊔ N' → Submodule.map f N ≤ N' → IndexDvd M' N' z -- L13
 theorem IndexDvd.sup.{u_1, u_2, u_3, u_4} {O : Type u_1} {U : Type u_3} {V : Type u_2} {ι : Type u_4} [CommRing O] [AddCommGroup U] [_root_.Module O U] [AddCommGroup V] [_root_.Module O V] {M : Submodule O V} {N' : Submodule O U} {z : O} {f : ι → V →ₗ[O] U} (h : ∀ (i : ι), IndexDvd M (Submodule.comap (f i) N') z) (s : Finset ι) : IndexDvd (Submodule.span O (Set.image2 (fun x ↦ ⇑(f x)) ↑s ↑M ∪ ↑N')) N' (z ^ s.card) -- L18
 theorem IndexDvd.comp.{u_1, u_2} {O : Type u_2} {V : Type u_1} [CommRing O] [AddCommGroup V] [_root_.Module O V] {M N : Submodule O V} {z z' a : O} {f : V →ₗ[O] V} (e : Submodule.map f M ≤ M) : IndexDvd M (Submodule.map f M ⊔ a • M) z → IndexDvd M (N ⊔ a • M) z' → IndexDvd M (Submodule.map f N ⊔ a • M) (z * z') -- L21
-theorem HasType.prod.{u_1, u_2, u_3} {O : Type u_1} {V : Type u_2} {ι : Type u_3} [CommRing O] [AddCommGroup V] [_root_.Module O V] {M : Submodule O V} {z : O} {s : ℕ} {T : ι → Module.End O V} {t : ι → ℝ} (L : List ι) : (∀ l ∈ L, HasType z M s (T l) (t l)) → HasType z M s (List.map T L).prod (List.map t L).sum -- L24
--- ... (+1 additional declarations in src/New/Core/ModuleIndex.lean)
+-- ... (+2 additional declarations in src/New/Core/ModuleIndex.lean)
 ```
 
 ## New.Curve
 
 ### `New.Curve.ConjugatesOfJets` (`src/New/Curve/ConjugatesOfJets.lean`)
 - **Imports (6):** `Lib.CM.Reciprocity.SemilinearWeilLaw`, `Lib.Cohomology.Etale.TestRings`, `New.Core.ModuleIndex`, `New.Data.Weights`, `New.Rows.StackedDeterminants`, `New.Seesaw.AdmissibleComb`
-- **Declarations:** `21` theorems/lemmas, `23` definitions/inductives (`54` reachable kernel constants)
+- **Declarations:** `22` theorems/lemmas, `23` definitions/inductives (`56` reachable kernel constants)
 ```lean
 def Data.localAsk {P : Parameters} (D : Data P) (p : ℕ) (y : ℝ) (σ : D.Φ) : ℝ -- L12
 def Data.forcedPart {P : Parameters} (D : Data P) (p : ℕ) : ℝ -- L13
@@ -4416,12 +4483,12 @@ theorem Data.κ_le {P : Parameters} (D : Data P) (τ : D.Φ) (h a : ℕ) : (if h
 theorem hasSum_live_inv_pow {d p : ℕ} [Fact (Nat.Prime d)] [Fact (Nat.Prime p)] (h : (chiK d) ↑p ≠ 1) (c : ℝ) : HasSum (fun e ↦ if 0 < e ∧ (Odd e ∨ p = d) then c / ↑p ^ e else 0) (2 / (1 - ↑((chiK d) ↑p)) * c * (1 / (↑p - 1) - nonsplitWeight d p)) -- L36
 theorem exists_null_coupling_frames.{u_1, u_2, u_3} {p : ℕ} [Fact (Nat.Prime p)] {Φ : Type u_1} {n : Type u_2} [Fintype Φ] [Fintype n] (pr : ℕ → Φ → Φ) (S : Finset ℕ) (N : ℕ) (κ : Φ → ℕ → ℕ) (ev : Finset Φ) (Y : Φ → n → ℕ → ↥(valRingCp p)) (θ : ↥(valRingCp p)) : ∃ M, ‖θ‖ ^ ∑ e ∈ S, ∑ σ, couplingCount p κ N ev σ (pr e σ) e ≤ ∏ j, ‖(M j.fst ↑j.snd).det‖ ^ κ j.fst ↑j.snd ∧ ∀ {R : Type u_3} [inst : CommRing R] [CharP R p] (g : ↥(valRingCp p) →+* R), g θ = 0 → ∀ (j ... -- L46
 theorem norm_schurJet_le {p : ℕ} [Fact (Nat.Prime p)] {Φ n n' : Type} [Fintype Φ] [Fintype n] [Fintype n'] {κ : Φ → ℕ → ℕ} (hκ : FitsRanks (fun x ↦ n) (fun x ↦ n') κ) {pr : ℕ → Φ → Φ} {S : Finset ℕ} {ρ ω : ℝ} {ϖ : ℂ_[p]} {θ : ↥(valRingCp p)} {Θ : MvPowerSeries (Φ × n' × n) ℂ_[p]} {ev : Finset Φ} (hϖ : ‖ϖ‖ = ↑p ^ (-ρ)) (hπ : ‖↑θ‖ = ↑p ^ ω) (g : Φ → ℕ → n' → ℕ) (hg : ∀ e ∈ S, ∀ (σ : Φ) (h : ℕ) (b : n'), σ ∈ ev ∨ h = 1 ∧ pr e σ ∈ ev → g σ 1 b ≠ 0 ∨ g (pr e σ) h b ... -- L70
--- ... (+36 additional declarations in src/New/Curve/ConjugatesOfJets.lean)
+-- ... (+37 additional declarations in src/New/Curve/ConjugatesOfJets.lean)
 ```
 
 ### `New.Curve.KatzDivisibility` (`src/New/Curve/KatzDivisibility.lean`)
 - **Imports (2):** `Lib.CM.FormalGroup.FormalHeight`, `Lib.General.Algebra.DepthBounds`
-- **Declarations:** `6` theorems/lemmas, `1` definitions/inductives (`12` reachable kernel constants)
+- **Declarations:** `6` theorems/lemmas, `1` definitions/inductives (`13` reachable kernel constants)
 ```lean
 def IsIntegralOnNullCone.{u_1, u_2} {p : ℕ} [Fact (Nat.Prime p)] {Φ : Type u_1} {c : Type u_2} [Fintype Φ] [Fintype c] (pr : ℕ → Φ → Φ) (S : Finset ℕ) (ϖ : ℂ_[p]) (θ : ↥(valRingCp p)) (B : ℕ) (Θ : MvPowerSeries (Φ × c) ℂ_[p]) : Prop -- L57
 theorem CMLattice.jet_theta_prod_integral.{u_1} {d : ℕ} [PrimeSevenModEight d] (C : CMLattice d) {p : ℕ} [Fact (Nat.Prime p)] [PadicPlace p] {I : Type u_1} {σ : Type} [Fintype I] [Fintype σ] {c : I → σ → ℂ_[p]} {δ : ℂ} (k : ∀ (i : I) (x : σ), ‖(ιₚ ((starRingEnd ℂ) δ))⁻¹ * c i x / ↑d‖ ≤ 1) (u : δ ∈ quadInt d) (h0 : δ ≠ 0) {y : I → ℂ} (w : ∀ (i : I), δ * y i ∈ C.Λ) (Q : MvPolynomial σ ↥(Subring.comap ιₚ (valRingCp p))) : ((jet ℂ_[p]) ((MvPolynomial.map ιₚ) ((MvPo... -- L7
@@ -4436,7 +4503,7 @@ theorem CMLattice.katz_divisibility_limit {d : ℕ} [PrimeSevenModEight d] (C : 
 
 ### `New.Data.Weights` (`src/New/Data/Weights.lean`)
 - **Imports (4):** `Lib.ClassField.HeckeCharacter.SplittingCharExists`, `Lib.ClassField.HeckeL.AutCharLFunction`, `Lib.Weil.Construction.FockThetaFunctions`, `New.Curve.KatzDivisibility`
-- **Declarations:** `132` theorems/lemmas, `79` definitions/inductives (`309` reachable kernel constants)
+- **Declarations:** `152` theorems/lemmas, `79` definitions/inductives (`340` reachable kernel constants)
 ```lean
 def lambdaClass (d : ℕ) [Fact (Nat.Prime d)] (M ν : ℕ) : ℝ -- L9
 def lambdaSum (d : ℕ) [Fact (Nat.Prime d)] (M r : ℕ) (y : ℝ) : ℝ -- L10
@@ -4446,29 +4513,29 @@ theorem lambdaClass_nonneg_and_abs_le (d : ℕ) [Fact (Nat.Prime d)] (M ν : ℕ
 theorem abs_lambdaSum_exp_le (d : ℕ) [Fact (Nat.Prime d)] (M r : ℕ) (v : ℝ) : |lambdaSum d M r (Real.exp v)| ≤ 2 * Real.exp v -- L16
 theorem re_logDerivMean_one (d : ℕ) [Fact (Nat.Prime d)] : (logDerivMean d 1 1).re = -1 - chowlaSelbergConst d -- L19
 theorem primeError_eq_sum {d : ℕ} [Fact (Nat.Prime d)] {M : ℕ} [NeZero M] (A : ℕ) {z : ℝ} (u : 0 < z) (h : z ≤ ↑A) : primeError d M z = ∑ ν ∈ Finset.Icc 1 A, lambdaClass d M ν * (↑A / ↑ν - ↑A / z)⁺ / ↑A - Real.log z / ↑M.totient - (logDerivMean d M 1).re -- L23
--- ... (+203 additional declarations in src/New/Data/Weights.lean)
+-- ... (+223 additional declarations in src/New/Data/Weights.lean)
 ```
 
 ## New.DiscreteSeries
 
 ### `New.DiscreteSeries.BesselExistence` (`src/New/DiscreteSeries/BesselExistence.lean`)
 - **Imports (2):** `New.DiscreteSeries.RestrictionLemma`, `New.RealPlace.BesselOrthonormal`
-- **Declarations:** `11` theorems/lemmas, `8` definitions/inductives (`30` reachable kernel constants)
+- **Declarations:** `14` theorems/lemmas, `8` definitions/inductives (`33` reachable kernel constants)
 ```lean
 inductive Frame (𝔰 : Shape) (ε : outParam (𝔰.BesselIndex → ℤˣ)) : Type -- L4
 def Frame.toSignFrame {𝔰 : Shape} {ε : outParam (𝔰.BesselIndex → ℤˣ)} [self : Frame 𝔰 ε] : SignFrame 𝔰.J₁ ε -- L4
 inductive Filling.IsBessel {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ} {b : ℝ} {f : ℕ} [Frame 𝔰 ε] (B : BesselSystem 𝔰 b f) (l : HCParam ε) (kw : ℕ → ℕ) : Prop -- L6
 def Shape.besselGraph (𝔰 : Shape) : Subgroup (↥𝔰.G₁ × ↥(U 1)) -- L15
 theorem Frame.mem_unitary {𝔰 : Shape} {ε : outParam (𝔰.BesselIndex → ℤˣ)} [self : Frame 𝔰 ε] : ↑SignFrame.p ∈ unitary (Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) -- L5
-theorem Shape.besselGraphChart_apply_coe (𝔰 : Shape) (q : ↥besselU × ↥(U 1)) : ↑(𝔰.besselGraphChart q) = (embedH q.2 * ↑q.1, q.2) -- L20
-theorem Shape.besselGraphMeasure_finiteOnCompacts (𝔰 : Shape) : MeasureTheory.IsFiniteMeasureOnCompacts 𝔰.besselGraphMeasure -- L25
-theorem Shape.besselGraphMeasure_isMulRightInvariant (𝔰 : Shape) : 𝔰.besselGraphMeasure.IsMulRightInvariant -- L26
--- ... (+11 additional declarations in src/New/DiscreteSeries/BesselExistence.lean)
+theorem Filling.IsBessel.deg_eq {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ} {b : ℝ} {f : ℕ} [Frame 𝔰 ε] {B : BesselSystem 𝔰 b f} {l : HCParam ε} {kw : ℕ → ℕ} (self : Filling.IsBessel B l kw) : B.deg = weylDimensionPoly l -- L7
+theorem Filling.IsBessel.equiv_schur {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ} {b : ℝ} {f : ℕ} [Frame 𝔰 ε] {B : BesselSystem 𝔰 b f} {l : HCParam ε} {kw : ℕ → ℕ} (self : Filling.IsBessel B l kw) : ∃ A A', A * A' = 1 ∧ A' * A = 1 ∧ ∀ (g : ↥(U 1)) (y : ↥𝔰.G₁), A.mulVec ((B.W Side.full) ((toBesselH 𝔰 1) g * y)).ofLp = (schur (fun x ↦ kw) fun x ↦ (↑↑g).transpose).transpose.mulVec (A.mulVec ((B.W Side.full) y).ofLp) -- L8
+theorem Filling.IsBessel.kernel_fix {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ} {b : ℝ} {f : ℕ} [Frame 𝔰 ε] {B : BesselSystem 𝔰 b f} {l : HCParam ε} {kw : ℕ → ℕ} (self : Filling.IsBessel B l kw) (y : ↥𝔰.G₁) (i : B.I) : ∫ (x : ↥(USign ε)), l.dsKernel x * ((B.W Side.full) (y * frameEquiv.symm x)).ofLp i = ((B.W Side.full) y).ofLp i -- L11
+-- ... (+14 additional declarations in src/New/DiscreteSeries/BesselExistence.lean)
 ```
 
 ### `New.DiscreteSeries.RestrictionLemma` (`src/New/DiscreteSeries/RestrictionLemma.lean`)
 - **Imports (3):** `Lib.DiscreteSeries.FlenstedJensen.TailBounds`, `Lib.General.LinearAlgebra.FramedCoefficient`, `Lib.Weil.DualPair.ModularDataDecay`
-- **Declarations:** `27` theorems/lemmas, `6` definitions/inductives (`49` reachable kernel constants)
+- **Declarations:** `27` theorems/lemmas, `6` definitions/inductives (`51` reachable kernel constants)
 ```lean
 def gapWeightedNormSq.{u_1} {n : Type u_1} [Fintype n] (w : n → ℤ) (X : Matrix n n ℂ) : ℝ -- L88
 def HCParam.phase {n m : Type} [Fintype n] [Fintype m] {ε : n → ℤˣ} (l : HCParam ε) {η : m → ℤˣ} (k : HCParam η) (x : Matrix n n ℂ × Matrix m m ℂ) : ℂ -- L154
@@ -4485,7 +4552,7 @@ theorem norm_weightMinors_sq_le_exp {n : Type} [Fintype n] {ε : n → ℤˣ} (w
 
 ### `New.Endgame.LongForms` (`src/New/Endgame/LongForms.lean`)
 - **Imports (4):** `New.Exchange.CrudeRows`, `New.Rows.LiftVolumeHeight`, `New.Seesaw.SeesawTheorem`, `New.Selmer.FitTwistsExist`
-- **Declarations:** `22` theorems/lemmas, `8` definitions/inductives (`37` reachable kernel constants)
+- **Declarations:** `22` theorems/lemmas, `8` definitions/inductives (`38` reachable kernel constants)
 ```lean
 def Data.liftLoss {P : Parameters} {D : Data P} {p : ℕ} [hp : Fact (Nat.Prime p)] [PadicPlace p] (Λ : Finset (FinPlace D.E)) (j : ℕ) : ℝ -- L62
 def Data.mainHeight {P : Parameters} (D : Data P) : ℝ -- L259
@@ -4502,17 +4569,17 @@ theorem Data.IsGoodDatum.exists_move_markOperator {P : Parameters} {D : Data P} 
 
 ### `New.Exchange.AlgebraicPartDefs` (`src/New/Exchange/AlgebraicPartDefs.lean`)
 - **Imports (2):** `New.Forms.AuxiliaryPair`, `New.Trace.GoodIdempotent`
-- **Declarations:** `23` theorems/lemmas, `18` definitions/inductives (`47` reachable kernel constants)
+- **Declarations:** `25` theorems/lemmas, `18` definitions/inductives (`50` reachable kernel constants)
 ```lean
 def chosenIndexEmb {n : Type} [h : Nonempty n] : Unit ↪ n -- L28
-inductive LValueData (E n : Type) [Field E] [CMType E] [Fintype n] : Type 1 -- L29
 def LValueData.toLevelPlaces {E n : Type} [Field E] [CMType E] [Fintype n] (self : LValueData E n) : LevelPlaces E -- L29
+inductive LValueData (E n : Type) [Field E] [CMType E] [Fintype n] : Type 1 -- L29
 def LValueData.jetDeg {E n : Type} [Field E] [CMType E] [Fintype n] (self : LValueData E n) : NumberField.InfinitePlace E → ℕ -- L30
 theorem Data.card_Y_le {P : Parameters} (D : Data P) {j : ℕ} (hj : j ≤ D.m) : Fintype.card (D.Y j) ≤ D.n D.m -- L8
 theorem Data.isHCParam_Y {P : Parameters} (D : Data P) : IsHCParam D.columnsY (D.lastEntry D.m) (D.paramY D.m) -- L9
 theorem Data.card_V {P : Parameters} (D : Data P) : Fintype.card (D.RowIndex ⊕ Fin D.t) = D.r + D.t -- L13
 theorem Data.card_filter_basisNumber {P : Parameters} (D : Data P) {q : D.RowIndex → Prop} [DecidablePred q] (a b : ℕ) (hq : ∀ (x : D.RowIndex), q x ↔ ↑(D.basisNumber x) ∈ Finset.Ico a b) (h : b ≤ D.r) : {x | q x}.card = b - a -- L14
--- ... (+33 additional declarations in src/New/Exchange/AlgebraicPartDefs.lean)
+-- ... (+35 additional declarations in src/New/Exchange/AlgebraicPartDefs.lean)
 ```
 
 ### `New.Exchange.ChainNorms` (`src/New/Exchange/ChainNorms.lean`)
@@ -4532,7 +4599,7 @@ theorem IsTriangle.length_one {I V : Type} {F : ℕ → ℕ → Type} [(i n : �
 
 ### `New.Exchange.CrudeRows` (`src/New/Exchange/CrudeRows.lean`)
 - **Imports (2):** `New.Exchange.RowLadder`, `New.Exchange.SteepParameters`
-- **Declarations:** `17` theorems/lemmas, `1` definitions/inductives (`43` reachable kernel constants)
+- **Declarations:** `17` theorems/lemmas, `1` definitions/inductives (`51` reachable kernel constants)
 ```lean
 def Data.HasRoute {P : Parameters} (D : Data P) {i j : ℕ} (h : i ≤ D.m) (h' : j ≤ D.m) (k : ℕ) : Prop -- L328
 theorem Data.iotaPlus_adjoint_weightedChain {P : Parameters} (D : Data P) (z : Bool) (ϑ : D.MFoldTwist) {i : ℕ} (h : i ≤ D.m) (y : D.TriForm z 0 0) : have U := (weightedChain (Data.triangleOrder z) (D.triLift z) ϑ 0 i) y; have ι := Data.iotaPlus ϑ z; (i ≠ 0 → (∀ (φ : Data.GridForm z 0 D.m) (u : ↥(Kf D.E (D.GridIndex z 0 (i - 1)))), (Data.triangleModulus z ϑ).reductionK₀ u = 1 → (((Data.gridSpace 0 z 0 (i - 1)).formRep (Data.gridKernel z 0 (i - 1) true)) ↑u) ((ι... -- L5
@@ -4561,7 +4628,7 @@ theorem matchingPairs.translate_mem {F : Type} [SemilocalField F] {a b n : Type}
 
 ### `New.Exchange.RowLadder` (`src/New/Exchange/RowLadder.lean`)
 - **Imports (1):** `New.Exchange.ChainNorms`
-- **Declarations:** `13` theorems/lemmas, `35` definitions/inductives (`57` reachable kernel constants)
+- **Declarations:** `14` theorems/lemmas, `35` definitions/inductives (`65` reachable kernel constants)
 ```lean
 def Data.EdgeTuple {P : Parameters} {D' : Data P} (ϑ : D'.MFoldTwist) : Type -- L7
 def Data.GridDatum {P : Parameters} {D' : Data P} (ϑ : D'.MFoldTwist) : Type -- L8
@@ -4571,22 +4638,22 @@ theorem Data.legDescents.induct_unfolding {P : Parameters} {D : Data P} {ϑ : D.
 theorem Data.IsTidy.equivariant {P : Parameters} {D : Data P} {ϑ : D.MFoldTwist} {n : ℕ} {w : Finset (Data.Node × Data.Node)} {Λ : Data.GridDatum ϑ} (self : Data.IsTidy n w Λ) (g : (p : Data.Node) → GL (Data.NodeIndex p) (Data.gridModulus ϑ).ResRing) : Data.IsAdmissibleFamily g → ∀ (f : Data.EdgeTuple ϑ → ℂ), (Λ fun x ↦ f (Data.tupleAction g x)) = Data.edgeCharProd g w * Λ f -- L20
 theorem Data.IsTidy.isShortSum {P : Parameters} {D : Data P} {ϑ : D.MFoldTwist} {n : ℕ} {w : Finset (Data.Node × Data.Node)} {Λ : Data.GridDatum ϑ} (self : Data.IsTidy n w Λ) : Data.IsShortSum n w Λ -- L21
 theorem Data.edgeCharProd_mul {P : Parameters} {D' : Data P} {ϑ' : D'.MFoldTwist} (g : (p : Data.Node) → GL (Data.NodeIndex p) (Data.gridModulus ϑ').ResRing) (w : Finset (Data.Node × Data.Node)) (g' : (p : Data.Node) → GL (Data.NodeIndex p) (Data.gridModulus ϑ').ResRing) : Data.edgeCharProd (g * g') w = Data.edgeCharProd g w * Data.edgeCharProd g' w -- L39
--- ... (+40 additional declarations in src/New/Exchange/RowLadder.lean)
+-- ... (+41 additional declarations in src/New/Exchange/RowLadder.lean)
 ```
 
 ### `New.Exchange.SquareLawFourier` (`src/New/Exchange/SquareLawFourier.lean`)
 - **Imports (1):** `Lib.Weil.MixedModel.EquivariantCoefficients`
-- **Declarations:** `17` theorems/lemmas, `6` definitions/inductives (`28` reachable kernel constants)
+- **Declarations:** `19` theorems/lemmas, `6` definitions/inductives (`30` reachable kernel constants)
 ```lean
 inductive SquareLaw {R : Type} [CommRing R] [Fintype R] {a b n : Type} [Fintype a] [Fintype b] [Fintype n] (χ : MulChar R ℂ) (σ : b ⊕ a ≃ n) (c : ℂ) (L : Matrix a n R → ℂ) (L' : Matrix n b R → ℂ) : Prop -- L29
 def inclusionDatum (R : Type) [CommRing R] {a b : Type} : Matrix (a ⊕ b) a R → ℂ -- L33
 def nextDatum {R : Type} [CommRing R] [Fintype R] {a b n : Type} [Fintype b] [Fintype n] (p : Matrix n a R → ℂ) (y : Matrix (n ⊕ b) (a ⊕ b) R) : ℂ -- L34
 def swapFirstTwo {a b n : Type} : a ⊕ n ⊕ b ≃ n ⊕ a ⊕ b -- L35
 theorem partner_block {n a b R : Type} [Fintype n] [Fintype a] [Fintype b] [CommRing R] (e : b ⊕ a ≃ n) (χ : MulChar R ℂ) (f : Matrix a b R → ℂ) : IsPartner ⊤ e χ (fun x ↦ have x := x.submatrix id ⇑e; χ⁻¹ x.toCols₂.det * f (x.toCols₂⁻¹ * x.toCols₁)) fun y ↦ have y := y.submatrix (⇑e) id; χ⁻¹ y.toRows₁.det * f (-(y.toRows₂ * y.toRows₁⁻¹)) -- L4
+theorem Space.isAutomorphic_iff {E n : Type} [Field E] [CMType E] [Fintype n] {s : n → ℤˣ} (V : Space E n s) (F : G E s → ℂ) : V.IsAutomorphic F ↔ Continuous F ∧ V.Γ.FixesLeft F ∧ ∃ K, HasLevel F K -- L13
+theorem Space.isForm_iff {E n : Type} [Field E] [CMType E] [Fintype n] {s : n → ℤˣ} (V : Space E n s) (e : GInf E s → ℂ) (F : G E s → ℂ) : V.IsForm e F ↔ V.IsAutomorphic F ∧ (∃ C, ∀ (g : G E s), ‖F g‖ ≤ C) ∧ (MeasureTheory.Integrable e MeasureTheory.volume → realConv e F = F) -- L13
 theorem isForm_neg_iff_and_integral_neg {E : Type} [Field E] [CMType E] {n : Type} [Fintype n] {s : n → ℤˣ} (W : Space E n s) (S : Space E n (-s)) (Γ : ∀ (g : G E s), G.neg g ∈ S.Γ ↔ g ∈ W.Γ := by simp [Space.neg, flipSpace, Space.mem_Γ_iff_range, ← map_inv, ← smul_one_eq_diagonal, ← mul_assoc, ← star_mul]) : (∀ (l : NumberField.InfinitePlace E → n → ℤ) (F : G E (-s) → ℂ), (W.IsForm (typeKernel l s) fun x ↦ F (G.neg x)) ↔ S.IsForm (typeKernel l (-s)) F) ∧ ∀ (F ... -- L14
-theorem thetaLarge_move {E : Type} [Field E] [CMType E] {n a : Type} [Fintype n] [Fintype a] {s : n → ℤˣ} {t : a → ℤˣ} (W W₁ : Space E n s) (V V₁ : Space E a t) [WeilData E] (c : GL n E) (k : G E s) (hk : W.x = ((Matrix.GeneralLinearGroup.map toAdele) c)⁻¹ * W₁.x * ↑(G.toUnitary k)) {μ : NumberField.InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) : ∃ u, ∀ (v : Heisenberg.IsVacuum.Model (realHeis (realSigns E (homSigns s t)))) (Φ : Matrix a n (LocProd 𝔠.S) → ℂ) (g ... -- L19
-theorem SquareLaw.left_mul {R : Type} [CommRing R] [Fintype R] {a b n : Type} [Fintype a] [Fintype b] [Fintype n] {χ : MulChar R ℂ} {σ : b ⊕ a ≃ n} {c : ℂ} {L : Matrix a n R → ℂ} {L' : Matrix n b R → ℂ} (self : SquareLaw χ σ c L L') (k : GL a R) (x : Matrix a n R) : L (↑k * x) = χ (↑k).det * L x -- L30
--- ... (+15 additional declarations in src/New/Exchange/SquareLawFourier.lean)
+-- ... (+17 additional declarations in src/New/Exchange/SquareLawFourier.lean)
 ```
 
 ### `New.Exchange.SteepParameters` (`src/New/Exchange/SteepParameters.lean`)
@@ -4598,24 +4665,24 @@ theorem Data.exists_isSteep {P : Parameters} (D : Data P) (z : Bool) : ∃ e, �
 
 ### `New.Exchange.TriangleLevelExponent` (`src/New/Exchange/TriangleLevelExponent.lean`)
 - **Imports (3):** `New.Columns.SizeEstimates`, `New.Exchange.ExchangeTheorem`, `New.Seesaw.PairTensorData`
-- **Declarations:** `24` theorems/lemmas, `6` definitions/inductives (`40` reachable kernel constants)
+- **Declarations:** `25` theorems/lemmas, `6` definitions/inductives (`44` reachable kernel constants)
 ```lean
 def AuxPair.gramFactor {E r n : Type} [Field E] [CMType E] [Fintype n] [Fintype r] (O : AuxPair E r n) : ℂ -- L78
 def Data.rallisTerm {P : Parameters} (D : Data P) (ϑ : D.TameChar) {s : D.RowIndex → ℤˣ} (j : ℕ) (V : Space D.E D.RowIndex s) (y' y : SubmoduleElem (D.principalForms V)) (γ : Gf D.E D.RowIndex ⧸ localLevel D.RowIndex (D.𝔪 ϑ 1).places.conjClosureᶜ) : ℂ -- L79
 def Data.TameChar.IsIntegralMeasure {P : Parameters} {D : Data P} (ϑ : D.TameChar) (F : D.TameChar → ℂ) : Prop -- L162
 def Data.Pair.pointDatum {P : Parameters} {D : Data P} {p : D.Pair} {n : Type} [Fintype n] (H : p.HasLiftRank n) (ϑ : D.TameChar) : ↥((stdSpace D.E Unit).hom (stdSpace D.E n)).finitePart -- L170
 theorem Data.norm_mul_gProd_pow_mem_modulus {P : Parameters} {D : Data P} {ϑ : D.TameChar} {c : ℕ} : ↑(ϑ.levelNorm * D.gProd ^ c) ∈ (D.𝔪 ϑ c).ideal -- L7
+theorem Data.lineMultiplier_integral_and_small {P : Parameters} {D : Data P} (j : ↑D.LiftIndex) : ∃ c, c ≠ 0 ∧ ∀ (i : Data.MemberIndex j) (ϑ : D.TameChar) (h : Gf D.E ((D.RowIndex ⊕ Fin ↑j ⊕ Fin (2 * D.m + (D.m - ↑j))) ⊕ D.Q3)), have y := star (c • Data.lineMultiplier ϑ j i h); (∀ (p : ℕ) [inst : Fact (Nat.Prime p)] [inst_1 : PadicPlace p], p.Coprime ϑ.levelNorm → weylGauge (Data.untwistedAuxPair j).colsPlus 0 h y ≤ 1) ∧ (ϑ.Q = ∅ → ∀ (φ : ℂ ≃+* ℂ), weylNormSq (... -- L10
 theorem AuxPair.adjoint_theta_eq_formLift {E r n : Type} [Field E] [CMType E] [Fintype n] [Fintype r] [WeilData E] (O : AuxPair E r n) [Nonempty r] {l : NumberField.InfinitePlace E → r → ℤ} (h : O.FitsParams l) {y : O.W.Form (typeKernel l O.signs)} {z : O.FormV} (a : ∀ (Ξ : O.FormV), inner ℂ z Ξ = O.W.petersson (↑y) (O.θ Ξ)) : ↑z = ((stdSpace E n).toAlgForm ⋯) (((formLift O.pairThetaKernel (typeKernel l O.signs) (typeKernel O.paramV 1)) (O.fockDatum (highestVec... -- L64
 theorem AuxPair.lift_auxDatum_eq_lift_modDatum {E r n : Type} [Field E] [CMType E] [Fintype n] [Fintype r] [WeilData E] (O : AuxPair E r n) (v : Heisenberg.IsVacuum.Model (realHeis (realSigns E (homSigns O.signs 1)))) {y : G E O.signs → ℂ} (hy : y ∈ Space.rapidFunctions) (h : HasLevel y (levelOf O.chosenPlace ⊥)) : Space.lift O.pairThetaKernel (((O.W.hom (stdSpace E n)).integrated v) ↑O.auxDatum) y = Space.lift O.pairThetaKernel (modDatum O.W (stdSpace E n) (O.... -- L67
-theorem AuxPair.levelIndicator_support_and_normSq {E r n : Type} [Field E] [CMType E] [Fintype n] [Fintype r] (O : AuxPair E r n) : have F := ↑(Nat.card (O.TwistGL r)) • O.levelIndicator; (∀ (y : Matrix n r (O.levelModulus 1).ResRing), F y ≠ 0 → (inclMatrix (O.levelModulus 1).ResRing ⇑O.incl).transpose * y = 1) ∧ star F ⬝ᵥ F = ↑(Nat.card (O.TwistGL r)) ^ 2 * ↑(∏ i, (O.twistPlace i).q) ^ (O.rankDiff * Fintype.card r) -- L72
--- ... (+22 additional declarations in src/New/Exchange/TriangleLevelExponent.lean)
+-- ... (+23 additional declarations in src/New/Exchange/TriangleLevelExponent.lean)
 ```
 
 ## New.Filling
 
 ### `New.Filling.AmplitudeSums` (`src/New/Filling/AmplitudeSums.lean`)
 - **Imports (1):** `New.Filling.UnipotentCovolume`
-- **Declarations:** `13` theorems/lemmas, `0` definitions/inductives (`17` reachable kernel constants)
+- **Declarations:** `13` theorems/lemmas, `0` definitions/inductives (`18` reachable kernel constants)
 ```lean
 theorem Filling.isStable_besselS {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰} : S.IsStable ↑besselS -- L6
 theorem Filling.measurePreserving_pi_orbitMeasure.{u_1} {𝔰 : Shape} {A : Subgroup ↥𝔰.G₁} (ν : MeasureTheory.Measure ↥A) [h : IsUnimodularHaar ν] {P : Type u_1} [Fintype P] : MeasureTheory.MeasurePreserving (fun p ↦ (fun x ↦ ↑(p.2 x)) * p.1) ((MeasureTheory.Measure.pi fun x ↦ orbitMeasure ν MeasureTheory.volume).prod (MeasureTheory.Measure.pi fun x ↦ ν)) MeasureTheory.volume -- L12
@@ -4628,7 +4695,7 @@ theorem Filling.lintegral_classCutoff_mul_prod {E : Type} [Field E] [CMType E] {
 
 ### `New.Filling.BesselSystem` (`src/New/Filling/BesselSystem.lean`)
 - **Imports (2):** `Lib.DiscreteSeries.CuspKernel.BesselSchurBound`, `New.Filling.EichlerFlag`
-- **Declarations:** `15` theorems/lemmas, `21` definitions/inductives (`43` reachable kernel constants)
+- **Declarations:** `15` theorems/lemmas, `21` definitions/inductives (`44` reachable kernel constants)
 ```lean
 def Shape.openCellConst (𝔰 : Shape) : ℝ -- L6
 def Shape.bandConst (𝔰 : Shape) : ℝ -- L8
@@ -4705,7 +4772,7 @@ theorem SieveSystem.posSemidef {C U : Type} [CommRing C] [MeasureTheory.MeasureS
 
 ### `New.Filling.FillingAdmissible` (`src/New/Filling/FillingAdmissible.lean`)
 - **Imports (2):** `Lib.Adelic.Adeles.FinitePlaceDensity`, `New.Filling.DegreeBounds`
-- **Declarations:** `76` theorems/lemmas, `22` definitions/inductives (`148` reachable kernel constants)
+- **Declarations:** `77` theorems/lemmas, `22` definitions/inductives (`151` reachable kernel constants)
 ```lean
 def ji {A : Type} {𝔰 : Shape} [CommRing A] [StarRing A] (π : Aˣ) (t : A) (x : 𝔰.κ → A) : 𝔰.BesselIndex → A -- L6
 def Level.congGroup {ι : Type} {𝔰 : Shape} [Fintype ι] {m : ℕ} {A : Type} [SemilocalField A] [StarRing A] [P : IntegralPlace A] {T : 𝔰.Form A} [IsHermUnit T.splitGram] (F : _root_.Level ι T m) : Subgroup ↥(U T.splitGram) -- L27
@@ -4715,12 +4782,12 @@ theorem IntegralPlace.phase.fun_cases_unfolding {A : Type} {𝔰 : Shape} [Semil
 theorem jj {A : Type} {𝔰 : Shape} [CommRing A] [StarRing A] {π : Aˣ} {N t : A} {x : 𝔰.κ → A} (hN : ↑π * star ↑π = N) : have J := (latMiddleGram 𝔰 N).splitGram; have e := ji π t x; star e ⬝ᵥ J.mulVec e = star x ⬝ᵥ x - ↑(π * star π)⁻¹ * t * star t ∧ J.mulVec e 𝔰.z = t -- L9
 theorem continuous_tailVector {A : Type} {𝔰 : Shape} [CommRing A] [StarRing A] [TopologicalSpace A] [MeasureTheory.MeasureSpace A] {π : Aˣ} [P : Place A] : Continuous fun z ↦ ji π z.1 z.2 -- L14
 theorem HyperbolicBasis.jk {A ι : Type} {𝔰 : Shape} [CommRing A] [StarRing A] [TopologicalSpace A] [MeasureTheory.MeasureSpace A] [Fintype ι] {m : ℕ} {π : Aˣ} {N : A} [P : Place A] [IsHermUnit (latMiddleGram 𝔰 N).splitGram] (F : HyperbolicBasis ι (latMiddleGram 𝔰 N) m) (hN : ↑π * star ↑π = N) {Φ : (𝔰.BesselIndex → A) → NNReal} (hΦ : Continuous Φ) (cΦ : HasCompactSupport Φ) {c : ENNReal} (hc : ∫⁻ (e : 𝔰.BesselIndex → A), ↑(Φ e) ∂F.floorQuadric 𝔰.top < c) : ∀ᶠ (S... -- L16
--- ... (+90 additional declarations in src/New/Filling/FillingAdmissible.lean)
+-- ... (+91 additional declarations in src/New/Filling/FillingAdmissible.lean)
 ```
 
 ### `New.Filling.FillingTheorem` (`src/New/Filling/FillingTheorem.lean`)
 - **Imports (3):** `New.Filling.BlockBound`, `New.Filling.RowDimension`, `New.Seesaw.UnfoldingStages`
-- **Declarations:** `25` theorems/lemmas, `3` definitions/inductives (`50` reachable kernel constants)
+- **Declarations:** `26` theorems/lemmas, `3` definitions/inductives (`60` reachable kernel constants)
 ```lean
 def zm.{u_1, u_2, u_3} {H : Type u_1} {n : Type u_2} {m : Type u_3} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Fintype n] [Fintype m] (b : OrthonormalBasis m ℂ H) (v : n → H) : TensorProduct ℂ (WithLp 2 (m → ℂ)) H -- L17
 def IsSpread.{u_1} {V S : Type} [AddCommGroup V] [_root_.Module ℂ V] {W : Type u_1} [AddCommMonoid W] [_root_.Module ℂ W] (B : S → V →ₗ[ℂ] W) (η : ℝ) : Prop -- L26
@@ -4730,7 +4797,7 @@ theorem zl.{u_1, u_2, u_3, u_4, u_5} {G : Type u_2} {H : Type u_5} {k : Type u_1
 theorem inner_dyadSum.{u_1, u_2, u_3, u_4} {H : Type u_3} {n : Type u_4} {m : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Fintype n] [Fintype m] (b : OrthonormalBasis m ℂ H) {l : Type u_1} [Fintype l] (v : n → H) (w : l → H) : inner ℂ (zm b v) (zm b w) = ↑(∑ x, ∑ y, ‖inner ℂ (w y) (v x)‖ ^ 2) -- L18
 theorem zn.{u_1, u_2, u_3} {H : Type u_1} {n : Type u_2} {m : Type u_3} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Fintype n] [Fintype m] (b : OrthonormalBasis m ℂ H) [FiniteDimensional ℂ H] (P : EuclideanSpace ℂ n →ₗ[ℂ] H) (R : Module.End ℂ H) (U : Submodule ℂ (EuclideanSpace ℂ n)) (A : Submodule ℂ H) {ε : ℝ} (k : ∑ x, ‖(LinearMap.adjoint P ∘ₗ P - 1) (EuclideanSpace.single x 1)‖ ≤ ε) (h : ∀ v ∈ U, P v - R (P v) ∈ A) : ↑(Module.finrank ℂ (SubmoduleElem U))... -- L20
 theorem exists_few_translates {Θ V W : Type} [AddCommGroup V] [_root_.Module ℂ V] [NormedAddCommGroup W] [InnerProductSpace ℂ W] [Module.Finite ℂ V] [Module.Finite ℂ W] {B : Θ → V →ₗ[ℂ] W} {η : ℝ} (hη : 0 < η) (h : IsSpread B η) [Nontrivial V] : ∃ t, ↑t.card * ↑(Module.finrank ℂ V) ≤ 5 * ↑(Module.finrank ℂ W) * Real.log (1 + η⁻¹) ∧ (1 - 4 * η) * ↑(Module.finrank ℂ W) ≤ ↑(Module.finrank ℂ (SubmoduleElem (⨆ s ∈ t, (B s).range))) -- L29
--- ... (+20 additional declarations in src/New/Filling/FillingTheorem.lean)
+-- ... (+21 additional declarations in src/New/Filling/FillingTheorem.lean)
 ```
 
 ### `New.Filling.LatticeChart` (`src/New/Filling/LatticeChart.lean`)
@@ -4748,22 +4815,22 @@ theorem Filling.forall_inclHFin_sub_one_iff {E : Type} [Field E] [CMType E] {�
 
 ### `New.Filling.LevelBridge` (`src/New/Filling/LevelBridge.lean`)
 - **Imports (2):** `Lib.Adelic.Transference.MassBasic`, `New.Filling.BesselSystem`
-- **Declarations:** `87` theorems/lemmas, `70` definitions/inductives (`174` reachable kernel constants)
+- **Declarations:** `90` theorems/lemmas, `70` definitions/inductives (`179` reachable kernel constants)
 ```lean
 inductive Filling (E : Type) [Field E] [CMType E] (𝔰 : Shape) : Type 1 -- L6
 def Filling.chosenPlaces {E : Type} [Field E] [CMType E] {𝔰 : Shape} (self : Filling E 𝔰) : Fin 2 → Set (FinPlace E) -- L7
 def Filling.b {E : Type} [Field E] [CMType E] {𝔰 : Shape} (self : Filling E 𝔰) : ℝ -- L7
-def Filling.N {E : Type} [Field E] [CMType E] {𝔰 : Shape} (self : Filling E 𝔰) : ℕ -- L7
+def Filling.ϖ {E : Type} [Field E] [CMType E] {𝔰 : Shape} (self : Filling E 𝔰) : NumberField.RingOfIntegers E -- L7
 theorem Filling.aut_columnLevel {E : Type} [Field E] [CMType E] {𝔰 : Shape} (self : Filling E 𝔰) (g : Gf E 𝔰.κ) : classAut (stdSpace E 𝔰.κ).Γf self.columnLevel g = ⊥ -- L9
 theorem Filling.hasFiniteType_columnLevel {E : Type} [Field E] [CMType E] {𝔰 : Shape} (self : Filling E 𝔰) : IsLevel self.columnLevel -- L9
 theorem Filling.piBar_mul_star {E : Type} [Field E] [CMType E] {𝔰 : Shape} (self : Filling E 𝔰) : ↑self.piBar * star ↑self.piBar = ↑self.N -- L11
 theorem Filling.N_prime {E : Type} [Field E] [CMType E] {𝔰 : Shape} (self : Filling E 𝔰) : Nat.Prime self.N -- L12
--- ... (+149 additional declarations in src/New/Filling/LevelBridge.lean)
+-- ... (+152 additional declarations in src/New/Filling/LevelBridge.lean)
 ```
 
 ### `New.Filling.LinkPairing` (`src/New/Filling/LinkPairing.lean`)
 - **Imports (1):** `New.Filling.BoxPartition`
-- **Declarations:** `9` theorems/lemmas, `0` definitions/inductives (`23` reachable kernel constants)
+- **Declarations:** `9` theorems/lemmas, `0` definitions/inductives (`24` reachable kernel constants)
 ```lean
 theorem Filling.HasLevel.j2 {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰} {j : Fin (𝔰.ϱ + 1 + 1)} {γ : ↥(S.G E)} (h : S.HasLevel j γ) : have r := Equiv.sumCompl fun x ↦ ↑x < ↑j; have m := isotropicFramePair γ; have f := Sum.map (⇑r) (⇑r ∘ Sum.inl); have s := (Matrix.diagonal 1).submatrix id (Sum.inr ∘ Sum.inr ∘ ⇑r ∘ Sum.inr); have p := (framePair γ).submatrix id (Sum.map (fun x ↦ 𝔰.top) fun x ↦ 𝔰.top); have P := (m.submatrix id f).fromCols (s.fr... -- L8
 theorem Filling.s20_j3 {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰} {c c' : S.Classes} {j : Fin (𝔰.ϱ + 1 + 1)} {γ : ↥(S.G E)} {τ : Type} [StablyUnram E] [Fintype τ] {t : S.GRes} (hk : γ ∈ S.termsOver c t c') (hj : S.HasLevel j γ) {v : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) τ E} (hv : HasLeftInv v) (hL : colSpan v = link γ) : have k := S.termPosition c c' γ; have w := ↑(S.xRowsIndex j k) * ↑(S.xRowsIndex j k⁻¹) * ↑(S.saturationIndex k); ∃ e, Fil... -- L28
@@ -4776,7 +4843,7 @@ theorem Filling.one_le_xRowsIndex_and_saturationIndex {E : Type} [Field E] [CMTy
 
 ### `New.Filling.NearTerms` (`src/New/Filling/NearTerms.lean`)
 - **Imports (5):** `Lib.General.Algebra.LatticeComplement`, `Lib.Shimura.IntegralModel.NeatLevel`, `New.Filling.LatticeChart`, `New.Filling.StableCells`, `New.RealPlace.FrameNorm`
-- **Declarations:** `35` theorems/lemmas, `3` definitions/inductives (`58` reachable kernel constants)
+- **Declarations:** `36` theorems/lemmas, `3` definitions/inductives (`61` reachable kernel constants)
 ```lean
 def Filling.finAdeleMat {E m n : Type} [Field E] [NumberField E] (M : Matrix m n E) : Matrix m n (𝔸f E) -- L10
 def Filling.sublatticeBasis {E P σ : Type} [Field E] [NumberField E] [NumberField.IsCMField E] [Fintype P] [Fintype σ] [StablyUnram E] {L : Matrix σ P (𝔸f E)} {H : Matrix P σ (𝔸f E)} (u : L * H = 1) (V : Submodule E (σ → E)) {s : ℕ} (hs : Module.finrank E (SubmoduleElem V) = s := by rfl) : { m // IsPrimitiveMatrix (Ô E) (H * m) ∧ ∃ y a, HasLeftInv y ∧ colSpan y = V ∧ m = Filling.finAdeleMat y * ↑a } -- L22
@@ -4786,29 +4853,29 @@ theorem Filling.map_conjTranspose {E m n : Type} [Field E] [NumberField E] [Numb
 theorem Filling.finAdeleMat_smul {E m n : Type} [Field E] [NumberField E] (M : Matrix m n E) (a : E) : Filling.finAdeleMat (a • M) = (algebraMap E (𝔸f E)) a • Filling.finAdeleMat M -- L14
 theorem Filling.mul_eq_zero_of_range_le_ker {P σ τ k : Type} [Fintype P] [Field k] {y : Matrix P τ k} {A : Matrix σ P k} [Fintype τ] : colSpan y ≤ A.mulVecLin.ker → A * y = 0 -- L16
 theorem Filling.exists_basis_extend_ker {P σ k : Type} [Fintype P] [Field k] {A : Matrix σ P k} [Fintype σ] {x : Matrix P σ k} (h : (A * x).det ≠ 0) {L : Submodule k (P → k)} (hL : colSpan x ≤ L) : ∃ s y, Module.finrank k (SubmoduleElem (L ⊓ A.mulVecLin.ker)) = s ∧ HasLeftInv (x.fromCols y) ∧ colSpan (x.fromCols y) = L ∧ colSpan y ≤ L ∧ A * y = 0 ∧ ∀ (t : Fin s → k), y.mulVec t ∈ colSpan x → t = 0 -- L18
--- ... (+30 additional declarations in src/New/Filling/NearTerms.lean)
+-- ... (+31 additional declarations in src/New/Filling/NearTerms.lean)
 ```
 
 ### `New.Filling.PoincareSeries` (`src/New/Filling/PoincareSeries.lean`)
 - **Imports (3):** `New.DiscreteSeries.BesselExistence`, `New.Filling.AmplitudeSums`, `New.Seesaw.GradingsOfY`
-- **Declarations:** `14` theorems/lemmas, `9` definitions/inductives (`30` reachable kernel constants)
+- **Declarations:** `17` theorems/lemmas, `9` definitions/inductives (`33` reachable kernel constants)
 ```lean
 inductive Filling.Fits {E : Type} {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ} [Field E] [CMType E] [p : Frame 𝔰 ε] (S : Filling E 𝔰) (V : Space E 𝔰.BesselIndex ε) (l : NumberField.InfinitePlace E → HCParam ε) (kw : NumberField.InfinitePlace E → ℕ → ℕ) (Y : Grading V (↑S.N) 𝔰.κ (2 * 𝔰.ϱ + 1)) (η : Gf E 𝔰.κ) : Prop -- L8
 def Filling.stdPrincipalLevel {E : Type} {𝔰 : Shape} [Field E] [CMType E] (S : Filling E 𝔰) : OpenSubgroup (Gf E 𝔰.BesselIndex) -- L15
 def Filling.Fits.ratEquiv {E : Type} {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ} [Field E] [CMType E] [p : Frame 𝔰 ε] {S : Filling E 𝔰} {V : Space E 𝔰.BesselIndex ε} {l : NumberField.InfinitePlace E → HCParam ε} {kw : NumberField.InfinitePlace E → ℕ → ℕ} {Y : Grading V (↑S.N) 𝔰.κ (2 * 𝔰.ϱ + 1)} {η : Gf E 𝔰.κ} (X : S.Fits V l kw Y η) : ↥(S.G E) ≃* ↥V.Γ -- L20
 def Filling.Fits.adelicEquiv {E : Type} {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ} [Field E] [CMType E] [p : Frame 𝔰 ε] {S : Filling E 𝔰} {V : Space E 𝔰.BesselIndex ε} {l : NumberField.InfinitePlace E → HCParam ε} {kw : NumberField.InfinitePlace E → ℕ → ℕ} {Y : Grading V (↑S.N) 𝔰.κ (2 * 𝔰.ϱ + 1)} {η : Gf E 𝔰.κ} (X : S.Fits V l kw Y η) : G E ε ≃* ↥(S.G (𝔸 E)) -- L21
+theorem Filling.Fits.isBessel {E : Type} {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ} [Field E] [CMType E] [p : Frame 𝔰 ε] {S : Filling E 𝔰} {V : Space E 𝔰.BesselIndex ε} {l : NumberField.InfinitePlace E → HCParam ε} {kw : NumberField.InfinitePlace E → ℕ → ℕ} {Y : Grading V (↑S.N) 𝔰.κ (2 * 𝔰.ϱ + 1)} {η : Gf E 𝔰.κ} (self : S.Fits V l kw Y η) (v : NumberField.InfinitePlace E) : Filling.IsBessel (S.besselSys v) (l v) (kw v) -- L9
 theorem Filling.Fits.index_eq {E : Type} {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ} [Field E] [CMType E] [p : Frame 𝔰 ε] {S : Filling E 𝔰} {V : Space E 𝔰.BesselIndex ε} {l : NumberField.InfinitePlace E → HCParam ε} {kw : NumberField.InfinitePlace E → ℕ → ℕ} {Y : Grading V (↑S.N) 𝔰.κ (2 * 𝔰.ϱ + 1)} {η : Gf E 𝔰.κ} (self : S.Fits V l kw Y η) : Y.indexEquiv = 𝔰.besselIndexEquiv -- L10
+theorem Filling.Fits.isIdempotentKernel {E : Type} {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ} [Field E] [CMType E] [p : Frame 𝔰 ε] {S : Filling E 𝔰} {V : Space E 𝔰.BesselIndex ε} {l : NumberField.InfinitePlace E → HCParam ε} {kw : NumberField.InfinitePlace E → ℕ → ℕ} {Y : Grading V (↑S.N) 𝔰.κ (2 * 𝔰.ϱ + 1)} {η : Gf E 𝔰.κ} (self : S.Fits V l kw Y η) : IsIdempotentKernel (typeKernel l ε) -- L11
 theorem Filling.Fits.point_eq {E : Type} {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ} [Field E] [CMType E] [p : Frame 𝔰 ε] {S : Filling E 𝔰} {V : Space E 𝔰.BesselIndex ε} {l : NumberField.InfinitePlace E → HCParam ε} {kw : NumberField.InfinitePlace E → ℕ → ℕ} {Y : Grading V (↑S.N) 𝔰.κ (2 * 𝔰.ϱ + 1)} {η : Gf E 𝔰.κ} (self : S.Fits V l kw Y η) : ∃ k, (∀ (i : Fin 2) (w : ↑(S.chosenPlaces i)), (intGL.map (reduceAt ↑w)) k = 1) ∧ ∃ u, V.xFin = u • ↑((toBesselH 𝔰 ↑S.N) η) * S.... -- L12
-theorem Filling.Fits.central {E : Type} {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ} [Field E] [CMType E] [p : Frame 𝔰 ε] {S : Filling E 𝔰} {V : Space E 𝔰.BesselIndex ε} {l : NumberField.InfinitePlace E → HCParam ε} {kw : NumberField.InfinitePlace E → ℕ → ℕ} {Y : Grading V (↑S.N) 𝔰.κ (2 * 𝔰.ϱ + 1)} {η : Gf E 𝔰.κ} (self : S.Fits V l kw Y η) (a : Gf E 𝔰.κ) : Commute η a -- L14
-theorem Filling.Fits.adelicEquiv_ratEquiv {E : Type} {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ} [Field E] [CMType E] [p : Frame 𝔰 ε] {S : Filling E 𝔰} {V : Space E 𝔰.BesselIndex ε} {l : NumberField.InfinitePlace E → HCParam ε} {kw : NumberField.InfinitePlace E → ℕ → ℕ} {Y : Grading V (↑S.N) 𝔰.κ (2 * 𝔰.ϱ + 1)} {η : Gf E 𝔰.κ} (X : S.Fits V l kw Y η) (γ : ↥(S.G E)) : X.adelicEquiv ↑(X.ratEquiv γ) = S.ratToAdelic γ -- L22
--- ... (+15 additional declarations in src/New/Filling/PoincareSeries.lean)
+-- ... (+18 additional declarations in src/New/Filling/PoincareSeries.lean)
 ```
 
 ### `New.Filling.RowDimension` (`src/New/Filling/RowDimension.lean`)
 - **Imports (2):** `New.Rows.Separation`, `New.Trace.GoodFormTransfer`
-- **Declarations:** `1` theorems/lemmas, `0` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `1` theorems/lemmas, `0` definitions/inductives (`1` reachable kernel constants)
 ```lean
-lemma Data.decrPosition_paramW {P} (D:Data P) v i:decrPosition (D.paramW v) i=D.basisNumber i -- L3
+theorem Data.decrPosition_paramW {P : Parameters} (D : Data P) (v : D.Φ) (i : D.RowIndex) : decrPosition (D.paramW v) i = ↑(D.basisNumber i) -- L3
 ```
 
 ### `New.Filling.StableCells` (`src/New/Filling/StableCells.lean`)
@@ -4850,7 +4917,7 @@ theorem Filling.lintegral_classCutoff_eq_unipCovolume {E : Type} [Field E] [CMTy
 
 ### `New.Forms.AuxiliaryPair` (`src/New/Forms/AuxiliaryPair.lean`)
 - **Imports (2):** `Lib.Weil.Lift.Staircase`, `New.Rows.StackedDeterminants`
-- **Declarations:** `14` theorems/lemmas, `5` definitions/inductives (`23` reachable kernel constants)
+- **Declarations:** `14` theorems/lemmas, `5` definitions/inductives (`24` reachable kernel constants)
 ```lean
 def LevelPlaces.TwistGL.{u_1} {E : Type} [Field E] [CMType E] (S : LevelPlaces E) (n : Type u_1) [Fintype n] : Type u_1 -- L4
 def LevelPlaces.twistLift {E n : Type} [Field E] [CMType E] [Fintype n] (S : LevelPlaces E) (A : S.TwistGL n) : ↥(Kf E n) -- L7
@@ -4867,61 +4934,61 @@ theorem AuxPair.FitsParams.paramsCorrespond {E r n : Type} [Field E] [CMType E] 
 
 ### `New.Lift.CokernelKillers` (`src/New/Lift/CokernelKillers.lean`)
 - **Imports (2):** `Lib.PadicHodge.BlochKato.BlochKato`, `New.Lift.HodgeExpansion`
-- **Declarations:** `19` theorems/lemmas, `17` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `20` theorems/lemmas, `20` definitions/inductives (`52` reachable kernel constants)
 ```lean
-structure KummerChart.PairingSide (O:Coeffs) extends kerLattice : JumpLattice O -- L7
-abbrev KummerChart.PairingSide.extLattice -- L10
-abbrev KummerChart.PairingSide.trivLattice:JumpLattice O -- L13
-abbrev KummerChart.PairingSide.projTriv:S.extLattice.Hom S.trivLattice -- L14
-lemma zq:∀ x,S.wittFst (n•x)=n•S.wittFst x+S.trivLattice.wittMap S.kerLattice (.fst ..∘ₗ extensionRep S.α (snd n)∘ₗ .inr ..) (n•S.projTriv.wittMap x) -- L22
-lemma Pairing.zr x y:n•P.wittPairing x y=P.wittPairing (n•x) (n•y) -- L23
-lemma Pairing.ScaledCupBounds.of_isSafe {e₁ e₂ e₃ c c'} x w x' (he:e₁+e₂+e₃≤e) (hx:S.projTriv.wittMap x=p^e₁•.mk 1 c) (hw:S.projTriv.wittMap w=p^e₁•.mk 1 c) (hx':S'.projTriv.wittMap x'=p^e₂•.mk 1 c') (H:∀ g:k.galMonoid,(∀ h:k.galMonoid,P.IsSafe e₃ (g•x - x) (g•(h•x' - x')))∧P.IsSafe e₃ (w - x) (g•x' - x')∧P.IsSafe e₃ (g•w - w) (g•(φ•x' - x'))∧P.IsSafe e₃ (φ•x - w) (g•φ•x' - φ•x')):P.ScaledCupBounds e c c' -- L26
-lemma sum_twoWindows_le {n p d} {c:ℤ} (m H:ℕ) (e:n≤p*m) (hH : |c| + n≤H):(twoWindows n c).sum (padicValInt p · + d)≤(4*m+2)*p.log H+(4*n+2)*d -- L57
--- ... (+28 additional declarations in src/New/Lift/CokernelKillers.lean)
+def Lift.KummerChart.PairingSide.kerLattice {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] [k : Lift.KummerChart Γ] {O : Lift.KummerChart.Coeffs} (self : Lift.KummerChart.PairingSide O) : Lift.KummerChart.JumpLattice O -- L7
+inductive Lift.KummerChart.PairingSide {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] [k : Lift.KummerChart Γ] (O : Lift.KummerChart.Coeffs) : Type 1 -- L7
+def Lift.KummerChart.PairingSide.α {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] [k : Lift.KummerChart Γ] {O : Lift.KummerChart.Coeffs} (self : Lift.KummerChart.PairingSide O) : self.C.Carrier →ₗ[O.O] SubmoduleElem (crysCocycles self.ρ) -- L8
+def Lift.KummerChart.PairingSide.C {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] [k : Lift.KummerChart Γ] {O : Lift.KummerChart.Coeffs} (self : Lift.KummerChart.PairingSide O) : Lift.GalLattice O.O GroupOverGp.G -- L8
+theorem Lift.KummerChart.PairingSide.zero_mem {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] [k : Lift.KummerChart Γ] {O : Lift.KummerChart.Coeffs} (self : Lift.KummerChart.PairingSide O) (i : Lift.KummerChart.Letter) : 0 ∈ self.U i -- L8
+theorem Lift.zq {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : Lift.KummerChart.Coeffs} {S : Lift.KummerChart.PairingSide O} (n : Lift.FrobGroup Γ) (x : Lift.KummerChart.JumpLattice.Ambient) : S.wittFst (n • x) = n • S.wittFst x + (Lift.KummerChart.JumpLattice.wittMap S.kerLattice (LinearMap.fst O.O S.Carrier S.C.Carrier ∘ₗ (extensionRep S.α) (Lift.FrobGroup.snd n) ∘ₗ LinearMap.inr O.O S.Carrier S.trivLattice.Carrier)) (n • S.projTriv.wi... -- L22
+theorem Lift.Pairing.zr {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : Lift.KummerChart.Coeffs} {S S' : Lift.KummerChart.PairingSide O} (P : Lift.Pairing S.toGalLattice S'.toGalLattice) (n : Lift.FrobGroup Γ) (x : Lift.DiagTensor (Rep.of (overZp S.ρ))) (y : Lift.DiagTensor (Rep.of (overZp S'.ρ))) : n • (P.wittPairing x) y = (P.wittPairing (n • x)) (n • y) -- L23
+theorem Lift.Pairing.ScaledCupBounds.of_isSafe {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : Lift.KummerChart.Coeffs} {S S' : Lift.KummerChart.PairingSide O} {e : ℕ} (P : Lift.Pairing S.toGalLattice S'.toGalLattice) {e₁ e₂ e₃ : ℕ} {c : ↑(Rep.of (overZp S.trivLattice.ρ))} {c' : ↑(Rep.of (overZp S'.trivLattice.ρ))} (x w : Lift.KummerChart.JumpLattice.Ambient) (x' : Lift.KummerChart.JumpLattice.Ambient) (he : e₁ + e₂ + e₃ ≤ e) (hx : S.proj... -- L26
+-- ... (+32 additional declarations in src/New/Lift/CokernelKillers.lean)
 ```
 
 ### `New.Lift.ExponentLattices` (`src/New/Lift/ExponentLattices.lean`)
 - **Imports (1):** `Lib.PadicHodge.WachGamma.GaloisOnFrames`
-- **Declarations:** `27` theorems/lemmas, `4` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `27` theorems/lemmas, `4` definitions/inductives (`43` reachable kernel constants)
 ```lean
-def Lift.KummerChart.cost a n -- L7
-def withExponents:Submodule Ainf L.Ambient -- L39
-abbrev locLetterPart -- L40
-def coordRetract -- L90
-lemma Lift.KummerChart.exists_depth_step (hn:n≠0):∃ g:galMonoid,∃ ω : _ˣ,∃ υ X,g•(k.frobE a).1=↑ω * k.frobE a∧(∀ s:k.S,(k.frobE a).1∣g•s - s)∧(k.frobE a).1∣υ * X - p^cost a n∧zTau*X=(ω ^ n).1 - 1 -- L10
-lemma Lift.KummerChart.exists_depth_step_zero:∃ t:Fin (p^cost a 0)→ galMonoid,∀ (g:galMonoid) (s:k.S),(k.frobE a).1∣g•∑ l,t l•s.1 - ∑ l,t l•s.1 -- L29
-lemma valueAt_zero:L.valueAt 0 μ x = μ x -- L42
-lemma zs:(k.frobE a).1•x∈kisinLocAinf↔x∈kisinLocAinf -- L43
+def Lift.KummerChart.cost {p : ℕ} [P : ThePrime p] [Γ : GroupOverGp p] [k : Lift.KummerChart Γ] (a : ℕ) (n : ℤ) : ℕ -- L7
+def Lift.KummerChart.JumpLattice.withExponents {p : ℕ} [P : ThePrime p] [Γ : GroupOverGp p] [k : Lift.KummerChart Γ] {O : Lift.KummerChart.Coeffs} {L : Lift.KummerChart.JumpLattice O} (i : Lift.KummerChart.Letter) (c : ℕ → ℤ → ℤ) : Submodule Ainf Lift.KummerChart.JumpLattice.Ambient -- L39
+def Lift.KummerChart.JumpLattice.locLetterPart {p : ℕ} [P : ThePrime p] [Γ : GroupOverGp p] [k : Lift.KummerChart Γ] {O : Lift.KummerChart.Coeffs} {L : Lift.KummerChart.JumpLattice O} (l : ℕ) (i : Lift.KummerChart.Letter) : Submodule (↥k.S) Lift.KummerChart.JumpLattice.Ambient -- L40
+def Lift.KummerChart.JumpLattice.coordRetract {p : ℕ} [P : ThePrime p] [Γ : GroupOverGp p] [k : Lift.KummerChart Γ] {O : Lift.KummerChart.Coeffs} {L : Lift.KummerChart.JumpLattice O} : SubmoduleElem Lift.KummerChart.JumpLattice.kisinLocAinf →ₗ[↥k.S] SubmoduleElem Lift.KummerChart.JumpLattice.kisinLoc -- L90
+theorem Lift.KummerChart.exists_depth_step {p : ℕ} [P : ThePrime p] [Γ : GroupOverGp p] [k : Lift.KummerChart Γ] (a : ℕ) {n : ℤ} (hn : n ≠ 0) : ∃ g ω υ X, g • ↑(k.frobE a) = ↑ω * ↑(k.frobE a) ∧ (∀ (s : ↥k.S), ↑(k.frobE a) ∣ g • ↑s - ↑s) ∧ ↑(k.frobE a) ∣ υ * X - ↑p ^ Lift.KummerChart.cost a n ∧ Lift.KummerChart.zTau * X = ↑(ω ^ n) - 1 -- L10
+theorem Lift.KummerChart.exists_depth_step_zero {p : ℕ} [P : ThePrime p] [Γ : GroupOverGp p] [k : Lift.KummerChart Γ] (a : ℕ) : ∃ t, ∀ (g : ↥Lift.KummerChart.galMonoid) (s : ↥k.S), ↑(k.frobE a) ∣ g • ∑ l, t l • ↑s - ∑ l, t l • ↑s -- L29
+theorem Lift.KummerChart.JumpLattice.valueAt_zero {p : ℕ} [P : ThePrime p] [Γ : GroupOverGp p] [k : Lift.KummerChart Γ] {O : Lift.KummerChart.Coeffs} {L : Lift.KummerChart.JumpLattice O} {μ : Lift.KummerChart.JumpLattice.Functional} {x : Lift.KummerChart.JumpLattice.Ambient} : (Lift.KummerChart.JumpLattice.valueAt 0 μ) x = μ x -- L42
+theorem Lift.KummerChart.JumpLattice.zs {p : ℕ} [P : ThePrime p] [Γ : GroupOverGp p] [k : Lift.KummerChart Γ] {O : Lift.KummerChart.Coeffs} {L : Lift.KummerChart.JumpLattice O} {a : ℕ} {x : Lift.KummerChart.JumpLattice.Ambient} : ↑(k.frobE a) • x ∈ Lift.KummerChart.JumpLattice.kisinLocAinf ↔ x ∈ Lift.KummerChart.JumpLattice.kisinLocAinf -- L43
 -- ... (+23 additional declarations in src/New/Lift/ExponentLattices.lean)
 ```
 
 ### `New.Lift.ExponentTheorems` (`src/New/Lift/ExponentTheorems.lean`)
 - **Imports (2):** `Lib.PadicHodge.Crystalline.GoodCriterion`, `New.Lift.CokernelKillers`
-- **Declarations:** `37` theorems/lemmas, `17` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `45` theorems/lemmas, `21` definitions/inductives (`94` reachable kernel constants)
 ```lean
-noncomputable abbrev Lift.KummerChart.wK {p:ℕ} [ThePrime p] [Γ:GroupOverGp p] {k:KummerChart Γ} O:JumpLattice O -- L5
-abbrev kJ:S.Hom S.extLattice -- L10
-noncomputable abbrev wJ -- L11
-noncomputable def qZ o -- L12
-lemma kU (i:Letter):i.stepBack 0=i -- L9
-lemma wL:∀ y,wittFst _ (S.kJ.wittMap y)=y∧S.projTriv.wittMap (S.kJ.wittMap y)=0 -- L19
-lemma wX {u v:_→ _} (h:∀ i,u i∈S.extLattice.letterPart i∧v i∈S'.extLattice.letterPart i) (f:∀ i,P.IsSafe κ (u i) (v i)):P.IsSafe κ (∑ i,u i) (∑ i,v i) -- L20
-lemma kM (W:Submodule BdRPlus _) {μ} (h:μ∈S.forms) (m:∀ t,μ (.mk 1 t)∈W):∃ ν∈S.extLattice.forms,S.extLattice.ainfLattice≤ (W.restrictScalars _).comap ν∧ν∘ₗS.kJ.wittMap=μ -- L25
--- ... (+46 additional declarations in src/New/Lift/ExponentTheorems.lean)
+def Lift.KummerChart.wK {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} (O : Lift.KummerChart.Coeffs) : Lift.KummerChart.JumpLattice O -- L5
+def Lift.KummerChart.PairingSide.kJ {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : Lift.KummerChart.Coeffs} (S : Lift.KummerChart.PairingSide O) : Lift.KummerChart.JumpLattice.Hom S.extLattice -- L10
+def Lift.KummerChart.PairingSide.wJ {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : Lift.KummerChart.Coeffs} (S : Lift.KummerChart.PairingSide O) : ↥Lift.KummerChart.JumpLattice.kisinLoc →ₗ[ℤ_[p]] Lift.KummerChart.JumpLattice.Ambient -- L11
+def Lift.KummerChart.PairingSide.qZ {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : Lift.KummerChart.Coeffs} (S : Lift.KummerChart.PairingSide O) (i : Lift.KummerChart.Letter) (o : ℕ → ℤ → ℤ) : Submodule ℤ_[p] ↥Lift.KummerChart.JumpLattice.kisinLoc -- L12
+theorem Lift.KummerChart.PairingSide.kU {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} (i : Lift.KummerChart.Letter) : i.stepBack 0 = i -- L9
+theorem Lift.KummerChart.PairingSide.wL {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : Lift.KummerChart.Coeffs} {S : Lift.KummerChart.PairingSide O} (y : Lift.KummerChart.JumpLattice.Ambient) : S.wittFst (S.kJ.wittMap y) = y ∧ S.projTriv.wittMap (S.kJ.wittMap y) = 0 -- L19
+theorem Lift.KummerChart.PairingSide.wX {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : Lift.KummerChart.Coeffs} {S S' : Lift.KummerChart.PairingSide O} {κ : ℕ} {P : S.SidePairing S'} {u : Lift.KummerChart.Letter → Lift.KummerChart.JumpLattice.Ambient} {v : Lift.KummerChart.Letter → Lift.KummerChart.JumpLattice.Ambient} (h : ∀ (i : Lift.KummerChart.Letter), u i ∈ Lift.KummerChart.JumpLattice.letterPart i ∧ v i ∈ Lift.KummerChart.JumpLatti... -- L20
+theorem Lift.KummerChart.PairingSide.kM {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : Lift.KummerChart.Coeffs} {S : Lift.KummerChart.PairingSide O} (W : Submodule BdRPlus BdR) {μ : Lift.KummerChart.JumpLattice.Functional} (h : μ ∈ Lift.KummerChart.JumpLattice.forms) (m : ∀ (t : ↑(Rep.of (overZp S.ρ))), μ ((Lift.DiagTensor.mk 1) t) ∈ W) : ∃ ν ∈ Lift.KummerChart.JumpLattice.forms, Lift.KummerChart.JumpLattice.ainfLattice ≤ Submodule.comap... -- L25
+-- ... (+58 additional declarations in src/New/Lift/ExponentTheorems.lean)
 ```
 
 ### `New.Lift.HodgeExpansion` (`src/New/Lift/HodgeExpansion.lean`)
 - **Imports (1):** `New.Lift.ExponentLattices`
-- **Declarations:** `14` theorems/lemmas, `5` definitions/inductives (`0` reachable kernel constants)
+- **Declarations:** `14` theorems/lemmas, `5` definitions/inductives (`29` reachable kernel constants)
 ```lean
-abbrev s21_z0 -- L8
-def s21_q6 -- L9
-abbrev s21_v7 (lo hi:ℕ→ ℤ→ ℤ) a u -- L11
-abbrev wittPairing:A.Ambient→ₗ[WittCFlat] L.Ambient→ₗ[WittCFlat] C.Ambient -- L26
-lemma jF (hk:IsUnramified):(↑p∣n→ n=0)→ k.cost a n≤ 3*a -- L10
-lemma zU {lo hi} (hx:x∈withExponents i lo) (H:x∈s21_q6 (withExponents i hi)):x∈withExponents i (s21_v7 lo hi) -- L12
-lemma jY (c:localFieldOf k.Γ'):∀ g:k.galMonoid,g•(c:BdR)=c -- L13
-lemma kR a n:∃ m,∃ t:Fin m→ galMonoid,∃ υ:Ainf,∀ x∈kisinLoc,∀ μ∈L.forms,(∃ c:localFieldOf Γ',valueAt a μ x-c∈hodgeFil n)→ ∃ c:localFieldOf Γ',valueAt a μ (p^cost a n•x+∑ l,υ•zTauUnit⁻¹•(t l•x-x))-c∈hodgeFil (n+1) -- L14
+def Lift.KummerChart.JumpLattice.s21_z0 {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : Lift.KummerChart.Coeffs} {L : Lift.KummerChart.JumpLattice O} (Q : Submodule Ainf Lift.KummerChart.JumpLattice.Ambient) : Submodule ℤ_[p] ↥Lift.KummerChart.JumpLattice.kisinLoc -- L8
+def Lift.KummerChart.JumpLattice.s21_q6 {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : Lift.KummerChart.Coeffs} {L : Lift.KummerChart.JumpLattice O} (Q : Submodule Ainf Lift.KummerChart.JumpLattice.Ambient) : Submodule ℤ_[p] Lift.KummerChart.JumpLattice.Ambient -- L9
+def Lift.KummerChart.JumpLattice.s21_v7 (lo hi : ℕ → ℤ → ℤ) (a : ℕ) (u : ℤ) : ℤ -- L11
+def Lift.KummerChart.JumpLattice.wittPairing {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : Lift.KummerChart.Coeffs} {L A C : Lift.KummerChart.JumpLattice O} (b : A.Carrier →ₗ[O.O] L.Carrier →ₗ[O.O] C.Carrier) : Lift.KummerChart.JumpLattice.Ambient →ₗ[WittCFlat] Lift.KummerChart.JumpLattice.Ambient →ₗ[WittCFlat] Lift.KummerChart.JumpLattice.Ambient -- L26
+theorem Lift.KummerChart.JumpLattice.jF {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {a : ℕ} {n : ℤ} (hk : Lift.KummerChart.IsUnramified) : (↑p ∣ n → n = 0) → Lift.KummerChart.cost a n ≤ 3 * a -- L10
+theorem Lift.KummerChart.JumpLattice.zU {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : Lift.KummerChart.Coeffs} {L : Lift.KummerChart.JumpLattice O} {i : Lift.KummerChart.Letter} {x : Lift.KummerChart.JumpLattice.Ambient} {lo hi : ℕ → ℤ → ℤ} (hx : x ∈ Lift.KummerChart.JumpLattice.withExponents i lo) (H : x ∈ Lift.KummerChart.JumpLattice.s21_q6 (Lift.KummerChart.JumpLattice.withExponents i hi)) : x ∈ Lift.KummerChart.JumpLattice.withExpon... -- L12
+theorem Lift.KummerChart.JumpLattice.jY {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} (c : ↥(localFieldOf ↥Lift.KummerChart.Γ')) (g : ↥Lift.KummerChart.galMonoid) : g • ↑c = ↑c -- L13
+theorem Lift.KummerChart.JumpLattice.kR {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : Lift.KummerChart.Coeffs} {L : Lift.KummerChart.JumpLattice O} (a : ℕ) (n : ℤ) : ∃ m t υ, ∀ x ∈ Lift.KummerChart.JumpLattice.kisinLoc, ∀ μ ∈ Lift.KummerChart.JumpLattice.forms, (∃ c, (Lift.KummerChart.JumpLattice.valueAt a μ) x - ↑c ∈ hodgeFil n) → ∃ c, (Lift.KummerChart.JumpLattice.valueAt a μ) (p ^ Lift.KummerChart.cost a n • x + ∑ l, υ • Lift.KummerC... -- L14
 -- ... (+11 additional declarations in src/New/Lift/HodgeExpansion.lean)
 ```
 
@@ -4944,23 +5011,24 @@ theorem exists_data (P : Parameters) {ε : ℝ} (e0 : 0 < ε / 6) (e1 : ε < 1 /
 
 ### `New.Patching.OnePrimeTie` (`src/New/Patching/OnePrimeTie.lean`)
 - **Imports (3):** `Lib.GaloisRep.LocalGlobal.TypeFrobenius`, `Lib.LocalGL.TaylorWiles.AuxPlaceOperators`, `New.Selmer.RibetFirstOrder`
-- **Declarations:** `6` theorems/lemmas, `2` definitions/inductives (`17` reachable kernel constants)
+- **Declarations:** `7` theorems/lemmas, `2` definitions/inductives (`18` reachable kernel constants)
 ```lean
 def zO.{u_1, u_2} {Γ : Type u_1} {R : Type u_2} [Group Γ] [Fintype Γ] [Ring R] {m : ℕ} (ρ : Γ →* R) (c : Γ →* Multiplicative (ZMod m)) : (ZMod m → ℤ) →+ R -- L25
 def BaseLevel.jC {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E : Type} [Field E] [CMType E] [Algebra E Ω] {n : Type} [Fintype n] [Nonempty n] {V : Space E n 1} {κ : Weight E} {J : Type} [Fintype J] {c : ℕ} {D : BaseLevel V κ c} {N : Isotypic V κ → GalRep ℓ E n} {L : J → FinPlace E} [V.IsStd] [WeilData E] {a : Gal(Ω/E) →* EllAdicIntegers} (hN : ∀ (x : Isotypic V κ) (g : Gal(Ω/E)), ↑((N x) g) = (algebraMap EllAdicIntegers (PadicAlgCl ℓ)) (a g) • ↑(x.galRep g)) (P : Po... -- L64
 theorem kP.{u_1} {E : Type u_1} [Field E] [NumberField E] {w : FinPlace E} (N : ℕ) [NeZero N] {m : ℕ} (hm : m ∣ w.q - 1) {u : (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w)ˣ} {h : u ∈ (LocInt w).unitGroup} (hu : ∀ (z : (IsLocalRing.ResidueField ↥(LocInt w))ˣ), z ∈ Subgroup.zpowers ((LocInt w).unitGroupToResidueFieldUnits ⟨u, h⟩)) : ∃ H a lg d γ, (∀ (g : ↥(Kw (Fin N) w)), (reduceGL g ∈ H ↔ ↑g ∈ blockParahoric (min 1)) ∧ (∀ (h : reduceGL g ∈ H), a ⟨reduc... -- L6
 theorem vO.{u_1, u_2} {Γ : Type u_2} {R : Type u_1} [Group Γ] [Fintype Γ] [Ring R] {m : ℕ} (ρ : Γ →* R) (c : Γ →* Multiplicative (ZMod m)) (f : ZMod m → ℤ) (g : Γ) : ρ g * (zO ρ c) f = (zO ρ c) fun x ↦ f (x - Multiplicative.toAdd (c g)) -- L27
+theorem qK.{u_1, u_2, u_3} {R : Type u_2} [Ring R] {m : ℕ} {S : Type u_3} [Ring S] (σ : R →+* S) (hm : ↑m = 0) {ι : Type u_1} (B : (ι → ℤ) →+ R) (f g : ι → ℤ) (h : ∀ (x : ι), ↑(g x) = ↑(f x)) : σ (B f) = σ (B g) -- L30
 theorem BaseLevel.k4.{u_1} {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E : Type} [Field E] [CMType E] [Algebra E Ω] {n : Type} [Fintype n] {V : Space E n 1} {κ : Weight E} {J : Type} [Fintype J] {ν c : ℕ} {D : BaseLevel V κ c} (Q : TaylorWilesPlaces E J (ℓ ^ ν)) {j : J} {r s : ↥(BaseLevel.heckeAlgebra Q.w)} {Γ : Type u_1} [Group Γ] [Fintype Γ] {ρ : Γ →* ↥(BaseLevel.integralEnd Q.w)} {c✝ : Γ →* Multiplicative (ZMod (ℓ ^ ν))} {g : ZMod (ℓ ^ ν) → ℤ} {b : ↥(BaseLevel.integr... -- L55
 theorem BaseLevel.charpoly_mem_heckeAlgebra {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E : Type} [Field E] [CMType E] [Algebra E Ω] {n : Type} [Fintype n] [Nonempty n] {V : Space E n 1} {κ : Weight E} {J : Type} [Fintype J] {c : ℕ} {D : BaseLevel V κ c} {N : Isotypic V κ → GalRep ℓ E n} {L : J → FinPlace E} [V.IsStd] [WeilData E] {a : Gal(Ω/E) →* EllAdicIntegers} (hN : ∀ (x : Isotypic V κ) (g : Gal(Ω/E)), ↑((N x) g) = (algebraMap EllAdicIntegers (PadicAlgCl ℓ)) (a g) •... -- L61
 theorem BaseLevel.wY.{u_1} {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E : Type} [Field E] [CMType E] [Algebra E Ω] {n : Type} [Fintype n] [Nonempty n] {V : Space E n 1} {κ : Weight E} {J : Type} [Fintype J] {ν c : ℕ} {D : BaseLevel V κ c} (Q : TaylorWilesPlaces E J (ℓ ^ ν)) (hQ : ∀ (j : J), BaseLevel.IsOffLevel ![] (Q.w j)) {N : Isotypic V κ → GalRep ℓ E n} [V.IsStd] [WeilData E] {a : Gal(Ω/E) →* EllAdicIntegers} (hN : ∀ (x : Isotypic V κ) (g : Gal(Ω/E)), ↑((N x) g) = ... -- L68
-theorem BaseLevel.exists_diagOp_mem_ellIntegralForms {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E : Type} [Field E] [CMType E] [Algebra E Ω] {n : Type} [Fintype n] [Nonempty n] {V : Space E n 1} {κ : Weight E} {J : Type} [Fintype J] {ν c : ℕ} {D : BaseLevel V κ c} (Q : TaylorWilesPlaces E J (ℓ ^ ν)) (hQ : ∀ (j : J), BaseLevel.IsOffLevel ![] (Q.w j)) {N : Isotypic V κ → GalRep ℓ E n} [V.IsStd] [WeilData E] {a : Gal(Ω/E) →* EllAdicIntegers} (hN : ∀ (x : Isotypic V κ) (g ... -- L108
+-- ... (+1 additional declarations in src/New/Patching/OnePrimeTie.lean)
 ```
 
 ## New.RealPlace
 
 ### `New.RealPlace.BandLimits` (`src/New/RealPlace/BandLimits.lean`)
 - **Imports (4):** `Lib.DiscreteSeries.Bruhat.ComplexFloorMeasure`, `New.Filling.StableCells`, `New.RealPlace.BesselOrthonormal`, `New.RealPlace.LocalTheorem`
-- **Declarations:** `23` theorems/lemmas, `6` definitions/inductives (`43` reachable kernel constants)
+- **Declarations:** `26` theorems/lemmas, `6` definitions/inductives (`51` reachable kernel constants)
 ```lean
 inductive RealPlaceSizes (𝔰 : Shape) (ρ : ℝ) (s : ℕ) (b : ℝ) : Prop -- L7
 def RealPlaceSizes.complexLevel {𝔰 : Shape} {ρ : ℝ} {s : ℕ} {b : ℝ} (hF : RealPlaceSizes 𝔰 ρ s b) : _root_.Level { i // i ≠ 𝔰.k₀ } (𝔰.middleGram 1) 0 -- L16
@@ -4970,7 +5038,7 @@ theorem RealPlaceSizes.rho_eq {𝔰 : Shape} {ρ : ℝ} {s : ℕ} {b : ℝ} (sel
 theorem RealPlaceSizes.eight_mul_r_le_rho {𝔰 : Shape} {ρ : ℝ} {s : ℕ} {b : ℝ} (self : RealPlaceSizes 𝔰 ρ s b) : 8 * ↑𝔰.r ≤ ρ -- L9
 theorem RealPlaceSizes.k_eq {𝔰 : Shape} {ρ : ℝ} {s : ℕ} {b : ℝ} (self : RealPlaceSizes 𝔰 ρ s b) : 𝔰.k = s + 3 * 𝔰.n + 2 -- L10
 theorem RealPlaceSizes.mul_cube_lt_s {𝔰 : Shape} {ρ : ℝ} {s : ℕ} {b : ℝ} (self : RealPlaceSizes 𝔰 ρ s b) : 10 ^ 9 * 𝔰.n ^ 3 < s -- L11
--- ... (+21 additional declarations in src/New/RealPlace/BandLimits.lean)
+-- ... (+24 additional declarations in src/New/RealPlace/BandLimits.lean)
 ```
 
 ### `New.RealPlace.BesselCut` (`src/New/RealPlace/BesselCut.lean`)
@@ -4983,7 +5051,7 @@ theorem HasPeakAt.exists_cut_isCutPair {𝔰 : Shape} {I : Type} {ε : 𝔰.Bess
 
 ### `New.RealPlace.BesselOrthonormal` (`src/New/RealPlace/BesselOrthonormal.lean`)
 - **Imports (4):** `Lib.DiscreteSeries.Bessel.BesselNormInvariance`, `Lib.DiscreteSeries.Bessel.RealMeasures`, `Lib.General.Analysis.HolomorphicIntegral`, `New.RealPlace.FrameNorm`
-- **Declarations:** `23` theorems/lemmas, `11` definitions/inductives (`50` reachable kernel constants)
+- **Declarations:** `23` theorems/lemmas, `11` definitions/inductives (`51` reachable kernel constants)
 ```lean
 def jU {𝔰 : Shape} (Z : 𝔰.FrameMat) : ℂ -- L8
 def Shape.j1 {𝔰 : Shape} : Set 𝔰.FrameMat -- L9
@@ -4998,7 +5066,7 @@ theorem jO {𝔰 : Shape} : IsOpen Shape.j1 -- L24
 
 ### `New.RealPlace.FrameNorm` (`src/New/RealPlace/FrameNorm.lean`)
 - **Imports (1):** `New.Filling.BesselSystem`
-- **Declarations:** `17` theorems/lemmas, `0` definitions/inductives (`19` reachable kernel constants)
+- **Declarations:** `18` theorems/lemmas, `0` definitions/inductives (`20` reachable kernel constants)
 ```lean
 theorem wU {𝔰 : Shape} (a : Fin (𝔰.ϱ + 1)) : Continuous fun x ↦ frameVector x a -- L4
 theorem frameVector_mul {𝔰 : Shape} {y s : ↥𝔰.G₁} (hs : s ∈ besselU0 ⊔ besselH) : frameVector (s * y) = frameVector y -- L5
@@ -5006,7 +5074,7 @@ theorem frameVector_eq_sum {𝔰 : Shape} (a : Fin (𝔰.ϱ + 1)) {y s : ↥𝔰
 theorem norm_frameVector_le {𝔰 : Shape} (a : Fin (𝔰.ϱ + 1)) {y : ↥𝔰.G₁} : ‖frameVector y a‖ ≤ ‖↑↑y‖ -- L9
 theorem norm_sum_le_mul_norm_sum_frameVector.{u_1} {𝔰 : Shape} {y s : ↥𝔰.G₁} {ι : Type u_1} [Fintype ι] (e : ι → Fin (𝔰.ϱ + 1)) (c : ι → ℂ) (i : 𝔰.BesselIndex) : ‖∑ a, c a * ↑↑s i (𝔰.besselFrame (e a))‖ ≤ ‖↑↑(s * y)‖ * ‖∑ a, c a • frameVector y (e a)‖ -- L11
 theorem exists_norm_le_of_besselSize_le {𝔰 : Shape} {y : ↥𝔰.G₁} {T : ℝ} (h : besselSize y ≤ T) : ∃ u ∈ besselU, ‖↑↑(u * y)‖ ≤ T -- L14
--- ... (+11 additional declarations in src/New/RealPlace/FrameNorm.lean)
+-- ... (+12 additional declarations in src/New/RealPlace/FrameNorm.lean)
 ```
 
 ### `New.RealPlace.LocalTheorem` (`src/New/RealPlace/LocalTheorem.lean`)
@@ -5048,7 +5116,7 @@ theorem frameVolume_mul_left {𝔰 : Shape} (γ : ↥𝔰.G₁) (hu : γ ∈ bes
 
 ### `New.RealPlace.WeightPlancherel` (`src/New/RealPlace/WeightPlancherel.lean`)
 - **Imports (2):** `Lib.DiscreteSeries.Bruhat.BigCell`, `Lib.DiscreteSeries.CuspKernel.CircleMean`
-- **Declarations:** `109` theorems/lemmas, `40` definitions/inductives (`187` reachable kernel constants)
+- **Declarations:** `115` theorems/lemmas, `40` definitions/inductives (`197` reachable kernel constants)
 ```lean
 inductive Size {A : Type} [CommRing A] [StarRing A] {𝔰 : Shape} (T : 𝔰.Form A) : Type -- L6
 def Size.ofSize {A : Type} [CommRing A] [StarRing A] {𝔰 : Shape} {T : 𝔰.Form A} (self : Size T) : ℕ → Set A -- L7
@@ -5058,7 +5126,7 @@ theorem Level.weightedSquareSum.induct_unfolding {A : Type} [CommRing A] [StarRi
 theorem Level.floorMeasure.fun_cases_unfolding {A : Type} [CommRing A] [StarRing A] [TopologicalSpace A] [MeasureTheory.MeasureSpace A] [P : Place A] {ι : Type} [Fintype ι] {𝔰 : Shape} {T : 𝔰.Form A} {m : ℕ} [IsHermUnit T.splitGram] (F : _root_.Level ι T m) (l : ℕ) (motive : MeasureTheory.Measure ↥T.G → Prop) (case1 : l < 𝔰.ϱ → motive ((Place.weylLaw l).mconv (Place.heisenbergMeasure l))) (case2 : ¬l < 𝔰.ϱ → l = 𝔰.ϱ → motive F.θ) (case3 : ¬l < 𝔰.ϱ → ¬l = 𝔰.ϱ → ...
 theorem Size.mul_mem_ofSize {A : Type} [CommRing A] [StarRing A] {𝔰 : Shape} {T : 𝔰.Form A} (self : Size T) {i j : ℕ} {x y : A} : x ∈ self.ofSize i → y ∈ self.ofSize j → x * y ∈ self.ofSize (i + j) -- L8
 theorem Size.sum_mem_ofSize {A : Type} [CommRing A] [StarRing A] {𝔰 : Shape} {T : 𝔰.Form A} (self : Size T) {i : ℕ} {n : Type} [Fintype n] {f : n → A} : Fintype.card n ≤ 𝔰.r + 1 → (∀ (a : n), f a ∈ self.ofSize i) → ∑ a, f a ∈ self.ofSize (i + 1) -- L9
--- ... (+141 additional declarations in src/New/RealPlace/WeightPlancherel.lean)
+-- ... (+147 additional declarations in src/New/RealPlace/WeightPlancherel.lean)
 ```
 
 ## New.Rows
@@ -5095,7 +5163,7 @@ theorem comparisonForm_apply {P : Parameters} {D : Data P} (j : ↑D.LiftIndex) 
 
 ### `New.Rows.GluedFormTheta` (`src/New/Rows/GluedFormTheta.lean`)
 - **Imports (2):** `New.Columns.SizeEstimates`, `New.Rows.MemberKernels`
-- **Declarations:** `11` theorems/lemmas, `8` definitions/inductives (`30` reachable kernel constants)
+- **Declarations:** `13` theorems/lemmas, `8` definitions/inductives (`34` reachable kernel constants)
 ```lean
 inductive DividedLattice {E r n : Type} [Field E] [CMType E] [Fintype r] [Fintype n] (O : AuxPair E r n) : Type -- L73
 def DividedLattice.γ {E r n : Type} [Field E] [CMType E] [Fintype r] [Fintype n] {O : AuxPair E r n} (self : DividedLattice O) : Gf E n -- L74
@@ -5105,7 +5173,7 @@ theorem Data.depth_indicator_jet {P : Parameters} (D : Data P) (m : D.Φ → ℕ
 theorem DividedLattice.mem_supportedOn {E r n : Type} [Field E] [CMType E] [Fintype r] [Fintype n] {O : AuxPair E r n} (self : DividedLattice O) : self.γ ∈ Gf.supportedOn n (Set.range O.chosenPlace) -- L75
 theorem DividedLattice.integral {E r n : Type} [Field E] [CMType E] [Fintype r] [Fintype n] {O : AuxPair E r n} (self : DividedLattice O) (a b : n) : ↑O.genIdele * ↑↑self.γ⁻¹ a b ∈ Ô E -- L76
 theorem DividedLattice.reduceAt_conj_eq_one {E r n : Type} [Field E] [CMType E] [Fintype r] [Fintype n] {O : AuxPair E r n} (L : DividedLattice O) (j : ↥(Kf E n)) (t : O.chosenModulusSq.reductionK₀ j = 1) : ∃ (h : L.γ⁻¹ * ↑j * L.γ ∈ Kf E n), ∀ (i : O.ChosenIndex), (Kf.reduceAt (O.chosenPlace i)) ⟨L.γ⁻¹ * ↑j * L.γ, h⟩ = 1 -- L83
--- ... (+11 additional declarations in src/New/Rows/GluedFormTheta.lean)
+-- ... (+13 additional declarations in src/New/Rows/GluedFormTheta.lean)
 ```
 
 ### `New.Rows.LiftVolumeHeight` (`src/New/Rows/LiftVolumeHeight.lean`)
@@ -5125,7 +5193,7 @@ theorem Data.heightLe_inv_ratio {P : Parameters} {D : Data P} {θ : PrimePadicIs
 
 ### `New.Rows.LineCoordinates` (`src/New/Rows/LineCoordinates.lean`)
 - **Imports (4):** `Lib.Adelic.Hecke.ClassSumBounds`, `Lib.LocalGL.TraceFormula.TraceComparison`, `New.Rows.MemberKernels`, `New.Trace.GoodIdempotent`
-- **Declarations:** `5` theorems/lemmas, `30` definitions/inductives (`36` reachable kernel constants)
+- **Declarations:** `8` theorems/lemmas, `30` definitions/inductives (`42` reachable kernel constants)
 ```lean
 def Data.untwistedModulus {P : Parameters} (D : Data P) : ℕ → Modulus D.E -- L9
 def Data.CarrierIndex {P : Parameters} (D : Data P) : Type -- L13
@@ -5135,12 +5203,12 @@ theorem Data.ideal_untwistedModulus_eq_span {P : Parameters} (D : Data P) {c : �
 theorem Data.twistedChi_hasWeight {P : Parameters} {D : Data P} (ϑ : D.TameChar) (j : ↑D.LiftIndex) : (Data.twistedChi ϑ j).HasWeight 0 (D.liftTamePart ϑ ↑j) -- L24
 theorem Data.s22_p9 {P : Parameters} {D : Data P} (j : ↑D.LiftIndex) : (Data.g4 j).HasWeight (fun x ↦ ↑(D.m + Data.bigCharExp j) - ↑(D.w (↑j) x)) 1 -- L35
 theorem Data.card_detIndex_add_bigCharExp {P : Parameters} {D : Data P} (j : ↑D.LiftIndex) (τ : NumberField.InfinitePlace D.E) : Fintype.card (Data.DetIndex j τ) + Data.bigCharExp j = D.w (↑j) τ -- L40
--- ... (+27 additional declarations in src/New/Rows/LineCoordinates.lean)
+-- ... (+30 additional declarations in src/New/Rows/LineCoordinates.lean)
 ```
 
 ### `New.Rows.MemberKernels` (`src/New/Rows/MemberKernels.lean`)
 - **Imports (2):** `New.Columns.ColumnDefs`, `New.Forms.AuxiliaryPair`
-- **Declarations:** `20` theorems/lemmas, `18` definitions/inductives (`44` reachable kernel constants)
+- **Declarations:** `24` theorems/lemmas, `18` definitions/inductives (`50` reachable kernel constants)
 ```lean
 def Data.homX {P : Parameters} {D : Data P} (j : ℕ) : Space D.E (D.X (j + 1) × D.X j) (homSigns 1 1) -- L11
 def Data.liftKernel {P : Parameters} {D : Data P} (ϑ : D.TameChar) (j : ℕ) : Kernel (D.X j) (D.X (j + 1)) D.κ (D.lastEntry j) (D.lastEntry (j + 1)) (D.columnLevel j) (SubmoduleElem (Data.homX j).finitePart) -- L12
@@ -5150,7 +5218,7 @@ theorem Data.isLiftWeight_kappa {P : Parameters} {D : Data P} (j : ℕ) : IsLift
 theorem Data.liftKernel_ω {P : Parameters} {D : Data P} (ϑ : D.TameChar) (j : ℕ) : (Data.liftKernel ϑ j).ω = pairWeilFinite (stdSpace D.E (D.X j)) (stdSpace D.E (D.X (j + 1))) (rankTwist (D.chainChar ϑ (j + 1)) (D.X j)) (rankTwist (D.chainChar ϑ (j + 1)) (D.X (j + 1))) -- L12
 theorem span_piGBar {P : Parameters} (D : Data P) : Ideal.span {D.piGBar} = ∏ i, (D.chosen i).asIdeal -- L21
 theorem Data.IsMarked.star_notMem {P : Parameters} {D : Data P} {p : ℕ} [Fact (Nat.Prime p)] [PadicPlace p] {Λ : Finset (FinPlace D.E)} (self : Data.IsMarked Λ) (l : FinPlace D.E) : l ∈ Λ → star l ∉ Λ -- L25
--- ... (+30 additional declarations in src/New/Rows/MemberKernels.lean)
+-- ... (+34 additional declarations in src/New/Rows/MemberKernels.lean)
 ```
 
 ### `New.Rows.MemberOrthogonality` (`src/New/Rows/MemberOrthogonality.lean`)
@@ -5183,7 +5251,7 @@ theorem Data.range_goodLift_le {P : Parameters} (D : Data P) {ϑ : D.TameChar} {
 
 ### `New.Rows.Separation` (`src/New/Rows/Separation.lean`)
 - **Imports (6):** `Lib.DiscreteSeries.Holomorphic.NearMaximum`, `Lib.Weil.Fock.ReproducingFormula`, `New.Filling.DegreeBounds`, `New.Rows.Carrier`, `New.Rows.MemberOrthogonality`, `New.Selmer.HeckeStableSubspaces`
-- **Declarations:** `12` theorems/lemmas, `5` definitions/inductives (`27` reachable kernel constants)
+- **Declarations:** `14` theorems/lemmas, `5` definitions/inductives (`33` reachable kernel constants)
 ```lean
 def Data.eSign {P : Parameters} (D : Data P) (s : ℤˣ) : ℕ -- L246
 def Data.y8 {P : Parameters} (D : Data P) : ℕ -- L247
@@ -5191,31 +5259,31 @@ def Data.n9 {P : Parameters} {D : Data P} (j : ↑D.LiftIndex) : Option ℤˣ �
 def Data.heckeValueProd {P : Parameters} {D : Data P} (j : ↑D.LiftIndex) (ϑ : D.Twist) : ℂ -- L255
 theorem LValueData.map_trivialLift {P : Parameters} {s : ℕ} (n : Type) [Fintype n] (S : LevelPlaces (P.E s)) (hψ : IsEmpty S.TwistIndex) (σ : Gal(ℂ/↥P.K)) : ∃ t l u, ‖t‖ = (√(P.bigOmega s))⁻¹ ∧ l ≠ 0 ∧ ∀ {X : LValueData (P.E s) n} {e : Equiv.Perm (NumberField.InfinitePlace (P.E s))} {μ : AutChar (P.E s)} {ψ : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ} {m : ℕ} (is : μ.HasWeight (fun τ ↦ -↑(X.jetDeg ((Equiv.symm e) τ) + Fintype.card n / 2)) ψ) (unr : ∀ w ∉ ... -- L9
 theorem Data.Pair.log_norm_map_norm_sq_trivialLift {P : Parameters} (D : Data P) (n : Type) [Fintype n] (σ : Gal(ℂ/↥P.K)) : ∃ c, ∀ (p : D.Pair) (H : p.HasLiftRank n), ∃ r, -(4 * ↑D.f) ≤ r ∧ (p.IsFlat n → r ≤ 4 * ↑D.f) ∧ Real.log ‖σ (↑‖Data.Pair.trivialLift H Data.TameChar.one‖ ^ 2)‖ = c + r + ∑ τ, D.jetSize (p.c τ - p.z) -- L42
+theorem norm_realInner_realHeisOp_le {ι : Type} [Fintype ι] [Nonempty ι] {ε : ι → ℤˣ} {P : MvPolynomial ι ℂ} {v : fockSpace ε} {y : ι → ℂ} (σ : ↥(USign ε)) (hv : v = (polyVector ε) P) {d A n : ℕ} (hP : ∀ (c : ℝ) (x : ι → ℂ), (MvPolynomial.eval (c • x)) P = ↑c ^ d * (MvPolynomial.eval x) P) (hA : d + Fintype.card ι ≤ A) (h0 : A ≠ 0) (hy : 0 < ‖WithLp.toLp 2 y‖) : ‖(realInner v) ((realHeisOp y) ((realWeil σ) v))‖ ≤ ‖↑↑σ‖ ^ (Fintype.card ι + 2 * n) * ((realInner v... -- L68
 theorem o9 {E n : Type} [Field E] [NumberField E] [Fintype n] [Nonempty n] {s : n → ℤˣ} (h : GInf E s) : 1 ≤ maxOpNorm h -- L79
-theorem isolation {E n : Type} [Field E] [NumberField E] [Fintype n] [Nonempty n] {s : n → ℤˣ} {m : ℕ} {B : ℝ} (hn : numInfPlaces E * (2 * Fintype.card n ^ 3) ≤ m) (hm : ↑m ≤ B) (hB : 10 ^ 13 ≤ B) {o : n → ℤ} {k w : NumberField.InfinitePlace E → n → ℤ} (ho : IsPosFirstOrder s o) (hu : ∀ (τ : NumberField.InfinitePlace E), IsKDominant s o (w τ)) (hd : ∀ (τ : NumberField.InfinitePlace E), IsKDominant s o (k τ)) (hw : ∀ (τ : NumberField.InfinitePlace E), HasHolGap ... -- L101
--- ... (+9 additional declarations in src/New/Rows/Separation.lean)
+-- ... (+11 additional declarations in src/New/Rows/Separation.lean)
 ```
 
 ### `New.Rows.StackedDeterminants` (`src/New/Rows/StackedDeterminants.lean`)
 - **Imports (1):** `Lib.ClassField.HeckeCharacter.LevelModulus`
-- **Declarations:** `17` theorems/lemmas, `56` definitions/inductives (`81` reachable kernel constants)
+- **Declarations:** `20` theorems/lemmas, `57` definitions/inductives (`89` reachable kernel constants)
 ```lean
+def HasWeightNormLe {Φ n : Type} [Fintype Φ] [Fintype n] (p : Prop) (κ : Φ → ℕ → ℕ) (F : MatrixPoly ((_ : Φ) × n) ℂ) (b : ℝ) : Prop -- L4
 def FixesColsOff {R r N : Type} [CommRing R] [Fintype r] [Fintype N] (e : r ↪ N) (z : Matrix N N R) : Prop -- L15
 def rowStabilizer {R S r c N : Type} [CommRing R] [CommRing S] [Fintype r] [Fintype N] (φ : R →+* S) (w : Matrix c N S) (e : r ↪ N) : Subgroup (GL N R) -- L16
 def columnDatum {R S r c N : Type} [CommRing R] [CommRing S] [Fintype r] [Fintype N] (χ : MulChar R ℂ) (φ : R →+* S) (w : Matrix c N S) (e : r ↪ N) (σ : Matrix N r R) : ℂ -- L17
-def LevelPlaces.ChosenGL {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] (S : LevelPlaces E) (r : Type) [Fintype r] : Type -- L29
+theorem HasWeightNormLe.prod.{u_1} {Φ n : Type} [Fintype Φ] [Fintype n] {p : Prop} {ι : Type u_1} {s : Finset ι} {κ : ι → Φ → ℕ → ℕ} {F : ι → MatrixPoly ((_ : Φ) × n) ℂ} {b : ι → ℝ} : (∀ i ∈ s, HasWeightNormLe p (κ i) (F i) (b i)) → HasWeightNormLe p (s.sum κ) (s.prod F) (s.prod b) -- L5
 theorem columnDatum_mul_ite_eq {R S r a c N : Type} [CommRing R] [CommRing S] [Fintype r] [Fintype N] (χ : MulChar R ℂ) (φ : R →+* S) (w : Matrix c N S) (e : r ↪ N) {F : Matrix N a R → ℂ} (hF : ∀ A ∈ rowStabilizer φ w e, ∀ (y : Matrix N a R), F (↑A * y) = F y) (y : Matrix N a R) (z : Matrix N N R) : (columnDatum χ φ w e (z.submatrix id ⇑e) * if FixesColsOff e z then F y else 0) = if ∃ Z ∈ rowStabilizer φ w e, ↑Z = z then χ z.det * F (z⁻¹ * y) else 0 -- L18
 theorem AuxPair.hasWeight {E r n : Type} [Field E] [CMType E] [Fintype r] [Fintype n] (self : AuxPair E r n) : self.μ.HasWeight self.weight self.ψ -- L41
 theorem AuxPair.tame_eq_one {E r n : Type} [Field E] [CMType E] [Fintype r] [Fintype n] (self : AuxPair E r n) (w : FinPlace E) : w ∉ self.places → self.ψ w = 1 -- L42
-theorem AuxPair.rank_lt {E r n : Type} [Field E] [CMType E] [Fintype r] [Fintype n] (self : AuxPair E r n) : Fintype.card r < Fintype.card n -- L43
--- ... (+65 additional declarations in src/New/Rows/StackedDeterminants.lean)
+-- ... (+69 additional declarations in src/New/Rows/StackedDeterminants.lean)
 ```
 
 ## New.Seesaw
 
 ### `New.Seesaw.AdmissibleComb` (`src/New/Seesaw/AdmissibleComb.lean`)
 - **Imports (3):** `Lib.Adelic.CuspForms.ClassReps`, `Lib.ClassField.HeckeCharacter.SplittingCharOnU1`, `Lib.Weil.DualPair.TwoEdgesOnePair`
-- **Declarations:** `33` theorems/lemmas, `24` definitions/inductives (`66` reachable kernel constants)
+- **Declarations:** `35` theorems/lemmas, `24` definitions/inductives (`74` reachable kernel constants)
 ```lean
 def gradedLatticeBasis.{u_1, u_2, u_3} {R : Type u_1} {X' : Type u_2} {ι : Type u_3} {s : ℕ} [CommRing R] [StarRing R] (e : (X' ⊕ Unit) ⊕ Fin s ≃ ι) (a π : Rˣ) (u : ↥(unitary R)) : Matrix ι ι R -- L6
 def Grading.Q0.{u_1, u_2, u_3} {E : Type u_1} {X' : Type u_2} {ι : Type u_3} [Field E] [CMType E] [Fintype ι] {ε : ι → ℤˣ} {s : ℕ} {N : E} {V : Space E ι ε} (Y : Grading V N (X' ⊕ Unit) s) (a π : (𝔸f E)ˣ) (u : ↥(unitary (𝔸f E))) : Prop -- L8
@@ -5225,12 +5293,12 @@ theorem IsAdmissibleCoeffs.support_subset.{u_4} {X : Type u_4} {A : Set X} {n d 
 theorem IsAdmissibleCoeffs.integral.{u_4} {X : Type u_4} {A : Set X} {n d : ℕ} {p : Prop} {B : ℝ} {r : X →₀ ℂ} (self : IsAdmissibleCoeffs A n d p B r) (x : X) : ↑d * r x ∈ integralAway n -- L12
 theorem IsAdmissibleCoeffs.size_le.{u_4} {X : Type u_4} {A : Set X} {n d : ℕ} {p : Prop} {B : ℝ} {r : X →₀ ℂ} (self : IsAdmissibleCoeffs A n d p B r) : p → ∀ (σ : ℂ ≃+* ℂ), (r.sum fun x x_1 ↦ ‖σ x_1‖) ≤ B -- L13
 theorem div_mem_integralAway {q c d k : ℕ} (h : c ∣ d * q ^ k) : ↑d / ↑c ∈ integralAway q -- L24
--- ... (+49 additional declarations in src/New/Seesaw/AdmissibleComb.lean)
+-- ... (+51 additional declarations in src/New/Seesaw/AdmissibleComb.lean)
 ```
 
 ### `New.Seesaw.BesselGeneric` (`src/New/Seesaw/BesselGeneric.lean`)
 - **Imports (5):** `New.Exchange.SteepParameters`, `New.Filling.PoincareSeries`, `New.RealPlace.BandLimits`, `New.RealPlace.BesselCut`, `New.Seesaw.PairTensorData`
-- **Declarations:** `15` theorems/lemmas, `8` definitions/inductives (`29` reachable kernel constants)
+- **Declarations:** `17` theorems/lemmas, `8` definitions/inductives (`37` reachable kernel constants)
 ```lean
 def Filling.Fits.weylBesselEquiv {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : Filling E 𝔰} {ε : 𝔰.BesselIndex → ℤˣ} {l : NumberField.InfinitePlace E → HCParam ε} {kw : NumberField.InfinitePlace E → ℕ → ℕ} {V : Space E 𝔰.BesselIndex ε} {Y : Grading V (↑S.N) 𝔰.κ (2 * 𝔰.ϱ + 1)} {η : Gf E 𝔰.κ} [Frame 𝔰 ε] (h : S.Fits V l kw Y η) : { A // ∀ (g : NumberField.InfinitePlace E → ↥(U 1)) (y : NumberField.InfinitePlace E → ↥𝔰.G₁) (v : WeylIndexFam (fun x ↦ 𝔰.κ) kw... -- L22
 def Filling.Fits.columnCoords {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : Filling E 𝔰} {ε : 𝔰.BesselIndex → ℤˣ} {l : NumberField.InfinitePlace E → HCParam ε} {kw : NumberField.InfinitePlace E → ℕ → ℕ} {V : Space E 𝔰.BesselIndex ε} {Y : Grading V (↑S.N) 𝔰.κ (2 * 𝔰.ϱ + 1)} {η : Gf E 𝔰.κ} [Frame 𝔰 ε] (h : S.Fits V l kw Y η) : SubmoduleElem (levelSpace (algFormRep kw 0) S.columnLevel) ≃ₗ[ℂ] EuclideanSpace ℂ (S.Classes × S.BesselCoord) -- L28
@@ -5240,12 +5308,12 @@ theorem Filling.Fits.mem_unipotent_iff {E : Type} {𝔰 : Shape} [Field E] [CMTy
 theorem Filling.Fits.adelicToFin_adelicEquiv_inclX {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : Filling E 𝔰} {ε : 𝔰.BesselIndex → ℤˣ} {l : NumberField.InfinitePlace E → HCParam ε} {kw : NumberField.InfinitePlace E → ℕ → ℕ} {V : Space E 𝔰.BesselIndex ε} {Y : Grading V (↑S.N) 𝔰.κ (2 * 𝔰.ϱ + 1)} {η : Gf E 𝔰.κ} [Frame 𝔰 ε] (h : S.Fits V l kw Y η) (a : G E 1) : S.adelicToFin (h.adelicEquiv (Y.inclX a)) = S.inclHFin a.2 -- L14
 theorem Filling.Fits.finiteEquiv_inclX {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : Filling E 𝔰} {ε : 𝔰.BesselIndex → ℤˣ} {l : NumberField.InfinitePlace E → HCParam ε} {kw : NumberField.InfinitePlace E → ℕ → ℕ} {V : Space E 𝔰.BesselIndex ε} {Y : Grading V (↑S.N) 𝔰.κ (2 * 𝔰.ϱ + 1)} {η : Gf E 𝔰.κ} [Frame 𝔰 ε] (h : S.Fits V l kw Y η) (a : G E 1) : h.finiteEquiv (Y.inclX a).2 = S.inclHFin a.2 -- L16
 theorem Filling.Fits.adelicToInf_inclX {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : Filling E 𝔰} {ε : 𝔰.BesselIndex → ℤˣ} {l : NumberField.InfinitePlace E → HCParam ε} {kw : NumberField.InfinitePlace E → ℕ → ℕ} {V : Space E 𝔰.BesselIndex ε} {Y : Grading V (↑S.N) 𝔰.κ (2 * 𝔰.ϱ + 1)} {η : Gf E 𝔰.κ} [Frame 𝔰 ε] (h : S.Fits V l kw Y η) (a : G E 1) : S.adelicToInf (h.adelicEquiv (Y.inclX a)) = fun x ↦ (toBesselH 𝔰 1) ⟨↑(a.1 x), ⋯⟩ -- L18
--- ... (+15 additional declarations in src/New/Seesaw/BesselGeneric.lean)
+-- ... (+17 additional declarations in src/New/Seesaw/BesselGeneric.lean)
 ```
 
 ### `New.Seesaw.GradingsOfY` (`src/New/Seesaw/GradingsOfY.lean`)
 - **Imports (3):** `Lib.SiegelWeil.RallisInner.SharpData`, `Lib.Weil.Periods.UnfoldingStep`, `New.Exchange.AlgebraicPartDefs`
-- **Declarations:** `16` theorems/lemmas, `22` definitions/inductives (`55` reachable kernel constants)
+- **Declarations:** `16` theorems/lemmas, `22` definitions/inductives (`57` reachable kernel constants)
 ```lean
 def q3.{u_1} {H : Type u_1} [Group H] (S A : Subgroup H) {J : Subgroup H} (T : Finset (H ⧸ J)) (t : H ⧸ J) : ℕ -- L8
 def Data.inclY {P : Parameters} {D : Data P} (j : ℕ) : D.Y j ↪ D.Y (j + 1) -- L117
@@ -5260,7 +5328,7 @@ theorem h6.{u_1} {E X X' X₀ : Type} [Field E] [CMType E] [WeilData E] [Fintype
 
 ### `New.Seesaw.IndexTypes` (`src/New/Seesaw/IndexTypes.lean`)
 - **Imports (2):** `Lib.General.Groups.CentralConvolution`, `New.Data.Weights`
-- **Declarations:** `38` theorems/lemmas, `46` definitions/inductives (`115` reachable kernel constants)
+- **Declarations:** `42` theorems/lemmas, `46` definitions/inductives (`130` reachable kernel constants)
 ```lean
 def IsPrimitiveLabel.{u_1} {k : Type u_1} [Field k] (r : ℕ) (c : Polynomial k) : Prop -- L6
 def goodTuples.{u_1, u_2} {ι : Type u_1} [Fintype ι] {k : ι → Type u_2} [(w : ι) → Field (k w)] [∀ (w : ι), Finite (k w)] (M r : ℕ) : Finset ((a : ι) → Polynomial (k a)) -- L11
@@ -5270,12 +5338,12 @@ theorem IsPrimitiveLabel.scaleRoots.{u_1} {k : Type u_1} [Field k] [Finite k] {c
 theorem IsPrimitiveLabel.isPrimitiveRoot_prod_roots.{u_1} {k : Type u_1} [Field k] [Finite k] {c : Polynomial k} {r : ℕ} (hc : IsPrimitiveLabel r c) : IsPrimitiveRoot (c.aroots (AlgebraicClosure k)).prod (Nat.card k - 1) ∧ ∃ e, ∀ ξ ∈ c.aroots (AlgebraicClosure k), ξ ^ e = (c.aroots (AlgebraicClosure k)).prod -- L8
 theorem s23_p8.{u_1, u_2} {k : Type u_1} {n : Type u_2} {a : ℕ} [Field k] [Finite k] [Fintype n] (hr : Fintype.card n = 3 ^ (a + 1)) (hq : 9 ∣ Nat.card k - 1) (c : Polynomial k) {S T : Set (Polynomial k)} (hS : S.Subsingleton) (hT : T.Subsingleton) : ∃ P, (IsPrimitiveLabel (Fintype.card n) c → IsPrimitiveLabel (Fintype.card n) P ∧ P ∉ S ∪ T) ∧ ∀ (g : GL n k), ¬Irreducible (↑g).charpoly → (labelIdem n c).coeff g = (labelIdem n P).coeff g -- L12
 theorem bad_share_le.{u_1, u_2, u_3} {n : Type u_1} {ι : Type u_2} [Fintype n] [Fintype ι] {k : ι → Type u_3} [(w : ι) → Field (k w)] [∀ (w : ι), Finite (k w)] {q M r f : ℕ} [NeZero M] (ε L : ℝ) (hq : ∀ (w : ι), Nat.card (k w) = q) (hr : Fintype.card n = r) (hf : Fintype.card ι = f) (hn : 1 < r) (h2 : r < q) (hε : ε ≤ 1) (hs : (1 + ↑M + 2 * ↑r) / ↑q ≤ ε) (hL : 2 * ↑r * (2 * (↑r * Real.log ↑q) + 1) * L ≤ ↑f) : ((1 - ∑ c ∈ goodTuples M r, tupleIdem n c).coeff 1).... -- L21
--- ... (+76 additional declarations in src/New/Seesaw/IndexTypes.lean)
+-- ... (+80 additional declarations in src/New/Seesaw/IndexTypes.lean)
 ```
 
 ### `New.Seesaw.LiftCharacters` (`src/New/Seesaw/LiftCharacters.lean`)
 - **Imports (1):** `New.Columns.ChainValuation`
-- **Declarations:** `12` theorems/lemmas, `4` definitions/inductives (`20` reachable kernel constants)
+- **Declarations:** `12` theorems/lemmas, `4` definitions/inductives (`22` reachable kernel constants)
 ```lean
 def Data.nonInducedPlaces {P : Parameters} (D : Data P) {p : ℕ} [Fact (Nat.Prime p)] [PadicPlace p] : Finset (FinPlace D.E) -- L24
 def Data.diagPointN {P : Parameters} (D : Data P) [PadicPlace D.N] [l : IsSplitLevel D.nonInducedPlaces D.N] (j : ℕ) : Gf D.E (D.InitIndex j ⊕ Unit) -- L29
@@ -5290,7 +5358,7 @@ theorem Data.isSplitLevel_nonInducedPlaces {P : Parameters} (D : Data P) [PadicP
 
 ### `New.Seesaw.NamesAtSplitLevel` (`src/New/Seesaw/NamesAtSplitLevel.lean`)
 - **Imports (1):** `Lib.Weil.Lift.Staircase`
-- **Declarations:** `39` theorems/lemmas, `28` definitions/inductives (`80` reachable kernel constants)
+- **Declarations:** `40` theorems/lemmas, `28` definitions/inductives (`82` reachable kernel constants)
 ```lean
 inductive IsSplitLevel {E : Type} [Field E] [CMType E] (P : Finset (FinPlace E)) (N : outParam ℕ) : Prop -- L7
 def s22_q2 {E : Type} [Field E] [NumberField E] {P : Finset (FinPlace E)} {N : ℕ} (y : ↥P → ZMod N) : 𝔸f E -- L12
@@ -5300,12 +5368,12 @@ theorem IsSplitLevel.star_notMem {E : Type} {inst✝ : Field E} {inst✝¹ : CMT
 theorem IsSplitLevel.q_eq {E : Type} {inst✝ : Field E} {inst✝¹ : CMType E} {P : Finset (FinPlace E)} {N : outParam ℕ} [self : IsSplitLevel P N] (w : FinPlace E) : w ∈ P → w.q = N -- L9
 theorem IsSplitLevel.v_natCast {E : Type} {inst✝ : Field E} {inst✝¹ : CMType E} {P : Finset (FinPlace E)} {N : outParam ℕ} [self : IsSplitLevel P N] (w : FinPlace E) : w ∈ P → Valued.v ↑N = WithZero.exp (-1) -- L10
 theorem IsSplitLevel.natCast_mem_iff {E : Type} {inst✝ : Field E} {inst✝¹ : CMType E} {P : Finset (FinPlace E)} {N : outParam ℕ} [self : IsSplitLevel P N] (w : FinPlace E) : ↑N ∈ w.asIdeal ↔ w ∈ P ∨ star w ∈ P -- L11
--- ... (+59 additional declarations in src/New/Seesaw/NamesAtSplitLevel.lean)
+-- ... (+60 additional declarations in src/New/Seesaw/NamesAtSplitLevel.lean)
 ```
 
 ### `New.Seesaw.PairTensorData` (`src/New/Seesaw/PairTensorData.lean`)
 - **Imports (6):** `Lib.GLn.Dual.DualWeights`, `New.Columns.ChainValuation`, `New.Exchange.SquareLawFourier`, `New.Rows.LineCoordinates`, `New.Seesaw.GradingsOfY`, `New.Selmer.FitTwists`
-- **Declarations:** `26` theorems/lemmas, `24` definitions/inductives (`58` reachable kernel constants)
+- **Declarations:** `27` theorems/lemmas, `24` definitions/inductives (`64` reachable kernel constants)
 ```lean
 def Data.nStar {P : Parameters} (D : Data P) : ℕ -- L15
 def Data.orderW {P : Parameters} {D : Data P} (j : ↑D.LiftIndex) (c : D.RowIndex) : ℤ -- L18
@@ -5315,7 +5383,7 @@ theorem LValueData.fitsParams_auxPair {E n : Type} [Field E] [CMType E] [Fintype
 theorem AuxPair.heckePolyOnForms_testValue_eq_zero {E r n : Type} [Field E] [CMType E] [Fintype r] [Fintype n] {O : AuxPair E r n} {w : FinPlace E} (hw : star w ≠ w) (hS : w ∉ O.places.conjClosure) [WeilData E] {y : O.FormV} {z : FinPlace E → ℕ → ℂ} (h : O.Lifts y z) : (O.heckePolyOnForms hw hS (O.testValue w)) y = 0 -- L11
 theorem Data.nStar_bounds {P : Parameters} (D : Data P) : 2 * ↑D.r ≤ D.b ∧ 300 * D.nStar + D.t ≤ D.h₂ ∧ 0 < D.nStar -- L16
 theorem Data.rank_bounds_card_bigIndex {P : Parameters} {D : Data P} (j : ↑D.LiftIndex) : 6 * D.r ≤ D.n D.m ∧ 100 * D.m + 9 < D.k ∧ D.r + 1 = D.k + D.m ∧ D.t = 5 * D.r ∧ Fintype.card D.RowIndex = D.r ∧ Fintype.card (Data.BigIndex j) = D.r + 9 * D.m + 1 -- L23
--- ... (+42 additional declarations in src/New/Seesaw/PairTensorData.lean)
+-- ... (+43 additional declarations in src/New/Seesaw/PairTensorData.lean)
 ```
 
 ### `New.Seesaw.SeesawTheorem` (`src/New/Seesaw/SeesawTheorem.lean`)
@@ -5329,7 +5397,7 @@ theorem Data.seesaw {P : Parameters} (D : Data P) : ∃ c, ∀ (ϑ : D.Twist), �
 
 ### `New.Seesaw.UnfoldingStages` (`src/New/Seesaw/UnfoldingStages.lean`)
 - **Imports (3):** `New.Columns.TwistedHeckeType`, `New.Filling.FillingAdmissible`, `New.Trace.LabelRigidity`
-- **Declarations:** `18` theorems/lemmas, `4` definitions/inductives (`30` reachable kernel constants)
+- **Declarations:** `18` theorems/lemmas, `4` definitions/inductives (`35` reachable kernel constants)
 ```lean
 inductive Grading.IsAdaptedBasis {E X ι : Type} [Field E] [CMType E] [Fintype ι] {ε : ι → ℤˣ} {s : ℕ} {N : E} {V : Space E ι ε} (Y : Grading V N X s) (x b : GL ι (𝔸f E)) (β : Fin s → (𝔸f E)ˣ) : Prop -- L11
 def Grading.IsAdaptedAt {E X ι : Type} [Field E] [CMType E] [Fintype ι] {ε : ι → ℤˣ} {s : ℕ} {N : E} {V : Space E ι ε} (Y : Grading V N X s) (y : Gf E ι) (b : GL ι (𝔸f E)) (β : Fin s → (𝔸f E)ˣ) : Prop -- L15
@@ -5363,7 +5431,7 @@ theorem obeyingCocycles.exists_graph_subrepresentation.{u_1, u_2, u_3, u_4, u_5}
 
 ### `New.Selmer.FitTwists` (`src/New/Selmer/FitTwists.lean`)
 - **Imports (2):** `Lib.LocalGL.TraceFormula.ChangingSigns`, `New.Exchange.AlgebraicPartDefs`
-- **Declarations:** `25` theorems/lemmas, `19` definitions/inductives (`52` reachable kernel constants)
+- **Declarations:** `25` theorems/lemmas, `19` definitions/inductives (`55` reachable kernel constants)
 ```lean
 def PrimePadicIso : Type -- L5
 def HeightLe (c : ℝ) (y : PrimePadicIso → ℂ) : Prop -- L6
@@ -5378,22 +5446,22 @@ theorem HeightLe.prod.{u_1} {ι : Type u_1} {s : Finset ι} {c : ι → ℝ} {y 
 
 ### `New.Selmer.FitTwistsExist` (`src/New/Selmer/FitTwistsExist.lean`)
 - **Imports (7):** `Lib.ClassField.LocalDuality.CrystallineDuality`, `Lib.Cyclotomic.OddSha.OddShaBound`, `New.Filling.RowDimension`, `New.Lift.ExponentTheorems`, `New.Patching.OnePrimeTie`, `New.Rows.RowVolume`, `New.Selmer.BaseLevelOfLabel`
-- **Declarations:** `18` theorems/lemmas, `2` definitions/inductives (`68` reachable kernel constants)
+- **Declarations:** `27` theorems/lemmas, `4` definitions/inductives (`107` reachable kernel constants)
 ```lean
 def s23_d1 {ℓ : ℕ} [ThePrime ℓ] {Γ n : Type} [Group Γ] [Fintype n] {R : Type} [CommRing R] [Algebra ℤ_[ℓ] R] (ρ : Γ →* Matrix n n R) : Lift.GalLattice R Γ -- L41
 def t2 {P : Parameters} (D : Data P) (ℓ : ℕ) : NNReal -- L400
+def s23_n0 {ℓ : ℕ} [ThePrime ℓ] {E : Type} [Field E] [UnramCMField E] (r : ℕ) (x : FrobeniusDatum E) : Prop -- L450
+inductive IsLaw {ℓ : ℕ} [ThePrime ℓ] {E : Type} [Field E] [UnramCMField E] (r e : ℕ) (Φ : Set Gal(Ω/E)) (T : Finset (FinPlace ↥(NumberField.maximalRealSubfield E))) (z : Gal(Ω/E) → ZMod (ℓ ^ r)) : Prop -- L452
+theorem s23_n6 {P : Parameters} {D : Data P} (σ : D.E →+* ℂ) : σ ↑(P.sqrtNegDInE D.s) = ↑↑(cmSign σ) * ↑(QuadField.sqrtNegD P.d) ∧ (Φ (NumberField.InfinitePlace.mk σ)) (P.ζ D.s) = σ (P.ζ D.s) ^ ↑(cmSign σ) -- L13
+theorem s23_j7 {P : Parameters} {D : Data P} {ℓ : ℕ} [hp : Fact (Nat.Prime ℓ)] {e : D.E →+* PadicAlgCl ℓ} {g g' g₁ : Gp ℓ} [PadicIso ℓ] {a i n : ℕ} (t : NumberField.InfinitePlace.mk (s23_z1 e g) ∈ D.thick) (t' : NumberField.InfinitePlace.mk (s23_z1 e g') ∈ D.thick) (h : (g' * g⁻¹) (e (P.ζ D.s) ^ ℓ ^ a) = (e (P.ζ D.s) ^ ℓ ^ a) ^ ℓ ^ n) (h₁ : (g' * g₁⁻¹) (e (P.ζ D.s) ^ ℓ ^ a) = (e (P.ζ D.s) ^ ℓ ^ a) ^ ℓ ^ i) (hk : ℓ ≤ D.k * D.t) (hi : 0 < i) (hn : i < n) (hL : n ... -- L25
 theorem f2.{u_1, u_2, u_3, u_4} {O : Type u_1} {G : Type u_2} {n : Type u_3} [CommRing O] [Group G] [Fintype n] {I : Ideal O} [Finite (O ⧸ I)] {ρ : G →* Matrix n n O} (hρ : Submodule.span O (Set.range ⇑ρ) = ⊤) (χ : G →* O) {c : G →* G} (H U : Subgroup G) [hN : H.Normal] (γ : G) {g₀ z : G} {s : O} {y : G → n → O ⧸ I} {W : Type u_4} (x : W → G → (n → O ⧸ I) →+ QZ) (hi : ∀ (w v : W), (∀ g ∈ U, x w g = x v g) → w = v) (hU : ∀ g ∈ U, ∀ (m : n → O ⧸ I), ρ g • m = m) ... -- L112
 theorem IsPencil.r2 {ℓ : ℕ} {E ι O : Type} [Field E] [UnramCMField E] [CommRing O] {V : ι → Gal(Ω/E) → Prop} {W : Set Gal(Ω/E)} {S₀ : Finset (FinPlace E)} {N : ℕ} {P₀ : FinPlace E} {J : Finset (FinPlace E)} {x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)} (hp : IsPencil ℓ S₀ V W N P₀ J x) {v : FinPlace E} (hv : v ∈ J) (w : FinPlace E) (hw : w ∈ J) : (x w).1.h (x v).1.γ = if w = v then Multiplicative.ofAdd 1 else 1 -- L147
-theorem IsPencil.v8 {ℓ : ℕ} {E ι O : Type} [ThePrime ℓ] [Field E] [UnramCMField E] [CommRing O] {V : ι → Gal(Ω/E) → Prop} {W : Set Gal(Ω/E)} {S₀ : Finset (FinPlace E)} {N : ℕ} {P₀ : FinPlace E} {J : Finset (FinPlace E)} {x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)} (hp : IsPencil ℓ S₀ V W N P₀ J x) {R : Type} [CommRing R] {y : ↥J → R} (hy : ∀ (j : ↥J), y j ^ ℓ ^ N = 1) (v : ↥J) (b : Bool) : have χ := pointChar (fun x_1 ↦ (x ↑x_1).1.h) y hy; χ (idOrConjInv... -- L148
-theorem IsPencil.j8 {ℓ : ℕ} {E ι O : Type} [ThePrime ℓ] [Field E] [UnramCMField E] [CommRing O] {V : ι → Gal(Ω/E) → Prop} {W : Set Gal(Ω/E)} {S₀ : Finset (FinPlace E)} {M N : ℕ} {P₀ : FinPlace E} {J : Finset (FinPlace E)} {x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)} (hp : IsPencil ℓ S₀ V W N P₀ J x) {n : Type} [Fintype n] {ρ : Gal(Ω/E) →* Matrix n n O} (i : ι) (hu : ∀ g ∈ inertiaAbove (↑S₀)ᶜ, (s23_z5 ℓ M ρ) g = 1) (k : ℕ) (hk : k + M + M ≤ N) (hU : ∀ (g ... -- L152
-theorem IsPencil.g8 {ℓ : ℕ} {E ι O : Type} [ThePrime ℓ] [Field E] [UnramCMField E] [CommRing O] {V : ι → Gal(Ω/E) → Prop} {W : Set Gal(Ω/E)} {S₀ : Finset (FinPlace E)} {M N : ℕ} {P₀ : FinPlace E} {J : Finset (FinPlace E)} {x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)} (hp : IsPencil ℓ S₀ V W N P₀ J x) {n : Type} [Fintype n] {ρ : Gal(Ω/E) →* Matrix n n O} [PadicIntegerRing O ℓ] {i : ι} {S : Finset (FinPlace E)} {L : Set (Gal(Ω/E) →₀ Matrix n n O)} {γ : Gal(... -- L175
-theorem s1 {ℓ : ℕ} [ThePrime ℓ] {E ι : Type} [Field E] [UnramCMField E] [Finite ι] {n : ι → Type} [(i : ι) → Fintype (n i)] {S₀ S : Finset (FinPlace E)} {z : Gal(Ω/E)} {M : ℕ} {γ : ι → Gal(Ω/E)} {β : ι → ℕ∞} (hS : S ⊆ S₀) (hz : z ∈ inertiaAbove (↑S₀ \ placesDividing E ℓ)) {O : Type} {W : Set Gal(Ω/E)} [CommRing O] [PadicIntegerRing O ℓ] {ρ : (i : ι) → Gal(Ω/E) →* Matrix (n i) (n i) O} {L : (x : ι) → Set (Gal(Ω/E) →₀ Matrix (n x) (n x) O)} (h : ∀ (i : ι), IsBala... -- L246
--- ... (+12 additional declarations in src/New/Selmer/FitTwistsExist.lean)
+-- ... (+23 additional declarations in src/New/Selmer/FitTwistsExist.lean)
 ```
 
 ### `New.Selmer.HeckeStableSubspaces` (`src/New/Selmer/HeckeStableSubspaces.lean`)
 - **Imports (3):** `Lib.Adelic.CuspForms.BaseLevel`, `New.Selmer.BlocksAndCocycles`, `New.Selmer.LevelPlacesChosen`
-- **Declarations:** `45` theorems/lemmas, `22` definitions/inductives (`81` reachable kernel constants)
+- **Declarations:** `50` theorems/lemmas, `22` definitions/inductives (`88` reachable kernel constants)
 ```lean
 def localChart (ℓ : ℕ) [ThePrime ℓ] (E : Type) [Field E] [UnramCMField E] (v : ↑(placesDividing E ℓ)) : PadicPlaceEmbedding E (placeOver ↑v) ℓ -- L8
 def t0 {ℓ : ℕ} [ThePrime ℓ] (O' : CoeffRing ℓ) (g : Gp ℓ) : ↥↑O' →ₐ[ℤ_[ℓ]] ℂ_[ℓ] -- L11
@@ -5402,13 +5470,13 @@ def crysRels.{u_1} {ℓ : ℕ} [ThePrime ℓ] {n : Type u_1} [Fintype n] {E : Ty
 theorem s23_c6.{u_1} {ℓ : ℕ} [ThePrime ℓ] {n : Type u_1} [Fintype n] {E : Type} [Field E] [UnramCMField E] {O : CoeffRing ℓ} (u : Gal(Ω/E) →* Matrix n n ↥↑O) {a : ↥↑O} : obeying (crysRels u) (QuotSpan a) = ⨅ v, Submodule.comap (LinearMap.funLeft (↥↑O) (n → QuotSpan a) Subtype.val) (obeying (relationsOn (ZfAt v u)) (QuotSpan a)) -- L15
 theorem IsRowType.rank_mem {P : Parameters} {D : Data P} {r t : ℕ} {J : (D.E →+* ℂ) → Multiset ℤ} (self : IsRowType D r t J) : r ∈ Set.Icc 1 D.r -- L19
 theorem IsRowType.t_le {P : Parameters} {D : Data P} {r t : ℕ} {J : (D.E →+* ℂ) → Multiset ℤ} (self : IsRowType D r t J) : t ≤ D.t -- L20
-theorem IsRowType.card_neg_le {P : Parameters} {D : Data P} {r t : ℕ} {J : (D.E →+* ℂ) → Multiset ℤ} (self : IsRowType D r t J) (σ : D.E →+* ℂ) : Multiset.countP (fun x ↦ x < 0) (J σ) + Multiset.countP (fun x ↦ x < 0) (J (star σ)) ≤ r -- L24
--- ... (+59 additional declarations in src/New/Selmer/HeckeStableSubspaces.lean)
+theorem IsRowType.low_or_high {P : Parameters} {D : Data P} {r t : ℕ} {J : (D.E →+* ℂ) → Multiset ℤ} (self : IsRowType D r t J) : ∃ j ≤ D.m, ∀ (σ : D.E →+* ℂ), ∀ u ∈ J σ, D.h₂ ≤ 2 * u.natAbs ∧ u.natAbs ≤ D.h₂ ^ 2 ∨ |↑(cmSign σ) * u + ↑(D.w j (NumberField.InfinitePlace.mk σ))| ≤ ↑D.t -- L21
+-- ... (+64 additional declarations in src/New/Selmer/HeckeStableSubspaces.lean)
 ```
 
 ### `New.Selmer.LabelledColumns` (`src/New/Selmer/LabelledColumns.lean`)
 - **Imports (4):** `Lib.ClassField.GaloisCohomology.TameCocycles`, `Lib.GaloisRep.LocalGlobal.LabelCompatibility`, `New.Rows.Carrier`, `New.Selmer.HeckeStableSubspaces`
-- **Declarations:** `39` theorems/lemmas, `21` definitions/inductives (`78` reachable kernel constants)
+- **Declarations:** `41` theorems/lemmas, `21` definitions/inductives (`86` reachable kernel constants)
 ```lean
 inductive AuxPrimeData.{u_1} (E : Type u_1) [Field E] [UnramCMField E] (q : ℕ) : Type -- L8
 def AuxPrimeData.place.{u_1} {E : Type u_1} [Field E] [UnramCMField E] {q : ℕ} (self : AuxPrimeData E q) : ClosurePlace -- L9
@@ -5418,12 +5486,12 @@ theorem IsAnticyclotomicAt.toIsFromU1 {E : Type} [Field E] [UnramCMField E] {T :
 theorem IsAnticyclotomicAt.isPlaceOver {E : Type} [Field E] [UnramCMField E] {T : Set (FinPlace E)} {P : FinPlace E} {q : ℕ} {l : AuxPrimeData E q} (self : IsAnticyclotomicAt T P l) : IsPlaceOver l.place P -- L14
 theorem IsAnticyclotomicAt.isFrob {E : Type} [Field E] [UnramCMField E] {T : Set (FinPlace E)} {P : FinPlace E} {q : ℕ} {l : AuxPrimeData E q} (self : IsAnticyclotomicAt T P l) : IsFrob l.place P.q l.φ -- L15
 theorem IsAnticyclotomicAt.notMem {E : Type} [Field E] [UnramCMField E] {T : Set (FinPlace E)} {P : FinPlace E} {q : ℕ} {l : AuxPrimeData E q} (self : IsAnticyclotomicAt T P l) : P ∉ T -- L16
--- ... (+52 additional declarations in src/New/Selmer/LabelledColumns.lean)
+-- ... (+54 additional declarations in src/New/Selmer/LabelledColumns.lean)
 ```
 
 ### `New.Selmer.LevelPlacesChosen` (`src/New/Selmer/LevelPlacesChosen.lean`)
 - **Imports (2):** `Lib.GaloisRep.Main.AvatarCompatibility`, `New.Exchange.TriangleLevelExponent`
-- **Declarations:** `8` theorems/lemmas, `4` definitions/inductives (`14` reachable kernel constants)
+- **Declarations:** `9` theorems/lemmas, `4` definitions/inductives (`16` reachable kernel constants)
 ```lean
 def AbsGal {P : Parameters} (D : Data P) : Type -- L7
 def placesAboveG {P : Parameters} (D : Data P) : Set (FinPlace D.E) -- L8
@@ -5431,9 +5499,9 @@ def badPlaces {P : Parameters} (D : Data P) (ℓ : ℕ) [ThePrime ℓ] : Finset 
 def Data.TameChar.invAvatar {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] (ϑ : D.TameChar) : AbsGal D →* PadicAlgCl ℓ -- L17
 theorem Data.z9 {P : Parameters} (D : Data P) (x : D.E) : (algebraMap D.E Ω) x ∈ cycloField D.cycloConductor -- L6
 theorem placesDividing_union_subset_badPlaces {P : Parameters} (D : Data P) (ℓ : ℕ) [ThePrime ℓ] (w : FinPlace D.E) : w ∈ placesDividing D.E ℓ ∪ placesAboveG D → w ∈ badPlaces D ℓ -- L10
+theorem star_mem_placesAboveG {P : Parameters} {D : Data P} {v : FinPlace D.E} : star v ∈ placesAboveG D ↔ v ∈ placesAboveG D -- L12
 theorem s23_z8 {ℓ : ℕ} [ThePrime ℓ] {x y : PadicAlgCl ℓ} {N : ℕ} : x ^ N = 1 → y ^ N = 1 → x ≠ y → ‖↑N‖ ≤ ‖x - y‖ -- L13
-theorem continuous_cycInv {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ] : Continuous ⇑(cycInv ℓ D.E (PadicAlgCl ℓ)) -- L14
--- ... (+4 additional declarations in src/New/Selmer/LevelPlacesChosen.lean)
+-- ... (+5 additional declarations in src/New/Selmer/LevelPlacesChosen.lean)
 ```
 
 ### `New.Selmer.RibetFirstOrder` (`src/New/Selmer/RibetFirstOrder.lean`)
@@ -5481,7 +5549,7 @@ theorem Data.finrank_rows_eq_finrank_goodForms {P : Parameters} (D : Data P) (j 
 
 ### `New.Trace.GoodIdempotent` (`src/New/Trace/GoodIdempotent.lean`)
 - **Imports (1):** `New.Columns.ColumnDefs`
-- **Declarations:** `28` theorems/lemmas, `26` definitions/inductives (`74` reachable kernel constants)
+- **Declarations:** `30` theorems/lemmas, `26` definitions/inductives (`82` reachable kernel constants)
 ```lean
 def Data.GridIndex {P : Parameters} (D : Data P) (z : Bool) (i j : ℕ) : Type -- L7
 def Data.gridNumber {P : Parameters} (D : Data P) (z : Bool) : BlockIndex D.RowIndex Unit z.toNat ≃ Fin (D.r + z.toNat) -- L8
@@ -5491,7 +5559,7 @@ theorem Data.entrySign.induct_unfolding (motive : ℕ → ℕ → ℕ → ℤˣ 
 theorem Data.entrySign_eq (o j a : ℕ) : Data.entrySign o j a = if (o + a + min (a - o) j) % 2 = 1 then -1 else 1 -- L10
 theorem Data.card_gridIndex {j : ℕ} {P : Parameters} (D : Data P) {z : Bool} {i : ℕ} : Fintype.card (D.GridIndex z i j) = D.r + z.toNat + i * (D.t + z.toNat) + j * (D.t - z.toNat) -- L21
 theorem Data.card_neg_gridSigns_eq_sum {j : ℕ} {P : Parameters} (D : Data P) {z : Bool} {o i : ℕ} : negCount (D.gridSigns z o i j) = ∑ n ∈ Finset.range (D.r + z.toNat), if Data.entrySign o j (n + 1 - D.k) = -1 then 1 else 0 -- L22
--- ... (+46 additional declarations in src/New/Trace/GoodIdempotent.lean)
+-- ... (+48 additional declarations in src/New/Trace/GoodIdempotent.lean)
 ```
 
 ### `New.Trace.LabelRigidity` (`src/New/Trace/LabelRigidity.lean`)
@@ -5510,7 +5578,7 @@ theorem Data.hasRigidLabels_spaceY_zero {P : Parameters} (D : Data P) : D.HasRig
 
 ### `New.TwistedHecke.ElementaryDivisors` (`src/New/TwistedHecke/ElementaryDivisors.lean`)
 - **Imports (4):** `Lib.General.Algebra.ZerosCostDegree`, `Lib.General.LinearAlgebra.HaarUnique`, `Lib.LocalGL.Green.CuspidalAtScalars`, `New.Core.ModuleIndex`
-- **Declarations:** `59` theorems/lemmas, `33` definitions/inductives (`131` reachable kernel constants)
+- **Declarations:** `59` theorems/lemmas, `33` definitions/inductives (`139` reachable kernel constants)
 ```lean
 def permStep {k : ℕ} {T : Type} [Add T] [One T] (v : T → Bool) (P : ℝ) (σ : T → Equiv.Perm (Fin k)) : Module.End ℝ (Fin k × T → ℝ) -- L8
 def slab {T : Type} (k' : ℕ) (D : T → ℝ) : Set (Fin k' × T → ℝ) -- L10
